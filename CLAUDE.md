@@ -5,6 +5,7 @@ Goal: reverse-engineer the animation craft of the reference clips and build a Re
 **original** characters and scenes. Never recreate the reference characters or stories.
 
 ## Reference material (read before any style decision)
+- `analysis/AUDIT.md`: Phase 2 audit, the measured rules for all 9 dimensions. Start here.
 - `analysis/README.md`: Phase 1 findings, measured numbers, file layout, known detector limits.
 - `analysis/<slug>/overview.jpg`: whole clip at a glance; `hero/*.png`: lossless stills for colour
   sampling; `bursts/*/sheet.jpg`: every consecutive frame of acting beats and cuts.
@@ -25,7 +26,7 @@ Goal: reverse-engineer the animation craft of the reference clips and build a Re
 
 ## Phases
 1. Forensic extraction: done (`scripts/forensic_extract.py`).
-2. Frame-by-frame art and motion audit: next.
-3. `DESIGN_BIBLE.md`, `src/style/tokens.ts`, taste-skill guardrails.
+2. Frame-by-frame art and motion audit: done (`analysis/AUDIT.md`).
+3. Next: `DESIGN_BIBLE.md`, `src/style/tokens.ts`, taste-skill guardrails.
 4. Remotion rigs, camera/world system, timeline.
 5. Render → compare with `analysis/` → `ITERATION_LOG.md` → patch → repeat.
