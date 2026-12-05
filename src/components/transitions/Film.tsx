@@ -145,10 +145,19 @@ function composite(t: Trans, p: number, a: React.ReactNode, b: React.ReactNode, 
       const ob = E.inOutSine(clamp((p - 0.2) / 0.6));
       // reveal circle in B's local px (the mask scales with B): subject-sized at first, frame-sized at the end
       const r0 = (t.r ?? 300) * 1.7;
-      const rl = r0 * Math.pow(Math.hypot(W, H) * 1.25 / r0, E.inCubic(clamp((p - 0.1) / 0.9)));
+      // the circle must stay inside B's own frame (nearest edge from the anchor) while B is smaller
+      // than the screen, otherwise B's rectangular edge shows; only when B is ~full-size (p > 0.86,
+      // scale > 0.99) does it open to the whole frame.
+      const dEdge = Math.max(120, Math.min(t.x2, W - t.x2, t.y2, H - t.y2));
+      const grow = Math.min(dEdge, r0 * Math.pow(dEdge / r0, E.inOutSine(clamp((p - 0.1) / 0.6))));
+      const rl = lerp(grow, Math.hypot(W, H) * 1.3, E.inOutSine(clamp((p - 0.8) / 0.2)));
       const mask = `radial-gradient(circle at ${t.x2}px ${t.y2}px, #000 ${rl * 0.62}px, transparent ${rl}px)`;
+      // periphery: in the last third A fades onto a blurred full-frame copy of B (by then B is >72%
+      // scale and the blur reads as zoom blur), so the outer frame changes over ~16 frames instead of popping.
+      const fadeA = E.inOutSine(clamp((p - 0.62) / 0.38));
       return [
-        wrap(key + "a", a, { transform: `scale(${sa})`, transformOrigin: `${ox}px ${oy}px` }),
+        ...(fadeA > 0 ? [wrap(key + "u", b, { transform: `scale(${lerp(1.04, 1, fadeA)})`, transformOrigin: `${t.x2}px ${t.y2}px`, filter: `blur(${(14 * (1 - 0.6 * fadeA)).toFixed(2)}px)` })] : []),
+        wrap(key + "a", a, { transform: `scale(${sa})`, transformOrigin: `${ox}px ${oy}px`, opacity: 1 - fadeA }),
         wrap(key + "b", b, { transform: `scale(${sb})`, transformOrigin: `${ox}px ${oy}px`, opacity: ob, WebkitMaskImage: mask, maskImage: mask }),
       ];
     }

@@ -15,11 +15,13 @@ export const FLOOR_Y = 905;
 
 export const ottoActWS: Act = {
   seed: 11,
-  expr: [[0, "neutral"], [110, "earnest"], [250, "proud"], [380, "neutral"], [600, "curious"], [700, "happy"]],
-  gest: [[0, "hold"], [150, "present"], [300, "hold"], [710, "presentL"]],
-  talk: [[120, 230], [262, 320], [720, 800]],
-  look: [[0, 0.1, -0.2], [100, 0.4, 0], [330, 1, 0], [690, 1, 0.1]],
-  turn: [[0, 0.15], [330, 0.6]],
+  // from 790 Otto settles into the MCU's opening pose (hold, earnest, turned to camera) so the
+  // zoom-match into the MCU has continuous acting and no ghosted arm
+  expr: [[0, "neutral"], [110, "earnest"], [250, "proud"], [380, "neutral"], [600, "curious"], [700, "happy"], [792, "earnest"]],
+  gest: [[0, "hold"], [150, "present"], [300, "hold"], [710, "presentL"], [776, "hold"]],
+  talk: [[120, 230], [262, 320], [720, 774]],
+  look: [[0, 0.1, -0.2], [100, 0.4, 0], [330, 1, 0], [690, 1, 0.1], [786, -0.5, 0.05]],
+  turn: [[0, 0.15], [330, 0.6], [786, -0.25]],
 };
 
 export const lenaActWS: Act = {

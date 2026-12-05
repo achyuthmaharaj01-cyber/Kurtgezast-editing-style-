@@ -107,7 +107,10 @@ match on every frame: the best way to go wide -> close, and into a held object (
 window). Pass `r` (subject radius in B, px) so B is revealed through a soft growing circle and its
 frame edge never shows. For objects: hold them still for the last ~60 frames and stop the camera
 zoom there, then compute the anchor from the object's true world centre (see `watchWorld`) and the
-ratio from on-screen sizes (330 / face radius). Verify with stills at 10/30/50/70% of the transition. `match`: shape match (moon -> clock), both
+ratio from on-screen sizes (330 / face radius). **Acting continuity**: the subject must hold the
+same pose, expression, turn and prop phase at the end of A as at the start of B (key the A act
+to B's opening pose about 40 frames before the transition), or limbs ghost. Verify with stills at
+10/30/50/70/90% of the transition. `match`: shape match (moon -> clock), both
 shapes centred at the same size. `push`: into an object that fills the frame. `bloom`: light from
 a story object. Register the film in `src/Root.tsx` with `durationInFrames = timeline(spec).total`.
 

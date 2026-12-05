@@ -64,8 +64,16 @@ Weighted ~8.4. Top fix: rebuild the watch transition as an exact zoom-match.
   radius, so the small watch becomes the big one with exact size and position on every frame.
 - `zoomMatch` reveals B through a soft circle around the locked subject (`r`) that grows to the
   full frame, so B's rectangular edge never shows while it is small (it was visible in both
-  zoom-matches).
+  zoom-matches). The circle is capped at the anchor's distance to B's nearest edge and only
+  opens to the full frame once B is above 99% scale (first Gen-4 render still showed a faint box
+  for about 5 frames at f1530-1535; fixed and re-rendered).
 - The watch glow is now centred on the face (it sat 28 px too high).
+- The critic then flagged a 3-frame periphery swap at 25.6 s (the frame corners changed from apron
+  to watch background in 3 frames). Fix: in the last 38% of a zoomMatch, A fades onto a blurred
+  full-frame copy of B, so the periphery changes over about 16 frames as zoom blur.
+- Acting continuity: Otto waved in the wide but held the watch in the MCU, which ghosted an arm
+  during the zoom-match. He now settles into the MCU's opening pose (hold, earnest, turn -0.25,
+  look at camera) from frame 776 of the wide, and the MCU continues the wide's watch-swing phase.
 
 | Cat | Score | Notes |
 |---|---|---|

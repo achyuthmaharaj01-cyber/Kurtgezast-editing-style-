@@ -11,7 +11,7 @@ import { WorkshopAir, WorkshopBench, WorkshopFG, WorkshopWall } from "../../sets
 import { C } from "../../style/tokens";
 import { E, clamp, keys, noise1, rand, tween } from "../../lib/anim";
 import { BAKER, LENA, MIRA, OTTO } from "../cast";
-import { FLOOR_Y, OTTO_X } from "./ShotWorkshop";
+import { FLOOR_Y, OTTO_X, WORKSHOP_DUR } from "./ShotWorkshop";
 
 // ---------------------------------------------------------------- 1. night village
 export const NIGHT_DUR = 330;
@@ -52,12 +52,14 @@ export const mcuCam: CamKeys = {
   z: [[0, 2.35], [300, 2.5, E.inOutSine], [360, 2.56, E.inOutSine]],
 };
 const ottoMcuScale = 1.55;
+/** the MCU continues the wide shot's watch swing phase (it starts 40 frames before the wide ends) */
+const WS_PHASE = WORKSHOP_DUR - 40;
 /** Otto stops the watch swinging as he shows it, so the zoom-match into it locks perfectly. */
 export const mcuWatchAmp = (f: number) => 1 - E.inOutSine(clamp((f - 300) / 60));
 /** World-space centre of the hanging pocket watch face (prop: face at (0,50), rotated by the swing). */
 export const watchWorld = (f: number) => {
   const p = rightHandPos(OTTO, ottoActMCU, f, OTTO_X, FLOOR_Y, ottoMcuScale);
-  const a = (watchSwing(f, mcuWatchAmp(f)) * Math.PI) / 180;
+  const a = (watchSwing(f + WS_PHASE, mcuWatchAmp(f)) * Math.PI) / 180;
   return { x: p.x - 50 * Math.sin(a) * ottoMcuScale, y: p.y + 50 * Math.cos(a) * ottoMcuScale };
 };
 /** Screen position and on-screen face radius of the pocket watch in the MCU. */
@@ -78,7 +80,7 @@ export const ShotOttoMCU: React.FC<{ f: number }> = ({ f }) => {
         <Layer depth={0.95} name="bench"><WorkshopBench f={f + 900} /></Layer>
         <Layer depth={1} name="chars">
           <Character design={OTTO} act={ottoActMCU} f={f} x={OTTO_X} y={FLOOR_Y} scale={ottoMcuScale}
-            rightProp={<PocketWatch f={f} id="mcu-watch" amp={mcuWatchAmp(f)} />} wallShadow={{ dx: -60, dy: -40 }} />
+            rightProp={<PocketWatch f={f + WS_PHASE} id="mcu-watch" amp={mcuWatchAmp(f)} />} wallShadow={{ dx: -60, dy: -40 }} />
           {glow > 0 && <Glow id="mcu-wglow" x={hp.x} y={hp.y} r={90 + 50 * glow} color={C.glowWarm} opacity={0.65 * glow} f={f} />}
         </Layer>
         <Layer depth={1.05} name="air"><WorkshopAir f={f + 900} /></Layer>
