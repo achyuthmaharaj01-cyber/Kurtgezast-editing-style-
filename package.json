@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "studio": "remotion studio",
-    "analyze": "python3 -I scripts/analyze_refs.py",
+    "analyze": "python3 -I scripts/forensic_extract.py",
     "still": "remotion still",
     "render": "remotion render"
   },

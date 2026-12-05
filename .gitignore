@@ -4,3 +4,9 @@ out/
 references/*.mp4
 references/*.webm
 references/*.part
+# Extracted reference frames are third-party imagery and large: keep local only.
+# Telemetry (json/csv/md) under analysis/ is committed.
+analysis/**/*.png
+analysis/**/*.jpg
+analysis/**/frames/
+__pycache__/
