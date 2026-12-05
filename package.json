@@ -7,15 +7,24 @@
     "analyze": "python3 -I scripts/analyze_refs.py",
     "still": "remotion still",
     "render": "remotion render",
-    "forensic": "python3 -I scripts/forensic_extract.py"
+    "forensic": "python3 -I scripts/forensic_extract.py",
+    "taste:lint": "python3 -I .claude/skills/taste-skill/scripts/taste_lint.py",
+    "taste:audit": "python3 -I .claude/skills/taste-skill/scripts/taste_audit.py",
+    "taste:bench": "python3 -I .claude/skills/taste-skill/scripts/build_benchmarks.py",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",
+    "@remotion/paths": "^4.0.548",
+    "@remotion/shapes": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "flubber": "^0.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.548"
   },
   "devDependencies": {
+    "@types/flubber": "^0.4.0",
     "@types/react": "^19.3.3",
     "typescript": "^7.0.2"
   }

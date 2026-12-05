@@ -4,6 +4,17 @@ Goal: reverse-engineer the animation craft of the reference clips and build a Re
 (React + TypeScript, 1920×1080, 60 fps) production system that reproduces that craft with
 **original** characters and scenes. Never recreate the reference characters or stories.
 
+## Style system (Phase 3, use for every change in src/)
+- `DESIGN_BIBLE.md`: the production spec: rules and recipes for all 9 dimensions, transition recipes,
+  rig contract, Zero-Slop checklist.
+- `src/style/tokens.ts`: every value (moods, springs, easings, timings, camera, type, proportions), tagged
+  [M] measured / [D] derived / [C] choice. `src/style/color.ts`: Lab `shade()` / `lift()` / `mixLab()`.
+  Colour literals are allowed only in `src/style/`.
+- `.claude/skills/taste-skill/`: guardrails + rubric (`SKILL.md`), `npm run taste:lint` (static checks),
+  `npm run taste:audit -- <video.mp4> [--timeline t.json]` (forensic audit of a render vs
+  `benchmarks.json`), `npm run taste:bench` (rebuild benchmarks from `analysis/`).
+- Fonts: `public/fonts/InterDisplay-ExtraBold.otf` (OFL, licence alongside).
+
 ## Reference material (read before any style decision)
 - `analysis/AUDIT.md`: Phase 2 audit, the measured rules for all 9 dimensions. Start here.
 - `analysis/README.md`: Phase 1 findings, measured numbers, file layout, known detector limits.
@@ -27,6 +38,7 @@ Goal: reverse-engineer the animation craft of the reference clips and build a Re
 ## Phases
 1. Forensic extraction: done (`scripts/forensic_extract.py`).
 2. Frame-by-frame art and motion audit: done (`analysis/AUDIT.md`).
-3. Next: `DESIGN_BIBLE.md`, `src/style/tokens.ts`, taste-skill guardrails.
-4. Remotion rigs, camera/world system, timeline.
+3. Design system and guardrails: done (`DESIGN_BIBLE.md`, `src/style/`, `.claude/skills/taste-skill/`).
+4. Next: Remotion rigs (`src/components/rigs/`), `CameraRig` + `LightingOverlay` (`src/components/world/`),
+   shaded primitives (`src/components/primitives/`), TransitionSeries timeline.
 5. Render → compare with `analysis/` → `ITERATION_LOG.md` → patch → repeat.
