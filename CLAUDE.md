@@ -39,6 +39,11 @@ Goal: reverse-engineer the animation craft of the reference clips and build a Re
 1. Forensic extraction: done (`scripts/forensic_extract.py`).
 2. Frame-by-frame art and motion audit: done (`analysis/AUDIT.md`).
 3. Design system and guardrails: done (`DESIGN_BIBLE.md`, `src/style/`, `.claude/skills/taste-skill/`).
-4. Next: Remotion rigs (`src/components/rigs/`), `CameraRig` + `LightingOverlay` (`src/components/world/`),
-   shaded primitives (`src/components/primitives/`), TransitionSeries timeline.
-5. Render → compare with `analysis/` → `ITERATION_LOG.md` → patch → repeat.
+4. Production system: done (DESIGN_BIBLE §11). Primitives `src/components/primitives/`, rigs
+   `src/components/rigs/` + `src/lib/acting.ts`, world `src/components/world/` (CameraRig, LightingOverlay,
+   sets, props, particles, NameLabel), section transitions `src/transitions/`, plan-driven TransitionSeries
+   `src/timeline/` (`demo.plan.json`), cast/materials in `src/style/`. Compositions: `Phase4Demo`, `RigSheet`.
+   Render: `npx remotion render Phase4Demo out/phase4demo.mp4`, then
+   `npm run taste:audit -- out/phase4demo.mp4 --timeline src/timeline/demo.plan.json` (60 fps renders are
+   resampled to 24 fps before analysis).
+5. Next: Render → compare with `analysis/` → `ITERATION_LOG.md` → patch → repeat.

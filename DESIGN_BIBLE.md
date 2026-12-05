@@ -121,24 +121,32 @@ silhouette in a 1-bit threshold: the pose must read.
 
 ## 5. Limb kinematics and rigging
 
-**Rig contract** (`src/components/rigs/`, Phase 4). Every character rig accepts:
+**Rig contract** (`src/components/rigs/CharacterRig.tsx`, pose type in `src/lib/acting.ts`):
 
 | prop | unit | notes |
 |---|---|---|
-| `leftArmAngle`, `rightArmAngle` | degrees from hanging, at the shoulder | elbow is implied: forearm follows at 0.35× the upper-arm angle, lagged 4 f |
-| `leftLegAngle`, `rightLegAngle` | degrees at the hip | small range (±25°); legs stay straight |
-| `headTilt` | degrees | ±12° typical; pivot at the neck base |
+| `leftArmAngle`, `rightArmAngle` | degrees from hanging, at the shoulder | + = outward/up for both sides (left = screen-left) |
+| `leftElbow`, `rightElbow` | degrees | + folds the forearm toward the chest (hand to chest ≈ arm −12°, elbow 115°); a raised arm folds up toward the head with a **negative** elbow (fear palms ≈ arm 125°, elbow −55°). The forearm also drags behind the upper arm (follow-through, below) |
+| `leftLegAngle`, `rightLegAngle` | degrees at the hip | + = outward; small range (±25°); legs stay straight |
+| `headTilt` | degrees | ±12° typical; pivot at the chin |
 | `eyeTarget` | `{x, y}` in −1…1 | pupils move inside the fused white; leads the head |
 | `blinkState` | 0 open … 1 closed | rendered as a swap above 0.5 (no squash in-betweens) |
-| `mood` | replacement-face key | swaps brows, lids, mouth and pupil size in one frame |
+| `mood` | replacement-face key | `neutral smile laugh worried sad angry determined shock fear curious`: swaps brows, lids, mouth and pupil size in one frame |
+| `leftHand`, `rightHand` | `relaxed open fist point` | drawn hand poses, swapped 8 f after the arm key (after the arm lands) |
+| `turn` | −1, 0, 1 | replacement 3/4 head (features shift, far ear hides, nose bump appears), swapped after the eyes |
+| `bodyY`, `lean` | rig units, degrees | walk bob / landing; torso lean around the hips |
+
+Animate a rig with `useActing(keys, { seed })`: keys are `{ at, pose }` pose-to-pose targets. It evaluates on
+twos, adds idle drift, pupil darts and jittered blinks, and applies eye lead and follow-through.
 
 **Kinematic rules**
 1. Rotate limbs from the shoulder/hip with `SPRINGS.limbSnap` (90 % at 10 f, settled by 21 f).
    Gesture beats are 12–29 f, median 18 f (`MOTION.gesture`).
 2. **Fast-in, soft-settle.** Little anticipation; the snap and the settle carry the energy.
    Overshoot belongs to props and pop-ins, rarely to limbs.
-3. **Secondary motion follows 4–8 f behind** the primary (`MOTION.followThroughLag`): forearm
-   after upper arm, hair and coat hem after the head and body, hand pose swap after the arm lands.
+3. **Secondary motion follows 4–8 f behind** the primary (`MOTION.followThroughLag`): the forearm's
+   absolute angle trails the upper arm by 6 f (60 % drag), explicit elbow keys are lagged 6 f, and hand-pose
+   swaps land 8 f after the arm key.
 4. **Characters on twos.** Quantise character animation time to `characterStepFrames` (5 f):
    `stepped = Math.floor(frame / 5) * 5`, then evaluate springs at `stepped`. The camera, particles
    and light effects stay on ones.
@@ -256,7 +264,37 @@ Run before every render. Any "no" is a fail; fix it or justify it with `// taste
 - [ ] Characters are original: no reference character, costume, face or story is reproduced.
 - [ ] Labels are lowercase, cut-on, with the curved arrow; no typing or bounce animation.
 
-## 11. How this is enforced
+## 11. Production system (Phase 4)
+
+| layer | where | what it does |
+|---|---|---|
+| tokens | `src/style/tokens.ts`, `cast.ts`, `materials.ts`, `color.ts` | every number and colour; the only place hex literals live |
+| primitives | `src/components/primitives/` | `ShadedPath` (soft same-hue form shading oriented by the scene `KeyLight`), `Facet` (one value per plane: lit/base/band/core), `PlaneGradient`, `ContactShadow`, `TonalLine` |
+| rigs | `src/components/rigs/` | `CharacterRig` (contract above), `Head` (replacement faces), `Hand`; `useActing` in `src/lib/acting.ts` |
+| world | `src/components/world/` | `CameraRig` + `Layer` (framing, pre/post-rolled constant drift, parallax depth), `LightingOverlay` (mood grade incl. characters + vignette), `LightShaft`, `Glow`, particles (`Snowfall`, `Stars`, `Puff`), props, sets (`Workshop`, `Snowfield`), `NameLabel` |
+| motion | `src/lib/motion.ts` | `popIn`, `dropIn`, `landingScaleY`, `ease` |
+| transitions | `src/transitions/sectionTransitions.tsx` | `zoomThrough`, `foregroundWipe`, `flubberMorph` presentations + `sectionTiming` |
+| timeline | `src/timeline/` | a JSON plan (sections → shots with frames, camera, framing, mood) + `Timeline`, which builds the `TransitionSeries`: adjacent shots = camera-bridged cuts; `transitionIn` only at section changes. `taste_audit.py --timeline <plan.json>` reads the same file |
+| compositions | `src/compositions/` | `Phase4Demo` (8 shots, 4 sections, all three section transitions), `RigSheet` (every face and hand pose) |
+
+**Making a new video:** write a plan JSON (shot frames 70–198, flip camera moves across cuts, one mood per
+section), a `World` (and optional `Overlay` for labels) per shot built from sets, props and rigs, the section
+presentations, and a composition that renders `<Timeline>`. Then lint, render, audit, look.
+
+**Camera and transition rules learned building Phase 4:**
+- A push/pull is mostly global (`CAMERA.zoomGlobalShare` 0.75) with residual depth parallax; pans and trucks
+  keep full depth parallax. Full depth parallax on scale made far layers barely zoom, so the measured push
+  rate came out 30 % under the plan.
+- A section transition that hands a subject across (the portal of a zoom-through, the shape of a flubber
+  morph) takes its screen position from `cameraAt(shot, frame)` + `projectWorld(...)`, the same maths the
+  layers use. Never hand-tune it: the hand-over then lands on the pixel.
+- Remotion keeps the entering scene inside the presentation for the rest of its sequence at progress 1:
+  every presentation returns its children untouched at `p >= 1` (otherwise a clip mask or overlay stays on
+  screen for the whole next shot).
+- The outgoing shot hides the handed-over subject when the transition starts. The overlay shape is ungraded, so
+  over the last quarter of the move (`MORPH_HANDOVER`) it dissolves into the incoming shot's own, graded copy.
+
+## 12. How this is enforced
 
 - `.claude/skills/taste-skill/scripts/taste_lint.py`: static checks on `src/` (linear easing, un-eased `interpolate`, hex literals
   outside `src/style/`, raw SVG primitives outside rig/world primitives, CSS blur outside lights).

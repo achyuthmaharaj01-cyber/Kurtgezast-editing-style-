@@ -1,0 +1,42 @@
+{
+  "id": "Phase4Demo",
+  "fps": 60,
+  "note": "Shot frames at 60 fps. Inside a section every shot change is a camera-bridged 1-frame cut; transitionIn is used only at section changes. Camera moves flip across cuts.",
+  "sections": [
+    {
+      "id": "workshop",
+      "mood": "lamplit",
+      "shots": [
+        { "id": "w1", "frames": 132, "camera": { "kind": "push", "rate": 2.0 }, "framing": { "zoom": 1.0, "cx": 960, "cy": 540 } },
+        { "id": "w2", "frames": 108, "camera": { "kind": "pull", "rate": 2.2 }, "framing": { "zoom": 1.75, "cx": 640, "cy": 600 } },
+        { "id": "w3", "frames": 120, "camera": { "kind": "push", "rate": 1.8 }, "framing": { "zoom": 1.45, "cx": 1600, "cy": 470 } }
+      ]
+    },
+    {
+      "id": "snow",
+      "mood": "greyExterior",
+      "transitionIn": { "kind": "zoomThrough" },
+      "shots": [
+        { "id": "s1", "frames": 150, "camera": { "kind": "pan", "rate": 24, "dir": 1 }, "framing": { "zoom": 1.06, "cx": 960, "cy": 540 } },
+        { "id": "s2", "frames": 110, "camera": { "kind": "pull", "rate": 2.0 }, "framing": { "zoom": 1.7, "cx": 1000, "cy": 640 } }
+      ]
+    },
+    {
+      "id": "night",
+      "mood": "night",
+      "transitionIn": { "kind": "foregroundWipe" },
+      "shots": [
+        { "id": "n1", "frames": 120, "camera": { "kind": "push", "rate": 2.2 }, "framing": { "zoom": 1.2, "cx": 960, "cy": 600 } },
+        { "id": "n2", "frames": 100, "camera": { "kind": "pull", "rate": 1.6 }, "framing": { "zoom": 2.4, "cx": 1120, "cy": 420 } }
+      ]
+    },
+    {
+      "id": "moon",
+      "mood": "night",
+      "transitionIn": { "kind": "flubberMorph" },
+      "shots": [
+        { "id": "m1", "frames": 150, "camera": { "kind": "push", "rate": 1.4 }, "framing": { "zoom": 1.0, "cx": 960, "cy": 540 } }
+      ]
+    }
+  ]
+}

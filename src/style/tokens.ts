@@ -282,6 +282,9 @@ export const CAMERA = {
   faceBand: { x: [0.3, 0.64] as const, y: [0.34, 0.5] as const, median: [0.47, 0.4] as const },
   /** [C] parallax depth multipliers, background → foreground */
   parallax: [0.35, 0.65, 1.0, 1.45] as const,
+  /** [D] share of a push/pull that is global (a lens zoom); the rest scales with layer depth.
+   *  Full depth parallax on scale made far layers barely zoom: the 2.0 %/s push measured 1.44 %/s. */
+  zoomGlobalShare: 0.75,
 } as const;
 
 export const EDIT = {
@@ -323,6 +326,8 @@ export const TYPE = {
     headXHeights: 0.35, // [C]
     curvature: 0.35, // [C] sagitta / chord
   },
+  /** [M] label ink: near-black on light backgrounds, off-white on dark ones (switch at L* 50) */
+  ink: { dark: "#16141A", light: "#F4EFE6", switchL: 50 },
   /** [C] map labels: white heavy sans + dark pin */
   mapLabel: { xHeightFrac: 0.055 },
 } as const;

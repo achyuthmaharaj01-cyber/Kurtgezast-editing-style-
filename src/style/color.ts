@@ -135,3 +135,9 @@ export const lightness = (hex: string) => hexToLab(hex).L;
 
 /** Chroma of a colour (Lab). The reference keeps large areas under ≈ 35. */
 export const chroma = (hex: string) => labToLch(hexToLab(hex)).C;
+
+/** 8-digit hex with alpha (for SVG/CSS that needs transparency without rgba literals). */
+export function withAlpha(hex: string, alpha: number): string {
+  const a = clamp(Math.round(alpha * 255), 0, 255).toString(16).padStart(2, "0").toUpperCase();
+  return hex.slice(0, 7).toUpperCase() + a;
+}

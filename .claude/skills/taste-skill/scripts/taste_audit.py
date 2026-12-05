@@ -78,6 +78,29 @@ def image_stats(frame):
             "vignette": light["vignette_corner_to_center_L"]}
 
 
+# section transition lengths at 60 fps (EDIT.section in src/style/tokens.ts)
+SECTION_FRAMES_F60 = {"zoomThrough": 36, "foregroundWipe": 30, "flubberMorph": 45}
+
+
+def section_boundaries(tl, fps):
+    """Accepts {"sections": [frame, ...]} or a timeline plan ({"sections": [{"shots": [...],
+    "transitionIn": {"kind": ...}}]}, src/timeline/*.plan.json). Returns boundary frames at the
+    render's fps (the middle of each section transition)."""
+    secs = tl.get("sections", [])
+    if not secs or not isinstance(secs[0], dict):
+        return [float(x) for x in secs]
+    k = fps / tl.get("fps", 60)
+    out, t = [], 0.0
+    for i, sec in enumerate(secs):
+        tr = sec.get("transitionIn")
+        if tr and i > 0:
+            n = SECTION_FRAMES_F60[tr["kind"]]
+            t -= n
+            out.append((t + n / 2) * k)
+        t += sum(sh["frames"] for sh in sec["shots"])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
@@ -87,7 +110,20 @@ def main():
     a = ap.parse_args()
 
     B = json.loads((SKILL / "benchmarks.json").read_text())
-    path = Path(a.video)
+    src = Path(a.video)
+    out = Path(a.out) / src.stem
+    out.mkdir(parents=True, exist_ok=True)
+    src_fps = fx.probe(src)["fps"]
+    path = src
+    if src_fps > 30.5:
+        # The references were measured at their 24 fps content rate. At 60 fps a slow camera drift
+        # changes too little per frame and characters on twos look "held" between steps, so audit
+        # renders at the same 24 fps cadence for a like-for-like comparison.
+        path = out / f"{src.stem}_24fps.mp4"
+        r = fx.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", "fps=24", "-an", "-c:v", "libx264",
+                    "-crf", "16", "-pix_fmt", "yuv420p", str(path)])
+        if r.returncode:
+            sys.exit(r.stderr)
     pr = fx.probe(path)
     fps = pr["fps"]
     rows, thumbs, _grid = fx.frame_pass(path)
@@ -100,12 +136,18 @@ def main():
 
     sections = []
     if a.timeline:
-        sections = json.loads(Path(a.timeline).read_text()).get("sections", [])
+        sections = section_boundaries(json.loads(Path(a.timeline).read_text()), fps)
     tol = SECTION_TOLERANCE_F60 * fps / 60
+    # shots that overlap a section transition carry the transition's motion: keep them out of camera stats
+    in_transition = lambda sh: any(sh["start_frame"] - tol <= b <= sh["end_frame"] + tol for b in sections)
+    cam_shots = [sh for sh in shots if not in_transition(sh)] or shots
 
     # ---------- editing and camera
     if len(shots) >= 3:
-        f60s = [s["frames_at_60fps"] for s in shots[1:-1]] or [s["frames_at_60fps"] for s in shots]
+        # a custom section transition splits into short detector "shots" (portal, wipe, morph): not edits
+        is_frag = lambda s: in_transition(s) and s["frames_at_60fps"] < 48
+        frag = [s for s in shots[1:-1] if is_frag(s)]
+        f60s = [s["frames_at_60fps"] for s in shots[1:-1] if not is_frag(s)] or [s["frames_at_60fps"] for s in shots]
         sb = B["shot_duration_s"]
         R.band("shot length median (f@60)", float(np.median(f60s)), round(sb["p25"] * 60), round(sb["p75"] * 60),
                round(sb["p10"] * 60), round(sb["p90"] * 60))
@@ -114,22 +156,26 @@ def main():
         out_share = (len(short) + len(long_)) / max(1, len(f60s))
         R.add("shots inside 48–330 f", "PASS" if not out_share else ("WARN" if out_share <= 0.05 else "FAIL"),
               {"too_short": short, "too_long": long_}, "≤ 5 % outside (reference: 2 of 140)",
-              "first/last shot excluded")
-        moving = float(np.mean([s["camera_move"] != "locked_off" for s in shots]))
+              f"first/last shot excluded; {len(frag)} transition fragment(s) excluded")
+        moving = float(np.mean([s["camera_move"] != "locked_off" for s in cam_shots]))
         R.band("share of shots with camera motion", moving, B["share_shots_with_camera_motion"]["p0"], 1.0, 0.7, 1.0)
-        zr = [abs(s["zoom_rate_pct_per_s"]) for s in shots if s["camera_move"] in ("push_in", "pull_out")]
+        zr = [abs(s["zoom_rate_pct_per_s"]) for s in cam_shots if s["camera_move"] in ("push_in", "pull_out")]
         if zr:
             zb = B["zoom_rate_pct_per_s"]
             R.band("zoom rate median (%/s)", float(np.median(zr)), zb["p25"], zb["p75"], zb["p10"], zb["p90"])
             R.add("zoom rates inside p10–p90", "PASS" if all(zb["p10"] <= z <= zb["p90"] for z in zr) else "WARN",
                   [round(z, 2) for z in zr], f"{zb['p10']}–{zb['p90']}")
-        pr_ = [math.hypot(*s["cum_pan_px_1080p"]) / max(s["duration_s"], 0.1) for s in shots
+        pr_ = [math.hypot(*s["cum_pan_px_1080p"]) / max(s["duration_s"], 0.1) for s in cam_shots
                if s["camera_move"] not in ("push_in", "pull_out", "locked_off")]
         if pr_:
             pb = B["pan_px_per_s_1080p"]
             R.band("pan speed median (px/s @1080p)", float(np.median(pr_)), pb["p25"], pb["p75"], pb["p10"], pb["p90"])
-        moves = [s["camera_move"] for s in shots]
-        rep = float(np.mean([x == y for x, y in zip(moves, moves[1:])])) if len(moves) > 1 else 0.0
+        # consecutive pairs inside a section only (a section change may repeat a move)
+        # and only between shots whose camera was not carrying a transition's motion
+        pairs = [(x, y) for x, y in zip(shots, shots[1:])
+                 if not any(x["end_frame"] - tol <= b <= y["start_frame"] + tol for b in sections)
+                 and not in_transition(x) and not in_transition(y)]
+        rep = float(np.mean([x["camera_move"] == y["camera_move"] for x, y in pairs])) if pairs else 0.0
         R.band("same camera move on consecutive shots", rep, 0.0, 0.15, 0.0, 0.3)
 
         # cuts
@@ -138,7 +184,7 @@ def main():
             near = any(abs(e["start"] - s) <= tol for s in sections)
             if e["kind"] == "gradual" and not near:
                 inside_fx.append((e["time_s"], e["type"]))
-            if e["kind"] == "hard_cut":
+            if e["kind"] == "hard_cut" and not near:
                 bm, am = e["camera_before"]["moving"], e["camera_after"]["moving"]
                 if not bm and not am:
                     dead.append(e["time_s"])
@@ -146,7 +192,7 @@ def main():
                     one_side.append(e["time_s"])
         R.add("no dead cuts (locked-off both sides)", "FAIL" if dead else "PASS", dead, "none")
         R.add("cuts with camera moving on both sides", "PASS" if not one_side else "WARN", one_side,
-              "every cut camera-bridged", "times (s) of cuts with one static side")
+              "every cut camera-bridged", "times (s) of cuts with one static side; cuts inside section transitions excluded")
         R.add("visible transitions only at section changes", "FAIL" if inside_fx else "PASS", inside_fx,
               "none inside sections", f"{len(sections)} section boundaries given")
     else:
@@ -195,14 +241,13 @@ def main():
         R.band("vignette corner/centre (median frame)", med("vignette"), vb["p10"], vb["p90"], 0.3, 1.2,
                note="compare with the mood's MOODS[m].vignette")
 
-    out = Path(a.out) / path.stem
-    out.mkdir(parents=True, exist_ok=True)
-    result = {"video": str(path), "fps": fps, "frames": len(rows), "shots": len(shots),
+    result = {"video": str(src), "analysed_at_fps": fps, "shot_moves": [(s["start_s"], s["camera_move"], s["zoom_rate_pct_per_s"]) for s in shots],
+              "static_runs_f60": sorted(runs)[-5:], "fps": fps, "frames": len(rows), "shots": len(shots),
               "transitions": [{k: e.get(k) for k in ("time_s", "kind", "type", "frames_at_60fps", "camera_before", "camera_after")} for e in bnd],
               "camera_moves": [s["camera_move"] for s in shots], "cadence": cadence,
               "checks": R.items, "verdict": "FAIL" if R.failed else ("WARN" if any(i["status"] == "WARN" for i in R.items) else "PASS")}
     (out / "audit.json").write_text(json.dumps(result, indent=2, default=str))
-    md = [f"# Taste audit: `{path.name}`", "",
+    md = [f"# Taste audit: `{src.name}`", "",
           f"{len(rows)} frames @ {fps} fps, {len(shots)} shots. Verdict: **{result['verdict']}**", "",
           "| check | status | value | target | note |", "|---|---|---|---|---|"]
     for i in R.items:
