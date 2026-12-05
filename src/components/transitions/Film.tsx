@@ -14,8 +14,10 @@ export type Trans =
   | { type: "iris"; dur: number; x: number; y: number; feather?: number }
   | { type: "bloom"; dur: number; x: number; y: number; color?: string }
   /** Seamless zoom-match: point (x,y) in A and (x2,y2) in B are locked together while the
-   *  frame zooms by ratio R (= size in B / size in A). Sizes match on every frame. */
-  | { type: "zoomMatch"; dur: number; x: number; y: number; x2: number; y2: number; ratio: number }
+   *  frame zooms by ratio R (= size in B / size in A). Sizes match on every frame. `r` = radius of
+   *  the locked subject in B (px): B is revealed through a soft circle around it that grows to the
+   *  full frame, so B's frame edge never shows while it is still small. */
+  | { type: "zoomMatch"; dur: number; x: number; y: number; x2: number; y2: number; ratio: number; r?: number }
   | { type: "dissolveZoom"; dur: number; scaleA?: number; scaleB?: number; x?: number; y?: number };
 
 export type FilmSpec = { shots: Shot[]; trans: Trans[]; fadeIn?: number; fadeOut?: number; fadeColor?: string; overlay?: (F: number) => React.ReactNode };
@@ -106,10 +108,9 @@ function composite(t: Trans, p: number, a: React.ReactNode, b: React.ReactNode, 
       const oa = 1 - clamp((p - 0.42) / 0.33);
       const sb = lerp(t.scaleB ?? 1.35, 1, E.outCubic(clamp((p - 0.3) / 0.7)));
       const ob = E.inOutSine(clamp((p - 0.32) / 0.4));
-      const blurA = 7 * Math.sin(Math.PI * clamp(p / 0.8));
       return [
         wrap(key + "b", b, { transform: `scale(${sb})`, transformOrigin: "50% 50%", opacity: ob }),
-        wrap(key + "a", a, { transform: `scale(${sa})`, transformOrigin: `${t.x}px ${t.y}px`, opacity: oa, filter: blurA > 0.3 ? `blur(${blurA.toFixed(2)}px)` : undefined }),
+        wrap(key + "a", a, { transform: `scale(${sa})`, transformOrigin: `${t.x}px ${t.y}px`, opacity: oa }),
       ];
     }
     case "iris": {
@@ -132,16 +133,23 @@ function composite(t: Trans, p: number, a: React.ReactNode, b: React.ReactNode, 
       ];
     }
     case "zoomMatch": {
+      // Both frames scale about ONE origin O chosen so A's anchor (x,y) lands exactly on B's
+      // anchor (x2,y2) when A has zoomed by `ratio`: O = (R*P - P2) / (R - 1). Pure scales about a
+      // point inside the frame never expose an edge, and the anchors coincide on every frame.
+      const R = t.ratio;
+      const ox = (R * t.x - t.x2) / (R - 1);
+      const oy = (R * t.y - t.y2) / (R - 1);
       const e = E.inOutCubic(p);
-      const sa = Math.pow(t.ratio, e);
-      const sb = Math.pow(t.ratio, e - 1);
-      // locked point travels from A's position to B's position
-      const px = lerp(t.x, t.x2, e);
-      const py = lerp(t.y, t.y2, e);
+      const sa = Math.pow(R, e);
+      const sb = Math.pow(R, e - 1);
       const ob = E.inOutSine(clamp((p - 0.2) / 0.6));
+      // reveal circle in B's local px (the mask scales with B): subject-sized at first, frame-sized at the end
+      const r0 = (t.r ?? 300) * 1.7;
+      const rl = r0 * Math.pow(Math.hypot(W, H) * 1.25 / r0, E.inCubic(clamp((p - 0.1) / 0.9)));
+      const mask = `radial-gradient(circle at ${t.x2}px ${t.y2}px, #000 ${rl * 0.62}px, transparent ${rl}px)`;
       return [
-        wrap(key + "a", a, { transform: `translate(${px - t.x}px,${py - t.y}px) scale(${sa})`, transformOrigin: `${t.x}px ${t.y}px` }),
-        wrap(key + "b", b, { transform: `translate(${px - t.x2}px,${py - t.y2}px) scale(${sb})`, transformOrigin: `${t.x2}px ${t.y2}px`, opacity: ob }),
+        wrap(key + "a", a, { transform: `scale(${sa})`, transformOrigin: `${ox}px ${oy}px` }),
+        wrap(key + "b", b, { transform: `scale(${sb})`, transformOrigin: `${ox}px ${oy}px`, opacity: ob, WebkitMaskImage: mask, maskImage: mask }),
       ];
     }
     case "dissolveZoom":

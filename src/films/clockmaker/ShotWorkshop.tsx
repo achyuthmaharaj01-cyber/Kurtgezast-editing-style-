@@ -74,8 +74,8 @@ export const ShotWorkshop: React.FC<{ f: number }> = ({ f }) => {
           <WorkshopBench f={f} />
         </Layer>
         <Layer depth={1} name="chars">
-          <Character design={OTTO} act={ottoActWS} f={f} x={OTTO_X} y={FLOOR_Y} scale={1.55} rightProp={<PocketWatch f={f} id="otto-watch" />} />
-          <Character design={LENA} act={lenaActWS} f={f} x={LENA_X} y={FLOOR_Y + 15} scale={1.55} />
+          <Character design={OTTO} act={ottoActWS} f={f} x={OTTO_X} y={FLOOR_Y} scale={1.55} rightProp={<PocketWatch f={f} id="otto-watch" />} wallShadow={{ dx: -60, dy: -40 }} />
+          <Character design={LENA} act={lenaActWS} f={f} x={LENA_X} y={FLOOR_Y + 15} scale={1.55} wallShadow={{ dx: 70, dy: -40 }} />
           <NameLabel f={f} at={150} text="otto" x={OTTO_X - 340} y={300} ax={200} ay={140} />
           <NameLabel f={f} at={470} text="lena" x={LENA_X + 330} y={400} ax={-230} ay={170} side={-1} />
         </Layer>

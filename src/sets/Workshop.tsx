@@ -51,6 +51,12 @@ export const WorkshopWall: React.FC<{ f: number }> = ({ f }) => (
     {Array.from({ length: 9 }, (_, i) => (
       <rect key={i} x={X0} y={WALL_BOTTOM + 18 + i * i * 9} width={X1 - X0} height={2.5} fill={C.floorDark} opacity={0.5} />
     ))}
+    {/* floorboard seams converging to a vanishing point above the room centre */}
+    {Array.from({ length: 40 }, (_, i) => {
+      const x = X0 + i * 100;
+      const vx = 1500;
+      return <line key={`fb${i}`} x1={x + (vx - x) * 0.0} y1={WALL_BOTTOM} x2={x + (x - vx) * 0.9} y2={WALL_BOTTOM + 700} stroke={C.floorDark} strokeWidth={2} opacity={0.35} />;
+    })}
     <rect x={X0} y={WALL_BOTTOM} width={X1 - X0} height={10} fill="#000" opacity={0.18} />
 
     {/* window (night) between the two corners */}

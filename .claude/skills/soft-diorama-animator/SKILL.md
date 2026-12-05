@@ -69,7 +69,8 @@ Expressions: neutral earnest happy joy sad tired angry shocked nervous scheming 
 Gestures: rest present presentL point chest shrug wave fist hips hold clasp think cheer show.
 Add new ones in `src/components/character/acting.ts` (`EXPR` numeric face, `GEST` arm angles:
 0 = arm down, + = outward/up; elbow relative). Blinks, breathing, sway, anticipation and overshoot
-are automatic. Props: `rightProp` hangs/holds in the right hand (upright, origin = palm);
+are automatic. In interiors pass `wallShadow={{ dx, dy }}` (head units, away from the key light)
+for the soft cast shadow on the back wall. Props: `rightProp` hangs/holds in the right hand (upright, origin = palm);
 `rightHandPos()` gives its world position for transitions and glows.
 
 ## 4. Sets
@@ -102,7 +103,11 @@ set is just a fast `x` key (20 to 30 frames, `E.inOutCubic`). Keep a slow drift 
 `trans[i]` sits between shot i and i+1 and overlaps their ends. Compute transition anchors from
 camera keys instead of guessing (see `wsScreen`, `mcuScreen`, `watchScreenPos` in the clockmaker
 film). `zoomMatch` locks a point (e.g. a head) between two framings and zooms by `ratio`, so sizes
-match on every frame: the best way to go wide -> close. `match`: shape match (moon -> clock), both
+match on every frame: the best way to go wide -> close, and into a held object (watch, book,
+window). Pass `r` (subject radius in B, px) so B is revealed through a soft growing circle and its
+frame edge never shows. For objects: hold them still for the last ~60 frames and stop the camera
+zoom there, then compute the anchor from the object's true world centre (see `watchWorld`) and the
+ratio from on-screen sizes (330 / face radius). Verify with stills at 10/30/50/70% of the transition. `match`: shape match (moon -> clock), both
 shapes centred at the same size. `push`: into an object that fills the frame. `bloom`: light from
 a story object. Register the film in `src/Root.tsx` with `durationInFrames = timeline(spec).total`.
 
@@ -116,9 +121,13 @@ a story object. Register the film in `src/Root.tsx` with `durationInFrames = tim
 3. Fix every item < 8. Re-render the affected stills only.
 4. When the stills pass, full render:
    ```bash
-   npx remotion render src/index.ts <Comp> out/<slug>.mp4 --codec=h264 --crf=16 --concurrency=4
+   node scripts/render.mjs <Comp> out/<slug>.mp4 4 16
    ```
-   (about 1 to 2 min per 10 s on 4 cores). Then
+   (4 separate browsers x 1 tab, then lossless concat; about 5 min per 10 s on 4 cores).
+   **Never use `npx remotion render --concurrency N>1` for final renders**: several tabs in one
+   Chromium intermittently capture tiled/partial frames with this heavy SVG + filter style
+   (single-frame "pops" the critic reports as hard cuts). `--concurrency=1` for short test ranges
+   (`--frames=a-b`) is fine. Then
    ```bash
    python3 -I scripts/critic.py out/<slug>.mp4 --out critique/<slug>_gN
    ```
@@ -147,4 +156,5 @@ details, and update `docs/DESIGN_BIBLE.md` (§1 fingerprint, §2 palette) and `t
 - `src/components/fx/fx.tsx`: Motes, Finish (grain+vignette), LightShaft, Glow, Flame
 - `src/components/NameLabel.tsx`: lowercase label + drawn arrow
 - `src/sets/*`, `src/components/props/props.tsx`: sets and props
-- `scripts/stills.mjs`: bundle once, render many stills; `scripts/critic.py`: automated critic
+- `scripts/stills.mjs`: bundle once, render many stills; `scripts/render.mjs`: glitch-free parallel render;
+  `scripts/critic.py`: automated critic

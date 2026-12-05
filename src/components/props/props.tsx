@@ -94,8 +94,10 @@ export const Gear: React.FC<{ r: number; teeth?: number; rot: number; color?: st
 };
 
 /** Pocket watch hanging from a hand by its chain (origin = palm). */
-export const PocketWatch: React.FC<{ f: number; s?: number; id: string; swing?: number }> = ({ f, s = 1, id, swing = 0 }) => {
-  const a = swing + 6 * Math.sin(f / 26);
+/** swing angle (deg) of the hanging watch; amp 0 = held still (e.g. before a zoom-match into it) */
+export const watchSwing = (f: number, amp = 1, swing = 0) => swing + 6 * amp * Math.sin(f / 26);
+export const PocketWatch: React.FC<{ f: number; s?: number; id: string; swing?: number; amp?: number }> = ({ f, s = 1, id, swing = 0, amp = 1 }) => {
+  const a = watchSwing(f, amp, swing);
   return (
     <g transform={`scale(${s}) rotate(${a})`}>
       <path d="M0,0 L0,22" stroke={C.brassDark} strokeWidth={2.6} strokeDasharray="4 2.5" />

@@ -229,8 +229,13 @@ def main():
     lines.append(f"| soft transitions < 10 frames | {len(short_trans)} | 0 | {'PASS' if not short_trans else 'FAIL'} |")
     lines += ["", "## Automated feedback", ""]
     fb = []
-    if cuts:
-        fb.append(f"- **Hard cuts found** at {', '.join(str(c['t']) + 's' for c in cuts)}. Replace each with a match cut, whip pan, push-through or zoom-match (bible §7).")
+    pops = [c for c in cuts if any(abs(c["frame"] - o["frame"]) <= 3 for o in cuts if o is not c)]
+    real = [c for c in cuts if c not in pops]
+    if pops:
+        fb.append(f"- **Render glitches** ({len(pops)} single-frame pops: a frame differs from both neighbours, e.g. {pops[0]['t']}s). "
+                  "This is a renderer artefact, not an edit: re-render with `node scripts/render.mjs` (separate browsers, concurrency 1).")
+    if real:
+        fb.append(f"- **Hard cuts found** at {', '.join(str(c['t']) + 's' for c in real)}. Replace each with a match cut, whip pan, push-through or zoom-match (bible §7).")
     if m["duplicate_frame_share"] > 0.02:
         fb.append("- Too many duplicated frames: something is stepping (e.g. integer-frame logic or a held pose). Every property must be a continuous function of time.")
     if m["judder_score"] > 0.25:

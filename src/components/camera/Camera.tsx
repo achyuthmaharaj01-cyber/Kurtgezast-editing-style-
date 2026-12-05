@@ -42,7 +42,7 @@ export const Camera: React.FC<{
   };
   return (
     <Ctx.Provider value={st}>
-      <AbsoluteFill>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ overflow: "hidden" }}>{children}</AbsoluteFill>
     </Ctx.Provider>
   );
 };
@@ -62,34 +62,33 @@ export const Layer: React.FC<{ depth: number; children: React.ReactNode; blurExt
   const mbx = Math.max(0, vx * 0.45 - 0.6);
   const mby = Math.max(0, vy * 0.45 - 0.6);
   const dofPx = c.dof * Math.abs(depth - c.focus) + blurExtra;
-  const fid = `${c.id}-mb-${String(depth).replace(".", "_")}-${name ?? ""}`;
-  const useMb = mbx > 0.3 || mby > 0.3;
+  const fid = `${c.id}-blur-${String(depth).replace(".", "_")}-${name ?? ""}`;
   const zoomBlur = Math.max(0, vz - 6) * 0.08; // only on violent zooms
-  const filters: string[] = [];
-  if (useMb) filters.push(`url(#${fid})`);
   const iso = dofPx + zoomBlur;
-  if (iso > 0.25) filters.push(`blur(${iso.toFixed(2)}px)`);
+  const bx = (mbx > 0.3 ? mbx : 0) + (iso > 0.25 ? iso : 0);
+  const by = (mby > 0.3 ? mby : 0) + (iso > 0.25 ? iso : 0);
+  const blur = bx > 0 || by > 0;
+  // The transform and the blur both live INSIDE one screen-sized SVG (native SVG filter with a
+  // frame-bounded region). Huge CSS-transformed layers + CSS/URL filters on HTML caused
+  // intermittent tiled-frame glitches in headless Chromium.
+  const M = 120;
   return (
-    <AbsoluteFill style={{ ...style }}>
-      {useMb && (
-        <svg width={0} height={0} style={{ position: "absolute" }}>
-          <filter id={fid} x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation={`${mbx.toFixed(2)} ${mby.toFixed(2)}`} />
+    <svg
+      width={W + 2 * M}
+      height={H + 2 * M}
+      viewBox={`${-M} ${-M} ${W + 2 * M} ${H + 2 * M}`}
+      style={{ position: "absolute", left: -M, top: -M, ...style }}
+    >
+      {blur && (
+        <defs>
+          <filter id={fid} filterUnits="userSpaceOnUse" x={-M} y={-M} width={W + 2 * M} height={H + 2 * M}>
+            <feGaussianBlur stdDeviation={`${bx.toFixed(2)} ${by.toFixed(2)}`} />
           </filter>
-        </svg>
+        </defs>
       )}
-      <AbsoluteFill
-        style={{
-          transform: `translate(${W / 2}px,${H / 2}px) rotate(${c.r * depth}deg) scale(${s}) translate(${-W / 2 + tx}px,${-H / 2 + ty}px)`,
-          transformOrigin: "0 0",
-          filter: filters.length ? filters.join(" ") : undefined,
-          willChange: "transform",
-        }}
-      >
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ overflow: "visible", position: "absolute", left: 0, top: 0 }}>
-          {children}
-        </svg>
-      </AbsoluteFill>
-    </AbsoluteFill>
+      <g filter={blur ? `url(#${fid})` : undefined}>
+        <g transform={`translate(${W / 2},${H / 2}) rotate(${c.r * depth}) scale(${s}) translate(${-W / 2 + tx},${-H / 2 + ty})`}>{children}</g>
+      </g>
+    </svg>
   );
 };

@@ -42,7 +42,7 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   hold: [R(14, -78, "hold", 0), R(14, -78, "hold", 0)],
   clasp: [R(-5, -80, "fist"), R(-5, -80, "fist")],
   think: [R(-14, -96, "fist"), R(-8, -150, "fist", 0)],
-  cheer: [R(150, 10, "fist"), R(150, 10, "fist")],
+  cheer: [R(128, 22, "fist"), R(128, 22, "fist")],
   show: [R(9, 6), R(60, -200, "fist", 0)],
 };
 

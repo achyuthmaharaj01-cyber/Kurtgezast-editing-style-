@@ -197,3 +197,24 @@ export const MeadowFG: React.FC<{ f: number }> = ({ f }) => (
     <Motes f={f} n={50} seed={12} color="#FFFBE8" size={[1.5, 3.2]} speed={[0.15, 0.45]} rise={-0.1} opacity={0.65} area={[-600, -100, 3400, 1300]} />
   </g>
 );
+
+/** A small flock crossing the sky: flapping V shapes on a gentle sine path. */
+export const Birds: React.FC<{ f: number; start: number; n?: number; y?: number; speed?: number }> = ({ f, start, n = 7, y = 260, speed = 4.2 }) => {
+  const t = f - start;
+  if (t < 0) return null;
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => {
+        const row = Math.floor((i + 1) / 2);
+        const side = i % 2 ? 1 : -1;
+        const x = -300 + t * speed - row * 46;
+        const yy = y + side * row * 22 + 14 * Math.sin(t / 40 + i);
+        const flap = Math.sin(t / 4.5 + i * 0.9);
+        const w = 16;
+        return (
+          <path key={i} d={`M${x - w},${yy - flap * 9} Q${x - w / 2},${yy - 4} ${x},${yy} Q${x + w / 2},${yy - 4} ${x + w},${yy - flap * 9}`} stroke={C.woodDeep} strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
+        );
+      })}
+    </g>
+  );
+};

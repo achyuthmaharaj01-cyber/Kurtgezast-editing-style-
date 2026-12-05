@@ -18,6 +18,8 @@ type Props = {
   /** element hanging from / held in the right hand: upright coords, origin = palm centre */
   rightProp?: React.ReactNode;
   shadow?: boolean;
+  /** soft cast shadow on the back wall (interiors): offset in head units, away from the key light */
+  wallShadow?: { dx: number; dy: number; opacity?: number };
   poseOverride?: (p: Pose) => Pose;
 };
 
@@ -34,7 +36,7 @@ const IRIS = {
 
 const HEAD_PATH = "M0,-52 C30,-52 44,-37 45,-8 C46,24 35,52 0,52 C-35,52 -46,24 -45,-8 C-44,-37 -30,-52 0,-52Z";
 
-export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, facing = 1, rightProp, shadow = true, poseOverride }) => {
+export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, facing = 1, rightProp, shadow = true, wallShadow, poseOverride }) => {
   let pose = resolvePose(f, d, act);
   if (poseOverride) pose = poseOverride(pose);
   const g = GEO[d.kind];
@@ -65,11 +67,20 @@ export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, fac
           <stop offset="0" stopColor={C.scleraShade} />
           <stop offset="0.38" stopColor={C.sclera} />
         </linearGradient>
+        <filter id={`${uid}-wblur`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
         <filter id={`${uid}-blur`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="5" />
         </filter>
       </defs>
 
+      {wallShadow && (
+        <g transform={`translate(${wallShadow.dx},${wallShadow.dy})`} opacity={wallShadow.opacity ?? 0.16} filter={`url(#${uid}-wblur)`}>
+          <ellipse cx={pose.headX + pose.hipX} cy={g.headCY + pose.headY} rx={50} ry={56} fill="#2A1A10" />
+          <rect x={-g.bw + pose.hipX} y={g.sy - 4} width={g.bw * 2} height={g.hy - g.sy + 30} rx={22} fill="#2A1A10" />
+        </g>
+      )}
       {shadow && (
         <ellipse cx={pose.hipX * 0.3} cy={2} rx={62 * build * (1 - pose.bounce / 60)} ry={10} fill="#000" opacity={0.28 - pose.bounce / 120} filter={`url(#${uid}-blur)`} />
       )}

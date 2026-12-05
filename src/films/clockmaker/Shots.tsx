@@ -4,9 +4,9 @@ import { Camera, CamKeys, Layer } from "../../components/camera/Camera";
 import { Character, rightHandPos } from "../../components/character/Character";
 import { Act } from "../../components/character/types";
 import { Glow, Motes } from "../../components/fx/fx";
-import { ClockFace, Gear, PocketWatch } from "../../components/props/props";
+import { ClockFace, Gear, PocketWatch, watchSwing } from "../../components/props/props";
 import { NightForeground, NightMountains, NightSky, NightVillage, NightVillageBack, Moon } from "../../sets/NightVillage";
-import { DaySky, FarMountains, HillVillage, Hills, MeadowFG, MeadowGround } from "../../sets/Meadow";
+import { Birds, DaySky, FarMountains, HillVillage, Hills, MeadowFG, MeadowGround } from "../../sets/Meadow";
 import { WorkshopAir, WorkshopBench, WorkshopFG, WorkshopWall } from "../../sets/Workshop";
 import { C } from "../../style/tokens";
 import { E, clamp, keys, noise1, rand, tween } from "../../lib/anim";
@@ -48,31 +48,38 @@ export const ottoActMCU: Act = {
 export const mcuCam: CamKeys = {
   x: [[0, OTTO_X - 960 + 40], [420, OTTO_X - 960 + 80, E.inOutSine]],
   y: [[0, 60], [300, 70], [420, 90, E.inOutSine]],
-  z: [[0, 2.35], [300, 2.5, E.inOutSine], [420, 2.95, E.inCubic]],
+  // gentle settle (no zoom during the last 60 frames, so the zoom-match into the watch is exact)
+  z: [[0, 2.35], [300, 2.5, E.inOutSine], [360, 2.56, E.inOutSine]],
 };
 const ottoMcuScale = 1.55;
-export const watchScreenPos = (f: number) => {
+/** Otto stops the watch swinging as he shows it, so the zoom-match into it locks perfectly. */
+export const mcuWatchAmp = (f: number) => 1 - E.inOutSine(clamp((f - 300) / 60));
+/** World-space centre of the hanging pocket watch face (prop: face at (0,50), rotated by the swing). */
+export const watchWorld = (f: number) => {
   const p = rightHandPos(OTTO, ottoActMCU, f, OTTO_X, FLOOR_Y, ottoMcuScale);
-  // watch hangs ~50 units below the palm
-  const wx = p.x;
-  const wy = p.y + 50;
+  const a = (watchSwing(f, mcuWatchAmp(f)) * Math.PI) / 180;
+  return { x: p.x - 50 * Math.sin(a) * ottoMcuScale, y: p.y + 50 * Math.cos(a) * ottoMcuScale };
+};
+/** Screen position and on-screen face radius of the pocket watch in the MCU. */
+export const watchScreenPos = (f: number) => {
+  const w = watchWorld(f);
   const cx = keys(f, mcuCam.x!);
   const cy = keys(f, mcuCam.y!);
   const z = keys(f, mcuCam.z!);
-  return { x: 960 + z * (wx - 960 - cx), y: 540 + z * (wy - 540 - cy) };
+  return { x: 960 + z * (w.x - 960 - cx), y: 540 + z * (w.y - 540 - cy), r: 19 * ottoMcuScale * z };
 };
 export const ShotOttoMCU: React.FC<{ f: number }> = ({ f }) => {
   const glow = clamp((f - 200) / 120);
-  const hp = rightHandPos(OTTO, ottoActMCU, f, OTTO_X, FLOOR_Y, ottoMcuScale);
+  const hp = watchWorld(f);
   return (
     <AbsoluteFill>
-      <Camera f={f} k={mcuCam} id="mcu" focus={1} dof={20}>
+      <Camera f={f} k={mcuCam} id="mcu" focus={1} dof={16}>
         <Layer depth={0.85} name="wall"><WorkshopWall f={f + 900} /></Layer>
         <Layer depth={0.95} name="bench"><WorkshopBench f={f + 900} /></Layer>
         <Layer depth={1} name="chars">
           <Character design={OTTO} act={ottoActMCU} f={f} x={OTTO_X} y={FLOOR_Y} scale={ottoMcuScale}
-            rightProp={<PocketWatch f={f} id="mcu-watch" />} />
-          {glow > 0 && <Glow id="mcu-wglow" x={hp.x} y={hp.y + 50 * ottoMcuScale / 1.55} r={90 + 50 * glow} color={C.glowWarm} opacity={0.65 * glow} f={f} />}
+            rightProp={<PocketWatch f={f} id="mcu-watch" amp={mcuWatchAmp(f)} />} wallShadow={{ dx: -60, dy: -40 }} />
+          {glow > 0 && <Glow id="mcu-wglow" x={hp.x} y={hp.y} r={90 + 50 * glow} color={C.glowWarm} opacity={0.65 * glow} f={f} />}
         </Layer>
         <Layer depth={1.05} name="air"><WorkshopAir f={f + 900} /></Layer>
         <Layer depth={1.4} name="fg"><WorkshopFG f={f + 900} /></Layer>
@@ -149,15 +156,15 @@ export const ShotWatch: React.FC<{ f: number }> = ({ f }) => {
 // ---------------------------------------------------------------- 5. meadow finale
 export const MEADOW_DUR = 600;
 const MX = { bruno: 640, otto: 920, lena: 1150, mira: 1420 };
-const actLena: Act = { seed: 51, expr: [[0, "joy"], [90, "happy"], [300, "joy"], [380, "happy"]], gest: [[0, "cheer"], [100, "wave"], [300, "cheer"], [400, "wave"]], hop: [10, 300], look: [[0, 0, -0.2], [120, -0.8, 0], [250, 0, 0]], talk: [[130, 230]] };
-const actOtto: Act = { seed: 52, expr: [[0, "happy"], [200, "proud"]], gest: [[0, "rest"], [150, "presentL"], [330, "chest"]], look: [[0, 0.8, 0], [150, -1, -0.2], [330, 0.2, 0]], turn: [[0, 0.3], [150, -0.4], [330, 0]], talk: [[160, 260]] };
-const actBruno: Act = { seed: 53, expr: [[0, "happy"], [260, "joy"]], gest: [[0, "hips"], [250, "cheer"]], look: [[0, 0.7, 0]], turn: [[0, 0.4]], hop: [262] };
-const actMira: Act = { seed: 54, expr: [[0, "happy"]], gest: [[0, "rest"], [200, "wave"]], look: [[0, -0.7, 0]], turn: [[0, -0.35]] };
+const actLena: Act = { seed: 51, expr: [[0, "joy"], [90, "happy"], [300, "joy"], [380, "happy"], [470, "joy"]], gest: [[0, "cheer"], [100, "wave"], [300, "cheer"], [400, "wave"], [470, "cheer"]], hop: [10, 300, 472], look: [[0, 0, -0.2], [120, -0.8, 0], [250, 0, 0], [400, -0.4, -0.6]], talk: [[130, 230]] };
+const actOtto: Act = { seed: 52, expr: [[0, "happy"], [200, "proud"], [400, "curious"], [470, "joy"]], gest: [[0, "rest"], [150, "presentL"], [330, "chest"], [400, "rest"], [470, "chest"]], look: [[0, 0.8, 0], [150, -1, -0.2], [330, 0.2, 0], [400, 0.3, -0.7]], turn: [[0, 0.3], [150, -0.4], [330, 0]], talk: [[160, 260]] };
+const actBruno: Act = { seed: 53, expr: [[0, "happy"], [260, "joy"], [380, "happy"], [478, "joy"]], gest: [[0, "hips"], [250, "cheer"], [380, "hips"], [476, "cheer"]], look: [[0, 0.7, 0], [400, 0.5, -0.7]], turn: [[0, 0.4]], hop: [262, 480] };
+const actMira: Act = { seed: 54, expr: [[0, "happy"], [400, "curious"], [474, "joy"]], gest: [[0, "rest"], [200, "wave"], [360, "rest"], [474, "cheer"]], look: [[0, -0.7, 0], [400, -0.2, -0.7]], turn: [[0, -0.35]], hop: [476] };
 
 export const ShotMeadow: React.FC<{ f: number }> = ({ f }) => {
   const k: CamKeys = {
     x: [[0, MX.lena - 960], [90, MX.lena - 960 + 10], [330, 1040 - 960, E.inOutCubic], [600, 1060 - 960]],
-    y: [[0, 110], [90, 100], [330, 10, E.inOutCubic], [600, -20]],
+    y: [[0, 110], [90, 100], [330, 10, E.inOutCubic], [600, -70, E.inOutSine]],
     z: [[0, 1.85], [90, 1.78], [330, 0.95, E.inOutCubic], [600, 0.88]],
   };
   const s = 1.5;
@@ -165,6 +172,7 @@ export const ShotMeadow: React.FC<{ f: number }> = ({ f }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="md">
         <Layer depth={0.05} name="sky"><DaySky f={f} /></Layer>
+        <Layer depth={0.3} name="birds"><Birds f={f} start={260} y={230} /><Birds f={f} start={420} n={5} y={330} speed={-3.6} /></Layer>
         <Layer depth={0.2} name="far"><FarMountains /></Layer>
         <Layer depth={0.4} name="hills"><Hills f={f} /></Layer>
         <Layer depth={0.65} name="village"><HillVillage f={f} /></Layer>

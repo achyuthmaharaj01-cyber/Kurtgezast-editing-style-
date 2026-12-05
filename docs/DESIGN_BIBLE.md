@@ -213,6 +213,7 @@ motion-continuous transition of 12 to 36 frames at 60 fps. Choose by intent:
 | **Match cut (shape)** | two scenes share a shape (moon, clock, coin, eye, wheel) | outgoing camera pushes into shape A, incoming starts on shape B at the same screen position/size, 14 to 20 frame dissolve while both keep moving the same direction |
 | **Match cut (action)** | a movement continues (a throw, a turn, a fall) | motion vector continues across the seam; cross 10 to 14 frames |
 | **Whip pan** | same location, new angle; energetic beat | outgoing accelerates sideways with directional blur, incoming decelerates from the same direction; 16 to 22 frames, blur peaks at the seam |
+| **Zoom-match** | wide to close on the same subject, or into a held object (watch, book) that becomes the next shot | the subject is locked at one screen point while both frames scale about one shared origin by the exact size ratio; the incoming frame is revealed through a soft circle that grows from the subject to the full frame. The object is held still and the camera stops zooming beforehand |
 | **Push-through** | going "into" something (window, door, book, eye) | camera scales into a frame-filling object that becomes the next scene's background |
 | **Pull-out reveal** | reset to a wide | incoming wide starts scaled up on the matching area and eases out |
 | **Light wipe / iris** | time jump, flashback | soft-edged expanding circle or light bloom from the story object, 24 to 36 frames |
