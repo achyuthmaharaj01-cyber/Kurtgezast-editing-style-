@@ -1,0 +1,6 @@
+node_modules/
+out/
+# Downloaded third-party footage: analysis only, never committed
+references/*.mp4
+references/*.webm
+references/*.part
