@@ -4,3 +4,8 @@ out/
 references/*.mp4
 references/*.webm
 references/*.part
+# Frames extracted from third-party reference footage: regenerate locally with scripts/analyze_refs.py
+analysis/*/keyframes/
+analysis/*/transitions/
+node_modules/.cache/
+__pycache__/

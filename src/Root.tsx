@@ -1,12 +1,15 @@
 import React from "react";
-import { Composition, AbsoluteFill } from "remotion";
+import { Composition } from "remotion";
+import { FPS, H, W } from "./style/tokens";
+import { ensureFonts } from "./style/fonts";
+import { CharacterSheet } from "./films/CharacterSheet";
+import { ClockmakerFilm, CLOCKMAKER_FRAMES } from "./films/clockmaker/ClockmakerFilm";
 
-// Pipeline check only. StyleCalibrationTest is added in Phase 5, after
-// src/style/tokens.ts has been generated from ./analysis/ data.
-const PipelineCheck: React.FC = () => <AbsoluteFill style={{ backgroundColor: "#808080" }} />;
+ensureFonts();
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="PipelineCheck" component={PipelineCheck} durationInFrames={60} fps={60} width={1920} height={1080} />
+    <Composition id="ClockmakerFilm" component={ClockmakerFilm} durationInFrames={CLOCKMAKER_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={480} fps={FPS} width={W} height={H} />
   </>
 );
