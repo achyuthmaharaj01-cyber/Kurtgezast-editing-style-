@@ -4,3 +4,7 @@ out/
 references/*.mp4
 references/*.webm
 references/*.part
+# Phase 1 bulk outputs: raw burst frames and upscaled heroes stay local
+analysis/*/bursts/*/frames/
+analysis/*/hero_1080/
+__pycache__/

@@ -1,0 +1,7 @@
+{
+  "note": "Read-only reference inputs. Windows paths are used as-is on Windows, mapped to /mnt/<drive>/ under WSL, and otherwise looked up by file name in ./references/.",
+  "videos": [
+    "C:\\Users\\achyu\\Downloads\\YTDown.com_YouTube_Media_ZfffqOOlLAY_The-ENTIRE-History-Of-DOCTOR-DOOM_002_720p.mp4",
+    "C:\\Users\\achyu\\Downloads\\YTDown.com_YouTube_Media_85cQ-wboBqg_Why-Magneto-HATES-Humans_002_720p.mp4"
+  ]
+}
