@@ -6,7 +6,8 @@
     "studio": "remotion studio",
     "analyze": "python3 -I scripts/analyze_refs.py",
     "still": "remotion still",
-    "render": "remotion render"
+    "render": "remotion render",
+    "forensic": "python3 -I scripts/forensic_extract.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

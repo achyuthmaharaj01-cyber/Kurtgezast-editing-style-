@@ -1,0 +1,10 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 71.75,
+  "nb_frames": 2152,
+  "video_codec": "hevc",
+  "audio_codec": "aac",
+  "audio_sample_rate": 44100
+}

@@ -1,0 +1,2230 @@
+{
+  "fps_source": 24.0,
+  "frames_reported_at": 60,
+  "animation_cadence": {
+    "repeated_frame_share": 0.0,
+    "share_repeat_gaps_equal_5": 0.0,
+    "pulldown_24_to_30": false,
+    "content_fps_estimate": 24.0,
+    "character_hold_share_in_action (non-pulldown frames)": 0.318,
+    "character_cadence_guess": "twos",
+    "note": "frame counts in this file are source frames converted to 60 fps by duration; with pulldown the unique drawing rate is 24 fps"
+  },
+  "num_shots": 43,
+  "shots_per_minute": 31.19,
+  "avg_shot_s": 1.923,
+  "median_shot_s": 1.875,
+  "shortest_shot_s": 0.333,
+  "longest_shot_s": 3.292,
+  "transition_type_counts": {
+    "motion_bridged_cut": 24,
+    "hard_cut": 18,
+    "in_shot_lighting_shift": 2
+  },
+  "num_shot_changes": 42,
+  "hard_cut_share": 1.0,
+  "median_soft_transition_frames_at_60fps": 0,
+  "share_cuts_bridged_by_camera_motion": 0.571,
+  "camera_move_counts": {
+    "push_in": 17,
+    "locked_off": 6,
+    "tilt_down": 3,
+    "pan_left": 5,
+    "pull_out": 9,
+    "pan_right": 1,
+    "tilt_up": 2
+  },
+  "share_shots_with_camera_motion": 0.86,
+  "median_push_in_rate_pct_per_s": 2.472,
+  "face_events_detected": 152,
+  "likely_blinks": 48,
+  "median_blink_closed_frames_at_60fps": 10,
+  "transitions": [
+    {
+      "kind": "hard_cut",
+      "start": 29,
+      "end": 29,
+      "frames_src": 1,
+      "time_s": 1.208,
+      "timecode": "00:01.21",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -5.58,
+        "pan_px_per_s": [
+          14.4,
+          -3.4
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 6.64,
+        "pan_px_per_s": [
+          8.4,
+          4.2
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": -0.27,
+      "luma_layout_corr": 0.013,
+      "hist_d_before_after": 0.833,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 59,
+      "end": 59,
+      "frames_src": 1,
+      "time_s": 2.458,
+      "timecode": "00:02.46",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 6.24,
+        "pan_px_per_s": [
+          5.3,
+          1.5
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -3.11,
+        "pan_px_per_s": [
+          -2.1,
+          5.1
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.19,
+      "luma_layout_corr": 0.083,
+      "hist_d_before_after": 0.238,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 93,
+      "end": 93,
+      "frames_src": 1,
+      "time_s": 3.875,
+      "timecode": "00:03.88",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -2.93,
+        "pan_px_per_s": [
+          0.2,
+          -1.1
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 12.82,
+        "pan_px_per_s": [
+          10.1,
+          10.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.198,
+      "luma_layout_corr": -0.115,
+      "hist_d_before_after": 0.763,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 123,
+      "end": 123,
+      "frames_src": 1,
+      "time_s": 5.125,
+      "timecode": "00:05.12",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 8.49,
+        "pan_px_per_s": [
+          6.3,
+          1.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.2,
+        "pan_px_per_s": [
+          1.3,
+          23.7
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.21,
+      "luma_layout_corr": 0.11,
+      "hist_d_before_after": 0.339,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 185,
+      "end": 185,
+      "frames_src": 1,
+      "time_s": 7.708,
+      "timecode": "00:07.71",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.15,
+        "pan_px_per_s": [
+          12.4,
+          23.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.94,
+        "pan_px_per_s": [
+          -19.4,
+          -2.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.107,
+      "luma_layout_corr": 0.239,
+      "hist_d_before_after": 0.373,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 249,
+      "end": 249,
+      "frames_src": 1,
+      "time_s": 10.375,
+      "timecode": "00:10.38",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -1.02,
+        "pan_px_per_s": [
+          -22.1,
+          3.1
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.62,
+        "pan_px_per_s": [
+          5.9,
+          -15.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.018,
+      "luma_layout_corr": 0.057,
+      "hist_d_before_after": 0.348,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 299,
+      "end": 299,
+      "frames_src": 1,
+      "time_s": 12.458,
+      "timecode": "00:12.46",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -1.13,
+        "pan_px_per_s": [
+          4.4,
+          -13.9
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 4.09,
+        "pan_px_per_s": [
+          -7.7,
+          5.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": -0.057,
+      "luma_layout_corr": 0.33,
+      "hist_d_before_after": 0.27,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 319,
+      "end": 319,
+      "frames_src": 1,
+      "time_s": 13.292,
+      "timecode": "00:13.29",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 4.3,
+        "pan_px_per_s": [
+          -5.6,
+          -3.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -2.79,
+        "pan_px_per_s": [
+          -2.6,
+          1.4
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.037,
+      "luma_layout_corr": -0.038,
+      "hist_d_before_after": 0.335,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 366,
+      "end": 366,
+      "frames_src": 1,
+      "time_s": 15.25,
+      "timecode": "00:15.25",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -3.18,
+        "pan_px_per_s": [
+          -6.7,
+          -6.0
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.07,
+        "pan_px_per_s": [
+          28.7,
+          -0.2
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.029,
+      "luma_layout_corr": 0.19,
+      "hist_d_before_after": 0.193,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 411,
+      "end": 411,
+      "frames_src": 1,
+      "time_s": 17.125,
+      "timecode": "00:17.12",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.69,
+        "pan_px_per_s": [
+          23.1,
+          2.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.17,
+        "pan_px_per_s": [
+          2.9,
+          45.0
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.214,
+      "luma_layout_corr": 0.05,
+      "hist_d_before_after": 0.666,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 441,
+      "end": 441,
+      "frames_src": 1,
+      "time_s": 18.375,
+      "timecode": "00:18.38",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.72,
+        "pan_px_per_s": [
+          6.9,
+          48.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 2.7,
+        "pan_px_per_s": [
+          -7.6,
+          10.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.272,
+      "luma_layout_corr": 0.07,
+      "hist_d_before_after": 0.379,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 461,
+      "end": 461,
+      "frames_src": 1,
+      "time_s": 19.208,
+      "timecode": "00:19.21",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.7,
+        "pan_px_per_s": [
+          5.3,
+          1.9
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.28,
+        "pan_px_per_s": [
+          2.7,
+          -12.0
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.315,
+      "luma_layout_corr": 0.05,
+      "hist_d_before_after": 0.281,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "gradual",
+      "start": 471,
+      "end": 478,
+      "frames_src": 8,
+      "before_after_hist_d": 0.3,
+      "time_s": 19.625,
+      "timecode": "00:19.62",
+      "frames_at_60fps": 20,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.3,
+        "pan_px_per_s": [
+          -5.2,
+          -9.8
+        ],
+        "moving": false
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.08,
+        "pan_px_per_s": [
+          -0.3,
+          -4.7
+        ],
+        "moving": false
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.824,
+      "luma_layout_corr": 0.909,
+      "hist_d_before_after": 0.3,
+      "match_cut_candidate": true,
+      "cum_zoom_factor": 1.0,
+      "cum_pan_px": 6.9,
+      "blend_alpha_curve": [
+        0.202,
+        0.252,
+        0.459,
+        0.549,
+        0.682,
+        0.795,
+        0.881,
+        0.949
+      ],
+      "blend_residual": 0.342,
+      "switch_corr": {
+        "x": -0.042,
+        "y": 0.021,
+        "radial": 0.198
+      },
+      "switch_spread_frames": 1.84,
+      "changed_pixel_fraction": 0.336,
+      "type": "in_shot_lighting_shift",
+      "easing_peak_position": 0.25,
+      "easing_guess": "ease_out (fast start)"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 535,
+      "end": 535,
+      "frames_src": 1,
+      "time_s": 22.292,
+      "timecode": "00:22.29",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.43,
+        "pan_px_per_s": [
+          7.3,
+          -4.2
+        ],
+        "moving": false
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.69,
+        "pan_px_per_s": [
+          7.3,
+          -7.2
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.051,
+      "luma_layout_corr": 0.031,
+      "hist_d_before_after": 0.737,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 584,
+      "end": 584,
+      "frames_src": 1,
+      "time_s": 24.333,
+      "timecode": "00:24.33",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 3.96,
+        "pan_px_per_s": [
+          -1.3,
+          -1.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.11,
+        "pan_px_per_s": [
+          -13.6,
+          -12.1
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": -0.016,
+      "luma_layout_corr": -0.069,
+      "hist_d_before_after": 0.734,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 628,
+      "end": 628,
+      "frames_src": 1,
+      "time_s": 26.167,
+      "timecode": "00:26.17",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.38,
+        "pan_px_per_s": [
+          -16.1,
+          4.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 2.68,
+        "pan_px_per_s": [
+          -4.1,
+          9.4
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.061,
+      "luma_layout_corr": -0.022,
+      "hist_d_before_after": 0.451,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 703,
+      "end": 703,
+      "frames_src": 1,
+      "time_s": 29.292,
+      "timecode": "00:29.29",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.2,
+        "pan_px_per_s": [
+          6.0,
+          1.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.66,
+        "pan_px_per_s": [
+          12.3,
+          -2.9
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.1,
+      "luma_layout_corr": 0.318,
+      "hist_d_before_after": 0.85,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 759,
+      "end": 759,
+      "frames_src": 1,
+      "time_s": 31.625,
+      "timecode": "00:31.62",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.04,
+        "pan_px_per_s": [
+          -1.6,
+          2.9
+        ],
+        "moving": false
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.45,
+        "pan_px_per_s": [
+          16.1,
+          -5.0
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.342,
+      "luma_layout_corr": 0.245,
+      "hist_d_before_after": 0.86,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 837,
+      "end": 837,
+      "frames_src": 1,
+      "time_s": 34.875,
+      "timecode": "00:34.88",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.0,
+        "pan_px_per_s": [
+          -16.9,
+          0.9
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.69,
+        "pan_px_per_s": [
+          -24.5,
+          3.3
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": -0.003,
+      "luma_layout_corr": 0.069,
+      "hist_d_before_after": 0.725,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 887,
+      "end": 887,
+      "frames_src": 1,
+      "time_s": 36.958,
+      "timecode": "00:36.96",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 1.25,
+        "pan_px_per_s": [
+          -25.4,
+          -10.1
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.44,
+        "pan_px_per_s": [
+          -14.7,
+          3.7
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.294,
+      "luma_layout_corr": 0.233,
+      "hist_d_before_after": 0.154,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 934,
+      "end": 934,
+      "frames_src": 1,
+      "time_s": 38.917,
+      "timecode": "00:38.92",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.68,
+        "pan_px_per_s": [
+          12.4,
+          6.8
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -3.08,
+        "pan_px_per_s": [
+          -63.7,
+          6.2
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": -0.005,
+      "luma_layout_corr": 0.026,
+      "hist_d_before_after": 0.982,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 964,
+      "end": 964,
+      "frames_src": 1,
+      "time_s": 40.167,
+      "timecode": "00:40.17",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -15.23,
+        "pan_px_per_s": [
+          -65.9,
+          8.8
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.44,
+        "pan_px_per_s": [
+          -12.9,
+          -77.7
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.12,
+      "luma_layout_corr": 0.113,
+      "hist_d_before_after": 0.707,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "gradual",
+      "start": 984,
+      "end": 991,
+      "frames_src": 8,
+      "before_after_hist_d": 0.317,
+      "time_s": 41.0,
+      "timecode": "00:41.00",
+      "frames_at_60fps": 20,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.17,
+        "pan_px_per_s": [
+          -1.4,
+          -70.8
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.07,
+        "pan_px_per_s": [
+          -2.9,
+          -1.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.185,
+      "luma_layout_corr": 0.49,
+      "hist_d_before_after": 0.317,
+      "match_cut_candidate": false,
+      "cum_zoom_factor": 1.0,
+      "cum_pan_px": 25.1,
+      "blend_alpha_curve": [
+        0.066,
+        0.23,
+        0.662,
+        0.767,
+        0.861,
+        0.906,
+        0.966,
+        0.986
+      ],
+      "blend_residual": 0.311,
+      "switch_corr": {
+        "x": -0.128,
+        "y": -0.214,
+        "radial": 0.142
+      },
+      "switch_spread_frames": 1.36,
+      "changed_pixel_fraction": 0.165,
+      "type": "in_shot_lighting_shift",
+      "easing_peak_position": 0.25,
+      "easing_guess": "ease_out (fast start)"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 994,
+      "end": 994,
+      "frames_src": 1,
+      "time_s": 41.417,
+      "timecode": "00:41.42",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.03,
+        "pan_px_per_s": [
+          -13.7,
+          -69.4
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.39,
+        "pan_px_per_s": [
+          -4.1,
+          13.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": -0.036,
+      "luma_layout_corr": -0.106,
+      "hist_d_before_after": 0.991,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1030,
+      "end": 1030,
+      "frames_src": 1,
+      "time_s": 42.917,
+      "timecode": "00:42.92",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 1.6,
+        "pan_px_per_s": [
+          11.6,
+          15.0
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -1.46,
+        "pan_px_per_s": [
+          64.8,
+          9.3
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.39,
+      "luma_layout_corr": 0.054,
+      "hist_d_before_after": 0.845,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1060,
+      "end": 1060,
+      "frames_src": 1,
+      "time_s": 44.167,
+      "timecode": "00:44.17",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.39,
+        "pan_px_per_s": [
+          60.3,
+          -7.6
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.03,
+        "pan_px_per_s": [
+          1.2,
+          0.4
+        ],
+        "moving": false
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.014,
+      "luma_layout_corr": 0.181,
+      "hist_d_before_after": 0.809,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1131,
+      "end": 1131,
+      "frames_src": 1,
+      "time_s": 47.125,
+      "timecode": "00:47.12",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.03,
+        "pan_px_per_s": [
+          1.5,
+          -2.8
+        ],
+        "moving": false
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.91,
+        "pan_px_per_s": [
+          -2.6,
+          -4.3
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.353,
+      "luma_layout_corr": -0.02,
+      "hist_d_before_after": 0.826,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1210,
+      "end": 1210,
+      "frames_src": 1,
+      "time_s": 50.417,
+      "timecode": "00:50.42",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.66,
+        "pan_px_per_s": [
+          6.3,
+          -3.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -2.44,
+        "pan_px_per_s": [
+          -18.1,
+          9.9
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.376,
+      "luma_layout_corr": 0.062,
+      "hist_d_before_after": 0.887,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1245,
+      "end": 1245,
+      "frames_src": 1,
+      "time_s": 51.875,
+      "timecode": "00:51.88",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -3.08,
+        "pan_px_per_s": [
+          -19.4,
+          -4.2
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.14,
+        "pan_px_per_s": [
+          -4.8,
+          -7.4
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.352,
+      "luma_layout_corr": 0.016,
+      "hist_d_before_after": 0.391,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1297,
+      "end": 1297,
+      "frames_src": 1,
+      "time_s": 54.042,
+      "timecode": "00:54.04",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 3.29,
+        "pan_px_per_s": [
+          -0.4,
+          6.2
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.07,
+        "pan_px_per_s": [
+          32.1,
+          -0.3
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": -0.04,
+      "luma_layout_corr": -0.092,
+      "hist_d_before_after": 0.67,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1332,
+      "end": 1332,
+      "frames_src": 1,
+      "time_s": 55.5,
+      "timecode": "00:55.50",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.42,
+        "pan_px_per_s": [
+          39.3,
+          0.8
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.49,
+        "pan_px_per_s": [
+          5.3,
+          2.3
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.121,
+      "luma_layout_corr": 0.049,
+      "hist_d_before_after": 0.367,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1380,
+      "end": 1380,
+      "frames_src": 1,
+      "time_s": 57.5,
+      "timecode": "00:57.50",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.56,
+        "pan_px_per_s": [
+          -8.1,
+          -7.4
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.12,
+        "pan_px_per_s": [
+          -26.0,
+          -7.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.272,
+      "luma_layout_corr": -0.0,
+      "hist_d_before_after": 0.587,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1418,
+      "end": 1418,
+      "frames_src": 1,
+      "time_s": 59.083,
+      "timecode": "00:59.08",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -4.98,
+        "pan_px_per_s": [
+          4.6,
+          -22.0
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -2.44,
+        "pan_px_per_s": [
+          -8.8,
+          9.2
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": -0.093,
+      "luma_layout_corr": 0.154,
+      "hist_d_before_after": 0.368,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1495,
+      "end": 1495,
+      "frames_src": 1,
+      "time_s": 62.292,
+      "timecode": "01:02.29",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -2.16,
+        "pan_px_per_s": [
+          -0.6,
+          -2.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.55,
+        "pan_px_per_s": [
+          -2.5,
+          0.8
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.038,
+      "luma_layout_corr": 0.058,
+      "hist_d_before_after": 0.61,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1540,
+      "end": 1540,
+      "frames_src": 1,
+      "time_s": 64.167,
+      "timecode": "01:04.17",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 3.5,
+        "pan_px_per_s": [
+          1.4,
+          -1.6
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.72,
+        "pan_px_per_s": [
+          34.0,
+          16.7
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.261,
+      "luma_layout_corr": 0.1,
+      "hist_d_before_after": 0.371,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1570,
+      "end": 1570,
+      "frames_src": 1,
+      "time_s": 65.417,
+      "timecode": "01:05.42",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.52,
+        "pan_px_per_s": [
+          33.0,
+          -10.3
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -0.24,
+        "pan_px_per_s": [
+          0.4,
+          -37.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.161,
+      "luma_layout_corr": 0.186,
+      "hist_d_before_after": 0.644,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1610,
+      "end": 1610,
+      "frames_src": 1,
+      "time_s": 67.083,
+      "timecode": "01:07.08",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 0.03,
+        "pan_px_per_s": [
+          -5.0,
+          -33.5
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.07,
+        "pan_px_per_s": [
+          1.9,
+          6.0
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.186,
+      "luma_layout_corr": 0.439,
+      "hist_d_before_after": 0.372,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1655,
+      "end": 1655,
+      "frames_src": 1,
+      "time_s": 68.958,
+      "timecode": "01:08.96",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 3.42,
+        "pan_px_per_s": [
+          4.1,
+          1.2
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 2.92,
+        "pan_px_per_s": [
+          -20.0,
+          3.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.233,
+      "luma_layout_corr": -0.102,
+      "hist_d_before_after": 0.775,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1685,
+      "end": 1685,
+      "frames_src": 1,
+      "time_s": 70.208,
+      "timecode": "01:10.21",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.26,
+        "pan_px_per_s": [
+          -14.3,
+          -8.1
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 3.52,
+        "pan_px_per_s": [
+          -10.6,
+          14.1
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.176,
+      "luma_layout_corr": 0.058,
+      "hist_d_before_after": 0.414,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1748,
+      "end": 1748,
+      "frames_src": 1,
+      "time_s": 72.833,
+      "timecode": "01:12.83",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 2.09,
+        "pan_px_per_s": [
+          4.0,
+          -1.9
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": -3.09,
+        "pan_px_per_s": [
+          -4.7,
+          -4.9
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.131,
+      "luma_layout_corr": -0.067,
+      "hist_d_before_after": 0.767,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1793,
+      "end": 1793,
+      "frames_src": 1,
+      "time_s": 74.708,
+      "timecode": "01:14.71",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -2.85,
+        "pan_px_per_s": [
+          -17.1,
+          -2.6
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.3,
+        "pan_px_per_s": [
+          4.1,
+          -15.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.234,
+      "luma_layout_corr": -0.022,
+      "hist_d_before_after": 0.785,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1861,
+      "end": 1861,
+      "frames_src": 1,
+      "time_s": 77.542,
+      "timecode": "01:17.54",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.37,
+        "pan_px_per_s": [
+          -6.8,
+          -6.9
+        ],
+        "moving": false
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 0.17,
+        "pan_px_per_s": [
+          14.7,
+          3.9
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.086,
+      "luma_layout_corr": -0.074,
+      "hist_d_before_after": 0.744,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1929,
+      "end": 1929,
+      "frames_src": 1,
+      "time_s": 80.375,
+      "timecode": "01:20.38",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": -0.02,
+        "pan_px_per_s": [
+          18.5,
+          -8.7
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 1.79,
+        "pan_px_per_s": [
+          -15.9,
+          -7.6
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": false,
+      "edge_layout_corr": 0.008,
+      "luma_layout_corr": 0.224,
+      "hist_d_before_after": 0.452,
+      "match_cut_candidate": false,
+      "type": "hard_cut"
+    },
+    {
+      "kind": "hard_cut",
+      "start": 1977,
+      "end": 1977,
+      "frames_src": 1,
+      "time_s": 82.375,
+      "timecode": "01:22.38",
+      "frames_at_60fps": 2,
+      "camera_before": {
+        "zoom_rate_pct_per_s": 1.48,
+        "pan_px_per_s": [
+          32.2,
+          6.6
+        ],
+        "moving": true
+      },
+      "camera_after": {
+        "zoom_rate_pct_per_s": 2.32,
+        "pan_px_per_s": [
+          2.9,
+          7.5
+        ],
+        "moving": true
+      },
+      "camera_bridges_cut": true,
+      "edge_layout_corr": 0.102,
+      "luma_layout_corr": 0.072,
+      "hist_d_before_after": 0.733,
+      "match_cut_candidate": false,
+      "type": "motion_bridged_cut"
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "start_frame": 0,
+      "end_frame": 28,
+      "start_s": 0.0,
+      "duration_s": 1.208,
+      "frames_at_60fps": 72,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9399,
+      "zoom_rate_pct_per_s": -4.977,
+      "cum_pan_px_1080p": [
+        -9.4,
+        5.0
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 1,
+      "start_frame": 29,
+      "end_frame": 58,
+      "start_s": 1.208,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.078,
+      "zoom_rate_pct_per_s": 6.242,
+      "cum_pan_px_1080p": [
+        -7.8,
+        -1.9
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 2,
+      "start_frame": 59,
+      "end_frame": 92,
+      "start_s": 2.458,
+      "duration_s": 1.417,
+      "frames_at_60fps": 85,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9633,
+      "zoom_rate_pct_per_s": -2.592,
+      "cum_pan_px_1080p": [
+        3.2,
+        -2.4
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 3,
+      "start_frame": 93,
+      "end_frame": 122,
+      "start_s": 3.875,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.144,
+      "zoom_rate_pct_per_s": 11.522,
+      "cum_pan_px_1080p": [
+        -10.0,
+        -7.8
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 4,
+      "start_frame": 123,
+      "end_frame": 184,
+      "start_s": 5.125,
+      "duration_s": 2.583,
+      "frames_at_60fps": 155,
+      "camera_move": "tilt_up",
+      "cum_zoom_factor": 0.9981,
+      "zoom_rate_pct_per_s": -0.073,
+      "cum_pan_px_1080p": [
+        -1.2,
+        -61.2
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 5,
+      "start_frame": 185,
+      "end_frame": 248,
+      "start_s": 7.708,
+      "duration_s": 2.667,
+      "frames_at_60fps": 160,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9773,
+      "zoom_rate_pct_per_s": -0.849,
+      "cum_pan_px_1080p": [
+        56.8,
+        -0.6
+      ],
+      "share_frames_camera_moving": 0.951,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 6,
+      "start_frame": 249,
+      "end_frame": 298,
+      "start_s": 10.375,
+      "duration_s": 2.083,
+      "frames_at_60fps": 125,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9855,
+      "zoom_rate_pct_per_s": -0.698,
+      "cum_pan_px_1080p": [
+        0.1,
+        31.2
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 7,
+      "start_frame": 299,
+      "end_frame": 318,
+      "start_s": 12.458,
+      "duration_s": 0.833,
+      "frames_at_60fps": 50,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.03,
+      "zoom_rate_pct_per_s": 3.599,
+      "cum_pan_px_1080p": [
+        2.3,
+        -2.5
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 8,
+      "start_frame": 319,
+      "end_frame": 365,
+      "start_s": 13.292,
+      "duration_s": 1.958,
+      "frames_at_60fps": 118,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9439,
+      "zoom_rate_pct_per_s": -2.864,
+      "cum_pan_px_1080p": [
+        -0.2,
+        7.5
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 9,
+      "start_frame": 366,
+      "end_frame": 410,
+      "start_s": 15.25,
+      "duration_s": 1.875,
+      "frames_at_60fps": 112,
+      "camera_move": "pan_left",
+      "cum_zoom_factor": 1.0132,
+      "zoom_rate_pct_per_s": 0.706,
+      "cum_pan_px_1080p": [
+        -46.7,
+        -5.6
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 10,
+      "start_frame": 411,
+      "end_frame": 440,
+      "start_s": 17.125,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "tilt_up",
+      "cum_zoom_factor": 1.0058,
+      "zoom_rate_pct_per_s": 0.463,
+      "cum_pan_px_1080p": [
+        -4.2,
+        -52.0
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 11,
+      "start_frame": 441,
+      "end_frame": 460,
+      "start_s": 18.375,
+      "duration_s": 0.833,
+      "frames_at_60fps": 50,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0191,
+      "zoom_rate_pct_per_s": 2.29,
+      "cum_pan_px_1080p": [
+        2.0,
+        -2.3
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 12,
+      "start_frame": 461,
+      "end_frame": 534,
+      "start_s": 19.208,
+      "duration_s": 3.083,
+      "frames_at_60fps": 185,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 0.9998,
+      "zoom_rate_pct_per_s": -0.006,
+      "cum_pan_px_1080p": [
+        -1.3,
+        15.1
+      ],
+      "share_frames_camera_moving": 0.549,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 13,
+      "start_frame": 535,
+      "end_frame": 583,
+      "start_s": 22.292,
+      "duration_s": 2.042,
+      "frames_at_60fps": 122,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0737,
+      "zoom_rate_pct_per_s": 3.611,
+      "cum_pan_px_1080p": [
+        -4.0,
+        -2.8
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 14,
+      "start_frame": 584,
+      "end_frame": 627,
+      "start_s": 24.333,
+      "duration_s": 1.833,
+      "frames_at_60fps": 110,
+      "camera_move": "pan_right",
+      "cum_zoom_factor": 0.9953,
+      "zoom_rate_pct_per_s": -0.255,
+      "cum_pan_px_1080p": [
+        31.2,
+        2.3
+      ],
+      "share_frames_camera_moving": 0.878,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 15,
+      "start_frame": 628,
+      "end_frame": 702,
+      "start_s": 26.167,
+      "duration_s": 3.125,
+      "frames_at_60fps": 188,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.077,
+      "zoom_rate_pct_per_s": 2.464,
+      "cum_pan_px_1080p": [
+        -2.0,
+        10.2
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 0.527,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 16,
+      "start_frame": 703,
+      "end_frame": 758,
+      "start_s": 29.292,
+      "duration_s": 2.333,
+      "frames_at_60fps": 140,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 1.0087,
+      "zoom_rate_pct_per_s": 0.374,
+      "cum_pan_px_1080p": [
+        -8.6,
+        -1.1
+      ],
+      "share_frames_camera_moving": 0.472,
+      "share_frames_character_motion": 0.036,
+      "share_frames_dead_static": 0.273
+    },
+    {
+      "index": 17,
+      "start_frame": 759,
+      "end_frame": 836,
+      "start_s": 31.625,
+      "duration_s": 3.25,
+      "frames_at_60fps": 195,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0508,
+      "zoom_rate_pct_per_s": 1.564,
+      "cum_pan_px_1080p": [
+        -8.4,
+        1.9
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 18,
+      "start_frame": 837,
+      "end_frame": 886,
+      "start_s": 34.875,
+      "duration_s": 2.083,
+      "frames_at_60fps": 125,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0186,
+      "zoom_rate_pct_per_s": 0.891,
+      "cum_pan_px_1080p": [
+        22.9,
+        1.0
+      ],
+      "share_frames_camera_moving": 0.851,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 19,
+      "start_frame": 887,
+      "end_frame": 933,
+      "start_s": 36.958,
+      "duration_s": 1.958,
+      "frames_at_60fps": 118,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 1.0089,
+      "zoom_rate_pct_per_s": 0.452,
+      "cum_pan_px_1080p": [
+        11.0,
+        -14.5
+      ],
+      "share_frames_camera_moving": 0.841,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 20,
+      "start_frame": 934,
+      "end_frame": 963,
+      "start_s": 38.917,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9161,
+      "zoom_rate_pct_per_s": -6.714,
+      "cum_pan_px_1080p": [
+        61.1,
+        -4.5
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 21,
+      "start_frame": 964,
+      "end_frame": 993,
+      "start_s": 40.167,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "tilt_down",
+      "cum_zoom_factor": 0.998,
+      "zoom_rate_pct_per_s": -0.163,
+      "cum_pan_px_1080p": [
+        8.8,
+        82.5
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 0.966,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 22,
+      "start_frame": 994,
+      "end_frame": 1029,
+      "start_s": 41.417,
+      "duration_s": 1.5,
+      "frames_at_60fps": 90,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0185,
+      "zoom_rate_pct_per_s": 1.233,
+      "cum_pan_px_1080p": [
+        9.8,
+        -13.8
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 23,
+      "start_frame": 1030,
+      "end_frame": 1059,
+      "start_s": 42.917,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "pan_left",
+      "cum_zoom_factor": 0.9946,
+      "zoom_rate_pct_per_s": -0.432,
+      "cum_pan_px_1080p": [
+        -78.6,
+        3.5
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 24,
+      "start_frame": 1060,
+      "end_frame": 1130,
+      "start_s": 44.167,
+      "duration_s": 2.958,
+      "frames_at_60fps": 178,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 1.003,
+      "zoom_rate_pct_per_s": 0.101,
+      "cum_pan_px_1080p": [
+        0.9,
+        17.8
+      ],
+      "share_frames_camera_moving": 0.647,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 25,
+      "start_frame": 1131,
+      "end_frame": 1209,
+      "start_s": 47.125,
+      "duration_s": 3.292,
+      "frames_at_60fps": 198,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0132,
+      "zoom_rate_pct_per_s": 0.4,
+      "cum_pan_px_1080p": [
+        -2.8,
+        -6.6
+      ],
+      "share_frames_camera_moving": 0.776,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 26,
+      "start_frame": 1210,
+      "end_frame": 1244,
+      "start_s": 50.417,
+      "duration_s": 1.458,
+      "frames_at_60fps": 88,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9655,
+      "zoom_rate_pct_per_s": -2.364,
+      "cum_pan_px_1080p": [
+        12.1,
+        -6.3
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 27,
+      "start_frame": 1245,
+      "end_frame": 1296,
+      "start_s": 51.875,
+      "duration_s": 2.167,
+      "frames_at_60fps": 130,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0674,
+      "zoom_rate_pct_per_s": 3.11,
+      "cum_pan_px_1080p": [
+        4.5,
+        -4.1
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 28,
+      "start_frame": 1297,
+      "end_frame": 1331,
+      "start_s": 54.042,
+      "duration_s": 1.458,
+      "frames_at_60fps": 88,
+      "camera_move": "pan_left",
+      "cum_zoom_factor": 0.9965,
+      "zoom_rate_pct_per_s": -0.238,
+      "cum_pan_px_1080p": [
+        -51.2,
+        -4.8
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 29,
+      "start_frame": 1332,
+      "end_frame": 1379,
+      "start_s": 55.5,
+      "duration_s": 2.0,
+      "frames_at_60fps": 120,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0591,
+      "zoom_rate_pct_per_s": 2.953,
+      "cum_pan_px_1080p": [
+        -0.6,
+        -2.0
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 30,
+      "start_frame": 1380,
+      "end_frame": 1417,
+      "start_s": 57.5,
+      "duration_s": 1.583,
+      "frames_at_60fps": 95,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 0.9919,
+      "zoom_rate_pct_per_s": -0.513,
+      "cum_pan_px_1080p": [
+        17.9,
+        -0.4
+      ],
+      "share_frames_camera_moving": 0.882,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 31,
+      "start_frame": 1418,
+      "end_frame": 1494,
+      "start_s": 59.083,
+      "duration_s": 3.208,
+      "frames_at_60fps": 192,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9315,
+      "zoom_rate_pct_per_s": -2.136,
+      "cum_pan_px_1080p": [
+        0.6,
+        3.3
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 32,
+      "start_frame": 1495,
+      "end_frame": 1539,
+      "start_s": 62.292,
+      "duration_s": 1.875,
+      "frames_at_60fps": 112,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0633,
+      "zoom_rate_pct_per_s": 3.373,
+      "cum_pan_px_1080p": [
+        -2.7,
+        -2.3
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 33,
+      "start_frame": 1540,
+      "end_frame": 1569,
+      "start_s": 64.167,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "pan_left",
+      "cum_zoom_factor": 1.0082,
+      "zoom_rate_pct_per_s": 0.655,
+      "cum_pan_px_1080p": [
+        -31.6,
+        -4.2
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 34,
+      "start_frame": 1570,
+      "end_frame": 1609,
+      "start_s": 65.417,
+      "duration_s": 1.667,
+      "frames_at_60fps": 100,
+      "camera_move": "tilt_down",
+      "cum_zoom_factor": 0.9985,
+      "zoom_rate_pct_per_s": -0.088,
+      "cum_pan_px_1080p": [
+        -0.3,
+        56.2
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 35,
+      "start_frame": 1610,
+      "end_frame": 1654,
+      "start_s": 67.083,
+      "duration_s": 1.875,
+      "frames_at_60fps": 112,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0565,
+      "zoom_rate_pct_per_s": 3.014,
+      "cum_pan_px_1080p": [
+        3.1,
+        -1.9
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 0.295,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 36,
+      "start_frame": 1655,
+      "end_frame": 1684,
+      "start_s": 68.958,
+      "duration_s": 1.25,
+      "frames_at_60fps": 75,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0283,
+      "zoom_rate_pct_per_s": 2.26,
+      "cum_pan_px_1080p": [
+        26.1,
+        1.8
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 37,
+      "start_frame": 1685,
+      "end_frame": 1747,
+      "start_s": 70.208,
+      "duration_s": 2.625,
+      "frames_at_60fps": 158,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0649,
+      "zoom_rate_pct_per_s": 2.472,
+      "cum_pan_px_1080p": [
+        4.7,
+        -4.4
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 0.806,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 38,
+      "start_frame": 1748,
+      "end_frame": 1792,
+      "start_s": 72.833,
+      "duration_s": 1.875,
+      "frames_at_60fps": 112,
+      "camera_move": "pull_out",
+      "cum_zoom_factor": 0.9478,
+      "zoom_rate_pct_per_s": -2.785,
+      "cum_pan_px_1080p": [
+        -0.7,
+        1.1
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 39,
+      "start_frame": 1793,
+      "end_frame": 1860,
+      "start_s": 74.708,
+      "duration_s": 2.833,
+      "frames_at_60fps": 170,
+      "camera_move": "tilt_down",
+      "cum_zoom_factor": 0.9946,
+      "zoom_rate_pct_per_s": -0.19,
+      "cum_pan_px_1080p": [
+        2.8,
+        34.1
+      ],
+      "share_frames_camera_moving": 0.831,
+      "share_frames_character_motion": 0.985,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 40,
+      "start_frame": 1861,
+      "end_frame": 1928,
+      "start_s": 77.542,
+      "duration_s": 2.833,
+      "frames_at_60fps": 170,
+      "camera_move": "pan_left",
+      "cum_zoom_factor": 1.0006,
+      "zoom_rate_pct_per_s": 0.02,
+      "cum_pan_px_1080p": [
+        -46.6,
+        5.7
+      ],
+      "share_frames_camera_moving": 0.8,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 41,
+      "start_frame": 1929,
+      "end_frame": 1976,
+      "start_s": 80.375,
+      "duration_s": 2.0,
+      "frames_at_60fps": 120,
+      "camera_move": "push_in",
+      "cum_zoom_factor": 1.0372,
+      "zoom_rate_pct_per_s": 1.86,
+      "cum_pan_px_1080p": [
+        23.7,
+        1.9
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 0.638,
+      "share_frames_dead_static": 0.0
+    },
+    {
+      "index": 42,
+      "start_frame": 1977,
+      "end_frame": 1984,
+      "start_s": 82.375,
+      "duration_s": 0.333,
+      "frames_at_60fps": 20,
+      "camera_move": "locked_off",
+      "cum_zoom_factor": 1.0048,
+      "zoom_rate_pct_per_s": 1.451,
+      "cum_pan_px_1080p": [
+        -0.9,
+        -1.9
+      ],
+      "share_frames_camera_moving": 1.0,
+      "share_frames_character_motion": 1.0,
+      "share_frames_dead_static": 0.0
+    }
+  ]
+}

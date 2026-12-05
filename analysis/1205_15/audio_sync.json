@@ -1,0 +1,473 @@
+{
+  "integrated_lufs": -10.4,
+  "speech_median_rms_dbfs": -13.7,
+  "num_onsets": 77,
+  "onsets_per_minute": 64.4,
+  "share_onsets_within_6f60_of_visual_event": 0.312,
+  "median_offset_frames_at_60fps_when_synced": 0,
+  "note": "positive offset = sound after the visual event",
+  "onsets": [
+    {
+      "t": 0.16,
+      "rms_rel_speech_db": -8.1,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -18
+    },
+    {
+      "t": 0.66,
+      "rms_rel_speech_db": -4.6,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -10
+    },
+    {
+      "t": 1.43,
+      "rms_rel_speech_db": -6.0,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -4
+    },
+    {
+      "t": 1.93,
+      "rms_rel_speech_db": -10.0,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 8
+    },
+    {
+      "t": 2.36,
+      "rms_rel_speech_db": -8.6,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 34
+    },
+    {
+      "t": 3.18,
+      "rms_rel_speech_db": -2.9,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 1
+    },
+    {
+      "t": 3.61,
+      "rms_rel_speech_db": -7.0,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -5
+    },
+    {
+      "t": 3.77,
+      "rms_rel_speech_db": -4.6,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 4
+    },
+    {
+      "t": 4.46,
+      "rms_rel_speech_db": -10.9,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 8
+    },
+    {
+      "t": 5.52,
+      "rms_rel_speech_db": -5.2,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 1
+    },
+    {
+      "t": 6.14,
+      "rms_rel_speech_db": -8.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 8
+    },
+    {
+      "t": 6.51,
+      "rms_rel_speech_db": -1.0,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 31
+    },
+    {
+      "t": 8.79,
+      "rms_rel_speech_db": 0.7,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 11
+    },
+    {
+      "t": 9.93,
+      "rms_rel_speech_db": -6.9,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 6
+    },
+    {
+      "t": 10.43,
+      "rms_rel_speech_db": -1.8,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 6
+    },
+    {
+      "t": 11.79,
+      "rms_rel_speech_db": -7.3,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 37
+    },
+    {
+      "t": 11.96,
+      "rms_rel_speech_db": -8.0,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 48
+    },
+    {
+      "t": 12.99,
+      "rms_rel_speech_db": -6.9,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -9
+    },
+    {
+      "t": 13.37,
+      "rms_rel_speech_db": -4.8,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -4
+    },
+    {
+      "t": 14.11,
+      "rms_rel_speech_db": -2.4,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -23
+    },
+    {
+      "t": 14.45,
+      "rms_rel_speech_db": -1.2,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -3
+    },
+    {
+      "t": 15.7,
+      "rms_rel_speech_db": -2.9,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -72
+    },
+    {
+      "t": 15.98,
+      "rms_rel_speech_db": -8.0,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -55
+    },
+    {
+      "t": 16.33,
+      "rms_rel_speech_db": -1.5,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -34
+    },
+    {
+      "t": 17.16,
+      "rms_rel_speech_db": -7.7,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 16
+    },
+    {
+      "t": 19.76,
+      "rms_rel_speech_db": 2.3,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -2
+    },
+    {
+      "t": 20.8,
+      "rms_rel_speech_db": -5.3,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 8
+    },
+    {
+      "t": 22.49,
+      "rms_rel_speech_db": 0.6,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -73
+    },
+    {
+      "t": 23.99,
+      "rms_rel_speech_db": -2.7,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -11
+    },
+    {
+      "t": 24.26,
+      "rms_rel_speech_db": 2.1,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 6
+    },
+    {
+      "t": 24.78,
+      "rms_rel_speech_db": -2.5,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -9
+    },
+    {
+      "t": 24.93,
+      "rms_rel_speech_db": -1.4,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 0
+    },
+    {
+      "t": 25.85,
+      "rms_rel_speech_db": -4.6,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 1
+    },
+    {
+      "t": 27.37,
+      "rms_rel_speech_db": 2.9,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 12
+    },
+    {
+      "t": 27.99,
+      "rms_rel_speech_db": 0.2,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 49
+    },
+    {
+      "t": 29.27,
+      "rms_rel_speech_db": 0.8,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 14
+    },
+    {
+      "t": 30.66,
+      "rms_rel_speech_db": 2.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 40
+    },
+    {
+      "t": 31.17,
+      "rms_rel_speech_db": -6.8,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 70
+    },
+    {
+      "t": 31.34,
+      "rms_rel_speech_db": -0.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 80
+    },
+    {
+      "t": 31.73,
+      "rms_rel_speech_db": -1.8,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -66
+    },
+    {
+      "t": 32.38,
+      "rms_rel_speech_db": -6.3,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -27
+    },
+    {
+      "t": 32.96,
+      "rms_rel_speech_db": -4.0,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 0
+    },
+    {
+      "t": 33.24,
+      "rms_rel_speech_db": -5.1,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 16
+    },
+    {
+      "t": 35.47,
+      "rms_rel_speech_db": -3.1,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 54
+    },
+    {
+      "t": 36.28,
+      "rms_rel_speech_db": -0.8,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -73
+    },
+    {
+      "t": 36.6,
+      "rms_rel_speech_db": -1.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -54
+    },
+    {
+      "t": 38.92,
+      "rms_rel_speech_db": -2.7,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -17
+    },
+    {
+      "t": 39.96,
+      "rms_rel_speech_db": -5.6,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 46
+    },
+    {
+      "t": 41.83,
+      "rms_rel_speech_db": -3.1,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -12
+    },
+    {
+      "t": 42.1,
+      "rms_rel_speech_db": 0.5,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 4
+    },
+    {
+      "t": 43.58,
+      "rms_rel_speech_db": -8.8,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 13
+    },
+    {
+      "t": 45.54,
+      "rms_rel_speech_db": -10.0,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -30
+    },
+    {
+      "t": 47.07,
+      "rms_rel_speech_db": 0.1,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 22
+    },
+    {
+      "t": 47.72,
+      "rms_rel_speech_db": -4.6,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 1
+    },
+    {
+      "t": 54.09,
+      "rms_rel_speech_db": -6.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 33
+    },
+    {
+      "t": 55.57,
+      "rms_rel_speech_db": -2.5,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 14
+    },
+    {
+      "t": 56.27,
+      "rms_rel_speech_db": -6.6,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -14
+    },
+    {
+      "t": 56.63,
+      "rms_rel_speech_db": -10.1,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -2
+    },
+    {
+      "t": 57.49,
+      "rms_rel_speech_db": -4.5,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 19
+    },
+    {
+      "t": 58.18,
+      "rms_rel_speech_db": -7.5,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -1
+    },
+    {
+      "t": 58.66,
+      "rms_rel_speech_db": -2.9,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 28
+    },
+    {
+      "t": 58.84,
+      "rms_rel_speech_db": -4.9,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -18
+    },
+    {
+      "t": 59.44,
+      "rms_rel_speech_db": -6.9,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 18
+    },
+    {
+      "t": 59.88,
+      "rms_rel_speech_db": -4.7,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -3
+    },
+    {
+      "t": 60.64,
+      "rms_rel_speech_db": -4.2,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -12
+    },
+    {
+      "t": 61.72,
+      "rms_rel_speech_db": -6.4,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 15
+    },
+    {
+      "t": 62.15,
+      "rms_rel_speech_db": 1.1,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -13
+    },
+    {
+      "t": 63.25,
+      "rms_rel_speech_db": -4.8,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": 5
+    },
+    {
+      "t": 64.44,
+      "rms_rel_speech_db": 1.4,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -76
+    },
+    {
+      "t": 65.2,
+      "rms_rel_speech_db": -2.7,
+      "nearest_visual": "cut_or_transition",
+      "offset_frames_at_60fps": -30
+    },
+    {
+      "t": 66.66,
+      "rms_rel_speech_db": -7.0,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 0
+    },
+    {
+      "t": 67.05,
+      "rms_rel_speech_db": -9.4,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 23
+    },
+    {
+      "t": 68.22,
+      "rms_rel_speech_db": -3.8,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": 1
+    },
+    {
+      "t": 68.45,
+      "rms_rel_speech_db": -7.5,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -15
+    },
+    {
+      "t": 69.83,
+      "rms_rel_speech_db": -5.9,
+      "nearest_visual": "motion_start",
+      "offset_frames_at_60fps": -2
+    },
+    {
+      "t": 70.55,
+      "rms_rel_speech_db": 1.7,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": -9
+    },
+    {
+      "t": 71.53,
+      "rms_rel_speech_db": -2.8,
+      "nearest_visual": "motion_peak",
+      "offset_frames_at_60fps": 0
+    }
+  ]
+}

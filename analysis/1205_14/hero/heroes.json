@@ -1,0 +1,1341 @@
+{
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "note": "native resolution; crops are 2x Lanczos",
+  "heroes": [
+    {
+      "file": "hero_00_005.43s.png",
+      "frame": 163,
+      "time_s": 5.433,
+      "shot": 3,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_00_005.43s_shading_bands.png",
+          "box_src_px": [
+            735,
+            509,
+            893,
+            667
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_00_005.43s_glow.png",
+          "box_src_px": [
+            201,
+            433,
+            345,
+            577
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_00_005.43s_background.png",
+          "box_src_px": [
+            404,
+            76,
+            724,
+            256
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_00_005.43s_grain_x6contrast.png",
+          "box_src_px": [
+            593,
+            145,
+            679,
+            231
+          ],
+          "residual_std": 0.152
+        }
+      ]
+    },
+    {
+      "file": "hero_01_008.27s.png",
+      "frame": 248,
+      "time_s": 8.267,
+      "shot": 5,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_01_008.27s_shading_bands.png",
+          "box_src_px": [
+            556,
+            95,
+            714,
+            253
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_01_008.27s_glow.png",
+          "box_src_px": [
+            776,
+            533,
+            920,
+            677
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_01_008.27s_background.png",
+          "box_src_px": [
+            548,
+            45,
+            868,
+            225
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_01_008.27s_grain_x6contrast.png",
+          "box_src_px": [
+            24,
+            158,
+            110,
+            244
+          ],
+          "residual_std": 0.287
+        }
+      ]
+    },
+    {
+      "file": "hero_02_010.27s.png",
+      "frame": 308,
+      "time_s": 10.267,
+      "shot": 6,
+      "characters_found": 6,
+      "eye_span_to_frame_height": [
+        0.075,
+        0.067,
+        0.066
+      ],
+      "eyes_fused": [
+        true,
+        true,
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          894,
+          394,
+          54
+        ],
+        [
+          972,
+          379,
+          48
+        ],
+        [
+          400,
+          382,
+          47
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_02_010.27s_char0_head.png",
+          "box_src_px": [
+            807,
+            313,
+            979,
+            475
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_02_010.27s_char0_body.png",
+          "box_src_px": [
+            785,
+            313,
+            1001,
+            720
+          ]
+        },
+        {
+          "tag": "char1_head",
+          "file": "hero_02_010.27s_char1_head.png",
+          "box_src_px": [
+            894,
+            306,
+            1049,
+            451
+          ]
+        },
+        {
+          "tag": "char1_body",
+          "file": "hero_02_010.27s_char1_body.png",
+          "box_src_px": [
+            875,
+            306,
+            1068,
+            693
+          ]
+        },
+        {
+          "tag": "char2_head",
+          "file": "hero_02_010.27s_char2_head.png",
+          "box_src_px": [
+            324,
+            311,
+            475,
+            452
+          ]
+        },
+        {
+          "tag": "char2_body",
+          "file": "hero_02_010.27s_char2_body.png",
+          "box_src_px": [
+            305,
+            311,
+            494,
+            689
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_02_010.27s_shading_bands.png",
+          "box_src_px": [
+            802,
+            297,
+            960,
+            455
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_02_010.27s_glow.png",
+          "box_src_px": [
+            378,
+            257,
+            522,
+            401
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_02_010.27s_background.png",
+          "box_src_px": [
+            663,
+            82,
+            983,
+            262
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_02_010.27s_grain_x6contrast.png",
+          "box_src_px": [
+            591,
+            302,
+            677,
+            388
+          ],
+          "residual_std": 4.919
+        }
+      ]
+    },
+    {
+      "file": "hero_03_012.60s.png",
+      "frame": 378,
+      "time_s": 12.6,
+      "shot": 7,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.101
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          1022,
+          420,
+          73
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_03_012.60s_char0_head.png",
+          "box_src_px": [
+            904,
+            310,
+            1138,
+            529
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_03_012.60s_char0_body.png",
+          "box_src_px": [
+            875,
+            310,
+            1167,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_03_012.60s_shading_bands.png",
+          "box_src_px": [
+            986,
+            345,
+            1144,
+            503
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_03_012.60s_glow.png",
+          "box_src_px": [
+            251,
+            4,
+            395,
+            148
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_03_012.60s_background.png",
+          "box_src_px": [
+            300,
+            192,
+            620,
+            372
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_03_012.60s_grain_x6contrast.png",
+          "box_src_px": [
+            577,
+            0,
+            663,
+            86
+          ],
+          "residual_std": 0.325
+        }
+      ]
+    },
+    {
+      "file": "hero_04_013.27s.png",
+      "frame": 398,
+      "time_s": 13.267,
+      "shot": 8,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_04_013.27s_shading_bands.png",
+          "box_src_px": [
+            882,
+            437,
+            1040,
+            595
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_04_013.27s_glow.png",
+          "box_src_px": [
+            776,
+            296,
+            920,
+            440
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_04_013.27s_background.png",
+          "box_src_px": [
+            470,
+            216,
+            790,
+            396
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_04_013.27s_grain_x6contrast.png",
+          "box_src_px": [
+            517,
+            80,
+            603,
+            166
+          ],
+          "residual_std": 0.166
+        }
+      ]
+    },
+    {
+      "file": "hero_05_014.43s.png",
+      "frame": 433,
+      "time_s": 14.433,
+      "shot": 9,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_05_014.43s_shading_bands.png",
+          "box_src_px": [
+            744,
+            86,
+            902,
+            244
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_05_014.43s_glow.png",
+          "box_src_px": [
+            607,
+            267,
+            751,
+            411
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_05_014.43s_background.png",
+          "box_src_px": [
+            352,
+            96,
+            672,
+            276
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_05_014.43s_grain_x6contrast.png",
+          "box_src_px": [
+            1194,
+            302,
+            1280,
+            388
+          ],
+          "residual_std": 0.436
+        }
+      ]
+    },
+    {
+      "file": "hero_06_021.27s.png",
+      "frame": 638,
+      "time_s": 21.267,
+      "shot": 12,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.221
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          360,
+          54,
+          159
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_06_021.27s_char0_head.png",
+          "box_src_px": [
+            106,
+            0,
+            614,
+            292
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_06_021.27s_char0_body.png",
+          "box_src_px": [
+            42,
+            0,
+            678,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_06_021.27s_shading_bands.png",
+          "box_src_px": [
+            369,
+            291,
+            527,
+            449
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_06_021.27s_glow.png",
+          "box_src_px": [
+            961,
+            553,
+            1105,
+            697
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_06_021.27s_background.png",
+          "box_src_px": [
+            1083,
+            194,
+            1280,
+            374
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_06_021.27s_grain_x6contrast.png",
+          "box_src_px": [
+            1109,
+            0,
+            1195,
+            86
+          ],
+          "residual_std": 1.968
+        }
+      ]
+    },
+    {
+      "file": "hero_07_024.27s.png",
+      "frame": 728,
+      "time_s": 24.267,
+      "shot": 13,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.5
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          824,
+          304,
+          360
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_07_024.27s_char0_head.png",
+          "box_src_px": [
+            248,
+            0,
+            1280,
+            720
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_07_024.27s_char0_body.png",
+          "box_src_px": [
+            104,
+            0,
+            1280,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_07_024.27s_shading_bands.png",
+          "box_src_px": [
+            840,
+            434,
+            998,
+            592
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_07_024.27s_glow.png",
+          "box_src_px": [
+            38,
+            194,
+            182,
+            338
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_07_024.27s_background.png",
+          "box_src_px": [
+            0,
+            0,
+            320,
+            180
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_07_024.27s_grain_x6contrast.png",
+          "box_src_px": [
+            0,
+            0,
+            86,
+            86
+          ],
+          "residual_std": 0.172
+        }
+      ]
+    },
+    {
+      "file": "hero_08_026.77s.png",
+      "frame": 803,
+      "time_s": 26.767,
+      "shot": 15,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_08_026.77s_shading_bands.png",
+          "box_src_px": [
+            576,
+            231,
+            734,
+            389
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_08_026.77s_glow.png",
+          "box_src_px": [
+            21,
+            477,
+            165,
+            621
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_08_026.77s_background.png",
+          "box_src_px": [
+            487,
+            216,
+            807,
+            396
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_08_026.77s_grain_x6contrast.png",
+          "box_src_px": [
+            162,
+            0,
+            248,
+            86
+          ],
+          "residual_std": 0.309
+        }
+      ]
+    },
+    {
+      "file": "hero_09_032.10s.png",
+      "frame": 963,
+      "time_s": 32.1,
+      "shot": 18,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_09_032.10s_shading_bands.png",
+          "box_src_px": [
+            492,
+            154,
+            650,
+            312
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_09_032.10s_glow.png",
+          "box_src_px": [
+            959,
+            546,
+            1103,
+            690
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_09_032.10s_background.png",
+          "box_src_px": [
+            377,
+            169,
+            697,
+            349
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_09_032.10s_grain_x6contrast.png",
+          "box_src_px": [
+            871,
+            34,
+            957,
+            120
+          ],
+          "residual_std": 3.365
+        }
+      ]
+    },
+    {
+      "file": "hero_10_037.60s.png",
+      "frame": 1128,
+      "time_s": 37.6,
+      "shot": 21,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.086
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          738,
+          520,
+          62
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_10_037.60s_char0_head.png",
+          "box_src_px": [
+            638,
+            427,
+            837,
+            613
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_10_037.60s_char0_body.png",
+          "box_src_px": [
+            614,
+            427,
+            862,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_10_037.60s_shading_bands.png",
+          "box_src_px": [
+            513,
+            317,
+            671,
+            475
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_10_037.60s_glow.png",
+          "box_src_px": [
+            921,
+            560,
+            1065,
+            704
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_10_037.60s_background.png",
+          "box_src_px": [
+            497,
+            216,
+            817,
+            396
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_10_037.60s_grain_x6contrast.png",
+          "box_src_px": [
+            1057,
+            167,
+            1143,
+            253
+          ],
+          "residual_std": 0.216
+        }
+      ]
+    },
+    {
+      "file": "hero_11_041.60s.png",
+      "frame": 1248,
+      "time_s": 41.6,
+      "shot": 23,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_11_041.60s_shading_bands.png",
+          "box_src_px": [
+            557,
+            369,
+            715,
+            527
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_11_041.60s_glow.png",
+          "box_src_px": [
+            233,
+            198,
+            377,
+            342
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_11_041.60s_background.png",
+          "box_src_px": [
+            760,
+            19,
+            1080,
+            199
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_11_041.60s_grain_x6contrast.png",
+          "box_src_px": [
+            0,
+            0,
+            86,
+            86
+          ],
+          "residual_std": 0.0
+        }
+      ]
+    },
+    {
+      "file": "hero_12_049.77s.png",
+      "frame": 1493,
+      "time_s": 49.767,
+      "shot": 27,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_12_049.77s_shading_bands.png",
+          "box_src_px": [
+            102,
+            134,
+            260,
+            292
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_12_049.77s_glow.png",
+          "box_src_px": [
+            748,
+            355,
+            892,
+            499
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_12_049.77s_background.png",
+          "box_src_px": [
+            162,
+            163,
+            482,
+            343
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_12_049.77s_grain_x6contrast.png",
+          "box_src_px": [
+            724,
+            0,
+            810,
+            86
+          ],
+          "residual_std": 0.141
+        }
+      ]
+    },
+    {
+      "file": "hero_13_053.27s.png",
+      "frame": 1598,
+      "time_s": 53.267,
+      "shot": 29,
+      "characters_found": 2,
+      "eye_span_to_frame_height": [
+        0.215,
+        0.156
+      ],
+      "eyes_fused": [
+        false,
+        false
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          390,
+          290,
+          155
+        ],
+        [
+          164,
+          286,
+          112
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_13_053.27s_char0_head.png",
+          "box_src_px": [
+            141,
+            57,
+            637,
+            522
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_13_053.27s_char0_body.png",
+          "box_src_px": [
+            79,
+            57,
+            699,
+            720
+          ]
+        },
+        {
+          "tag": "char1_head",
+          "file": "hero_13_053.27s_char1_head.png",
+          "box_src_px": [
+            0,
+            117,
+            343,
+            453
+          ]
+        },
+        {
+          "tag": "char1_body",
+          "file": "hero_13_053.27s_char1_body.png",
+          "box_src_px": [
+            0,
+            117,
+            388,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_13_053.27s_shading_bands.png",
+          "box_src_px": [
+            320,
+            259,
+            478,
+            417
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_13_053.27s_glow.png",
+          "box_src_px": [
+            748,
+            192,
+            892,
+            336
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_13_053.27s_background.png",
+          "box_src_px": [
+            829,
+            102,
+            1149,
+            282
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_13_053.27s_grain_x6contrast.png",
+          "box_src_px": [
+            478,
+            0,
+            564,
+            86
+          ],
+          "residual_std": 0.278
+        }
+      ]
+    },
+    {
+      "file": "hero_14_057.60s.png",
+      "frame": 1728,
+      "time_s": 57.6,
+      "shot": 30,
+      "characters_found": 2,
+      "eye_span_to_frame_height": [
+        0.096,
+        0.095
+      ],
+      "eyes_fused": [
+        true,
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          184,
+          366,
+          69
+        ],
+        [
+          364,
+          316,
+          68
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_14_057.60s_char0_head.png",
+          "box_src_px": [
+            74,
+            262,
+            294,
+            469
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_14_057.60s_char0_body.png",
+          "box_src_px": [
+            46,
+            262,
+            322,
+            720
+          ]
+        },
+        {
+          "tag": "char1_head",
+          "file": "hero_14_057.60s_char1_head.png",
+          "box_src_px": [
+            254,
+            213,
+            473,
+            417
+          ]
+        },
+        {
+          "tag": "char1_body",
+          "file": "hero_14_057.60s_char1_body.png",
+          "box_src_px": [
+            227,
+            213,
+            500,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_14_057.60s_shading_bands.png",
+          "box_src_px": [
+            144,
+            326,
+            302,
+            484
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_14_057.60s_glow.png",
+          "box_src_px": [
+            1088,
+            31,
+            1232,
+            175
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_14_057.60s_background.png",
+          "box_src_px": [
+            541,
+            216,
+            861,
+            396
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_14_057.60s_grain_x6contrast.png",
+          "box_src_px": [
+            29,
+            0,
+            115,
+            86
+          ],
+          "residual_std": 0.104
+        }
+      ]
+    },
+    {
+      "file": "hero_15_060.10s.png",
+      "frame": 1803,
+      "time_s": 60.1,
+      "shot": 31,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.372
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          764,
+          226,
+          268
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_15_060.10s_char0_head.png",
+          "box_src_px": [
+            335,
+            0,
+            1192,
+            627
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_15_060.10s_char0_body.png",
+          "box_src_px": [
+            228,
+            0,
+            1280,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_15_060.10s_shading_bands.png",
+          "box_src_px": [
+            131,
+            92,
+            289,
+            250
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_15_060.10s_glow.png",
+          "box_src_px": [
+            1088,
+            94,
+            1232,
+            238
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_15_060.10s_background.png",
+          "box_src_px": [
+            0,
+            20,
+            320,
+            200
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_15_060.10s_grain_x6contrast.png",
+          "box_src_px": [
+            519,
+            514,
+            605,
+            600
+          ],
+          "residual_std": 0.223
+        }
+      ]
+    },
+    {
+      "file": "hero_16_062.27s.png",
+      "frame": 1868,
+      "time_s": 62.267,
+      "shot": 32,
+      "characters_found": 1,
+      "eye_span_to_frame_height": [
+        0.122
+      ],
+      "eyes_fused": [
+        true
+      ],
+      "head_anchor_cx_cy_span_px": [
+        [
+          978,
+          314,
+          88
+        ]
+      ],
+      "crops": [
+        {
+          "tag": "char0_head",
+          "file": "hero_16_062.27s_char0_head.png",
+          "box_src_px": [
+            837,
+            181,
+            1118,
+            445
+          ]
+        },
+        {
+          "tag": "char0_body",
+          "file": "hero_16_062.27s_char0_body.png",
+          "box_src_px": [
+            802,
+            181,
+            1154,
+            720
+          ]
+        },
+        {
+          "tag": "shading_bands",
+          "file": "hero_16_062.27s_shading_bands.png",
+          "box_src_px": [
+            422,
+            266,
+            580,
+            424
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_16_062.27s_glow.png",
+          "box_src_px": [
+            386,
+            285,
+            530,
+            429
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_16_062.27s_background.png",
+          "box_src_px": [
+            394,
+            216,
+            714,
+            396
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_16_062.27s_grain_x6contrast.png",
+          "box_src_px": [
+            832,
+            0,
+            918,
+            86
+          ],
+          "residual_std": 0.254
+        }
+      ]
+    },
+    {
+      "file": "hero_17_067.43s.png",
+      "frame": 2023,
+      "time_s": 67.433,
+      "shot": 33,
+      "characters_found": 0,
+      "eye_span_to_frame_height": [],
+      "eyes_fused": [],
+      "head_anchor_cx_cy_span_px": [],
+      "crops": [
+        {
+          "tag": "shading_bands",
+          "file": "hero_17_067.43s_shading_bands.png",
+          "box_src_px": [
+            0,
+            365,
+            158,
+            523
+          ]
+        },
+        {
+          "tag": "glow",
+          "file": "hero_17_067.43s_glow.png",
+          "box_src_px": [
+            679,
+            576,
+            823,
+            720
+          ]
+        },
+        {
+          "tag": "background",
+          "file": "hero_17_067.43s_background.png",
+          "box_src_px": [
+            342,
+            203,
+            662,
+            383
+          ]
+        },
+        {
+          "tag": "grain_x6contrast",
+          "file": "hero_17_067.43s_grain_x6contrast.png",
+          "box_src_px": [
+            387,
+            95,
+            473,
+            181
+          ],
+          "residual_std": 0.2
+        }
+      ]
+    }
+  ]
+}

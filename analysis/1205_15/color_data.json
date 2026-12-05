@@ -1,0 +1,7383 @@
+{
+  "method": "Lab k-means (k=8) over 3 frames per shot; shadow bands = adjacent cluster pairs with |hue diff|<28deg and 4..40 L* drop",
+  "shadow_band_stats": {
+    "n_pairs": 191,
+    "median_L_drop_pct": 31.9,
+    "p25_p75_L_drop_pct": [
+      22.4,
+      44.2
+    ],
+    "median_hue_shift_deg": -3.1,
+    "median_chroma_change": -2.0
+  },
+  "lighting_medians": {
+    "vignette_corner_to_center_L": 0.802,
+    "grain_std_flat": 0.851,
+    "outline_ratio_black_on_edges": 0.035,
+    "mean_L": 40.7
+  },
+  "merged_palette": [
+    {
+      "hex": "#3E2C25",
+      "weight": 0.0903,
+      "dominant_role": "background",
+      "hue": 48.0,
+      "L": 20.299999237060547,
+      "chroma": 11.1
+    },
+    {
+      "hex": "#1F2A3C",
+      "weight": 0.0843,
+      "dominant_role": "background",
+      "hue": 279.1,
+      "L": 17.100000381469727,
+      "chroma": 12.3
+    },
+    {
+      "hex": "#777A85",
+      "weight": 0.0672,
+      "dominant_role": "base_fill",
+      "hue": 281.2,
+      "L": 51.70000076293945,
+      "chroma": 6.1
+    },
+    {
+      "hex": "#2E1A17",
+      "weight": 0.0633,
+      "dominant_role": "deep_shadow",
+      "hue": 32.1,
+      "L": 12.199999809265137,
+      "chroma": 12.0
+    },
+    {
+      "hex": "#5E4633",
+      "weight": 0.0623,
+      "dominant_role": "base_fill",
+      "hue": 62.3,
+      "L": 32.0,
+      "chroma": 17.3
+    },
+    {
+      "hex": "#957953",
+      "weight": 0.0611,
+      "dominant_role": "base_fill",
+      "hue": 76.2,
+      "L": 52.70000076293945,
+      "chroma": 26.4
+    },
+    {
+      "hex": "#13151B",
+      "weight": 0.0601,
+      "dominant_role": "shadow_band",
+      "hue": 284.1,
+      "L": 6.800000190734863,
+      "chroma": 4.1
+    },
+    {
+      "hex": "#8D96A9",
+      "weight": 0.0585,
+      "dominant_role": "background",
+      "hue": 280.1,
+      "L": 62.0,
+      "chroma": 11.1
+    },
+    {
+      "hex": "#B7B7BD",
+      "weight": 0.0562,
+      "dominant_role": "base_fill",
+      "hue": 296.6,
+      "L": 74.9000015258789,
+      "chroma": 2.5
+    },
+    {
+      "hex": "#746046",
+      "weight": 0.0558,
+      "dominant_role": "base_fill",
+      "hue": 75.5,
+      "L": 42.20000076293945,
+      "chroma": 18.7
+    },
+    {
+      "hex": "#463F3F",
+      "weight": 0.0524,
+      "dominant_role": "base_fill",
+      "hue": 27.5,
+      "L": 27.799999237060547,
+      "chroma": 3.9
+    },
+    {
+      "hex": "#E0D6C0",
+      "weight": 0.0492,
+      "dominant_role": "highlight",
+      "hue": 86.8,
+      "L": 85.9000015258789,
+      "chroma": 12.1
+    },
+    {
+      "hex": "#36415F",
+      "weight": 0.0465,
+      "dominant_role": "background",
+      "hue": 282.8,
+      "L": 28.200000762939453,
+      "chroma": 18.5
+    },
+    {
+      "hex": "#89312B",
+      "weight": 0.0428,
+      "dominant_role": "base_fill",
+      "hue": 32.9,
+      "L": 33.29999923706055,
+      "chroma": 44.7
+    },
+    {
+      "hex": "#555C6A",
+      "weight": 0.0366,
+      "dominant_role": "base_fill",
+      "hue": 283.0,
+      "L": 39.20000076293945,
+      "chroma": 8.4
+    },
+    {
+      "hex": "#D0A26D",
+      "weight": 0.0337,
+      "dominant_role": "accent",
+      "hue": 72.4,
+      "L": 70.0999984741211,
+      "chroma": 36.0
+    },
+    {
+      "hex": "#5B1F24",
+      "weight": 0.0299,
+      "dominant_role": "shadow_band",
+      "hue": 21.5,
+      "L": 21.399999618530273,
+      "chroma": 31.2
+    },
+    {
+      "hex": "#B58C59",
+      "weight": 0.0215,
+      "dominant_role": "background",
+      "hue": 74.9,
+      "L": 61.5,
+      "chroma": 35.0
+    },
+    {
+      "hex": "#F8AF50",
+      "weight": 0.0207,
+      "dominant_role": "background",
+      "hue": 72.6,
+      "L": 77.19999694824219,
+      "chroma": 60.9
+    },
+    {
+      "hex": "#EA5228",
+      "weight": 0.0079,
+      "dominant_role": "accent",
+      "hue": 43.6,
+      "L": 55.70000076293945,
+      "chroma": 78.9
+    }
+  ],
+  "scenes": [
+    {
+      "shot": 0,
+      "start_s": 0.0,
+      "duration_s": 1.8,
+      "palette": [
+        {
+          "id": 6,
+          "hex": "#42403A",
+          "lab": [
+            69.7,
+            128.4,
+            132.3
+          ],
+          "share": 0.2197,
+          "hue": 85.1,
+          "L": 27.299999237060547,
+          "chroma": 4.3,
+          "role": "background"
+        },
+        {
+          "id": 1,
+          "hex": "#6A7288",
+          "lab": [
+            123.8,
+            130.6,
+            115.6
+          ],
+          "share": 0.1702,
+          "hue": 281.8,
+          "L": 48.599998474121094,
+          "chroma": 12.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#64513E",
+          "lab": [
+            91.8,
+            133.2,
+            142.9
+          ],
+          "share": 0.1644,
+          "hue": 70.9,
+          "L": 36.0,
+          "chroma": 15.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#312427",
+          "lab": [
+            40.8,
+            136.0,
+            128.5
+          ],
+          "share": 0.1383,
+          "hue": 3.6,
+          "L": 16.0,
+          "chroma": 8.0,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 5,
+          "hex": "#535C6D",
+          "lab": [
+            99.5,
+            129.5,
+            117.1
+          ],
+          "share": 0.1275,
+          "hue": 277.9,
+          "L": 39.0,
+          "chroma": 11.0,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#D89765",
+          "lab": [
+            173.7,
+            147.9,
+            164.0
+          ],
+          "share": 0.0663,
+          "hue": 61.1,
+          "L": 68.0999984741211,
+          "chroma": 41.2,
+          "role": "accent"
+        },
+        {
+          "id": 2,
+          "hex": "#C3C4CA",
+          "lab": [
+            202.2,
+            129.3,
+            125.1
+          ],
+          "share": 0.0636,
+          "hue": 293.7,
+          "L": 79.30000305175781,
+          "chroma": 3.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#8E6645",
+          "lab": [
+            120.0,
+            140.8,
+            153.7
+          ],
+          "share": 0.05,
+          "hue": 63.6,
+          "L": 47.0,
+          "chroma": 28.7,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#42403A"
+        ],
+        "base_fill": [
+          "#6A7288",
+          "#64513E",
+          "#C3C4CA",
+          "#8E6645"
+        ],
+        "deep_shadow": [
+          "#312427"
+        ],
+        "shadow_band": [
+          "#535C6D"
+        ],
+        "accent": [
+          "#D89765"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#8E6645",
+          "shadow": "#64513E",
+          "L_base": 47.0,
+          "L_shadow": 36.0,
+          "L_ratio": 0.765999972820282,
+          "L_drop_pct": 23.399999618530273,
+          "hue_shift_deg": 7.3,
+          "chroma_change": -12.9,
+          "adjacency": 0.539
+        },
+        {
+          "base": "#D89765",
+          "shadow": "#8E6645",
+          "L_base": 68.0999984741211,
+          "L_shadow": 47.0,
+          "L_ratio": 0.6899999976158142,
+          "L_drop_pct": 31.0,
+          "hue_shift_deg": 2.5,
+          "chroma_change": -12.5,
+          "adjacency": 0.356
+        },
+        {
+          "base": "#C3C4CA",
+          "shadow": "#6A7288",
+          "L_base": 79.30000305175781,
+          "L_shadow": 48.599998474121094,
+          "L_ratio": 0.6129999756813049,
+          "L_drop_pct": 38.70000076293945,
+          "hue_shift_deg": -11.9,
+          "chroma_change": 9.6,
+          "adjacency": 0.27
+        },
+        {
+          "base": "#64513E",
+          "shadow": "#42403A",
+          "L_base": 36.0,
+          "L_shadow": 27.299999237060547,
+          "L_ratio": 0.7580000162124634,
+          "L_drop_pct": 24.200000762939453,
+          "hue_shift_deg": 14.2,
+          "chroma_change": -11.5,
+          "adjacency": 0.204
+        },
+        {
+          "base": "#6A7288",
+          "shadow": "#535C6D",
+          "L_base": 48.599998474121094,
+          "L_shadow": 39.0,
+          "L_ratio": 0.8019999861717224,
+          "L_drop_pct": 19.799999237060547,
+          "hue_shift_deg": -3.9,
+          "chroma_change": -1.7,
+          "adjacency": 0.117
+        },
+        {
+          "base": "#8E6645",
+          "shadow": "#42403A",
+          "L_base": 47.0,
+          "L_shadow": 27.299999237060547,
+          "L_ratio": 0.5809999704360962,
+          "L_drop_pct": 41.900001525878906,
+          "hue_shift_deg": 21.5,
+          "chroma_change": -24.4,
+          "adjacency": 0.116
+        },
+        {
+          "base": "#D89765",
+          "shadow": "#64513E",
+          "L_base": 68.0999984741211,
+          "L_shadow": 36.0,
+          "L_ratio": 0.5289999842643738,
+          "L_drop_pct": 47.099998474121094,
+          "hue_shift_deg": 9.8,
+          "chroma_change": -25.4,
+          "adjacency": 0.085
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#6A7288",
+          "highlight": "#C3C4CA",
+          "L_lift_pct": 63.20000076293945,
+          "hue_shift_deg": 11.9
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.087,
+        "vertical_gradient": {
+          "top": "#7E859C",
+          "middle": "#766053",
+          "bottom": "#4E493D",
+          "L_top_minus_bottom": 24.2
+        },
+        "ambient_glow": "#D3D1D1",
+        "grain_std_flat": 0.891,
+        "outline_ratio_black_on_edges": 0.0433,
+        "mean_L": 39.3
+      }
+    },
+    {
+      "shot": 1,
+      "start_s": 1.8,
+      "duration_s": 1.667,
+      "palette": [
+        {
+          "id": 0,
+          "hex": "#646E85",
+          "lab": [
+            118.6,
+            130.9,
+            114.3
+          ],
+          "share": 0.2621,
+          "hue": 281.9,
+          "L": 46.5,
+          "chroma": 14.0,
+          "role": "background"
+        },
+        {
+          "id": 1,
+          "hex": "#48443D",
+          "lab": [
+            74.0,
+            128.5,
+            133.7
+          ],
+          "share": 0.2554,
+          "hue": 84.9,
+          "L": 29.0,
+          "chroma": 5.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#615946",
+          "lab": [
+            97.7,
+            128.6,
+            140.8
+          ],
+          "share": 0.205,
+          "hue": 87.5,
+          "L": 38.29999923706055,
+          "chroma": 12.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#2B2728",
+          "lab": [
+            41.1,
+            130.5,
+            128.3
+          ],
+          "share": 0.0833,
+          "hue": 7.9,
+          "L": 16.100000381469727,
+          "chroma": 2.5,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#9E7754",
+          "lab": [
+            135.4,
+            139.9,
+            153.4
+          ],
+          "share": 0.0568,
+          "hue": 64.9,
+          "L": 53.099998474121094,
+          "chroma": 28.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#CCCBCF",
+          "lab": [
+            209.9,
+            129.4,
+            126.1
+          ],
+          "share": 0.0564,
+          "hue": 305.5,
+          "L": 82.30000305175781,
+          "chroma": 2.3,
+          "role": "highlight"
+        },
+        {
+          "id": 5,
+          "hex": "#86442B",
+          "lab": [
+            94.6,
+            154.9,
+            156.2
+          ],
+          "share": 0.0408,
+          "hue": 46.4,
+          "L": 37.099998474121094,
+          "chroma": 39.0,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#E09550",
+          "lab": [
+            173.7,
+            150.3,
+            175.4
+          ],
+          "share": 0.0403,
+          "hue": 64.8,
+          "L": 68.0999984741211,
+          "chroma": 52.4,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#646E85"
+        ],
+        "base_fill": [
+          "#48443D",
+          "#615946",
+          "#9E7754"
+        ],
+        "shadow_band": [
+          "#2B2728",
+          "#86442B"
+        ],
+        "highlight": [
+          "#CCCBCF"
+        ],
+        "accent": [
+          "#E09550"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#48443D",
+          "shadow": "#2B2728",
+          "L_base": 29.0,
+          "L_shadow": 16.100000381469727,
+          "L_ratio": 0.5550000071525574,
+          "L_drop_pct": 44.5,
+          "hue_shift_deg": -77.0,
+          "chroma_change": -3.3,
+          "adjacency": 0.482
+        },
+        {
+          "base": "#E09550",
+          "shadow": "#9E7754",
+          "L_base": 68.0999984741211,
+          "L_shadow": 53.099998474121094,
+          "L_ratio": 0.7799999713897705,
+          "L_drop_pct": 22.0,
+          "hue_shift_deg": 0.1,
+          "chroma_change": -24.4,
+          "adjacency": 0.338
+        },
+        {
+          "base": "#CCCBCF",
+          "shadow": "#646E85",
+          "L_base": 82.30000305175781,
+          "L_shadow": 46.5,
+          "L_ratio": 0.5649999976158142,
+          "L_drop_pct": 43.5,
+          "hue_shift_deg": -23.6,
+          "chroma_change": 11.7,
+          "adjacency": 0.297
+        },
+        {
+          "base": "#9E7754",
+          "shadow": "#615946",
+          "L_base": 53.099998474121094,
+          "L_shadow": 38.29999923706055,
+          "L_ratio": 0.7210000157356262,
+          "L_drop_pct": 27.899999618530273,
+          "hue_shift_deg": 22.6,
+          "chroma_change": -15.2,
+          "adjacency": 0.297
+        },
+        {
+          "base": "#9E7754",
+          "shadow": "#86442B",
+          "L_base": 53.099998474121094,
+          "L_shadow": 37.099998474121094,
+          "L_ratio": 0.6990000009536743,
+          "L_drop_pct": 30.100000381469727,
+          "hue_shift_deg": -18.5,
+          "chroma_change": 11.0,
+          "adjacency": 0.291
+        },
+        {
+          "base": "#615946",
+          "shadow": "#48443D",
+          "L_base": 38.29999923706055,
+          "L_shadow": 29.0,
+          "L_ratio": 0.7570000290870667,
+          "L_drop_pct": 24.299999237060547,
+          "hue_shift_deg": -2.6,
+          "chroma_change": -7.0,
+          "adjacency": 0.198
+        },
+        {
+          "base": "#9E7754",
+          "shadow": "#48443D",
+          "L_base": 53.099998474121094,
+          "L_shadow": 29.0,
+          "L_ratio": 0.5460000038146973,
+          "L_drop_pct": 45.400001525878906,
+          "hue_shift_deg": 20.0,
+          "chroma_change": -22.2,
+          "adjacency": 0.11
+        },
+        {
+          "base": "#E09550",
+          "shadow": "#86442B",
+          "L_base": 68.0999984741211,
+          "L_shadow": 37.099998474121094,
+          "L_ratio": 0.5450000166893005,
+          "L_drop_pct": 45.5,
+          "hue_shift_deg": -18.4,
+          "chroma_change": -13.4,
+          "adjacency": 0.098
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#646E85",
+          "highlight": "#CCCBCF",
+          "L_lift_pct": 77.0,
+          "hue_shift_deg": 23.6
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.068,
+        "vertical_gradient": {
+          "top": "#7A7E96",
+          "middle": "#77533D",
+          "bottom": "#4F493D",
+          "L_top_minus_bottom": 22.0
+        },
+        "ambient_glow": "#D5D2CE",
+        "grain_std_flat": 0.866,
+        "outline_ratio_black_on_edges": 0.0346,
+        "mean_L": 40.7
+      }
+    },
+    {
+      "shot": 2,
+      "start_s": 3.467,
+      "duration_s": 2.533,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#1E2B33",
+          "lab": [
+            43.5,
+            125.7,
+            121.7
+          ],
+          "share": 0.3098,
+          "hue": 250.4,
+          "L": 17.100000381469727,
+          "chroma": 6.7,
+          "role": "background"
+        },
+        {
+          "id": 4,
+          "hex": "#0C1B21",
+          "lab": [
+            22.5,
+            124.4,
+            122.2
+          ],
+          "share": 0.2732,
+          "hue": 238.0,
+          "L": 8.800000190734863,
+          "chroma": 6.8,
+          "role": "shadow_band"
+        },
+        {
+          "id": 5,
+          "hex": "#3C372A",
+          "lab": [
+            59.1,
+            128.3,
+            137.2
+          ],
+          "share": 0.2413,
+          "hue": 87.8,
+          "L": 23.200000762939453,
+          "chroma": 9.2,
+          "role": "shadow_band"
+        },
+        {
+          "id": 0,
+          "hex": "#3F474C",
+          "lab": [
+            76.9,
+            126.4,
+            124.7
+          ],
+          "share": 0.0634,
+          "hue": 244.9,
+          "L": 30.200000762939453,
+          "chroma": 3.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#C8A57A",
+          "lab": [
+            178.3,
+            135.9,
+            155.7
+          ],
+          "share": 0.0412,
+          "hue": 74.0,
+          "L": 69.9000015258789,
+          "chroma": 28.8,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#F2DEBF",
+          "lab": [
+            228.2,
+            130.1,
+            146.7
+          ],
+          "share": 0.0329,
+          "hue": 83.6,
+          "L": 89.5,
+          "chroma": 18.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#7D7A63",
+          "lab": [
+            130.7,
+            125.1,
+            141.3
+          ],
+          "share": 0.0287,
+          "hue": 102.4,
+          "L": 51.29999923706055,
+          "chroma": 13.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#B33F3B",
+          "lab": [
+            111.5,
+            175.8,
+            156.1
+          ],
+          "share": 0.0095,
+          "hue": 30.5,
+          "L": 43.70000076293945,
+          "chroma": 55.5,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#1E2B33"
+        ],
+        "shadow_band": [
+          "#0C1B21",
+          "#3C372A",
+          "#C8A57A"
+        ],
+        "base_fill": [
+          "#3F474C",
+          "#F2DEBF",
+          "#7D7A63"
+        ],
+        "accent": [
+          "#B33F3B"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#7D7A63",
+          "shadow": "#3C372A",
+          "L_base": 51.29999923706055,
+          "L_shadow": 23.200000762939453,
+          "L_ratio": 0.4519999921321869,
+          "L_drop_pct": 54.79999923706055,
+          "hue_shift_deg": -14.6,
+          "chroma_change": -4.4,
+          "adjacency": 0.627
+        },
+        {
+          "base": "#F2DEBF",
+          "shadow": "#C8A57A",
+          "L_base": 89.5,
+          "L_shadow": 69.9000015258789,
+          "L_ratio": 0.781000018119812,
+          "L_drop_pct": 21.899999618530273,
+          "hue_shift_deg": -9.6,
+          "chroma_change": 10.0,
+          "adjacency": 0.46
+        },
+        {
+          "base": "#F2DEBF",
+          "shadow": "#7D7A63",
+          "L_base": 89.5,
+          "L_shadow": 51.29999923706055,
+          "L_ratio": 0.5730000138282776,
+          "L_drop_pct": 42.70000076293945,
+          "hue_shift_deg": 18.8,
+          "chroma_change": -5.2,
+          "adjacency": 0.278
+        },
+        {
+          "base": "#3F474C",
+          "shadow": "#1E2B33",
+          "L_base": 30.200000762939453,
+          "L_shadow": 17.100000381469727,
+          "L_ratio": 0.5659999847412109,
+          "L_drop_pct": 43.400001525878906,
+          "hue_shift_deg": 5.5,
+          "chroma_change": 3.0,
+          "adjacency": 0.218
+        },
+        {
+          "base": "#1E2B33",
+          "shadow": "#0C1B21",
+          "L_base": 17.100000381469727,
+          "L_shadow": 8.800000190734863,
+          "L_ratio": 0.5149999856948853,
+          "L_drop_pct": 48.5,
+          "hue_shift_deg": -12.4,
+          "chroma_change": 0.1,
+          "adjacency": 0.084
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#C8A57A",
+          "highlight": "#F2DEBF",
+          "L_lift_pct": 28.0,
+          "hue_shift_deg": 9.6
+        },
+        {
+          "base": "#7D7A63",
+          "highlight": "#F2DEBF",
+          "L_lift_pct": 74.5,
+          "hue_shift_deg": -18.8
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.351,
+        "vertical_gradient": {
+          "top": "#111D26",
+          "middle": "#36383F",
+          "bottom": "#3B3528",
+          "L_top_minus_bottom": -12.3
+        },
+        "ambient_glow": "#EBCCA5",
+        "grain_std_flat": 0.681,
+        "outline_ratio_black_on_edges": 0.0253,
+        "mean_L": 22.9
+      }
+    },
+    {
+      "shot": 3,
+      "start_s": 6.0,
+      "duration_s": 2.467,
+      "palette": [
+        {
+          "id": 0,
+          "hex": "#020D11",
+          "lab": [
+            8.9,
+            126.9,
+            125.5
+          ],
+          "share": 0.4192,
+          "hue": 246.5,
+          "L": 3.5,
+          "chroma": 2.7,
+          "role": "background"
+        },
+        {
+          "id": 6,
+          "hex": "#211015",
+          "lab": [
+            17.5,
+            138.4,
+            128.5
+          ],
+          "share": 0.1565,
+          "hue": 2.7,
+          "L": 6.900000095367432,
+          "chroma": 10.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#1B2321",
+          "lab": [
+            33.4,
+            124.7,
+            128.9
+          ],
+          "share": 0.1554,
+          "hue": 165.3,
+          "L": 13.100000381469727,
+          "chroma": 3.4,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 2,
+          "hex": "#401314",
+          "lab": [
+            34.1,
+            150.6,
+            139.7
+          ],
+          "share": 0.1334,
+          "hue": 27.3,
+          "L": 13.399999618530273,
+          "chroma": 25.4,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 7,
+          "hex": "#76221A",
+          "lab": [
+            69.4,
+            164.9,
+            154.0
+          ],
+          "share": 0.0441,
+          "hue": 35.2,
+          "L": 27.200000762939453,
+          "chroma": 45.2,
+          "role": "accent"
+        },
+        {
+          "id": 1,
+          "hex": "#C23728",
+          "lab": [
+            114.8,
+            182.1,
+            169.6
+          ],
+          "share": 0.0396,
+          "hue": 37.6,
+          "L": 45.0,
+          "chroma": 68.3,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#4B3A2B",
+          "lab": [
+            66.2,
+            133.9,
+            140.6
+          ],
+          "share": 0.0381,
+          "hue": 64.9,
+          "L": 26.0,
+          "chroma": 13.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#E79366",
+          "lab": [
+            175.7,
+            155.7,
+            165.9
+          ],
+          "share": 0.0138,
+          "hue": 53.8,
+          "L": 68.9000015258789,
+          "chroma": 47.0,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#020D11"
+        ],
+        "shadow_band": [
+          "#211015"
+        ],
+        "deep_shadow": [
+          "#1B2321",
+          "#401314"
+        ],
+        "accent": [
+          "#76221A",
+          "#C23728",
+          "#E79366"
+        ],
+        "base_fill": [
+          "#4B3A2B"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E79366",
+          "shadow": "#C23728",
+          "L_base": 68.9000015258789,
+          "L_shadow": 45.0,
+          "L_ratio": 0.652999997138977,
+          "L_drop_pct": 34.70000076293945,
+          "hue_shift_deg": -16.2,
+          "chroma_change": 21.3,
+          "adjacency": 0.522
+        },
+        {
+          "base": "#C23728",
+          "shadow": "#76221A",
+          "L_base": 45.0,
+          "L_shadow": 27.200000762939453,
+          "L_ratio": 0.6039999723434448,
+          "L_drop_pct": 39.599998474121094,
+          "hue_shift_deg": -2.4,
+          "chroma_change": -23.1,
+          "adjacency": 0.513
+        },
+        {
+          "base": "#76221A",
+          "shadow": "#401314",
+          "L_base": 27.200000762939453,
+          "L_shadow": 13.399999618530273,
+          "L_ratio": 0.49300000071525574,
+          "L_drop_pct": 50.70000076293945,
+          "hue_shift_deg": -7.9,
+          "chroma_change": -19.8,
+          "adjacency": 0.391
+        },
+        {
+          "base": "#401314",
+          "shadow": "#211015",
+          "L_base": 13.399999618530273,
+          "L_shadow": 6.900000095367432,
+          "L_ratio": 0.5149999856948853,
+          "L_drop_pct": 48.5,
+          "hue_shift_deg": -24.6,
+          "chroma_change": -15.0,
+          "adjacency": 0.25
+        },
+        {
+          "base": "#1B2321",
+          "shadow": "#020D11",
+          "L_base": 13.100000381469727,
+          "L_shadow": 3.5,
+          "L_ratio": 0.2669999897480011,
+          "L_drop_pct": 73.30000305175781,
+          "hue_shift_deg": 81.2,
+          "chroma_change": -0.7,
+          "adjacency": 0.09
+        }
+      ],
+      "highlight_bands": [],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.344,
+        "vertical_gradient": {
+          "top": "#161217",
+          "middle": "#231112",
+          "bottom": "#1D201C",
+          "L_top_minus_bottom": -5.4
+        },
+        "ambient_glow": "#DD6142",
+        "grain_std_flat": 0.71,
+        "outline_ratio_black_on_edges": 0.2159,
+        "mean_L": 11.2
+      }
+    },
+    {
+      "shot": 4,
+      "start_s": 8.467,
+      "duration_s": 1.733,
+      "palette": [
+        {
+          "id": 2,
+          "hex": "#160A06",
+          "lab": [
+            9.2,
+            132.7,
+            131.8
+          ],
+          "share": 0.2418,
+          "hue": 38.8,
+          "L": 3.5999999046325684,
+          "chroma": 6.1,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#F7A945",
+          "lab": [
+            192.8,
+            148.4,
+            189.2
+          ],
+          "share": 0.1899,
+          "hue": 71.6,
+          "L": 75.5999984741211,
+          "chroma": 64.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#822A15",
+          "lab": [
+            79.0,
+            165.1,
+            161.0
+          ],
+          "share": 0.1516,
+          "hue": 41.7,
+          "L": 31.0,
+          "chroma": 49.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#EF4B26",
+          "lab": [
+            142.2,
+            189.2,
+            183.9
+          ],
+          "share": 0.0943,
+          "hue": 42.4,
+          "L": 55.79999923706055,
+          "chroma": 82.9,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#F9C067",
+          "lab": [
+            207.9,
+            139.9,
+            180.6
+          ],
+          "share": 0.0861,
+          "hue": 77.2,
+          "L": 81.5,
+          "chroma": 53.9,
+          "role": "accent"
+        },
+        {
+          "id": 1,
+          "hex": "#5A1F11",
+          "lab": [
+            53.8,
+            154.2,
+            151.1
+          ],
+          "share": 0.0858,
+          "hue": 41.5,
+          "L": 21.100000381469727,
+          "chroma": 34.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#321B0E",
+          "lab": [
+            32.6,
+            138.4,
+            141.8
+          ],
+          "share": 0.0855,
+          "hue": 53.0,
+          "L": 12.800000190734863,
+          "chroma": 17.3,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 7,
+          "hex": "#F5792D",
+          "lab": [
+            164.3,
+            171.3,
+            188.3
+          ],
+          "share": 0.065,
+          "hue": 54.3,
+          "L": 64.4000015258789,
+          "chroma": 74.3,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#160A06"
+        ],
+        "base_fill": [
+          "#F7A945",
+          "#822A15",
+          "#5A1F11"
+        ],
+        "accent": [
+          "#EF4B26",
+          "#F9C067",
+          "#F5792D"
+        ],
+        "deep_shadow": [
+          "#321B0E"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#822A15",
+          "shadow": "#5A1F11",
+          "L_base": 31.0,
+          "L_shadow": 21.100000381469727,
+          "L_ratio": 0.6809999942779541,
+          "L_drop_pct": 31.899999618530273,
+          "hue_shift_deg": -0.2,
+          "chroma_change": -14.8,
+          "adjacency": 0.275
+        },
+        {
+          "base": "#5A1F11",
+          "shadow": "#321B0E",
+          "L_base": 21.100000381469727,
+          "L_shadow": 12.800000190734863,
+          "L_ratio": 0.6069999933242798,
+          "L_drop_pct": 39.29999923706055,
+          "hue_shift_deg": 11.5,
+          "chroma_change": -17.6,
+          "adjacency": 0.182
+        },
+        {
+          "base": "#F5792D",
+          "shadow": "#EF4B26",
+          "L_base": 64.4000015258789,
+          "L_shadow": 55.79999923706055,
+          "L_ratio": 0.8659999966621399,
+          "L_drop_pct": 13.399999618530273,
+          "hue_shift_deg": -11.9,
+          "chroma_change": 8.6,
+          "adjacency": 0.143
+        },
+        {
+          "base": "#F7A945",
+          "shadow": "#F5792D",
+          "L_base": 75.5999984741211,
+          "L_shadow": 64.4000015258789,
+          "L_ratio": 0.8519999980926514,
+          "L_drop_pct": 14.800000190734863,
+          "hue_shift_deg": -17.3,
+          "chroma_change": 9.8,
+          "adjacency": 0.135
+        },
+        {
+          "base": "#EF4B26",
+          "shadow": "#822A15",
+          "L_base": 55.79999923706055,
+          "L_shadow": 31.0,
+          "L_ratio": 0.5559999942779541,
+          "L_drop_pct": 44.400001525878906,
+          "hue_shift_deg": -0.7,
+          "chroma_change": -33.2,
+          "adjacency": 0.124
+        },
+        {
+          "base": "#321B0E",
+          "shadow": "#160A06",
+          "L_base": 12.800000190734863,
+          "L_shadow": 3.5999999046325684,
+          "L_ratio": 0.2809999883174896,
+          "L_drop_pct": 71.9000015258789,
+          "hue_shift_deg": -14.2,
+          "chroma_change": -11.2,
+          "adjacency": 0.124
+        },
+        {
+          "base": "#F5792D",
+          "shadow": "#822A15",
+          "L_base": 64.4000015258789,
+          "L_shadow": 31.0,
+          "L_ratio": 0.48100000619888306,
+          "L_drop_pct": 51.900001525878906,
+          "hue_shift_deg": -12.6,
+          "chroma_change": -24.6,
+          "adjacency": 0.102
+        },
+        {
+          "base": "#F9C067",
+          "shadow": "#F7A945",
+          "L_base": 81.5,
+          "L_shadow": 75.5999984741211,
+          "L_ratio": 0.9279999732971191,
+          "L_drop_pct": 7.199999809265137,
+          "hue_shift_deg": -5.6,
+          "chroma_change": 10.6,
+          "adjacency": 0.094
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#F5792D",
+          "highlight": "#F7A945",
+          "L_lift_pct": 17.399999618530273,
+          "hue_shift_deg": 17.3
+        },
+        {
+          "base": "#F7A945",
+          "highlight": "#F9C067",
+          "L_lift_pct": 7.800000190734863,
+          "hue_shift_deg": 5.6
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 3.984,
+        "vertical_gradient": {
+          "top": "#F29E46",
+          "middle": "#6D2313",
+          "bottom": "#74451F",
+          "L_top_minus_bottom": 39.8
+        },
+        "ambient_glow": "#FDC767",
+        "grain_std_flat": 0.44,
+        "outline_ratio_black_on_edges": 0.0708,
+        "mean_L": 39.2
+      }
+    },
+    {
+      "shot": 5,
+      "start_s": 10.2,
+      "duration_s": 2.933,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#F7A945",
+          "lab": [
+            192.6,
+            148.5,
+            189.0
+          ],
+          "share": 0.2299,
+          "hue": 71.5,
+          "L": 75.5,
+          "chroma": 64.4,
+          "role": "background"
+        },
+        {
+          "id": 2,
+          "hex": "#812B17",
+          "lab": [
+            78.6,
+            164.9,
+            160.8
+          ],
+          "share": 0.1872,
+          "hue": 41.6,
+          "L": 30.799999237060547,
+          "chroma": 49.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#54190F",
+          "lab": [
+            47.7,
+            155.5,
+            149.1
+          ],
+          "share": 0.1555,
+          "hue": 37.6,
+          "L": 18.700000762939453,
+          "chroma": 34.6,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#2A1409",
+          "lab": [
+            23.3,
+            138.1,
+            138.1
+          ],
+          "share": 0.1278,
+          "hue": 44.9,
+          "L": 9.100000381469727,
+          "chroma": 14.2,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 7,
+          "hex": "#FABB66",
+          "lab": [
+            204.8,
+            142.3,
+            179.8
+          ],
+          "share": 0.1125,
+          "hue": 74.6,
+          "L": 80.30000305175781,
+          "chroma": 53.7,
+          "role": "accent"
+        },
+        {
+          "id": 6,
+          "hex": "#432A14",
+          "lab": [
+            51.0,
+            137.1,
+            147.3
+          ],
+          "share": 0.1077,
+          "hue": 64.7,
+          "L": 20.0,
+          "chroma": 21.3,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#F24824",
+          "lab": [
+            143.0,
+            191.5,
+            184.2
+          ],
+          "share": 0.065,
+          "hue": 41.5,
+          "L": 56.099998474121094,
+          "chroma": 84.8,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#8D5E2B",
+          "lab": [
+            112.6,
+            142.6,
+            164.6
+          ],
+          "share": 0.0145,
+          "hue": 68.3,
+          "L": 44.20000076293945,
+          "chroma": 39.4,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#F7A945"
+        ],
+        "base_fill": [
+          "#812B17"
+        ],
+        "shadow_band": [
+          "#54190F",
+          "#432A14"
+        ],
+        "deep_shadow": [
+          "#2A1409"
+        ],
+        "accent": [
+          "#FABB66",
+          "#F24824",
+          "#8D5E2B"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#F7A945",
+          "shadow": "#8D5E2B",
+          "L_base": 75.5,
+          "L_shadow": 44.20000076293945,
+          "L_ratio": 0.5849999785423279,
+          "L_drop_pct": 41.5,
+          "hue_shift_deg": -3.2,
+          "chroma_change": -25.0,
+          "adjacency": 0.777
+        },
+        {
+          "base": "#8D5E2B",
+          "shadow": "#812B17",
+          "L_base": 44.20000076293945,
+          "L_shadow": 30.799999237060547,
+          "L_ratio": 0.6970000267028809,
+          "L_drop_pct": 30.299999237060547,
+          "hue_shift_deg": -26.7,
+          "chroma_change": 10.0,
+          "adjacency": 0.668
+        },
+        {
+          "base": "#8D5E2B",
+          "shadow": "#432A14",
+          "L_base": 44.20000076293945,
+          "L_shadow": 20.0,
+          "L_ratio": 0.4519999921321869,
+          "L_drop_pct": 54.79999923706055,
+          "hue_shift_deg": -3.6,
+          "chroma_change": -18.1,
+          "adjacency": 0.433
+        },
+        {
+          "base": "#FABB66",
+          "shadow": "#8D5E2B",
+          "L_base": 80.30000305175781,
+          "L_shadow": 44.20000076293945,
+          "L_ratio": 0.550000011920929,
+          "L_drop_pct": 45.0,
+          "hue_shift_deg": -6.3,
+          "chroma_change": -14.3,
+          "adjacency": 0.311
+        },
+        {
+          "base": "#812B17",
+          "shadow": "#54190F",
+          "L_base": 30.799999237060547,
+          "L_shadow": 18.700000762939453,
+          "L_ratio": 0.6069999933242798,
+          "L_drop_pct": 39.29999923706055,
+          "hue_shift_deg": -4.0,
+          "chroma_change": -14.8,
+          "adjacency": 0.116
+        },
+        {
+          "base": "#F24824",
+          "shadow": "#812B17",
+          "L_base": 56.099998474121094,
+          "L_shadow": 30.799999237060547,
+          "L_ratio": 0.5490000247955322,
+          "L_drop_pct": 45.099998474121094,
+          "hue_shift_deg": 0.1,
+          "chroma_change": -35.4,
+          "adjacency": 0.113
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#8D5E2B",
+          "highlight": "#F7A945",
+          "L_lift_pct": 70.80000305175781,
+          "hue_shift_deg": 3.2
+        },
+        {
+          "base": "#8D5E2B",
+          "highlight": "#FABB66",
+          "L_lift_pct": 81.69999694824219,
+          "hue_shift_deg": 6.3
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 2.423,
+        "vertical_gradient": {
+          "top": "#F4AA4D",
+          "middle": "#7F4320",
+          "bottom": "#6B1F11",
+          "L_top_minus_bottom": 51.6
+        },
+        "ambient_glow": "#FCBB66",
+        "grain_std_flat": 0.46,
+        "outline_ratio_black_on_edges": 0.0658,
+        "mean_L": 42.6
+      }
+    },
+    {
+      "shot": 6,
+      "start_s": 13.133,
+      "duration_s": 3.767,
+      "palette": [
+        {
+          "id": 5,
+          "hex": "#23303B",
+          "lab": [
+            49.4,
+            126.5,
+            120.0
+          ],
+          "share": 0.2991,
+          "hue": 259.1,
+          "L": 19.399999618530273,
+          "chroma": 8.2,
+          "role": "background"
+        },
+        {
+          "id": 7,
+          "hex": "#1A272F",
+          "lab": [
+            38.1,
+            125.7,
+            121.8
+          ],
+          "share": 0.2065,
+          "hue": 249.5,
+          "L": 14.899999618530273,
+          "chroma": 6.6,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 4,
+          "hex": "#373229",
+          "lab": [
+            54.7,
+            128.4,
+            135.1
+          ],
+          "share": 0.1739,
+          "hue": 86.4,
+          "L": 21.5,
+          "chroma": 7.1,
+          "role": "shadow_band"
+        },
+        {
+          "id": 0,
+          "hex": "#0B1A20",
+          "lab": [
+            21.5,
+            124.3,
+            122.6
+          ],
+          "share": 0.1456,
+          "hue": 235.3,
+          "L": 8.399999618530273,
+          "chroma": 6.6,
+          "role": "shadow_band"
+        },
+        {
+          "id": 2,
+          "hex": "#374149",
+          "lab": [
+            69.5,
+            126.5,
+            122.1
+          ],
+          "share": 0.0979,
+          "hue": 255.7,
+          "L": 27.200000762939453,
+          "chroma": 6.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#E9DCC7",
+          "lab": [
+            225.9,
+            129.7,
+            140.6
+          ],
+          "share": 0.0368,
+          "hue": 82.3,
+          "L": 88.5999984741211,
+          "chroma": 12.7,
+          "role": "highlight"
+        },
+        {
+          "id": 6,
+          "hex": "#C2A481",
+          "lab": [
+            176.4,
+            134.4,
+            150.9
+          ],
+          "share": 0.0231,
+          "hue": 74.3,
+          "L": 69.19999694824219,
+          "chroma": 23.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#7F6A5A",
+          "lab": [
+            118.6,
+            134.4,
+            141.0
+          ],
+          "share": 0.0171,
+          "hue": 63.7,
+          "L": 46.5,
+          "chroma": 14.5,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#23303B"
+        ],
+        "deep_shadow": [
+          "#1A272F"
+        ],
+        "shadow_band": [
+          "#373229",
+          "#0B1A20"
+        ],
+        "base_fill": [
+          "#374149",
+          "#C2A481",
+          "#7F6A5A"
+        ],
+        "highlight": [
+          "#E9DCC7"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#7F6A5A",
+          "shadow": "#373229",
+          "L_base": 46.5,
+          "L_shadow": 21.5,
+          "L_ratio": 0.4620000123977661,
+          "L_drop_pct": 53.79999923706055,
+          "hue_shift_deg": 22.7,
+          "chroma_change": -7.4,
+          "adjacency": 1.079
+        },
+        {
+          "base": "#C2A481",
+          "shadow": "#7F6A5A",
+          "L_base": 69.19999694824219,
+          "L_shadow": 46.5,
+          "L_ratio": 0.671999990940094,
+          "L_drop_pct": 32.79999923706055,
+          "hue_shift_deg": -10.6,
+          "chroma_change": -9.3,
+          "adjacency": 0.818
+        },
+        {
+          "base": "#E9DCC7",
+          "shadow": "#C2A481",
+          "L_base": 88.5999984741211,
+          "L_shadow": 69.19999694824219,
+          "L_ratio": 0.781000018119812,
+          "L_drop_pct": 21.899999618530273,
+          "hue_shift_deg": -8.0,
+          "chroma_change": 11.1,
+          "adjacency": 0.789
+        },
+        {
+          "base": "#374149",
+          "shadow": "#23303B",
+          "L_base": 27.200000762939453,
+          "L_shadow": 19.399999618530273,
+          "L_ratio": 0.7129999995231628,
+          "L_drop_pct": 28.700000762939453,
+          "hue_shift_deg": 3.4,
+          "chroma_change": 2.1,
+          "adjacency": 0.243
+        },
+        {
+          "base": "#374149",
+          "shadow": "#373229",
+          "L_base": 27.200000762939453,
+          "L_shadow": 21.5,
+          "L_ratio": 0.7900000214576721,
+          "L_drop_pct": 21.0,
+          "hue_shift_deg": -169.3,
+          "chroma_change": 1.0,
+          "adjacency": 0.164
+        },
+        {
+          "base": "#23303B",
+          "shadow": "#1A272F",
+          "L_base": 19.399999618530273,
+          "L_shadow": 14.899999618530273,
+          "L_ratio": 0.7680000066757202,
+          "L_drop_pct": 23.200000762939453,
+          "hue_shift_deg": -9.6,
+          "chroma_change": -1.6,
+          "adjacency": 0.114
+        },
+        {
+          "base": "#1A272F",
+          "shadow": "#0B1A20",
+          "L_base": 14.899999618530273,
+          "L_shadow": 8.399999618530273,
+          "L_ratio": 0.5640000104904175,
+          "L_drop_pct": 43.599998474121094,
+          "hue_shift_deg": -14.2,
+          "chroma_change": 0.0,
+          "adjacency": 0.096
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#C2A481",
+          "highlight": "#E9DCC7",
+          "L_lift_pct": 28.0,
+          "hue_shift_deg": 8.0
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.903,
+        "vertical_gradient": {
+          "top": "#15212A",
+          "middle": "#2E3842",
+          "bottom": "#565045",
+          "L_top_minus_bottom": -21.0
+        },
+        "ambient_glow": "#E5D6BF",
+        "grain_std_flat": 0.707,
+        "outline_ratio_black_on_edges": 0.0103,
+        "mean_L": 22.1
+      }
+    },
+    {
+      "shot": 7,
+      "start_s": 16.9,
+      "duration_s": 1.267,
+      "palette": [
+        {
+          "id": 2,
+          "hex": "#775F42",
+          "lab": [
+            107.3,
+            134.4,
+            148.9
+          ],
+          "share": 0.2971,
+          "hue": 72.9,
+          "L": 42.099998474121094,
+          "chroma": 21.9,
+          "role": "background"
+        },
+        {
+          "id": 1,
+          "hex": "#987952",
+          "lab": [
+            135.8,
+            135.9,
+            154.8
+          ],
+          "share": 0.1963,
+          "hue": 73.7,
+          "L": 53.20000076293945,
+          "chroma": 27.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#5F462F",
+          "lab": [
+            81.5,
+            136.6,
+            146.8
+          ],
+          "share": 0.1574,
+          "hue": 65.3,
+          "L": 32.0,
+          "chroma": 20.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#403224",
+          "lab": [
+            56.1,
+            132.1,
+            139.3
+          ],
+          "share": 0.1244,
+          "hue": 70.0,
+          "L": 22.0,
+          "chroma": 12.1,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#8B332E",
+          "lab": [
+            87.9,
+            165.4,
+            151.1
+          ],
+          "share": 0.0728,
+          "hue": 31.7,
+          "L": 34.5,
+          "chroma": 44.0,
+          "role": "accent"
+        },
+        {
+          "id": 7,
+          "hex": "#DFC9A8",
+          "lab": [
+            209.9,
+            131.8,
+            147.5
+          ],
+          "share": 0.0639,
+          "hue": 79.1,
+          "L": 82.30000305175781,
+          "chroma": 19.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#CF9C6B",
+          "lab": [
+            174.7,
+            141.8,
+            161.9
+          ],
+          "share": 0.0538,
+          "hue": 67.8,
+          "L": 68.5,
+          "chroma": 36.6,
+          "role": "accent"
+        },
+        {
+          "id": 6,
+          "hex": "#242334",
+          "lab": [
+            37.3,
+            133.3,
+            117.5
+          ],
+          "share": 0.0343,
+          "hue": 296.7,
+          "L": 14.600000381469727,
+          "chroma": 11.7,
+          "role": "deep_shadow"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#775F42"
+        ],
+        "base_fill": [
+          "#987952",
+          "#5F462F",
+          "#DFC9A8"
+        ],
+        "shadow_band": [
+          "#403224"
+        ],
+        "accent": [
+          "#8B332E",
+          "#CF9C6B"
+        ],
+        "deep_shadow": [
+          "#242334"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#CF9C6B",
+          "shadow": "#987952",
+          "L_base": 68.5,
+          "L_shadow": 53.20000076293945,
+          "L_ratio": 0.7770000100135803,
+          "L_drop_pct": 22.299999237060547,
+          "hue_shift_deg": 5.9,
+          "chroma_change": -8.7,
+          "adjacency": 0.37
+        },
+        {
+          "base": "#5F462F",
+          "shadow": "#403224",
+          "L_base": 32.0,
+          "L_shadow": 22.0,
+          "L_ratio": 0.6880000233650208,
+          "L_drop_pct": 31.200000762939453,
+          "hue_shift_deg": 4.7,
+          "chroma_change": -8.6,
+          "adjacency": 0.223
+        },
+        {
+          "base": "#DFC9A8",
+          "shadow": "#CF9C6B",
+          "L_base": 82.30000305175781,
+          "L_shadow": 68.5,
+          "L_ratio": 0.8320000171661377,
+          "L_drop_pct": 16.799999237060547,
+          "hue_shift_deg": -11.3,
+          "chroma_change": 16.7,
+          "adjacency": 0.21
+        },
+        {
+          "base": "#775F42",
+          "shadow": "#5F462F",
+          "L_base": 42.099998474121094,
+          "L_shadow": 32.0,
+          "L_ratio": 0.7599999904632568,
+          "L_drop_pct": 24.0,
+          "hue_shift_deg": -7.6,
+          "chroma_change": -1.2,
+          "adjacency": 0.17
+        },
+        {
+          "base": "#987952",
+          "shadow": "#775F42",
+          "L_base": 53.20000076293945,
+          "L_shadow": 42.099998474121094,
+          "L_ratio": 0.7910000085830688,
+          "L_drop_pct": 20.899999618530273,
+          "hue_shift_deg": -0.8,
+          "chroma_change": -6.0,
+          "adjacency": 0.132
+        },
+        {
+          "base": "#DFC9A8",
+          "shadow": "#987952",
+          "L_base": 82.30000305175781,
+          "L_shadow": 53.20000076293945,
+          "L_ratio": 0.6460000276565552,
+          "L_drop_pct": 35.400001525878906,
+          "hue_shift_deg": -5.4,
+          "chroma_change": 8.0,
+          "adjacency": 0.13
+        },
+        {
+          "base": "#CF9C6B",
+          "shadow": "#775F42",
+          "L_base": 68.5,
+          "L_shadow": 42.099998474121094,
+          "L_ratio": 0.6150000095367432,
+          "L_drop_pct": 38.5,
+          "hue_shift_deg": 5.1,
+          "chroma_change": -14.7,
+          "adjacency": 0.091
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#CF9C6B",
+          "highlight": "#DFC9A8",
+          "L_lift_pct": 20.100000381469727,
+          "hue_shift_deg": 11.3
+        },
+        {
+          "base": "#987952",
+          "highlight": "#DFC9A8",
+          "L_lift_pct": 54.70000076293945,
+          "hue_shift_deg": 5.4
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.744,
+        "vertical_gradient": {
+          "top": "#7B5F40",
+          "middle": "#816A4C",
+          "bottom": "#87543F",
+          "L_top_minus_bottom": 1.4
+        },
+        "ambient_glow": "#E9D1B1",
+        "grain_std_flat": 0.873,
+        "outline_ratio_black_on_edges": 0.0159,
+        "mean_L": 42.6
+      }
+    },
+    {
+      "shot": 8,
+      "start_s": 18.167,
+      "duration_s": 1.233,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#838860",
+          "lab": [
+            141.3,
+            119.7,
+            149.8
+          ],
+          "share": 0.3214,
+          "hue": 110.8,
+          "L": 55.400001525878906,
+          "chroma": 23.3,
+          "role": "background"
+        },
+        {
+          "id": 4,
+          "hex": "#758781",
+          "lab": [
+            140.7,
+            120.8,
+            129.2
+          ],
+          "share": 0.1584,
+          "hue": 170.9,
+          "L": 55.20000076293945,
+          "chroma": 7.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#55664F",
+          "lab": [
+            105.9,
+            117.7,
+            139.0
+          ],
+          "share": 0.157,
+          "hue": 133.0,
+          "L": 41.5,
+          "chroma": 15.1,
+          "role": "shadow_band"
+        },
+        {
+          "id": 5,
+          "hex": "#92A9C3",
+          "lab": [
+            174.3,
+            126.6,
+            112.6
+          ],
+          "share": 0.1097,
+          "hue": 264.7,
+          "L": 68.30000305175781,
+          "chroma": 15.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#BC9D76",
+          "lab": [
+            170.7,
+            134.1,
+            153.0
+          ],
+          "share": 0.0903,
+          "hue": 76.4,
+          "L": 66.9000015258789,
+          "chroma": 25.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#624430",
+          "lab": [
+            81.4,
+            138.6,
+            145.3
+          ],
+          "share": 0.0738,
+          "hue": 58.4,
+          "L": 31.899999618530273,
+          "chroma": 20.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#CDCDCD",
+          "lab": [
+            210.4,
+            128.2,
+            129.0
+          ],
+          "share": 0.0605,
+          "hue": 79.5,
+          "L": 82.5,
+          "chroma": 1.0,
+          "role": "highlight"
+        },
+        {
+          "id": 7,
+          "hex": "#302622",
+          "lab": [
+            41.9,
+            132.4,
+            132.5
+          ],
+          "share": 0.0289,
+          "hue": 45.6,
+          "L": 16.399999618530273,
+          "chroma": 6.3,
+          "role": "shadow_band"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#838860"
+        ],
+        "base_fill": [
+          "#758781",
+          "#92A9C3",
+          "#624430"
+        ],
+        "shadow_band": [
+          "#55664F",
+          "#BC9D76",
+          "#302622"
+        ],
+        "highlight": [
+          "#CDCDCD"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#624430",
+          "shadow": "#302622",
+          "L_base": 31.899999618530273,
+          "L_shadow": 16.399999618530273,
+          "L_ratio": 0.5139999985694885,
+          "L_drop_pct": 48.599998474121094,
+          "hue_shift_deg": -12.8,
+          "chroma_change": -14.0,
+          "adjacency": 0.495
+        },
+        {
+          "base": "#CDCDCD",
+          "shadow": "#BC9D76",
+          "L_base": 82.5,
+          "L_shadow": 66.9000015258789,
+          "L_ratio": 0.8109999895095825,
+          "L_drop_pct": 18.899999618530273,
+          "hue_shift_deg": -3.1,
+          "chroma_change": 24.7,
+          "adjacency": 0.219
+        },
+        {
+          "base": "#838860",
+          "shadow": "#55664F",
+          "L_base": 55.400001525878906,
+          "L_shadow": 41.5,
+          "L_ratio": 0.7490000128746033,
+          "L_drop_pct": 25.100000381469727,
+          "hue_shift_deg": 22.2,
+          "chroma_change": -8.2,
+          "adjacency": 0.197
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#BC9D76",
+          "highlight": "#CDCDCD",
+          "L_lift_pct": 23.299999237060547,
+          "hue_shift_deg": 3.1
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.162,
+        "vertical_gradient": {
+          "top": "#9CADC4",
+          "middle": "#817A5C",
+          "bottom": "#7C885E",
+          "L_top_minus_bottom": 15.5
+        },
+        "ambient_glow": "#D0D4DA",
+        "grain_std_flat": 0.801,
+        "outline_ratio_black_on_edges": 0.0097,
+        "mean_L": 54.4
+      }
+    },
+    {
+      "shot": 9,
+      "start_s": 19.4,
+      "duration_s": 1.267,
+      "palette": [
+        {
+          "id": 6,
+          "hex": "#37383B",
+          "lab": [
+            60.8,
+            128.0,
+            126.9
+          ],
+          "share": 0.1905,
+          "hue": 270.5,
+          "L": 23.899999618530273,
+          "chroma": 1.1,
+          "role": "background"
+        },
+        {
+          "id": 7,
+          "hex": "#63513F",
+          "lab": [
+            91.7,
+            133.1,
+            141.8
+          ],
+          "share": 0.1715,
+          "hue": 69.5,
+          "L": 36.0,
+          "chroma": 14.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#5B6378",
+          "lab": [
+            107.3,
+            130.3,
+            115.5
+          ],
+          "share": 0.1427,
+          "hue": 280.4,
+          "L": 42.099998474121094,
+          "chroma": 12.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#1E1B1D",
+          "lab": [
+            26.2,
+            130.4,
+            127.8
+          ],
+          "share": 0.1308,
+          "hue": 355.7,
+          "L": 10.300000190734863,
+          "chroma": 2.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 1,
+          "hex": "#5F3525",
+          "lab": [
+            69.7,
+            145.7,
+            146.9
+          ],
+          "share": 0.1226,
+          "hue": 46.9,
+          "L": 27.299999237060547,
+          "chroma": 25.9,
+          "role": "shadow_band"
+        },
+        {
+          "id": 0,
+          "hex": "#CF9F7A",
+          "lab": [
+            176.8,
+            141.1,
+            154.3
+          ],
+          "share": 0.1061,
+          "hue": 63.6,
+          "L": 69.30000305175781,
+          "chroma": 29.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#8E6A49",
+          "lab": [
+            122.7,
+            138.4,
+            153.0
+          ],
+          "share": 0.0869,
+          "hue": 67.4,
+          "L": 48.099998474121094,
+          "chroma": 27.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#E2DBCC",
+          "lab": [
+            223.0,
+            128.7,
+            136.4
+          ],
+          "share": 0.0488,
+          "hue": 85.5,
+          "L": 87.5,
+          "chroma": 8.4,
+          "role": "highlight"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#37383B"
+        ],
+        "base_fill": [
+          "#63513F",
+          "#5B6378",
+          "#CF9F7A",
+          "#8E6A49"
+        ],
+        "shadow_band": [
+          "#1E1B1D",
+          "#5F3525"
+        ],
+        "highlight": [
+          "#E2DBCC"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E2DBCC",
+          "shadow": "#CF9F7A",
+          "L_base": 87.5,
+          "L_shadow": 69.30000305175781,
+          "L_ratio": 0.7919999957084656,
+          "L_drop_pct": 20.799999237060547,
+          "hue_shift_deg": -21.9,
+          "chroma_change": 21.0,
+          "adjacency": 0.291
+        },
+        {
+          "base": "#8E6A49",
+          "shadow": "#63513F",
+          "L_base": 48.099998474121094,
+          "L_shadow": 36.0,
+          "L_ratio": 0.7480000257492065,
+          "L_drop_pct": 25.200000762939453,
+          "hue_shift_deg": 2.1,
+          "chroma_change": -12.4,
+          "adjacency": 0.281
+        },
+        {
+          "base": "#37383B",
+          "shadow": "#1E1B1D",
+          "L_base": 23.899999618530273,
+          "L_shadow": 10.300000190734863,
+          "L_ratio": 0.4309999942779541,
+          "L_drop_pct": 56.900001525878906,
+          "hue_shift_deg": 85.2,
+          "chroma_change": 1.3,
+          "adjacency": 0.272
+        },
+        {
+          "base": "#CF9F7A",
+          "shadow": "#8E6A49",
+          "L_base": 69.30000305175781,
+          "L_shadow": 48.099998474121094,
+          "L_ratio": 0.6940000057220459,
+          "L_drop_pct": 30.600000381469727,
+          "hue_shift_deg": 3.8,
+          "chroma_change": -2.3,
+          "adjacency": 0.222
+        },
+        {
+          "base": "#63513F",
+          "shadow": "#5F3525",
+          "L_base": 36.0,
+          "L_shadow": 27.299999237060547,
+          "L_ratio": 0.7580000162124634,
+          "L_drop_pct": 24.200000762939453,
+          "hue_shift_deg": -22.6,
+          "chroma_change": 11.2,
+          "adjacency": 0.119
+        },
+        {
+          "base": "#5B6378",
+          "shadow": "#37383B",
+          "L_base": 42.099998474121094,
+          "L_shadow": 23.899999618530273,
+          "L_ratio": 0.5680000185966492,
+          "L_drop_pct": 43.20000076293945,
+          "hue_shift_deg": -9.9,
+          "chroma_change": -11.6,
+          "adjacency": 0.087
+        },
+        {
+          "base": "#E2DBCC",
+          "shadow": "#8E6A49",
+          "L_base": 87.5,
+          "L_shadow": 48.099998474121094,
+          "L_ratio": 0.550000011920929,
+          "L_drop_pct": 45.0,
+          "hue_shift_deg": -18.1,
+          "chroma_change": 18.7,
+          "adjacency": 0.08
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#CF9F7A",
+          "highlight": "#E2DBCC",
+          "L_lift_pct": 26.299999237060547,
+          "hue_shift_deg": 21.9
+        },
+        {
+          "base": "#8E6A49",
+          "highlight": "#E2DBCC",
+          "L_lift_pct": 81.9000015258789,
+          "hue_shift_deg": 18.1
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.613,
+        "vertical_gradient": {
+          "top": "#5F6070",
+          "middle": "#6A5546",
+          "bottom": "#624C3E",
+          "L_top_minus_bottom": 6.3
+        },
+        "ambient_glow": "#EEE8E0",
+        "grain_std_flat": 0.903,
+        "outline_ratio_black_on_edges": 0.0709,
+        "mean_L": 37.2
+      }
+    },
+    {
+      "shot": 10,
+      "start_s": 20.667,
+      "duration_s": 3.033,
+      "palette": [
+        {
+          "id": 4,
+          "hex": "#432E26",
+          "lab": [
+            54.8,
+            136.6,
+            137.2
+          ],
+          "share": 0.2168,
+          "hue": 47.1,
+          "L": 21.5,
+          "chroma": 12.6,
+          "role": "background"
+        },
+        {
+          "id": 6,
+          "hex": "#5E4341",
+          "lab": [
+            80.2,
+            139.5,
+            134.6
+          ],
+          "share": 0.175,
+          "hue": 29.9,
+          "L": 31.5,
+          "chroma": 13.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#592232",
+          "lab": [
+            56.3,
+            155.6,
+            130.3
+          ],
+          "share": 0.1713,
+          "hue": 4.7,
+          "L": 22.100000381469727,
+          "chroma": 27.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 5,
+          "hex": "#341217",
+          "lab": [
+            27.8,
+            146.5,
+            133.3
+          ],
+          "share": 0.1699,
+          "hue": 16.0,
+          "L": 10.899999618530273,
+          "chroma": 19.3,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 3,
+          "hex": "#872B35",
+          "lab": [
+            82.3,
+            168.4,
+            144.8
+          ],
+          "share": 0.1263,
+          "hue": 22.5,
+          "L": 32.29999923706055,
+          "chroma": 43.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#866457",
+          "lab": [
+            116.2,
+            140.4,
+            141.4
+          ],
+          "share": 0.0629,
+          "hue": 47.2,
+          "L": 45.599998474121094,
+          "chroma": 18.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#D4B8AC",
+          "lab": [
+            196.8,
+            136.1,
+            138.9
+          ],
+          "share": 0.0413,
+          "hue": 53.2,
+          "L": 77.19999694824219,
+          "chroma": 13.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#D59F48",
+          "lab": [
+            176.7,
+            139.8,
+            180.2
+          ],
+          "share": 0.0366,
+          "hue": 77.3,
+          "L": 69.30000305175781,
+          "chroma": 53.5,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#432E26"
+        ],
+        "base_fill": [
+          "#5E4341",
+          "#872B35",
+          "#866457",
+          "#D4B8AC"
+        ],
+        "shadow_band": [
+          "#592232"
+        ],
+        "deep_shadow": [
+          "#341217"
+        ],
+        "accent": [
+          "#D59F48"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#866457",
+          "shadow": "#5E4341",
+          "L_base": 45.599998474121094,
+          "L_shadow": 31.5,
+          "L_ratio": 0.6909999847412109,
+          "L_drop_pct": 30.899999618530273,
+          "hue_shift_deg": -17.3,
+          "chroma_change": -5.0,
+          "adjacency": 0.311
+        },
+        {
+          "base": "#D4B8AC",
+          "shadow": "#866457",
+          "L_base": 77.19999694824219,
+          "L_shadow": 45.599998474121094,
+          "L_ratio": 0.5910000205039978,
+          "L_drop_pct": 40.900001525878906,
+          "hue_shift_deg": -6.0,
+          "chroma_change": 4.6,
+          "adjacency": 0.303
+        },
+        {
+          "base": "#872B35",
+          "shadow": "#592232",
+          "L_base": 32.29999923706055,
+          "L_shadow": 22.100000381469727,
+          "L_ratio": 0.6840000152587891,
+          "L_drop_pct": 31.600000381469727,
+          "hue_shift_deg": -17.8,
+          "chroma_change": -16.1,
+          "adjacency": 0.154
+        },
+        {
+          "base": "#5E4341",
+          "shadow": "#432E26",
+          "L_base": 31.5,
+          "L_shadow": 21.5,
+          "L_ratio": 0.6830000281333923,
+          "L_drop_pct": 31.700000762939453,
+          "hue_shift_deg": 17.2,
+          "chroma_change": -0.6,
+          "adjacency": 0.144
+        },
+        {
+          "base": "#866457",
+          "shadow": "#432E26",
+          "L_base": 45.599998474121094,
+          "L_shadow": 21.5,
+          "L_ratio": 0.47099998593330383,
+          "L_drop_pct": 52.900001525878906,
+          "hue_shift_deg": -0.1,
+          "chroma_change": -5.6,
+          "adjacency": 0.117
+        },
+        {
+          "base": "#866457",
+          "shadow": "#872B35",
+          "L_base": 45.599998474121094,
+          "L_shadow": 32.29999923706055,
+          "L_ratio": 0.7080000042915344,
+          "L_drop_pct": 29.200000762939453,
+          "hue_shift_deg": -24.7,
+          "chroma_change": 25.6,
+          "adjacency": 0.088
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#866457",
+          "highlight": "#D4B8AC",
+          "L_lift_pct": 69.30000305175781,
+          "hue_shift_deg": 6.0
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.872,
+        "vertical_gradient": {
+          "top": "#4C252E",
+          "middle": "#7E4846",
+          "bottom": "#603935",
+          "L_top_minus_bottom": -8.0
+        },
+        "ambient_glow": "#E5C19A",
+        "grain_std_flat": 0.984,
+        "outline_ratio_black_on_edges": 0.0418,
+        "mean_L": 28.4
+      }
+    },
+    {
+      "shot": 11,
+      "start_s": 23.7,
+      "duration_s": 2.3,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#464149",
+          "lab": [
+            72.4,
+            132.3,
+            124.8
+          ],
+          "share": 0.2996,
+          "hue": 322.8,
+          "L": 28.399999618530273,
+          "chroma": 5.3,
+          "role": "background"
+        },
+        {
+          "id": 2,
+          "hex": "#71262F",
+          "lab": [
+            69.0,
+            162.3,
+            140.8
+          ],
+          "share": 0.2427,
+          "hue": 20.4,
+          "L": 27.100000381469727,
+          "chroma": 36.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#64575F",
+          "lab": [
+            98.4,
+            135.0,
+            125.5
+          ],
+          "share": 0.1781,
+          "hue": 340.1,
+          "L": 38.599998474121094,
+          "chroma": 7.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#3D2426",
+          "lab": [
+            45.8,
+            140.1,
+            132.3
+          ],
+          "share": 0.1291,
+          "hue": 19.7,
+          "L": 17.899999618530273,
+          "chroma": 12.9,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#E7B274",
+          "lab": [
+            194.5,
+            140.8,
+            167.8
+          ],
+          "share": 0.0582,
+          "hue": 72.1,
+          "L": 76.30000305175781,
+          "chroma": 41.8,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#9E9DB1",
+          "lab": [
+            167.1,
+            132.4,
+            118.5
+          ],
+          "share": 0.0381,
+          "hue": 295.0,
+          "L": 65.5,
+          "chroma": 10.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#A57746",
+          "lab": [
+            137.1,
+            140.7,
+            162.0
+          ],
+          "share": 0.0328,
+          "hue": 69.5,
+          "L": 53.70000076293945,
+          "chroma": 36.3,
+          "role": "shadow_band"
+        },
+        {
+          "id": 0,
+          "hex": "#E2D8C8",
+          "lab": [
+            221.6,
+            130.0,
+            137.0
+          ],
+          "share": 0.0214,
+          "hue": 77.5,
+          "L": 86.9000015258789,
+          "chroma": 9.2,
+          "role": "highlight"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#464149"
+        ],
+        "base_fill": [
+          "#71262F",
+          "#64575F",
+          "#9E9DB1"
+        ],
+        "shadow_band": [
+          "#3D2426",
+          "#A57746"
+        ],
+        "accent": [
+          "#E7B274"
+        ],
+        "highlight": [
+          "#E2D8C8"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E7B274",
+          "shadow": "#A57746",
+          "L_base": 76.30000305175781,
+          "L_shadow": 53.70000076293945,
+          "L_ratio": 0.7039999961853027,
+          "L_drop_pct": 29.600000381469727,
+          "hue_shift_deg": -2.6,
+          "chroma_change": -5.5,
+          "adjacency": 0.589
+        },
+        {
+          "base": "#E2D8C8",
+          "shadow": "#E7B274",
+          "L_base": 86.9000015258789,
+          "L_shadow": 76.30000305175781,
+          "L_ratio": 0.878000020980835,
+          "L_drop_pct": 12.199999809265137,
+          "hue_shift_deg": -5.4,
+          "chroma_change": 32.6,
+          "adjacency": 0.245
+        },
+        {
+          "base": "#64575F",
+          "shadow": "#464149",
+          "L_base": 38.599998474121094,
+          "L_shadow": 28.399999618530273,
+          "L_ratio": 0.7360000014305115,
+          "L_drop_pct": 26.399999618530273,
+          "hue_shift_deg": -17.3,
+          "chroma_change": -2.2,
+          "adjacency": 0.199
+        },
+        {
+          "base": "#71262F",
+          "shadow": "#3D2426",
+          "L_base": 27.100000381469727,
+          "L_shadow": 17.899999618530273,
+          "L_ratio": 0.6610000133514404,
+          "L_drop_pct": 33.900001525878906,
+          "hue_shift_deg": -0.7,
+          "chroma_change": -23.7,
+          "adjacency": 0.141
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#A57746",
+          "highlight": "#E7B274",
+          "L_lift_pct": 42.099998474121094,
+          "hue_shift_deg": 2.6
+        },
+        {
+          "base": "#E7B274",
+          "highlight": "#E2D8C8",
+          "L_lift_pct": 13.899999618530273,
+          "hue_shift_deg": 5.4
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.802,
+        "vertical_gradient": {
+          "top": "#5D434C",
+          "middle": "#765D5A",
+          "bottom": "#753C38",
+          "L_top_minus_bottom": -1.5
+        },
+        "ambient_glow": "#F2D0B0",
+        "grain_std_flat": 0.819,
+        "outline_ratio_black_on_edges": 0.0085,
+        "mean_L": 34.8
+      }
+    },
+    {
+      "shot": 12,
+      "start_s": 26.0,
+      "duration_s": 1.167,
+      "palette": [
+        {
+          "id": 6,
+          "hex": "#83865F",
+          "lab": [
+            140.7,
+            120.6,
+            149.6
+          ],
+          "share": 0.2784,
+          "hue": 108.9,
+          "L": 55.20000076293945,
+          "chroma": 22.9,
+          "role": "background"
+        },
+        {
+          "id": 2,
+          "hex": "#758785",
+          "lab": [
+            140.5,
+            121.5,
+            128.0
+          ],
+          "share": 0.1549,
+          "hue": 180.2,
+          "L": 55.099998474121094,
+          "chroma": 6.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#61654F",
+          "lab": [
+            107.5,
+            122.1,
+            140.2
+          ],
+          "share": 0.1416,
+          "hue": 116.0,
+          "L": 42.099998474121094,
+          "chroma": 13.6,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#91A6BF",
+          "lab": [
+            172.2,
+            126.7,
+            113.3
+          ],
+          "share": 0.1148,
+          "hue": 265.0,
+          "L": 67.5,
+          "chroma": 14.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#5E4030",
+          "lab": [
+            77.1,
+            139.3,
+            143.7
+          ],
+          "share": 0.0883,
+          "hue": 54.2,
+          "L": 30.200000762939453,
+          "chroma": 19.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#3B2121",
+          "lab": [
+            42.0,
+            141.5,
+            133.7
+          ],
+          "share": 0.0773,
+          "hue": 22.8,
+          "L": 16.5,
+          "chroma": 14.6,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 0,
+          "hex": "#C6A27D",
+          "lab": [
+            176.9,
+            136.6,
+            152.7
+          ],
+          "share": 0.0767,
+          "hue": 70.8,
+          "L": 69.4000015258789,
+          "chroma": 26.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#D1D1D1",
+          "lab": [
+            214.3,
+            128.5,
+            128.8
+          ],
+          "share": 0.0679,
+          "hue": 55.6,
+          "L": 84.0999984741211,
+          "chroma": 0.9,
+          "role": "highlight"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#83865F"
+        ],
+        "base_fill": [
+          "#758785",
+          "#91A6BF",
+          "#C6A27D"
+        ],
+        "shadow_band": [
+          "#61654F",
+          "#5E4030"
+        ],
+        "deep_shadow": [
+          "#3B2121"
+        ],
+        "highlight": [
+          "#D1D1D1"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#83865F",
+          "shadow": "#61654F",
+          "L_base": 55.20000076293945,
+          "L_shadow": 42.099998474121094,
+          "L_ratio": 0.7630000114440918,
+          "L_drop_pct": 23.700000762939453,
+          "hue_shift_deg": 7.1,
+          "chroma_change": -9.3,
+          "adjacency": 0.258
+        },
+        {
+          "base": "#D1D1D1",
+          "shadow": "#C6A27D",
+          "L_base": 84.0999984741211,
+          "L_shadow": 69.4000015258789,
+          "L_ratio": 0.824999988079071,
+          "L_drop_pct": 17.5,
+          "hue_shift_deg": 15.2,
+          "chroma_change": 25.3,
+          "adjacency": 0.186
+        },
+        {
+          "base": "#C6A27D",
+          "shadow": "#5E4030",
+          "L_base": 69.4000015258789,
+          "L_shadow": 30.200000762939453,
+          "L_ratio": 0.4350000023841858,
+          "L_drop_pct": 56.5,
+          "hue_shift_deg": -16.6,
+          "chroma_change": -6.8,
+          "adjacency": 0.083
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#C6A27D",
+          "highlight": "#D1D1D1",
+          "L_lift_pct": 21.200000762939453,
+          "hue_shift_deg": -15.2
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.09,
+        "vertical_gradient": {
+          "top": "#9AABC2",
+          "middle": "#8F7D65",
+          "bottom": "#7B875E",
+          "L_top_minus_bottom": 14.9
+        },
+        "ambient_glow": "#DFE0E3",
+        "grain_std_flat": 0.787,
+        "outline_ratio_black_on_edges": 0.0215,
+        "mean_L": 52.6
+      }
+    },
+    {
+      "shot": 13,
+      "start_s": 27.167,
+      "duration_s": 2.833,
+      "palette": [
+        {
+          "id": 6,
+          "hex": "#412F32",
+          "lab": [
+            55.6,
+            137.2,
+            129.1
+          ],
+          "share": 0.2283,
+          "hue": 6.9,
+          "L": 21.799999237060547,
+          "chroma": 9.3,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#4A1521",
+          "lab": [
+            41.6,
+            154.6,
+            134.5
+          ],
+          "share": 0.1488,
+          "hue": 13.7,
+          "L": 16.299999237060547,
+          "chroma": 27.4,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 1,
+          "hex": "#BEAD9C",
+          "lab": [
+            183.0,
+            131.5,
+            139.7
+          ],
+          "share": 0.1471,
+          "hue": 73.3,
+          "L": 71.80000305175781,
+          "chroma": 12.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#DECFBD",
+          "lab": [
+            214.2,
+            130.5,
+            139.6
+          ],
+          "share": 0.1396,
+          "hue": 77.9,
+          "L": 84.0,
+          "chroma": 11.9,
+          "role": "highlight"
+        },
+        {
+          "id": 4,
+          "hex": "#504B38",
+          "lab": [
+            81.1,
+            127.9,
+            140.1
+          ],
+          "share": 0.1337,
+          "hue": 90.5,
+          "L": 31.799999237060547,
+          "chroma": 12.1,
+          "role": "shadow_band"
+        },
+        {
+          "id": 5,
+          "hex": "#281B17",
+          "lab": [
+            29.8,
+            134.2,
+            133.3
+          ],
+          "share": 0.0961,
+          "hue": 40.5,
+          "L": 11.699999809265137,
+          "chroma": 8.2,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 7,
+          "hex": "#878287",
+          "lab": [
+            140.3,
+            131.9,
+            126.3
+          ],
+          "share": 0.0649,
+          "hue": 336.3,
+          "L": 55.0,
+          "chroma": 4.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#8F723E",
+          "lab": [
+            127.9,
+            133.6,
+            161.4
+          ],
+          "share": 0.0416,
+          "hue": 80.6,
+          "L": 50.20000076293945,
+          "chroma": 33.9,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#412F32"
+        ],
+        "deep_shadow": [
+          "#4A1521",
+          "#281B17"
+        ],
+        "base_fill": [
+          "#BEAD9C",
+          "#878287",
+          "#8F723E"
+        ],
+        "highlight": [
+          "#DECFBD"
+        ],
+        "shadow_band": [
+          "#504B38"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#8F723E",
+          "shadow": "#504B38",
+          "L_base": 50.20000076293945,
+          "L_shadow": 31.799999237060547,
+          "L_ratio": 0.6330000162124634,
+          "L_drop_pct": 36.70000076293945,
+          "hue_shift_deg": 9.9,
+          "chroma_change": -21.8,
+          "adjacency": 0.321
+        },
+        {
+          "base": "#DECFBD",
+          "shadow": "#BEAD9C",
+          "L_base": 84.0,
+          "L_shadow": 71.80000305175781,
+          "L_ratio": 0.8550000190734863,
+          "L_drop_pct": 14.5,
+          "hue_shift_deg": -4.6,
+          "chroma_change": 0.3,
+          "adjacency": 0.166
+        },
+        {
+          "base": "#BEAD9C",
+          "shadow": "#8F723E",
+          "L_base": 71.80000305175781,
+          "L_shadow": 50.20000076293945,
+          "L_ratio": 0.6990000009536743,
+          "L_drop_pct": 30.100000381469727,
+          "hue_shift_deg": 7.3,
+          "chroma_change": 21.7,
+          "adjacency": 0.137
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#BEAD9C",
+          "highlight": "#DECFBD",
+          "L_lift_pct": 17.0,
+          "hue_shift_deg": 4.6
+        },
+        {
+          "base": "#8F723E",
+          "highlight": "#BEAD9C",
+          "L_lift_pct": 43.0,
+          "hue_shift_deg": -7.3
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.644,
+        "vertical_gradient": {
+          "top": "#4B3D31",
+          "middle": "#6B514F",
+          "bottom": "#9E8A76",
+          "L_top_minus_bottom": -30.7
+        },
+        "ambient_glow": "#F3E5CF",
+        "grain_std_flat": 0.773,
+        "outline_ratio_black_on_edges": 0.0198,
+        "mean_L": 40.7
+      }
+    },
+    {
+      "shot": 14,
+      "start_s": 30.0,
+      "duration_s": 2.833,
+      "palette": [
+        {
+          "id": 2,
+          "hex": "#3B2923",
+          "lab": [
+            47.9,
+            136.1,
+            135.2
+          ],
+          "share": 0.3386,
+          "hue": 41.6,
+          "L": 18.799999237060547,
+          "chroma": 10.8,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#583F3F",
+          "lab": [
+            75.2,
+            139.4,
+            132.2
+          ],
+          "share": 0.2249,
+          "hue": 20.4,
+          "L": 29.5,
+          "chroma": 12.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#2C1116",
+          "lab": [
+            23.1,
+            143.7,
+            131.6
+          ],
+          "share": 0.1611,
+          "hue": 13.1,
+          "L": 9.100000381469727,
+          "chroma": 16.1,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 3,
+          "hex": "#7E2834",
+          "lab": [
+            76.0,
+            166.1,
+            141.0
+          ],
+          "share": 0.1001,
+          "hue": 18.9,
+          "L": 29.799999237060547,
+          "chroma": 40.2,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#7B5E5F",
+          "lab": [
+            109.3,
+            140.1,
+            132.4
+          ],
+          "share": 0.0852,
+          "hue": 19.9,
+          "L": 42.79999923706055,
+          "chroma": 12.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#E6C093",
+          "lab": [
+            204.3,
+            135.1,
+            156.3
+          ],
+          "share": 0.0353,
+          "hue": 75.8,
+          "L": 80.0999984741211,
+          "chroma": 29.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#AB8C61",
+          "lab": [
+            153.5,
+            134.4,
+            155.2
+          ],
+          "share": 0.031,
+          "hue": 76.7,
+          "L": 60.20000076293945,
+          "chroma": 28.0,
+          "role": "shadow_band"
+        },
+        {
+          "id": 6,
+          "hex": "#8298D8",
+          "lab": [
+            162.3,
+            136.7,
+            93.5
+          ],
+          "share": 0.0238,
+          "hue": 284.1,
+          "L": 63.599998474121094,
+          "chroma": 35.6,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#3B2923"
+        ],
+        "base_fill": [
+          "#583F3F",
+          "#7B5E5F",
+          "#E6C093"
+        ],
+        "deep_shadow": [
+          "#2C1116"
+        ],
+        "accent": [
+          "#7E2834",
+          "#8298D8"
+        ],
+        "shadow_band": [
+          "#AB8C61"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E6C093",
+          "shadow": "#AB8C61",
+          "L_base": 80.0999984741211,
+          "L_shadow": 60.20000076293945,
+          "L_ratio": 0.7519999742507935,
+          "L_drop_pct": 24.799999237060547,
+          "hue_shift_deg": 0.9,
+          "chroma_change": -1.2,
+          "adjacency": 0.456
+        },
+        {
+          "base": "#7B5E5F",
+          "shadow": "#583F3F",
+          "L_base": 42.79999923706055,
+          "L_shadow": 29.5,
+          "L_ratio": 0.6890000104904175,
+          "L_drop_pct": 31.100000381469727,
+          "hue_shift_deg": 0.5,
+          "chroma_change": -0.7,
+          "adjacency": 0.448
+        },
+        {
+          "base": "#583F3F",
+          "shadow": "#3B2923",
+          "L_base": 29.5,
+          "L_shadow": 18.799999237060547,
+          "L_ratio": 0.6370000243186951,
+          "L_drop_pct": 36.29999923706055,
+          "hue_shift_deg": 21.2,
+          "chroma_change": -1.4,
+          "adjacency": 0.171
+        },
+        {
+          "base": "#7B5E5F",
+          "shadow": "#3B2923",
+          "L_base": 42.79999923706055,
+          "L_shadow": 18.799999237060547,
+          "L_ratio": 0.4390000104904175,
+          "L_drop_pct": 56.099998474121094,
+          "hue_shift_deg": 21.7,
+          "chroma_change": -2.1,
+          "adjacency": 0.122
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#AB8C61",
+          "highlight": "#E6C093",
+          "L_lift_pct": 33.099998474121094,
+          "hue_shift_deg": -0.9
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.432,
+        "vertical_gradient": {
+          "top": "#4C323A",
+          "middle": "#7A4D4A",
+          "bottom": "#34261F",
+          "L_top_minus_bottom": 7.4
+        },
+        "ambient_glow": "#CDBEB6",
+        "grain_std_flat": 0.921,
+        "outline_ratio_black_on_edges": 0.0488,
+        "mean_L": 27.3
+      }
+    },
+    {
+      "shot": 15,
+      "start_s": 32.833,
+      "duration_s": 1.733,
+      "palette": [
+        {
+          "id": 2,
+          "hex": "#1D2842",
+          "lab": [
+            42.8,
+            132.9,
+            111.0
+          ],
+          "share": 0.4482,
+          "hue": 285.9,
+          "L": 16.799999237060547,
+          "chroma": 17.7,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#2E3751",
+          "lab": [
+            60.7,
+            132.5,
+            111.4
+          ],
+          "share": 0.2636,
+          "hue": 285.2,
+          "L": 23.799999237060547,
+          "chroma": 17.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#0E172A",
+          "lab": [
+            20.3,
+            131.7,
+            114.8
+          ],
+          "share": 0.167,
+          "hue": 285.9,
+          "L": 8.0,
+          "chroma": 13.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 3,
+          "hex": "#747586",
+          "lab": [
+            127.6,
+            131.1,
+            119.2
+          ],
+          "share": 0.0318,
+          "hue": 289.5,
+          "L": 50.099998474121094,
+          "chroma": 9.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#C6A389",
+          "lab": [
+            177.4,
+            137.3,
+            146.8
+          ],
+          "share": 0.0302,
+          "hue": 63.7,
+          "L": 69.5999984741211,
+          "chroma": 20.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#664A39",
+          "lab": [
+            87.0,
+            137.2,
+            143.5
+          ],
+          "share": 0.0255,
+          "hue": 59.3,
+          "L": 34.099998474121094,
+          "chroma": 18.0,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#511E25",
+          "lab": [
+            49.5,
+            153.9,
+            135.9
+          ],
+          "share": 0.024,
+          "hue": 17.0,
+          "L": 19.399999618530273,
+          "chroma": 27.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#EFE0CB",
+          "lab": [
+            229.1,
+            130.4,
+            141.0
+          ],
+          "share": 0.0098,
+          "hue": 79.5,
+          "L": 89.80000305175781,
+          "chroma": 13.2,
+          "role": "highlight"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#1D2842"
+        ],
+        "base_fill": [
+          "#2E3751",
+          "#747586",
+          "#C6A389",
+          "#511E25"
+        ],
+        "shadow_band": [
+          "#0E172A",
+          "#664A39"
+        ],
+        "highlight": [
+          "#EFE0CB"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#EFE0CB",
+          "shadow": "#C6A389",
+          "L_base": 89.80000305175781,
+          "L_shadow": 69.5999984741211,
+          "L_ratio": 0.7749999761581421,
+          "L_drop_pct": 22.5,
+          "hue_shift_deg": -15.8,
+          "chroma_change": 7.7,
+          "adjacency": 0.835
+        },
+        {
+          "base": "#2E3751",
+          "shadow": "#1D2842",
+          "L_base": 23.799999237060547,
+          "L_shadow": 16.799999237060547,
+          "L_ratio": 0.7059999704360962,
+          "L_drop_pct": 29.399999618530273,
+          "hue_shift_deg": 0.7,
+          "chroma_change": 0.5,
+          "adjacency": 0.27
+        },
+        {
+          "base": "#C6A389",
+          "shadow": "#664A39",
+          "L_base": 69.5999984741211,
+          "L_shadow": 34.099998474121094,
+          "L_ratio": 0.49000000953674316,
+          "L_drop_pct": 51.0,
+          "hue_shift_deg": -4.4,
+          "chroma_change": -2.9,
+          "adjacency": 0.243
+        },
+        {
+          "base": "#1D2842",
+          "shadow": "#0E172A",
+          "L_base": 16.799999237060547,
+          "L_shadow": 8.0,
+          "L_ratio": 0.47600001096725464,
+          "L_drop_pct": 52.400001525878906,
+          "hue_shift_deg": 0.0,
+          "chroma_change": -4.0,
+          "adjacency": 0.232
+        },
+        {
+          "base": "#747586",
+          "shadow": "#2E3751",
+          "L_base": 50.099998474121094,
+          "L_shadow": 23.799999237060547,
+          "L_ratio": 0.4749999940395355,
+          "L_drop_pct": 52.5,
+          "hue_shift_deg": -4.3,
+          "chroma_change": 7.9,
+          "adjacency": 0.218
+        },
+        {
+          "base": "#747586",
+          "shadow": "#1D2842",
+          "L_base": 50.099998474121094,
+          "L_shadow": 16.799999237060547,
+          "L_ratio": 0.33500000834465027,
+          "L_drop_pct": 66.5,
+          "hue_shift_deg": -3.6,
+          "chroma_change": 8.4,
+          "adjacency": 0.131
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#C6A389",
+          "highlight": "#EFE0CB",
+          "L_lift_pct": 29.0,
+          "hue_shift_deg": 15.8
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.469,
+        "vertical_gradient": {
+          "top": "#252B44",
+          "middle": "#3D3945",
+          "bottom": "#20273F",
+          "L_top_minus_bottom": 1.7
+        },
+        "ambient_glow": "#D3B8A5",
+        "grain_std_flat": 0.876,
+        "outline_ratio_black_on_edges": 0.1518,
+        "mean_L": 21.0
+      }
+    },
+    {
+      "shot": 16,
+      "start_s": 34.567,
+      "duration_s": 2.933,
+      "palette": [
+        {
+          "id": 3,
+          "hex": "#3D4B68",
+          "lab": [
+            81.6,
+            131.5,
+            109.2
+          ],
+          "share": 0.3006,
+          "hue": 280.6,
+          "L": 32.0,
+          "chroma": 19.1,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#182137",
+          "lab": [
+            33.1,
+            132.8,
+            112.1
+          ],
+          "share": 0.1905,
+          "hue": 286.8,
+          "L": 13.0,
+          "chroma": 16.6,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#6D7794",
+          "lab": [
+            128.5,
+            131.9,
+            111.8
+          ],
+          "share": 0.1546,
+          "hue": 283.5,
+          "L": 50.400001525878906,
+          "chroma": 16.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#263049",
+          "lab": [
+            51.1,
+            132.6,
+            111.8
+          ],
+          "share": 0.1331,
+          "hue": 285.9,
+          "L": 20.0,
+          "chroma": 16.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#4E5D7E",
+          "lab": [
+            101.7,
+            131.9,
+            108.3
+          ],
+          "share": 0.1065,
+          "hue": 281.3,
+          "L": 39.900001525878906,
+          "chroma": 20.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#8E97B7",
+          "lab": [
+            160.5,
+            132.0,
+            110.4
+          ],
+          "share": 0.0847,
+          "hue": 283.0,
+          "L": 62.900001525878906,
+          "chroma": 18.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#7C5A42",
+          "lab": [
+            105.6,
+            139.5,
+            147.6
+          ],
+          "share": 0.0199,
+          "hue": 59.5,
+          "L": 41.400001525878906,
+          "chroma": 22.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#E3C8B7",
+          "lab": [
+            210.3,
+            135.6,
+            140.8
+          ],
+          "share": 0.01,
+          "hue": 59.5,
+          "L": 82.5,
+          "chroma": 14.9,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#3D4B68"
+        ],
+        "shadow_band": [
+          "#182137"
+        ],
+        "base_fill": [
+          "#6D7794",
+          "#263049",
+          "#4E5D7E",
+          "#8E97B7",
+          "#7C5A42",
+          "#E3C8B7"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#4E5D7E",
+          "shadow": "#3D4B68",
+          "L_base": 39.900001525878906,
+          "L_shadow": 32.0,
+          "L_ratio": 0.8019999861717224,
+          "L_drop_pct": 19.799999237060547,
+          "hue_shift_deg": -0.7,
+          "chroma_change": -1.0,
+          "adjacency": 0.337
+        },
+        {
+          "base": "#8E97B7",
+          "shadow": "#6D7794",
+          "L_base": 62.900001525878906,
+          "L_shadow": 50.400001525878906,
+          "L_ratio": 0.8009999990463257,
+          "L_drop_pct": 19.899999618530273,
+          "hue_shift_deg": 0.5,
+          "chroma_change": -1.3,
+          "adjacency": 0.327
+        },
+        {
+          "base": "#263049",
+          "shadow": "#182137",
+          "L_base": 20.0,
+          "L_shadow": 13.0,
+          "L_ratio": 0.6499999761581421,
+          "L_drop_pct": 35.0,
+          "hue_shift_deg": 0.9,
+          "chroma_change": -0.3,
+          "adjacency": 0.326
+        },
+        {
+          "base": "#6D7794",
+          "shadow": "#4E5D7E",
+          "L_base": 50.400001525878906,
+          "L_shadow": 39.900001525878906,
+          "L_ratio": 0.7919999957084656,
+          "L_drop_pct": 20.799999237060547,
+          "hue_shift_deg": -2.2,
+          "chroma_change": 3.4,
+          "adjacency": 0.267
+        },
+        {
+          "base": "#3D4B68",
+          "shadow": "#263049",
+          "L_base": 32.0,
+          "L_shadow": 20.0,
+          "L_ratio": 0.625,
+          "L_drop_pct": 37.5,
+          "hue_shift_deg": 5.3,
+          "chroma_change": -2.2,
+          "adjacency": 0.105
+        },
+        {
+          "base": "#6D7794",
+          "shadow": "#3D4B68",
+          "L_base": 50.400001525878906,
+          "L_shadow": 32.0,
+          "L_ratio": 0.6349999904632568,
+          "L_drop_pct": 36.5,
+          "hue_shift_deg": -2.9,
+          "chroma_change": 2.4,
+          "adjacency": 0.104
+        },
+        {
+          "base": "#8E97B7",
+          "shadow": "#4E5D7E",
+          "L_base": 62.900001525878906,
+          "L_shadow": 39.900001525878906,
+          "L_ratio": 0.6340000033378601,
+          "L_drop_pct": 36.599998474121094,
+          "hue_shift_deg": -1.7,
+          "chroma_change": 2.1,
+          "adjacency": 0.09
+        }
+      ],
+      "highlight_bands": [],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.765,
+        "vertical_gradient": {
+          "top": "#394460",
+          "middle": "#4A5067",
+          "bottom": "#3E455F",
+          "L_top_minus_bottom": -0.2
+        },
+        "ambient_glow": "#A6AAC1",
+        "grain_std_flat": 0.833,
+        "outline_ratio_black_on_edges": 0.0738,
+        "mean_L": 33.8
+      }
+    },
+    {
+      "shot": 17,
+      "start_s": 37.5,
+      "duration_s": 3.333,
+      "palette": [
+        {
+          "id": 3,
+          "hex": "#313D5E",
+          "lab": [
+            67.3,
+            133.0,
+            107.5
+          ],
+          "share": 0.2449,
+          "hue": 283.8,
+          "L": 26.399999618530273,
+          "chroma": 21.1,
+          "role": "background"
+        },
+        {
+          "id": 7,
+          "hex": "#AFBDDA",
+          "lab": [
+            195.7,
+            129.0,
+            112.9
+          ],
+          "share": 0.1993,
+          "hue": 273.8,
+          "L": 76.69999694824219,
+          "chroma": 15.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#21283E",
+          "lab": [
+            42.5,
+            132.6,
+            113.4
+          ],
+          "share": 0.1584,
+          "hue": 287.6,
+          "L": 16.600000381469727,
+          "chroma": 15.3,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 2,
+          "hex": "#757E90",
+          "lab": [
+            134.1,
+            129.6,
+            117.6
+          ],
+          "share": 0.1295,
+          "hue": 278.7,
+          "L": 52.599998474121094,
+          "chroma": 10.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#0D1728",
+          "lab": [
+            20.8,
+            131.0,
+            115.7
+          ],
+          "share": 0.0906,
+          "hue": 283.6,
+          "L": 8.199999809265137,
+          "chroma": 12.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 1,
+          "hex": "#99A0B5",
+          "lab": [
+            168.7,
+            130.1,
+            116.1
+          ],
+          "share": 0.0895,
+          "hue": 280.2,
+          "L": 66.19999694824219,
+          "chroma": 12.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#EBCCB2",
+          "lab": [
+            214.3,
+            135.3,
+            146.0
+          ],
+          "share": 0.0554,
+          "hue": 67.8,
+          "L": 84.0,
+          "chroma": 19.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#755846",
+          "lab": [
+            102.3,
+            137.0,
+            143.7
+          ],
+          "share": 0.0324,
+          "hue": 60.2,
+          "L": 40.099998474121094,
+          "chroma": 18.1,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#313D5E"
+        ],
+        "base_fill": [
+          "#AFBDDA",
+          "#757E90",
+          "#99A0B5",
+          "#EBCCB2",
+          "#755846"
+        ],
+        "deep_shadow": [
+          "#21283E"
+        ],
+        "shadow_band": [
+          "#0D1728"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#757E90",
+          "shadow": "#313D5E",
+          "L_base": 52.599998474121094,
+          "L_shadow": 26.399999618530273,
+          "L_ratio": 0.5019999742507935,
+          "L_drop_pct": 49.79999923706055,
+          "hue_shift_deg": 5.1,
+          "chroma_change": 10.6,
+          "adjacency": 0.232
+        },
+        {
+          "base": "#AFBDDA",
+          "shadow": "#99A0B5",
+          "L_base": 76.69999694824219,
+          "L_shadow": 66.19999694824219,
+          "L_ratio": 0.8629999756813049,
+          "L_drop_pct": 13.699999809265137,
+          "hue_shift_deg": 6.4,
+          "chroma_change": -3.1,
+          "adjacency": 0.212
+        },
+        {
+          "base": "#99A0B5",
+          "shadow": "#757E90",
+          "L_base": 66.19999694824219,
+          "L_shadow": 52.599998474121094,
+          "L_ratio": 0.7950000166893005,
+          "L_drop_pct": 20.5,
+          "hue_shift_deg": -1.5,
+          "chroma_change": -1.6,
+          "adjacency": 0.196
+        },
+        {
+          "base": "#21283E",
+          "shadow": "#0D1728",
+          "L_base": 16.600000381469727,
+          "L_shadow": 8.199999809265137,
+          "L_ratio": 0.49399998784065247,
+          "L_drop_pct": 50.599998474121094,
+          "hue_shift_deg": -4.0,
+          "chroma_change": -2.6,
+          "adjacency": 0.175
+        },
+        {
+          "base": "#313D5E",
+          "shadow": "#21283E",
+          "L_base": 26.399999618530273,
+          "L_shadow": 16.600000381469727,
+          "L_ratio": 0.6290000081062317,
+          "L_drop_pct": 37.099998474121094,
+          "hue_shift_deg": 3.8,
+          "chroma_change": -5.8,
+          "adjacency": 0.118
+        },
+        {
+          "base": "#313D5E",
+          "shadow": "#0D1728",
+          "L_base": 26.399999618530273,
+          "L_shadow": 8.199999809265137,
+          "L_ratio": 0.3109999895095825,
+          "L_drop_pct": 68.9000015258789,
+          "hue_shift_deg": -0.2,
+          "chroma_change": -8.4,
+          "adjacency": 0.086
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#99A0B5",
+          "highlight": "#AFBDDA",
+          "L_lift_pct": 15.899999618530273,
+          "hue_shift_deg": -6.4
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.936,
+        "vertical_gradient": {
+          "top": "#27304C",
+          "middle": "#65656F",
+          "bottom": "#A7B3CE",
+          "L_top_minus_bottom": -52.7
+        },
+        "ambient_glow": "#DADBD9",
+        "grain_std_flat": 0.711,
+        "outline_ratio_black_on_edges": 0.0794,
+        "mean_L": 43.8
+      }
+    },
+    {
+      "shot": 18,
+      "start_s": 40.833,
+      "duration_s": 2.167,
+      "palette": [
+        {
+          "id": 4,
+          "hex": "#334162",
+          "lab": [
+            71.2,
+            132.9,
+            107.8
+          ],
+          "share": 0.2044,
+          "hue": 283.6,
+          "L": 27.899999618530273,
+          "chroma": 20.8,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#242E4A",
+          "lab": [
+            49.5,
+            133.1,
+            109.6
+          ],
+          "share": 0.1773,
+          "hue": 285.4,
+          "L": 19.399999618530273,
+          "chroma": 19.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#6E7686",
+          "lab": [
+            126.5,
+            129.2,
+            118.1
+          ],
+          "share": 0.1598,
+          "hue": 277.1,
+          "L": 49.599998474121094,
+          "chroma": 10.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#B5B7C4",
+          "lab": [
+            191.0,
+            130.8,
+            121.9
+          ],
+          "share": 0.1539,
+          "hue": 294.7,
+          "L": 74.9000015258789,
+          "chroma": 6.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#919BB0",
+          "lab": [
+            163.9,
+            129.7,
+            116.5
+          ],
+          "share": 0.118,
+          "hue": 278.6,
+          "L": 64.30000305175781,
+          "chroma": 11.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#161A29",
+          "lab": [
+            24.1,
+            131.1,
+            117.3
+          ],
+          "share": 0.1179,
+          "hue": 285.9,
+          "L": 9.5,
+          "chroma": 11.2,
+          "role": "shadow_band"
+        },
+        {
+          "id": 5,
+          "hex": "#624D3A",
+          "lab": [
+            88.4,
+            134.9,
+            143.5
+          ],
+          "share": 0.0498,
+          "hue": 66.0,
+          "L": 34.70000076293945,
+          "chroma": 17.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#F1F3F1",
+          "lab": [
+            244.4,
+            127.6,
+            129.1
+          ],
+          "share": 0.0189,
+          "hue": 108.9,
+          "L": 95.80000305175781,
+          "chroma": 1.2,
+          "role": "highlight"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#334162"
+        ],
+        "base_fill": [
+          "#242E4A",
+          "#6E7686",
+          "#B5B7C4",
+          "#919BB0",
+          "#624D3A"
+        ],
+        "shadow_band": [
+          "#161A29"
+        ],
+        "highlight": [
+          "#F1F3F1"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#F1F3F1",
+          "shadow": "#B5B7C4",
+          "L_base": 95.80000305175781,
+          "L_shadow": 74.9000015258789,
+          "L_ratio": 0.7820000052452087,
+          "L_drop_pct": 21.799999237060547,
+          "hue_shift_deg": -174.2,
+          "chroma_change": 5.5,
+          "adjacency": 0.29
+        },
+        {
+          "base": "#242E4A",
+          "shadow": "#161A29",
+          "L_base": 19.399999618530273,
+          "L_shadow": 9.5,
+          "L_ratio": 0.49000000953674316,
+          "L_drop_pct": 51.0,
+          "hue_shift_deg": 0.5,
+          "chroma_change": -7.9,
+          "adjacency": 0.208
+        },
+        {
+          "base": "#6E7686",
+          "shadow": "#334162",
+          "L_base": 49.599998474121094,
+          "L_shadow": 27.899999618530273,
+          "L_ratio": 0.5619999766349792,
+          "L_drop_pct": 43.79999923706055,
+          "hue_shift_deg": 6.5,
+          "chroma_change": 10.8,
+          "adjacency": 0.207
+        },
+        {
+          "base": "#B5B7C4",
+          "shadow": "#919BB0",
+          "L_base": 74.9000015258789,
+          "L_shadow": 64.30000305175781,
+          "L_ratio": 0.8579999804496765,
+          "L_drop_pct": 14.199999809265137,
+          "hue_shift_deg": -16.1,
+          "chroma_change": 5.0,
+          "adjacency": 0.205
+        },
+        {
+          "base": "#919BB0",
+          "shadow": "#6E7686",
+          "L_base": 64.30000305175781,
+          "L_shadow": 49.599998474121094,
+          "L_ratio": 0.7710000276565552,
+          "L_drop_pct": 22.899999618530273,
+          "hue_shift_deg": -1.5,
+          "chroma_change": -1.7,
+          "adjacency": 0.18
+        },
+        {
+          "base": "#334162",
+          "shadow": "#242E4A",
+          "L_base": 27.899999618530273,
+          "L_shadow": 19.399999618530273,
+          "L_ratio": 0.6949999928474426,
+          "L_drop_pct": 30.5,
+          "hue_shift_deg": 1.8,
+          "chroma_change": -1.7,
+          "adjacency": 0.11
+        },
+        {
+          "base": "#334162",
+          "shadow": "#161A29",
+          "L_base": 27.899999618530273,
+          "L_shadow": 9.5,
+          "L_ratio": 0.3409999907016754,
+          "L_drop_pct": 65.9000015258789,
+          "hue_shift_deg": 2.3,
+          "chroma_change": -9.6,
+          "adjacency": 0.107
+        },
+        {
+          "base": "#6E7686",
+          "shadow": "#242E4A",
+          "L_base": 49.599998474121094,
+          "L_shadow": 19.399999618530273,
+          "L_ratio": 0.39100000262260437,
+          "L_drop_pct": 60.900001525878906,
+          "hue_shift_deg": 8.3,
+          "chroma_change": 9.1,
+          "adjacency": 0.085
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#B5B7C4",
+          "highlight": "#F1F3F1",
+          "L_lift_pct": 27.899999618530273,
+          "hue_shift_deg": 174.2
+        },
+        {
+          "base": "#919BB0",
+          "highlight": "#B5B7C4",
+          "L_lift_pct": 16.5,
+          "hue_shift_deg": 16.1
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.302,
+        "vertical_gradient": {
+          "top": "#374161",
+          "middle": "#6C6E7C",
+          "bottom": "#7B8292",
+          "L_top_minus_bottom": -25.4
+        },
+        "ambient_glow": "#E2E3E1",
+        "grain_std_flat": 0.835,
+        "outline_ratio_black_on_edges": 0.0874,
+        "mean_L": 40.8
+      }
+    },
+    {
+      "shot": 19,
+      "start_s": 43.0,
+      "duration_s": 1.567,
+      "palette": [
+        {
+          "id": 2,
+          "hex": "#7C828C",
+          "lab": [
+            138.2,
+            128.6,
+            122.2
+          ],
+          "share": 0.1943,
+          "hue": 275.4,
+          "L": 54.20000076293945,
+          "chroma": 5.9,
+          "role": "background"
+        },
+        {
+          "id": 1,
+          "hex": "#B8BDC6",
+          "lab": [
+            195.0,
+            128.4,
+            123.2
+          ],
+          "share": 0.1703,
+          "hue": 274.6,
+          "L": 76.5,
+          "chroma": 4.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#414C60",
+          "lab": [
+            83.0,
+            129.3,
+            115.6
+          ],
+          "share": 0.1667,
+          "hue": 275.8,
+          "L": 32.5,
+          "chroma": 12.5,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#A5A3AB",
+          "lab": [
+            172.4,
+            130.6,
+            124.9
+          ],
+          "share": 0.1499,
+          "hue": 310.9,
+          "L": 67.5999984741211,
+          "chroma": 4.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#D3D8E1",
+          "lab": [
+            220.8,
+            128.7,
+            123.7
+          ],
+          "share": 0.1386,
+          "hue": 279.6,
+          "L": 86.5999984741211,
+          "chroma": 4.4,
+          "role": "highlight"
+        },
+        {
+          "id": 5,
+          "hex": "#5D6375",
+          "lab": [
+            107.6,
+            130.3,
+            117.4
+          ],
+          "share": 0.1228,
+          "hue": 282.0,
+          "L": 42.20000076293945,
+          "chroma": 10.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#584231",
+          "lab": [
+            76.8,
+            135.7,
+            142.6
+          ],
+          "share": 0.0408,
+          "hue": 62.1,
+          "L": 30.100000381469727,
+          "chroma": 16.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#2A2424",
+          "lab": [
+            38.9,
+            131.7,
+            129.2
+          ],
+          "share": 0.0165,
+          "hue": 18.1,
+          "L": 15.199999809265137,
+          "chroma": 3.9,
+          "role": "shadow_band"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#7C828C"
+        ],
+        "base_fill": [
+          "#B8BDC6",
+          "#A5A3AB",
+          "#5D6375",
+          "#584231"
+        ],
+        "shadow_band": [
+          "#414C60",
+          "#2A2424"
+        ],
+        "highlight": [
+          "#D3D8E1"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#7C828C",
+          "shadow": "#5D6375",
+          "L_base": 54.20000076293945,
+          "L_shadow": 42.20000076293945,
+          "L_ratio": 0.7789999842643738,
+          "L_drop_pct": 22.100000381469727,
+          "hue_shift_deg": 6.6,
+          "chroma_change": 4.9,
+          "adjacency": 0.269
+        },
+        {
+          "base": "#5D6375",
+          "shadow": "#414C60",
+          "L_base": 42.20000076293945,
+          "L_shadow": 32.5,
+          "L_ratio": 0.7699999809265137,
+          "L_drop_pct": 23.0,
+          "hue_shift_deg": -6.2,
+          "chroma_change": 1.7,
+          "adjacency": 0.248
+        },
+        {
+          "base": "#B8BDC6",
+          "shadow": "#A5A3AB",
+          "L_base": 76.5,
+          "L_shadow": 67.5999984741211,
+          "L_ratio": 0.8840000033378601,
+          "L_drop_pct": 11.600000381469727,
+          "hue_shift_deg": 36.3,
+          "chroma_change": -0.8,
+          "adjacency": 0.245
+        },
+        {
+          "base": "#D3D8E1",
+          "shadow": "#B8BDC6",
+          "L_base": 86.5999984741211,
+          "L_shadow": 76.5,
+          "L_ratio": 0.8830000162124634,
+          "L_drop_pct": 11.699999809265137,
+          "hue_shift_deg": -5.0,
+          "chroma_change": 0.4,
+          "adjacency": 0.229
+        },
+        {
+          "base": "#A5A3AB",
+          "shadow": "#7C828C",
+          "L_base": 67.5999984741211,
+          "L_shadow": 54.20000076293945,
+          "L_ratio": 0.8019999861717224,
+          "L_drop_pct": 19.799999237060547,
+          "hue_shift_deg": -35.5,
+          "chroma_change": 1.9,
+          "adjacency": 0.147
+        },
+        {
+          "base": "#7C828C",
+          "shadow": "#2A2424",
+          "L_base": 54.20000076293945,
+          "L_shadow": 15.199999809265137,
+          "L_ratio": 0.2800000011920929,
+          "L_drop_pct": 72.0,
+          "hue_shift_deg": 102.7,
+          "chroma_change": -2.0,
+          "adjacency": 0.143
+        },
+        {
+          "base": "#7C828C",
+          "shadow": "#414C60",
+          "L_base": 54.20000076293945,
+          "L_shadow": 32.5,
+          "L_ratio": 0.6000000238418579,
+          "L_drop_pct": 40.0,
+          "hue_shift_deg": 0.4,
+          "chroma_change": 6.6,
+          "adjacency": 0.121
+        },
+        {
+          "base": "#D3D8E1",
+          "shadow": "#A5A3AB",
+          "L_base": 86.5999984741211,
+          "L_shadow": 67.5999984741211,
+          "L_ratio": 0.781000018119812,
+          "L_drop_pct": 21.899999618530273,
+          "hue_shift_deg": 31.3,
+          "chroma_change": -0.4,
+          "adjacency": 0.084
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#A5A3AB",
+          "highlight": "#B8BDC6",
+          "L_lift_pct": 13.199999809265137,
+          "hue_shift_deg": -36.3
+        },
+        {
+          "base": "#B8BDC6",
+          "highlight": "#D3D8E1",
+          "L_lift_pct": 13.199999809265137,
+          "hue_shift_deg": 5.0
+        },
+        {
+          "base": "#A5A3AB",
+          "highlight": "#D3D8E1",
+          "L_lift_pct": 28.100000381469727,
+          "hue_shift_deg": -31.3
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.069,
+        "vertical_gradient": {
+          "top": "#60677E",
+          "middle": "#86878C",
+          "bottom": "#A9ABB2",
+          "L_top_minus_bottom": -26.3
+        },
+        "ambient_glow": "#E4E5EC",
+        "grain_std_flat": 0.903,
+        "outline_ratio_black_on_edges": 0.014,
+        "mean_L": 57.7
+      }
+    },
+    {
+      "shot": 20,
+      "start_s": 44.567,
+      "duration_s": 4.0,
+      "palette": [
+        {
+          "id": 3,
+          "hex": "#838EA1",
+          "lab": [
+            150.7,
+            128.9,
+            117.0
+          ],
+          "share": 0.3,
+          "hue": 274.5,
+          "L": 59.099998474121094,
+          "chroma": 11.0,
+          "role": "background"
+        },
+        {
+          "id": 1,
+          "hex": "#807D7C",
+          "lab": [
+            134.1,
+            129.5,
+            129.5
+          ],
+          "share": 0.2572,
+          "hue": 43.5,
+          "L": 52.599998474121094,
+          "chroma": 2.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#B3BAC2",
+          "lab": [
+            192.1,
+            127.5,
+            123.7
+          ],
+          "share": 0.1857,
+          "hue": 263.7,
+          "L": 75.30000305175781,
+          "chroma": 4.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#4C3A2B",
+          "lab": [
+            66.9,
+            134.6,
+            141.0
+          ],
+          "share": 0.0945,
+          "hue": 63.0,
+          "L": 26.200000762939453,
+          "chroma": 14.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#535D5C",
+          "lab": [
+            98.4,
+            124.8,
+            127.9
+          ],
+          "share": 0.0575,
+          "hue": 181.3,
+          "L": 38.599998474121094,
+          "chroma": 3.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#DEE1E6",
+          "lab": [
+            228.4,
+            128.8,
+            125.3
+          ],
+          "share": 0.0565,
+          "hue": 285.9,
+          "L": 89.5999984741211,
+          "chroma": 2.8,
+          "role": "highlight"
+        },
+        {
+          "id": 6,
+          "hex": "#A68063",
+          "lab": [
+            144.8,
+            139.3,
+            149.8
+          ],
+          "share": 0.0273,
+          "hue": 62.5,
+          "L": 56.79999923706055,
+          "chroma": 24.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#1D1613",
+          "lab": [
+            20.6,
+            131.1,
+            131.1
+          ],
+          "share": 0.0213,
+          "hue": 44.3,
+          "L": 8.100000381469727,
+          "chroma": 4.4,
+          "role": "shadow_band"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#838EA1"
+        ],
+        "base_fill": [
+          "#807D7C",
+          "#B3BAC2",
+          "#4C3A2B",
+          "#535D5C",
+          "#A68063"
+        ],
+        "highlight": [
+          "#DEE1E6"
+        ],
+        "shadow_band": [
+          "#1D1613"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#DEE1E6",
+          "shadow": "#B3BAC2",
+          "L_base": 89.5999984741211,
+          "L_shadow": 75.30000305175781,
+          "L_ratio": 0.8399999737739563,
+          "L_drop_pct": 16.0,
+          "hue_shift_deg": -22.2,
+          "chroma_change": 1.5,
+          "adjacency": 0.467
+        },
+        {
+          "base": "#4C3A2B",
+          "shadow": "#1D1613",
+          "L_base": 26.200000762939453,
+          "L_shadow": 8.100000381469727,
+          "L_ratio": 0.3089999854564667,
+          "L_drop_pct": 69.0999984741211,
+          "hue_shift_deg": -18.7,
+          "chroma_change": -10.2,
+          "adjacency": 0.302
+        },
+        {
+          "base": "#807D7C",
+          "shadow": "#535D5C",
+          "L_base": 52.599998474121094,
+          "L_shadow": 38.599998474121094,
+          "L_ratio": 0.734000027179718,
+          "L_drop_pct": 26.600000381469727,
+          "hue_shift_deg": 137.8,
+          "chroma_change": 1.1,
+          "adjacency": 0.296
+        },
+        {
+          "base": "#B3BAC2",
+          "shadow": "#838EA1",
+          "L_base": 75.30000305175781,
+          "L_shadow": 59.099998474121094,
+          "L_ratio": 0.7850000262260437,
+          "L_drop_pct": 21.5,
+          "hue_shift_deg": 10.8,
+          "chroma_change": 6.7,
+          "adjacency": 0.184
+        },
+        {
+          "base": "#B3BAC2",
+          "shadow": "#535D5C",
+          "L_base": 75.30000305175781,
+          "L_shadow": 38.599998474121094,
+          "L_ratio": 0.5130000114440918,
+          "L_drop_pct": 48.70000076293945,
+          "hue_shift_deg": -82.4,
+          "chroma_change": -1.1,
+          "adjacency": 0.143
+        },
+        {
+          "base": "#DEE1E6",
+          "shadow": "#838EA1",
+          "L_base": 89.5999984741211,
+          "L_shadow": 59.099998474121094,
+          "L_ratio": 0.6600000262260437,
+          "L_drop_pct": 34.0,
+          "hue_shift_deg": -11.4,
+          "chroma_change": 8.2,
+          "adjacency": 0.133
+        },
+        {
+          "base": "#A68063",
+          "shadow": "#807D7C",
+          "L_base": 56.79999923706055,
+          "L_shadow": 52.599998474121094,
+          "L_ratio": 0.9259999990463257,
+          "L_drop_pct": 7.400000095367432,
+          "hue_shift_deg": -19.0,
+          "chroma_change": -22.5,
+          "adjacency": 0.103
+        },
+        {
+          "base": "#535D5C",
+          "shadow": "#1D1613",
+          "L_base": 38.599998474121094,
+          "L_shadow": 8.100000381469727,
+          "L_ratio": 0.20999999344348907,
+          "L_drop_pct": 79.0,
+          "hue_shift_deg": -137.0,
+          "chroma_change": 1.2,
+          "adjacency": 0.1
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#B3BAC2",
+          "highlight": "#DEE1E6",
+          "L_lift_pct": 19.0,
+          "hue_shift_deg": 22.2
+        },
+        {
+          "base": "#838EA1",
+          "highlight": "#B3BAC2",
+          "L_lift_pct": 27.399999618530273,
+          "hue_shift_deg": -10.8
+        },
+        {
+          "base": "#535D5C",
+          "highlight": "#B3BAC2",
+          "L_lift_pct": 95.0999984741211,
+          "hue_shift_deg": 82.4
+        },
+        {
+          "base": "#838EA1",
+          "highlight": "#DEE1E6",
+          "L_lift_pct": 51.599998474121094,
+          "hue_shift_deg": 11.4
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.132,
+        "vertical_gradient": {
+          "top": "#878C9A",
+          "middle": "#797B80",
+          "bottom": "#7E7873",
+          "L_top_minus_bottom": 7.5
+        },
+        "ambient_glow": "#E1E3EB",
+        "grain_std_flat": 1.073,
+        "outline_ratio_black_on_edges": 0.0324,
+        "mean_L": 56.7
+      }
+    },
+    {
+      "shot": 21,
+      "start_s": 48.567,
+      "duration_s": 1.8,
+      "palette": [
+        {
+          "id": 0,
+          "hex": "#565E73",
+          "lab": [
+            102.6,
+            130.2,
+            115.9
+          ],
+          "share": 0.1783,
+          "hue": 280.4,
+          "L": 40.20000076293945,
+          "chroma": 12.3,
+          "role": "background"
+        },
+        {
+          "id": 7,
+          "hex": "#D4D9E2",
+          "lab": [
+            221.8,
+            128.3,
+            123.0
+          ],
+          "share": 0.154,
+          "hue": 273.5,
+          "L": 87.0,
+          "chroma": 5.0,
+          "role": "highlight"
+        },
+        {
+          "id": 1,
+          "hex": "#B6BCC6",
+          "lab": [
+            194.8,
+            128.1,
+            122.2
+          ],
+          "share": 0.1539,
+          "hue": 271.4,
+          "L": 76.4000015258789,
+          "chroma": 5.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#39444D",
+          "lab": [
+            72.6,
+            126.8,
+            121.6
+          ],
+          "share": 0.1367,
+          "hue": 259.1,
+          "L": 28.5,
+          "chroma": 6.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#8F919E",
+          "lab": [
+            154.5,
+            130.8,
+            121.2
+          ],
+          "share": 0.1286,
+          "hue": 292.7,
+          "L": 60.599998474121094,
+          "chroma": 7.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#C29473",
+          "lab": [
+            165.1,
+            141.7,
+            152.1
+          ],
+          "share": 0.1207,
+          "hue": 60.4,
+          "L": 64.80000305175781,
+          "chroma": 27.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#1E1513",
+          "lab": [
+            20.4,
+            132.3,
+            131.4
+          ],
+          "share": 0.0756,
+          "hue": 38.7,
+          "L": 8.0,
+          "chroma": 5.5,
+          "role": "shadow_band"
+        },
+        {
+          "id": 6,
+          "hex": "#664C35",
+          "lab": [
+            88.1,
+            136.7,
+            146.1
+          ],
+          "share": 0.0523,
+          "hue": 64.5,
+          "L": 34.5,
+          "chroma": 20.1,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#565E73"
+        ],
+        "highlight": [
+          "#D4D9E2"
+        ],
+        "base_fill": [
+          "#B6BCC6",
+          "#39444D",
+          "#8F919E",
+          "#C29473",
+          "#664C35"
+        ],
+        "shadow_band": [
+          "#1E1513"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#B6BCC6",
+          "shadow": "#8F919E",
+          "L_base": 76.4000015258789,
+          "L_shadow": 60.599998474121094,
+          "L_ratio": 0.7929999828338623,
+          "L_drop_pct": 20.700000762939453,
+          "hue_shift_deg": 21.3,
+          "chroma_change": 1.5,
+          "adjacency": 0.22
+        },
+        {
+          "base": "#C29473",
+          "shadow": "#664C35",
+          "L_base": 64.80000305175781,
+          "L_shadow": 34.5,
+          "L_ratio": 0.5320000052452087,
+          "L_drop_pct": 46.79999923706055,
+          "hue_shift_deg": 4.1,
+          "chroma_change": -7.6,
+          "adjacency": 0.212
+        },
+        {
+          "base": "#565E73",
+          "shadow": "#39444D",
+          "L_base": 40.20000076293945,
+          "L_shadow": 28.5,
+          "L_ratio": 0.7089999914169312,
+          "L_drop_pct": 29.100000381469727,
+          "hue_shift_deg": -21.3,
+          "chroma_change": -5.8,
+          "adjacency": 0.202
+        },
+        {
+          "base": "#D4D9E2",
+          "shadow": "#B6BCC6",
+          "L_base": 87.0,
+          "L_shadow": 76.4000015258789,
+          "L_ratio": 0.878000020980835,
+          "L_drop_pct": 12.199999809265137,
+          "hue_shift_deg": -2.1,
+          "chroma_change": 0.8,
+          "adjacency": 0.197
+        },
+        {
+          "base": "#8F919E",
+          "shadow": "#565E73",
+          "L_base": 60.599998474121094,
+          "L_shadow": 40.20000076293945,
+          "L_ratio": 0.6629999876022339,
+          "L_drop_pct": 33.70000076293945,
+          "hue_shift_deg": -12.3,
+          "chroma_change": 5.0,
+          "adjacency": 0.19
+        },
+        {
+          "base": "#39444D",
+          "shadow": "#1E1513",
+          "L_base": 28.5,
+          "L_shadow": 8.0,
+          "L_ratio": 0.2809999883174896,
+          "L_drop_pct": 71.9000015258789,
+          "hue_shift_deg": 139.6,
+          "chroma_change": -1.0,
+          "adjacency": 0.122
+        },
+        {
+          "base": "#B6BCC6",
+          "shadow": "#565E73",
+          "L_base": 76.4000015258789,
+          "L_shadow": 40.20000076293945,
+          "L_ratio": 0.5260000228881836,
+          "L_drop_pct": 47.400001525878906,
+          "hue_shift_deg": 9.0,
+          "chroma_change": 6.5,
+          "adjacency": 0.084
+        },
+        {
+          "base": "#664C35",
+          "shadow": "#1E1513",
+          "L_base": 34.5,
+          "L_shadow": 8.0,
+          "L_ratio": 0.23199999332427979,
+          "L_drop_pct": 76.80000305175781,
+          "hue_shift_deg": -25.8,
+          "chroma_change": -14.6,
+          "adjacency": 0.08
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#8F919E",
+          "highlight": "#B6BCC6",
+          "L_lift_pct": 26.100000381469727,
+          "hue_shift_deg": -21.3
+        },
+        {
+          "base": "#B6BCC6",
+          "highlight": "#D4D9E2",
+          "L_lift_pct": 13.899999618530273,
+          "hue_shift_deg": 2.1
+        },
+        {
+          "base": "#565E73",
+          "highlight": "#B6BCC6",
+          "L_lift_pct": 90.0,
+          "hue_shift_deg": -9.0
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.974,
+        "vertical_gradient": {
+          "top": "#565B6C",
+          "middle": "#969091",
+          "bottom": "#A59FA1",
+          "L_top_minus_bottom": -27.6
+        },
+        "ambient_glow": "#E2E3E6",
+        "grain_std_flat": 0.955,
+        "outline_ratio_black_on_edges": 0.0694,
+        "mean_L": 54.2
+      }
+    },
+    {
+      "shot": 22,
+      "start_s": 50.367,
+      "duration_s": 3.167,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#8590A3",
+          "lab": [
+            152.6,
+            128.9,
+            117.9
+          ],
+          "share": 0.3164,
+          "hue": 274.9,
+          "L": 59.79999923706055,
+          "chroma": 10.1,
+          "role": "background"
+        },
+        {
+          "id": 4,
+          "hex": "#807E7E",
+          "lab": [
+            135.9,
+            129.4,
+            128.3
+          ],
+          "share": 0.2386,
+          "hue": 11.7,
+          "L": 53.29999923706055,
+          "chroma": 1.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#B4B9C1",
+          "lab": [
+            191.4,
+            128.4,
+            123.5
+          ],
+          "share": 0.1709,
+          "hue": 274.8,
+          "L": 75.0,
+          "chroma": 4.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#DDE0E5",
+          "lab": [
+            227.4,
+            128.7,
+            125.1
+          ],
+          "share": 0.0704,
+          "hue": 283.1,
+          "L": 89.19999694824219,
+          "chroma": 3.0,
+          "role": "highlight"
+        },
+        {
+          "id": 0,
+          "hex": "#75563B",
+          "lab": [
+            100.3,
+            137.5,
+            149.6
+          ],
+          "share": 0.0622,
+          "hue": 66.3,
+          "L": 39.29999923706055,
+          "chroma": 23.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#515E5D",
+          "lab": [
+            99.6,
+            124.0,
+            127.2
+          ],
+          "share": 0.0546,
+          "hue": 191.1,
+          "L": 39.099998474121094,
+          "chroma": 4.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#211818",
+          "lab": [
+            25.0,
+            132.7,
+            130.2
+          ],
+          "share": 0.049,
+          "hue": 25.0,
+          "L": 9.800000190734863,
+          "chroma": 5.1,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#443833",
+          "lab": [
+            63.6,
+            132.9,
+            133.8
+          ],
+          "share": 0.0378,
+          "hue": 49.9,
+          "L": 24.899999618530273,
+          "chroma": 7.6,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#8590A3"
+        ],
+        "base_fill": [
+          "#807E7E",
+          "#B4B9C1",
+          "#75563B",
+          "#515E5D",
+          "#443833"
+        ],
+        "highlight": [
+          "#DDE0E5"
+        ],
+        "shadow_band": [
+          "#211818"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#DDE0E5",
+          "shadow": "#B4B9C1",
+          "L_base": 89.19999694824219,
+          "L_shadow": 75.0,
+          "L_ratio": 0.8410000205039978,
+          "L_drop_pct": 15.899999618530273,
+          "hue_shift_deg": -8.3,
+          "chroma_change": 1.5,
+          "adjacency": 0.421
+        },
+        {
+          "base": "#443833",
+          "shadow": "#211818",
+          "L_base": 24.899999618530273,
+          "L_shadow": 9.800000190734863,
+          "L_ratio": 0.39399999380111694,
+          "L_drop_pct": 60.599998474121094,
+          "hue_shift_deg": -24.9,
+          "chroma_change": -2.5,
+          "adjacency": 0.312
+        },
+        {
+          "base": "#807E7E",
+          "shadow": "#515E5D",
+          "L_base": 53.29999923706055,
+          "L_shadow": 39.099998474121094,
+          "L_ratio": 0.734000027179718,
+          "L_drop_pct": 26.600000381469727,
+          "hue_shift_deg": 179.4,
+          "chroma_change": 2.6,
+          "adjacency": 0.297
+        },
+        {
+          "base": "#515E5D",
+          "shadow": "#443833",
+          "L_base": 39.099998474121094,
+          "L_shadow": 24.899999618530273,
+          "L_ratio": 0.6370000243186951,
+          "L_drop_pct": 36.29999923706055,
+          "hue_shift_deg": -141.2,
+          "chroma_change": 3.5,
+          "adjacency": 0.225
+        },
+        {
+          "base": "#B4B9C1",
+          "shadow": "#8590A3",
+          "L_base": 75.0,
+          "L_shadow": 59.79999923706055,
+          "L_ratio": 0.796999990940094,
+          "L_drop_pct": 20.299999237060547,
+          "hue_shift_deg": 0.1,
+          "chroma_change": 5.6,
+          "adjacency": 0.196
+        },
+        {
+          "base": "#DDE0E5",
+          "shadow": "#8590A3",
+          "L_base": 89.19999694824219,
+          "L_shadow": 59.79999923706055,
+          "L_ratio": 0.6700000166893005,
+          "L_drop_pct": 33.0,
+          "hue_shift_deg": -8.2,
+          "chroma_change": 7.1,
+          "adjacency": 0.118
+        },
+        {
+          "base": "#B4B9C1",
+          "shadow": "#515E5D",
+          "L_base": 75.0,
+          "L_shadow": 39.099998474121094,
+          "L_ratio": 0.5210000276565552,
+          "L_drop_pct": 47.900001525878906,
+          "hue_shift_deg": -83.7,
+          "chroma_change": -0.4,
+          "adjacency": 0.111
+        },
+        {
+          "base": "#75563B",
+          "shadow": "#443833",
+          "L_base": 39.29999923706055,
+          "L_shadow": 24.899999618530273,
+          "L_ratio": 0.6340000033378601,
+          "L_drop_pct": 36.599998474121094,
+          "hue_shift_deg": -16.4,
+          "chroma_change": -16.0,
+          "adjacency": 0.092
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#B4B9C1",
+          "highlight": "#DDE0E5",
+          "L_lift_pct": 18.899999618530273,
+          "hue_shift_deg": 8.3
+        },
+        {
+          "base": "#8590A3",
+          "highlight": "#B4B9C1",
+          "L_lift_pct": 25.399999618530273,
+          "hue_shift_deg": -0.1
+        },
+        {
+          "base": "#8590A3",
+          "highlight": "#DDE0E5",
+          "L_lift_pct": 49.20000076293945,
+          "hue_shift_deg": 8.2
+        },
+        {
+          "base": "#515E5D",
+          "highlight": "#B4B9C1",
+          "L_lift_pct": 91.80000305175781,
+          "hue_shift_deg": 83.7
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.096,
+        "vertical_gradient": {
+          "top": "#8B91A0",
+          "middle": "#878A90",
+          "bottom": "#7F7873",
+          "L_top_minus_bottom": 9.3
+        },
+        "ambient_glow": "#E1E3EB",
+        "grain_std_flat": 1.117,
+        "outline_ratio_black_on_edges": 0.0304,
+        "mean_L": 56.7
+      }
+    },
+    {
+      "shot": 23,
+      "start_s": 53.533,
+      "duration_s": 3.533,
+      "palette": [
+        {
+          "id": 3,
+          "hex": "#9D7953",
+          "lab": [
+            136.0,
+            137.7,
+            154.3
+          ],
+          "share": 0.2787,
+          "hue": 69.8,
+          "L": 53.29999923706055,
+          "chroma": 28.1,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#7E6043",
+          "lab": [
+            110.1,
+            136.3,
+            149.8
+          ],
+          "share": 0.2097,
+          "hue": 69.0,
+          "L": 43.20000076293945,
+          "chroma": 23.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#943731",
+          "lab": [
+            93.2,
+            167.3,
+            152.3
+          ],
+          "share": 0.1382,
+          "hue": 31.7,
+          "L": 36.599998474121094,
+          "chroma": 46.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#CF9D67",
+          "lab": [
+            174.9,
+            140.2,
+            163.3
+          ],
+          "share": 0.1013,
+          "hue": 70.9,
+          "L": 68.5999984741211,
+          "chroma": 37.4,
+          "role": "accent"
+        },
+        {
+          "id": 4,
+          "hex": "#663B2A",
+          "lab": [
+            76.3,
+            145.5,
+            147.1
+          ],
+          "share": 0.0975,
+          "hue": 47.5,
+          "L": 29.899999618530273,
+          "chroma": 25.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#3B271C",
+          "lab": [
+            45.6,
+            136.9,
+            139.7
+          ],
+          "share": 0.0813,
+          "hue": 52.6,
+          "L": 17.899999618530273,
+          "chroma": 14.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#212B44",
+          "lab": [
+            45.4,
+            132.1,
+            111.3
+          ],
+          "share": 0.0566,
+          "hue": 283.9,
+          "L": 17.799999237060547,
+          "chroma": 17.2,
+          "role": "deep_shadow"
+        },
+        {
+          "id": 2,
+          "hex": "#EBCEA9",
+          "lab": [
+            215.7,
+            134.0,
+            150.5
+          ],
+          "share": 0.0367,
+          "hue": 75.1,
+          "L": 84.5999984741211,
+          "chroma": 23.3,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#9D7953"
+        ],
+        "base_fill": [
+          "#7E6043",
+          "#943731",
+          "#663B2A",
+          "#EBCEA9"
+        ],
+        "accent": [
+          "#CF9D67"
+        ],
+        "shadow_band": [
+          "#3B271C"
+        ],
+        "deep_shadow": [
+          "#212B44"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#EBCEA9",
+          "shadow": "#CF9D67",
+          "L_base": 84.5999984741211,
+          "L_shadow": 68.5999984741211,
+          "L_ratio": 0.8109999895095825,
+          "L_drop_pct": 18.899999618530273,
+          "hue_shift_deg": -4.2,
+          "chroma_change": 14.1,
+          "adjacency": 0.308
+        },
+        {
+          "base": "#CF9D67",
+          "shadow": "#9D7953",
+          "L_base": 68.5999984741211,
+          "L_shadow": 53.29999923706055,
+          "L_ratio": 0.7770000100135803,
+          "L_drop_pct": 22.299999237060547,
+          "hue_shift_deg": -1.1,
+          "chroma_change": -9.3,
+          "adjacency": 0.264
+        },
+        {
+          "base": "#EBCEA9",
+          "shadow": "#9D7953",
+          "L_base": 84.5999984741211,
+          "L_shadow": 53.29999923706055,
+          "L_ratio": 0.6299999952316284,
+          "L_drop_pct": 37.0,
+          "hue_shift_deg": -5.3,
+          "chroma_change": 4.8,
+          "adjacency": 0.223
+        },
+        {
+          "base": "#663B2A",
+          "shadow": "#3B271C",
+          "L_base": 29.899999618530273,
+          "L_shadow": 17.899999618530273,
+          "L_ratio": 0.5989999771118164,
+          "L_drop_pct": 40.099998474121094,
+          "hue_shift_deg": 5.1,
+          "chroma_change": -11.2,
+          "adjacency": 0.196
+        },
+        {
+          "base": "#7E6043",
+          "shadow": "#663B2A",
+          "L_base": 43.20000076293945,
+          "L_shadow": 29.899999618530273,
+          "L_ratio": 0.6919999718666077,
+          "L_drop_pct": 30.799999237060547,
+          "hue_shift_deg": -21.5,
+          "chroma_change": 2.6,
+          "adjacency": 0.179
+        },
+        {
+          "base": "#9D7953",
+          "shadow": "#7E6043",
+          "L_base": 53.29999923706055,
+          "L_shadow": 43.20000076293945,
+          "L_ratio": 0.8109999895095825,
+          "L_drop_pct": 18.899999618530273,
+          "hue_shift_deg": -0.8,
+          "chroma_change": -4.8,
+          "adjacency": 0.164
+        },
+        {
+          "base": "#943731",
+          "shadow": "#663B2A",
+          "L_base": 36.599998474121094,
+          "L_shadow": 29.899999618530273,
+          "L_ratio": 0.8169999718666077,
+          "L_drop_pct": 18.299999237060547,
+          "hue_shift_deg": 15.8,
+          "chroma_change": -20.4,
+          "adjacency": 0.09
+        },
+        {
+          "base": "#CF9D67",
+          "shadow": "#7E6043",
+          "L_base": 68.5999984741211,
+          "L_shadow": 43.20000076293945,
+          "L_ratio": 0.6299999952316284,
+          "L_drop_pct": 37.0,
+          "hue_shift_deg": -1.9,
+          "chroma_change": -14.1,
+          "adjacency": 0.081
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#CF9D67",
+          "highlight": "#EBCEA9",
+          "L_lift_pct": 23.299999237060547,
+          "hue_shift_deg": 4.2
+        },
+        {
+          "base": "#9D7953",
+          "highlight": "#EBCEA9",
+          "L_lift_pct": 58.70000076293945,
+          "hue_shift_deg": 5.3
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.6,
+        "vertical_gradient": {
+          "top": "#846042",
+          "middle": "#8E674A",
+          "bottom": "#8B3830",
+          "L_top_minus_bottom": 8.3
+        },
+        "ambient_glow": "#F4CDA5",
+        "grain_std_flat": 0.764,
+        "outline_ratio_black_on_edges": 0.0132,
+        "mean_L": 44.4
+      }
+    },
+    {
+      "shot": 24,
+      "start_s": 57.067,
+      "duration_s": 2.067,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#281F14",
+          "lab": [
+            32.5,
+            130.1,
+            137.1
+          ],
+          "share": 0.2739,
+          "hue": 76.8,
+          "L": 12.699999809265137,
+          "chroma": 9.4,
+          "role": "background"
+        },
+        {
+          "id": 3,
+          "hex": "#9E9458",
+          "lab": [
+            155.9,
+            123.2,
+            161.5
+          ],
+          "share": 0.1735,
+          "hue": 98.1,
+          "L": 61.099998474121094,
+          "chroma": 33.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#716E49",
+          "lab": [
+            117.1,
+            123.2,
+            149.3
+          ],
+          "share": 0.1593,
+          "hue": 102.8,
+          "L": 45.900001525878906,
+          "chroma": 21.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#50492D",
+          "lab": [
+            79.0,
+            126.0,
+            146.6
+          ],
+          "share": 0.1534,
+          "hue": 96.1,
+          "L": 31.0,
+          "chroma": 18.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#C1C27A",
+          "lab": [
+            196.9,
+            117.1,
+            164.3
+          ],
+          "share": 0.0798,
+          "hue": 106.8,
+          "L": 77.19999694824219,
+          "chroma": 37.9,
+          "role": "accent"
+        },
+        {
+          "id": 2,
+          "hex": "#D4EDC0",
+          "lab": [
+            232.4,
+            112.6,
+            148.0
+          ],
+          "share": 0.0764,
+          "hue": 127.6,
+          "L": 91.0999984741211,
+          "chroma": 25.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#34406A",
+          "lab": [
+            71.3,
+            136.1,
+            102.8
+          ],
+          "share": 0.0598,
+          "hue": 287.8,
+          "L": 28.0,
+          "chroma": 26.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#A091EA",
+          "lab": [
+            165.4,
+            153.7,
+            85.6
+          ],
+          "share": 0.0238,
+          "hue": 301.2,
+          "L": 64.9000015258789,
+          "chroma": 49.6,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#281F14"
+        ],
+        "base_fill": [
+          "#9E9458",
+          "#716E49",
+          "#50492D",
+          "#D4EDC0",
+          "#34406A"
+        ],
+        "accent": [
+          "#C1C27A",
+          "#A091EA"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#C1C27A",
+          "shadow": "#9E9458",
+          "L_base": 77.19999694824219,
+          "L_shadow": 61.099998474121094,
+          "L_ratio": 0.7910000085830688,
+          "L_drop_pct": 20.899999618530273,
+          "hue_shift_deg": -8.7,
+          "chroma_change": -4.1,
+          "adjacency": 0.307
+        },
+        {
+          "base": "#D4EDC0",
+          "shadow": "#C1C27A",
+          "L_base": 91.0999984741211,
+          "L_shadow": 77.19999694824219,
+          "L_ratio": 0.847000002861023,
+          "L_drop_pct": 15.300000190734863,
+          "hue_shift_deg": -20.8,
+          "chroma_change": 12.7,
+          "adjacency": 0.278
+        },
+        {
+          "base": "#716E49",
+          "shadow": "#50492D",
+          "L_base": 45.900001525878906,
+          "L_shadow": 31.0,
+          "L_ratio": 0.675000011920929,
+          "L_drop_pct": 32.5,
+          "hue_shift_deg": -6.7,
+          "chroma_change": -3.1,
+          "adjacency": 0.187
+        },
+        {
+          "base": "#9E9458",
+          "shadow": "#716E49",
+          "L_base": 61.099998474121094,
+          "L_shadow": 45.900001525878906,
+          "L_ratio": 0.7509999871253967,
+          "L_drop_pct": 24.899999618530273,
+          "hue_shift_deg": 4.7,
+          "chroma_change": -12.0,
+          "adjacency": 0.182
+        },
+        {
+          "base": "#50492D",
+          "shadow": "#281F14",
+          "L_base": 31.0,
+          "L_shadow": 12.699999809265137,
+          "L_ratio": 0.4099999964237213,
+          "L_drop_pct": 59.0,
+          "hue_shift_deg": -19.3,
+          "chroma_change": -9.3,
+          "adjacency": 0.173
+        },
+        {
+          "base": "#C1C27A",
+          "shadow": "#716E49",
+          "L_base": 77.19999694824219,
+          "L_shadow": 45.900001525878906,
+          "L_ratio": 0.5950000286102295,
+          "L_drop_pct": 40.5,
+          "hue_shift_deg": -4.0,
+          "chroma_change": -16.1,
+          "adjacency": 0.093
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#9E9458",
+          "highlight": "#C1C27A",
+          "L_lift_pct": 26.399999618530273,
+          "hue_shift_deg": 8.7
+        },
+        {
+          "base": "#C1C27A",
+          "highlight": "#D4EDC0",
+          "L_lift_pct": 18.0,
+          "hue_shift_deg": 20.8
+        },
+        {
+          "base": "#716E49",
+          "highlight": "#C1C27A",
+          "L_lift_pct": 68.19999694824219,
+          "hue_shift_deg": 4.0
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.472,
+        "vertical_gradient": {
+          "top": "#675838",
+          "middle": "#73674C",
+          "bottom": "#7F8E78",
+          "L_top_minus_bottom": -20.2
+        },
+        "ambient_glow": "#E0F3C8",
+        "grain_std_flat": 0.851,
+        "outline_ratio_black_on_edges": 0.0783,
+        "mean_L": 42.3
+      }
+    },
+    {
+      "shot": 25,
+      "start_s": 59.133,
+      "duration_s": 2.2,
+      "palette": [
+        {
+          "id": 4,
+          "hex": "#3A1D1A",
+          "lab": [
+            37.9,
+            142.7,
+            136.4
+          ],
+          "share": 0.2577,
+          "hue": 29.8,
+          "L": 14.899999618530273,
+          "chroma": 16.9,
+          "role": "background"
+        },
+        {
+          "id": 2,
+          "hex": "#6E5E41",
+          "lab": [
+            104.6,
+            130.5,
+            147.2
+          ],
+          "share": 0.2215,
+          "hue": 82.7,
+          "L": 41.0,
+          "chroma": 19.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#533829",
+          "lab": [
+            68.0,
+            138.4,
+            142.8
+          ],
+          "share": 0.1581,
+          "hue": 55.0,
+          "L": 26.700000762939453,
+          "chroma": 18.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#A07E4E",
+          "lab": [
+            140.7,
+            135.3,
+            159.7
+          ],
+          "share": 0.1347,
+          "hue": 77.0,
+          "L": 55.20000076293945,
+          "chroma": 32.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#E8C499",
+          "lab": [
+            207.4,
+            135.6,
+            154.8
+          ],
+          "share": 0.0916,
+          "hue": 74.1,
+          "L": 81.30000305175781,
+          "chroma": 27.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#973B31",
+          "lab": [
+            96.2,
+            166.0,
+            154.1
+          ],
+          "share": 0.0613,
+          "hue": 34.5,
+          "L": 37.70000076293945,
+          "chroma": 46.1,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#A0939A",
+          "lab": [
+            159.4,
+            134.3,
+            126.0
+          ],
+          "share": 0.0522,
+          "hue": 342.7,
+          "L": 62.5,
+          "chroma": 6.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#B5EA7B",
+          "lab": [
+            222.1,
+            93.2,
+            176.5
+          ],
+          "share": 0.0229,
+          "hue": 125.6,
+          "L": 87.0999984741211,
+          "chroma": 59.6,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#3A1D1A"
+        ],
+        "base_fill": [
+          "#6E5E41",
+          "#533829",
+          "#A07E4E",
+          "#E8C499",
+          "#A0939A"
+        ],
+        "accent": [
+          "#973B31",
+          "#B5EA7B"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#533829",
+          "shadow": "#3A1D1A",
+          "L_base": 26.700000762939453,
+          "L_shadow": 14.899999618530273,
+          "L_ratio": 0.5580000281333923,
+          "L_drop_pct": 44.20000076293945,
+          "hue_shift_deg": -25.2,
+          "chroma_change": -1.2,
+          "adjacency": 0.229
+        },
+        {
+          "base": "#A07E4E",
+          "shadow": "#6E5E41",
+          "L_base": 55.20000076293945,
+          "L_shadow": 41.0,
+          "L_ratio": 0.7429999709129333,
+          "L_drop_pct": 25.700000762939453,
+          "hue_shift_deg": 5.7,
+          "chroma_change": -13.2,
+          "adjacency": 0.226
+        },
+        {
+          "base": "#6E5E41",
+          "shadow": "#533829",
+          "L_base": 41.0,
+          "L_shadow": 26.700000762939453,
+          "L_ratio": 0.6510000228881836,
+          "L_drop_pct": 34.900001525878906,
+          "hue_shift_deg": -27.7,
+          "chroma_change": -1.2,
+          "adjacency": 0.193
+        },
+        {
+          "base": "#E8C499",
+          "shadow": "#A07E4E",
+          "L_base": 81.30000305175781,
+          "L_shadow": 55.20000076293945,
+          "L_ratio": 0.6790000200271606,
+          "L_drop_pct": 32.099998474121094,
+          "hue_shift_deg": 2.9,
+          "chroma_change": 4.7,
+          "adjacency": 0.185
+        },
+        {
+          "base": "#973B31",
+          "shadow": "#533829",
+          "L_base": 37.70000076293945,
+          "L_shadow": 26.700000762939453,
+          "L_ratio": 0.7080000042915344,
+          "L_drop_pct": 29.200000762939453,
+          "hue_shift_deg": 20.5,
+          "chroma_change": -28.0,
+          "adjacency": 0.086
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#A07E4E",
+          "highlight": "#E8C499",
+          "L_lift_pct": 47.29999923706055,
+          "hue_shift_deg": -2.9
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.675,
+        "vertical_gradient": {
+          "top": "#644533",
+          "middle": "#A0896F",
+          "bottom": "#773D2E",
+          "L_top_minus_bottom": -1.2
+        },
+        "ambient_glow": "#D9ECA6",
+        "grain_std_flat": 1.008,
+        "outline_ratio_black_on_edges": 0.0405,
+        "mean_L": 39.6
+      }
+    },
+    {
+      "shot": 26,
+      "start_s": 61.333,
+      "duration_s": 1.833,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#44231D",
+          "lab": [
+            46.5,
+            143.5,
+            139.4
+          ],
+          "share": 0.2605,
+          "hue": 36.4,
+          "L": 18.200000762939453,
+          "chroma": 19.3,
+          "role": "background"
+        },
+        {
+          "id": 3,
+          "hex": "#8A7454",
+          "lab": [
+            128.7,
+            132.8,
+            149.3
+          ],
+          "share": 0.2139,
+          "hue": 77.3,
+          "L": 50.5,
+          "chroma": 21.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#56553D",
+          "lab": [
+            91.1,
+            124.5,
+            142.3
+          ],
+          "share": 0.1257,
+          "hue": 103.7,
+          "L": 35.70000076293945,
+          "chroma": 14.7,
+          "role": "shadow_band"
+        },
+        {
+          "id": 4,
+          "hex": "#F0D7BB",
+          "lab": [
+            223.2,
+            132.2,
+            145.8
+          ],
+          "share": 0.1144,
+          "hue": 76.8,
+          "L": 87.5,
+          "chroma": 18.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 0,
+          "hex": "#D3A47A",
+          "lab": [
+            180.9,
+            140.8,
+            156.7
+          ],
+          "share": 0.107,
+          "hue": 65.9,
+          "L": 70.9000015258789,
+          "chroma": 31.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#212953",
+          "lab": [
+            46.1,
+            139.3,
+            101.7
+          ],
+          "share": 0.1037,
+          "hue": 293.3,
+          "L": 18.100000381469727,
+          "chroma": 28.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#974133",
+          "lab": [
+            99.3,
+            163.5,
+            154.1
+          ],
+          "share": 0.046,
+          "hue": 36.3,
+          "L": 39.0,
+          "chroma": 44.1,
+          "role": "accent"
+        },
+        {
+          "id": 7,
+          "hex": "#B7EB7A",
+          "lab": [
+            223.2,
+            93.0,
+            177.5
+          ],
+          "share": 0.0287,
+          "hue": 125.2,
+          "L": 87.5,
+          "chroma": 60.6,
+          "role": "accent"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#44231D"
+        ],
+        "base_fill": [
+          "#8A7454",
+          "#F0D7BB",
+          "#D3A47A",
+          "#212953"
+        ],
+        "shadow_band": [
+          "#56553D"
+        ],
+        "accent": [
+          "#974133",
+          "#B7EB7A"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#F0D7BB",
+          "shadow": "#D3A47A",
+          "L_base": 87.5,
+          "L_shadow": 70.9000015258789,
+          "L_ratio": 0.8100000023841858,
+          "L_drop_pct": 19.0,
+          "hue_shift_deg": -10.9,
+          "chroma_change": 13.1,
+          "adjacency": 0.277
+        },
+        {
+          "base": "#D3A47A",
+          "shadow": "#8A7454",
+          "L_base": 70.9000015258789,
+          "L_shadow": 50.5,
+          "L_ratio": 0.7120000123977661,
+          "L_drop_pct": 28.799999237060547,
+          "hue_shift_deg": 11.4,
+          "chroma_change": -9.6,
+          "adjacency": 0.22
+        },
+        {
+          "base": "#8A7454",
+          "shadow": "#56553D",
+          "L_base": 50.5,
+          "L_shadow": 35.70000076293945,
+          "L_ratio": 0.7070000171661377,
+          "L_drop_pct": 29.299999237060547,
+          "hue_shift_deg": 26.4,
+          "chroma_change": -7.1,
+          "adjacency": 0.212
+        },
+        {
+          "base": "#974133",
+          "shadow": "#44231D",
+          "L_base": 39.0,
+          "L_shadow": 18.200000762939453,
+          "L_ratio": 0.46700000762939453,
+          "L_drop_pct": 53.29999923706055,
+          "hue_shift_deg": 0.1,
+          "chroma_change": -24.8,
+          "adjacency": 0.092
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#D3A47A",
+          "highlight": "#F0D7BB",
+          "L_lift_pct": 23.399999618530273,
+          "hue_shift_deg": 10.9
+        },
+        {
+          "base": "#8A7454",
+          "highlight": "#D3A47A",
+          "L_lift_pct": 40.400001525878906,
+          "hue_shift_deg": -11.4
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.414,
+        "vertical_gradient": {
+          "top": "#5C3A33",
+          "middle": "#948064",
+          "bottom": "#6B4B37",
+          "L_top_minus_bottom": -6.3
+        },
+        "ambient_glow": "#E2EBA4",
+        "grain_std_flat": 0.842,
+        "outline_ratio_black_on_edges": 0.0134,
+        "mean_L": 43.9
+      }
+    },
+    {
+      "shot": 27,
+      "start_s": 63.167,
+      "duration_s": 2.533,
+      "palette": [
+        {
+          "id": 0,
+          "hex": "#37261E",
+          "lab": [
+            44.0,
+            135.1,
+            136.0
+          ],
+          "share": 0.1842,
+          "hue": 48.7,
+          "L": 17.200000762939453,
+          "chroma": 10.7,
+          "role": "background"
+        },
+        {
+          "id": 6,
+          "hex": "#795D3E",
+          "lab": [
+            107.0,
+            135.4,
+            150.5
+          ],
+          "share": 0.1833,
+          "hue": 71.7,
+          "L": 41.900001525878906,
+          "chroma": 23.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#594332",
+          "lab": [
+            77.1,
+            135.6,
+            142.2
+          ],
+          "share": 0.1521,
+          "hue": 61.7,
+          "L": 30.200000762939453,
+          "chroma": 16.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#873332",
+          "lab": [
+            85.8,
+            164.1,
+            147.1
+          ],
+          "share": 0.1479,
+          "hue": 27.8,
+          "L": 33.70000076293945,
+          "chroma": 40.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#C49A62",
+          "lab": [
+            169.5,
+            137.6,
+            163.4
+          ],
+          "share": 0.1413,
+          "hue": 74.8,
+          "L": 66.5,
+          "chroma": 36.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#9C7A54",
+          "lab": [
+            137.9,
+            136.2,
+            154.7
+          ],
+          "share": 0.1069,
+          "hue": 72.9,
+          "L": 54.099998474121094,
+          "chroma": 28.0,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#4C7398",
+          "lab": [
+            120.5,
+            125.8,
+            104.8
+          ],
+          "share": 0.0561,
+          "hue": 264.6,
+          "L": 47.29999923706055,
+          "chroma": 23.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#D2CFB2",
+          "lab": [
+            211.1,
+            124.3,
+            144.0
+          ],
+          "share": 0.0281,
+          "hue": 102.9,
+          "L": 82.80000305175781,
+          "chroma": 16.4,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#37261E"
+        ],
+        "base_fill": [
+          "#795D3E",
+          "#594332",
+          "#873332",
+          "#C49A62",
+          "#9C7A54",
+          "#4C7398",
+          "#D2CFB2"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#C49A62",
+          "shadow": "#9C7A54",
+          "L_base": 66.5,
+          "L_shadow": 54.099998474121094,
+          "L_ratio": 0.8140000104904175,
+          "L_drop_pct": 18.600000381469727,
+          "hue_shift_deg": -1.9,
+          "chroma_change": -8.7,
+          "adjacency": 0.386
+        },
+        {
+          "base": "#9C7A54",
+          "shadow": "#795D3E",
+          "L_base": 54.099998474121094,
+          "L_shadow": 41.900001525878906,
+          "L_ratio": 0.7739999890327454,
+          "L_drop_pct": 22.600000381469727,
+          "hue_shift_deg": -1.2,
+          "chroma_change": -4.3,
+          "adjacency": 0.365
+        },
+        {
+          "base": "#795D3E",
+          "shadow": "#594332",
+          "L_base": 41.900001525878906,
+          "L_shadow": 30.200000762939453,
+          "L_ratio": 0.7210000157356262,
+          "L_drop_pct": 27.899999618530273,
+          "hue_shift_deg": -10.0,
+          "chroma_change": -7.6,
+          "adjacency": 0.362
+        },
+        {
+          "base": "#594332",
+          "shadow": "#37261E",
+          "L_base": 30.200000762939453,
+          "L_shadow": 17.200000762939453,
+          "L_ratio": 0.5699999928474426,
+          "L_drop_pct": 43.0,
+          "hue_shift_deg": -13.0,
+          "chroma_change": -5.4,
+          "adjacency": 0.35
+        },
+        {
+          "base": "#C49A62",
+          "shadow": "#795D3E",
+          "L_base": 66.5,
+          "L_shadow": 41.900001525878906,
+          "L_ratio": 0.6299999952316284,
+          "L_drop_pct": 37.0,
+          "hue_shift_deg": -3.1,
+          "chroma_change": -13.0,
+          "adjacency": 0.111
+        },
+        {
+          "base": "#9C7A54",
+          "shadow": "#594332",
+          "L_base": 54.099998474121094,
+          "L_shadow": 30.200000762939453,
+          "L_ratio": 0.5580000281333923,
+          "L_drop_pct": 44.20000076293945,
+          "hue_shift_deg": -11.2,
+          "chroma_change": -11.9,
+          "adjacency": 0.102
+        }
+      ],
+      "highlight_bands": [],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.547,
+        "vertical_gradient": {
+          "top": "#61462F",
+          "middle": "#927651",
+          "bottom": "#833C32",
+          "L_top_minus_bottom": -3.3
+        },
+        "ambient_glow": "#DDC28C",
+        "grain_std_flat": 1.153,
+        "outline_ratio_black_on_edges": 0.0166,
+        "mean_L": 40.5
+      }
+    },
+    {
+      "shot": 28,
+      "start_s": 65.7,
+      "duration_s": 2.033,
+      "palette": [
+        {
+          "id": 3,
+          "hex": "#BC854F",
+          "lab": [
+            153.6,
+            143.2,
+            165.8
+          ],
+          "share": 0.2382,
+          "hue": 68.1,
+          "L": 60.29999923706055,
+          "chroma": 40.7,
+          "role": "background"
+        },
+        {
+          "id": 0,
+          "hex": "#916A41",
+          "lab": [
+            122.8,
+            139.2,
+            157.4
+          ],
+          "share": 0.1471,
+          "hue": 69.2,
+          "L": 48.20000076293945,
+          "chroma": 31.5,
+          "role": "base_fill"
+        },
+        {
+          "id": 1,
+          "hex": "#281916",
+          "lab": [
+            27.4,
+            135.5,
+            133.6
+          ],
+          "share": 0.1395,
+          "hue": 36.8,
+          "L": 10.800000190734863,
+          "chroma": 9.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 7,
+          "hex": "#4C3124",
+          "lab": [
+            59.7,
+            139.5,
+            141.7
+          ],
+          "share": 0.139,
+          "hue": 50.0,
+          "L": 23.399999618530273,
+          "chroma": 17.9,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#744C30",
+          "lab": [
+            92.8,
+            142.8,
+            151.9
+          ],
+          "share": 0.1356,
+          "hue": 58.3,
+          "L": 36.400001525878906,
+          "chroma": 28.1,
+          "role": "base_fill"
+        },
+        {
+          "id": 4,
+          "hex": "#435F72",
+          "lab": [
+            99.7,
+            123.6,
+            114.1
+          ],
+          "share": 0.1134,
+          "hue": 252.4,
+          "L": 39.099998474121094,
+          "chroma": 14.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#E3CC9A",
+          "lab": [
+            212.0,
+            129.4,
+            156.7
+          ],
+          "share": 0.0503,
+          "hue": 87.3,
+          "L": 83.0999984741211,
+          "chroma": 28.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#A09C9B",
+          "lab": [
+            165.8,
+            129.2,
+            129.4
+          ],
+          "share": 0.037,
+          "hue": 48.5,
+          "L": 65.0,
+          "chroma": 1.9,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#BC854F"
+        ],
+        "base_fill": [
+          "#916A41",
+          "#4C3124",
+          "#744C30",
+          "#435F72",
+          "#E3CC9A",
+          "#A09C9B"
+        ],
+        "shadow_band": [
+          "#281916"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E3CC9A",
+          "shadow": "#BC854F",
+          "L_base": 83.0999984741211,
+          "L_shadow": 60.29999923706055,
+          "L_ratio": 0.7260000109672546,
+          "L_drop_pct": 27.399999618530273,
+          "hue_shift_deg": -19.2,
+          "chroma_change": 12.0,
+          "adjacency": 0.444
+        },
+        {
+          "base": "#4C3124",
+          "shadow": "#281916",
+          "L_base": 23.399999618530273,
+          "L_shadow": 10.800000190734863,
+          "L_ratio": 0.4620000123977661,
+          "L_drop_pct": 53.79999923706055,
+          "hue_shift_deg": -13.2,
+          "chroma_change": -8.5,
+          "adjacency": 0.326
+        },
+        {
+          "base": "#BC854F",
+          "shadow": "#916A41",
+          "L_base": 60.29999923706055,
+          "L_shadow": 48.20000076293945,
+          "L_ratio": 0.7990000247955322,
+          "L_drop_pct": 20.100000381469727,
+          "hue_shift_deg": 1.1,
+          "chroma_change": -9.2,
+          "adjacency": 0.318
+        },
+        {
+          "base": "#916A41",
+          "shadow": "#744C30",
+          "L_base": 48.20000076293945,
+          "L_shadow": 36.400001525878906,
+          "L_ratio": 0.7549999952316284,
+          "L_drop_pct": 24.5,
+          "hue_shift_deg": -10.9,
+          "chroma_change": -3.4,
+          "adjacency": 0.253
+        },
+        {
+          "base": "#744C30",
+          "shadow": "#4C3124",
+          "L_base": 36.400001525878906,
+          "L_shadow": 23.399999618530273,
+          "L_ratio": 0.6430000066757202,
+          "L_drop_pct": 35.70000076293945,
+          "hue_shift_deg": -8.3,
+          "chroma_change": -10.2,
+          "adjacency": 0.249
+        },
+        {
+          "base": "#A09C9B",
+          "shadow": "#916A41",
+          "L_base": 65.0,
+          "L_shadow": 48.20000076293945,
+          "L_ratio": 0.7419999837875366,
+          "L_drop_pct": 25.799999237060547,
+          "hue_shift_deg": 20.7,
+          "chroma_change": 29.6,
+          "adjacency": 0.182
+        },
+        {
+          "base": "#A09C9B",
+          "shadow": "#BC854F",
+          "L_base": 65.0,
+          "L_shadow": 60.29999923706055,
+          "L_ratio": 0.9279999732971191,
+          "L_drop_pct": 7.199999809265137,
+          "hue_shift_deg": 19.6,
+          "chroma_change": 38.8,
+          "adjacency": 0.116
+        },
+        {
+          "base": "#BC854F",
+          "shadow": "#744C30",
+          "L_base": 60.29999923706055,
+          "L_shadow": 36.400001525878906,
+          "L_ratio": 0.6039999723434448,
+          "L_drop_pct": 39.599998474121094,
+          "hue_shift_deg": -9.8,
+          "chroma_change": -12.6,
+          "adjacency": 0.106
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#BC854F",
+          "highlight": "#E3CC9A",
+          "L_lift_pct": 37.79999923706055,
+          "hue_shift_deg": 19.2
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.699,
+        "vertical_gradient": {
+          "top": "#907354",
+          "middle": "#A1774C",
+          "bottom": "#48261D",
+          "L_top_minus_bottom": 31.3
+        },
+        "ambient_glow": "#E6D69F",
+        "grain_std_flat": 1.223,
+        "outline_ratio_black_on_edges": 0.0399,
+        "mean_L": 42.1
+      }
+    },
+    {
+      "shot": 29,
+      "start_s": 67.733,
+      "duration_s": 1.933,
+      "palette": [
+        {
+          "id": 0,
+          "hex": "#BB8C57",
+          "lab": [
+            158.0,
+            140.4,
+            163.8
+          ],
+          "share": 0.2023,
+          "hue": 70.9,
+          "L": 62.0,
+          "chroma": 37.9,
+          "role": "background"
+        },
+        {
+          "id": 4,
+          "hex": "#98704B",
+          "lab": [
+            129.3,
+            139.2,
+            155.4
+          ],
+          "share": 0.1761,
+          "hue": 67.7,
+          "L": 50.70000076293945,
+          "chroma": 29.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#372928",
+          "lab": [
+            46.4,
+            135.4,
+            131.8
+          ],
+          "share": 0.1737,
+          "hue": 27.2,
+          "L": 18.200000762939453,
+          "chroma": 8.3,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#E7A96A",
+          "lab": [
+            188.6,
+            144.9,
+            169.1
+          ],
+          "share": 0.1168,
+          "hue": 67.6,
+          "L": 74.0,
+          "chroma": 44.4,
+          "role": "accent"
+        },
+        {
+          "id": 5,
+          "hex": "#913C32",
+          "lab": [
+            94.0,
+            163.3,
+            152.5
+          ],
+          "share": 0.1105,
+          "hue": 34.7,
+          "L": 36.900001525878906,
+          "chroma": 42.9,
+          "role": "accent"
+        },
+        {
+          "id": 1,
+          "hex": "#594737",
+          "lab": [
+            81.2,
+            133.0,
+            141.5
+          ],
+          "share": 0.0944,
+          "hue": 69.5,
+          "L": 31.799999237060547,
+          "chroma": 14.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 2,
+          "hex": "#ECD3A5",
+          "lab": [
+            218.2,
+            130.5,
+            154.7
+          ],
+          "share": 0.0942,
+          "hue": 84.6,
+          "L": 85.5999984741211,
+          "chroma": 26.8,
+          "role": "base_fill"
+        },
+        {
+          "id": 6,
+          "hex": "#A69EA0",
+          "lab": [
+            168.3,
+            131.6,
+            128.2
+          ],
+          "share": 0.032,
+          "hue": 2.7,
+          "L": 66.0,
+          "chroma": 3.6,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#BB8C57"
+        ],
+        "base_fill": [
+          "#98704B",
+          "#372928",
+          "#ECD3A5",
+          "#A69EA0"
+        ],
+        "accent": [
+          "#E7A96A",
+          "#913C32"
+        ],
+        "shadow_band": [
+          "#594737"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#E7A96A",
+          "shadow": "#BB8C57",
+          "L_base": 74.0,
+          "L_shadow": 62.0,
+          "L_ratio": 0.8379999995231628,
+          "L_drop_pct": 16.200000762939453,
+          "hue_shift_deg": 3.3,
+          "chroma_change": -6.5,
+          "adjacency": 0.201
+        },
+        {
+          "base": "#ECD3A5",
+          "shadow": "#E7A96A",
+          "L_base": 85.5999984741211,
+          "L_shadow": 74.0,
+          "L_ratio": 0.8640000224113464,
+          "L_drop_pct": 13.600000381469727,
+          "hue_shift_deg": -17.0,
+          "chroma_change": 17.6,
+          "adjacency": 0.181
+        },
+        {
+          "base": "#98704B",
+          "shadow": "#594737",
+          "L_base": 50.70000076293945,
+          "L_shadow": 31.799999237060547,
+          "L_ratio": 0.6269999742507935,
+          "L_drop_pct": 37.29999923706055,
+          "hue_shift_deg": 1.8,
+          "chroma_change": -15.2,
+          "adjacency": 0.143
+        },
+        {
+          "base": "#BB8C57",
+          "shadow": "#98704B",
+          "L_base": 62.0,
+          "L_shadow": 50.70000076293945,
+          "L_ratio": 0.8180000185966492,
+          "L_drop_pct": 18.200000762939453,
+          "hue_shift_deg": -3.2,
+          "chroma_change": -8.3,
+          "adjacency": 0.14
+        },
+        {
+          "base": "#ECD3A5",
+          "shadow": "#BB8C57",
+          "L_base": 85.5999984741211,
+          "L_shadow": 62.0,
+          "L_ratio": 0.7239999771118164,
+          "L_drop_pct": 27.600000381469727,
+          "hue_shift_deg": -13.7,
+          "chroma_change": 11.1,
+          "adjacency": 0.091
+        },
+        {
+          "base": "#ECD3A5",
+          "shadow": "#98704B",
+          "L_base": 85.5999984741211,
+          "L_shadow": 50.70000076293945,
+          "L_ratio": 0.5920000076293945,
+          "L_drop_pct": 40.79999923706055,
+          "hue_shift_deg": -16.9,
+          "chroma_change": 2.8,
+          "adjacency": 0.086
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#BB8C57",
+          "highlight": "#E7A96A",
+          "L_lift_pct": 19.399999618530273,
+          "hue_shift_deg": -3.3
+        },
+        {
+          "base": "#E7A96A",
+          "highlight": "#ECD3A5",
+          "L_lift_pct": 15.699999809265137,
+          "hue_shift_deg": 17.0
+        },
+        {
+          "base": "#BB8C57",
+          "highlight": "#ECD3A5",
+          "L_lift_pct": 38.099998474121094,
+          "hue_shift_deg": 13.7
+        },
+        {
+          "base": "#98704B",
+          "highlight": "#ECD3A5",
+          "L_lift_pct": 68.80000305175781,
+          "hue_shift_deg": 16.9
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 0.593,
+        "vertical_gradient": {
+          "top": "#956845",
+          "middle": "#A77250",
+          "bottom": "#7D5D47",
+          "L_top_minus_bottom": 6.5
+        },
+        "ambient_glow": "#EEDBAF",
+        "grain_std_flat": 0.815,
+        "outline_ratio_black_on_edges": 0.0033,
+        "mean_L": 50.3
+      }
+    },
+    {
+      "shot": 30,
+      "start_s": 69.667,
+      "duration_s": 2.067,
+      "palette": [
+        {
+          "id": 1,
+          "hex": "#B5AD9C",
+          "lab": [
+            181.2,
+            128.7,
+            138.1
+          ],
+          "share": 0.2651,
+          "hue": 86.0,
+          "L": 71.0999984741211,
+          "chroma": 10.2,
+          "role": "background"
+        },
+        {
+          "id": 4,
+          "hex": "#363D4F",
+          "lab": [
+            66.2,
+            130.6,
+            116.9
+          ],
+          "share": 0.1693,
+          "hue": 283.3,
+          "L": 26.0,
+          "chroma": 11.4,
+          "role": "base_fill"
+        },
+        {
+          "id": 2,
+          "hex": "#595155",
+          "lab": [
+            90.6,
+            132.1,
+            127.2
+          ],
+          "share": 0.166,
+          "hue": 348.6,
+          "L": 35.5,
+          "chroma": 4.2,
+          "role": "base_fill"
+        },
+        {
+          "id": 3,
+          "hex": "#46342C",
+          "lab": [
+            60.3,
+            135.4,
+            137.0
+          ],
+          "share": 0.14,
+          "hue": 50.4,
+          "L": 23.600000381469727,
+          "chroma": 11.6,
+          "role": "base_fill"
+        },
+        {
+          "id": 5,
+          "hex": "#A17559",
+          "lab": [
+            135.2,
+            142.1,
+            150.7
+          ],
+          "share": 0.0786,
+          "hue": 58.1,
+          "L": 53.0,
+          "chroma": 26.7,
+          "role": "base_fill"
+        },
+        {
+          "id": 7,
+          "hex": "#1D2744",
+          "lab": [
+            41.6,
+            134.1,
+            108.5
+          ],
+          "share": 0.0702,
+          "hue": 287.4,
+          "L": 16.299999237060547,
+          "chroma": 20.4,
+          "role": "shadow_band"
+        },
+        {
+          "id": 6,
+          "hex": "#271C19",
+          "lab": [
+            29.4,
+            133.3,
+            133.0
+          ],
+          "share": 0.0612,
+          "hue": 43.0,
+          "L": 11.5,
+          "chroma": 7.3,
+          "role": "shadow_band"
+        },
+        {
+          "id": 0,
+          "hex": "#744228",
+          "lab": [
+            85.5,
+            147.7,
+            153.8
+          ],
+          "share": 0.0496,
+          "hue": 52.7,
+          "L": 33.5,
+          "chroma": 32.4,
+          "role": "base_fill"
+        }
+      ],
+      "roles": {
+        "background": [
+          "#B5AD9C"
+        ],
+        "base_fill": [
+          "#363D4F",
+          "#595155",
+          "#46342C",
+          "#A17559",
+          "#744228"
+        ],
+        "shadow_band": [
+          "#1D2744",
+          "#271C19"
+        ]
+      },
+      "shadow_bands": [
+        {
+          "base": "#A17559",
+          "shadow": "#744228",
+          "L_base": 53.0,
+          "L_shadow": 33.5,
+          "L_ratio": 0.6320000290870667,
+          "L_drop_pct": 36.79999923706055,
+          "hue_shift_deg": -5.4,
+          "chroma_change": 5.7,
+          "adjacency": 0.332
+        },
+        {
+          "base": "#46342C",
+          "shadow": "#271C19",
+          "L_base": 23.600000381469727,
+          "L_shadow": 11.5,
+          "L_ratio": 0.4869999885559082,
+          "L_drop_pct": 51.29999923706055,
+          "hue_shift_deg": -7.4,
+          "chroma_change": -4.3,
+          "adjacency": 0.304
+        },
+        {
+          "base": "#B5AD9C",
+          "shadow": "#A17559",
+          "L_base": 71.0999984741211,
+          "L_shadow": 53.0,
+          "L_ratio": 0.7450000047683716,
+          "L_drop_pct": 25.5,
+          "hue_shift_deg": -27.9,
+          "chroma_change": 16.5,
+          "adjacency": 0.291
+        },
+        {
+          "base": "#744228",
+          "shadow": "#46342C",
+          "L_base": 33.5,
+          "L_shadow": 23.600000381469727,
+          "L_ratio": 0.7039999961853027,
+          "L_drop_pct": 29.600000381469727,
+          "hue_shift_deg": -2.3,
+          "chroma_change": -20.8,
+          "adjacency": 0.288
+        },
+        {
+          "base": "#363D4F",
+          "shadow": "#1D2744",
+          "L_base": 26.0,
+          "L_shadow": 16.299999237060547,
+          "L_ratio": 0.6269999742507935,
+          "L_drop_pct": 37.29999923706055,
+          "hue_shift_deg": 4.1,
+          "chroma_change": 9.0,
+          "adjacency": 0.159
+        },
+        {
+          "base": "#A17559",
+          "shadow": "#46342C",
+          "L_base": 53.0,
+          "L_shadow": 23.600000381469727,
+          "L_ratio": 0.4449999928474426,
+          "L_drop_pct": 55.5,
+          "hue_shift_deg": -7.7,
+          "chroma_change": -15.1,
+          "adjacency": 0.096
+        }
+      ],
+      "highlight_bands": [
+        {
+          "base": "#A17559",
+          "highlight": "#B5AD9C",
+          "L_lift_pct": 34.20000076293945,
+          "hue_shift_deg": 27.9
+        }
+      ],
+      "lighting": {
+        "vignette_corner_to_center_L": 1.371,
+        "vertical_gradient": {
+          "top": "#958D83",
+          "middle": "#6A5346",
+          "bottom": "#685953",
+          "L_top_minus_bottom": 19.7
+        },
+        "ambient_glow": "#C9BFB1",
+        "grain_std_flat": 1.02,
+        "outline_ratio_black_on_edges": 0.0233,
+        "mean_L": 40.0
+      }
+    }
+  ]
+}

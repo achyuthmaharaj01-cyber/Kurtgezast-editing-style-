@@ -1,0 +1,153 @@
+{
+  "fps_source": 30.0,
+  "frames_reported_at": 60,
+  "animation_cadence": {
+    "repeated_frame_share": 0.184,
+    "share_repeat_gaps_equal_5": 0.963,
+    "pulldown_24_to_30": true,
+    "content_fps_estimate": 24.0,
+    "character_hold_share_in_action (non-pulldown frames)": 0.331,
+    "character_cadence_guess": "twos",
+    "note": "frame counts in this file are source frames converted to 60 fps by duration; with pulldown the unique drawing rate is 24 fps"
+  },
+  "num_shots": 34,
+  "shots_per_minute": 29.95,
+  "avg_shot_s": 2.003,
+  "median_shot_s": 1.917,
+  "shortest_shot_s": 0.267,
+  "longest_shot_s": 4.467,
+  "transition_type_counts": {
+    "motion_bridged_cut": 14,
+    "hard_cut": 14,
+    "layout_match_cut": 5,
+    "camera_reframe": 1
+  },
+  "num_shot_changes": 33,
+  "hard_cut_share": 1.0,
+  "median_soft_transition_frames_at_60fps": 0,
+  "share_cuts_bridged_by_camera_motion": 0.545,
+  "camera_move_counts": {
+    "push_in": 10,
+    "locked_off": 4,
+    "tilt_down": 4,
+    "pan_left": 2,
+    "pull_out": 10,
+    "pan_right": 1,
+    "tilt_up": 3
+  },
+  "share_shots_with_camera_motion": 0.882,
+  "median_push_in_rate_pct_per_s": 1.839,
+  "face_events_detected": 105,
+  "likely_blinks": 28,
+  "median_blink_closed_frames_at_60fps": 11,
+  "slug": "1205_14",
+  "duration_s": 68.103991,
+  "resolution": [
+    1280,
+    720
+  ],
+  "bursts": [
+    {
+      "dir": "bursts/00_gesture_000.03s",
+      "kind": "gesture",
+      "time_s": 0.167
+    },
+    {
+      "dir": "bursts/01_gesture_005.93s",
+      "kind": "gesture",
+      "time_s": 6.467
+    },
+    {
+      "dir": "bursts/02_layout_match_cut_012.17s",
+      "kind": "layout_match_cut",
+      "time_s": 13.033
+    },
+    {
+      "dir": "bursts/03_locomotion_020.33s",
+      "kind": "locomotion",
+      "time_s": 19.267
+    },
+    {
+      "dir": "bursts/04_layout_match_cut_024.17s",
+      "kind": "layout_match_cut",
+      "time_s": 25.033
+    },
+    {
+      "dir": "bursts/05_layout_match_cut_024.43s",
+      "kind": "layout_match_cut",
+      "time_s": 25.3
+    },
+    {
+      "dir": "bursts/06_gesture_027.23s",
+      "kind": "gesture",
+      "time_s": 27.6
+    },
+    {
+      "dir": "bursts/07_blink_or_face_028.83s",
+      "kind": "blink_or_face",
+      "time_s": 29.7
+    },
+    {
+      "dir": "bursts/08_layout_match_cut_033.47s",
+      "kind": "layout_match_cut",
+      "time_s": 34.333
+    },
+    {
+      "dir": "bursts/09_gesture_039.70s",
+      "kind": "gesture",
+      "time_s": 40.2
+    },
+    {
+      "dir": "bursts/10_blink_or_face_045.23s",
+      "kind": "blink_or_face",
+      "time_s": 46.533
+    },
+    {
+      "dir": "bursts/11_blink_or_face_055.20s",
+      "kind": "blink_or_face",
+      "time_s": 56.067
+    },
+    {
+      "dir": "bursts/12_locomotion_058.80s",
+      "kind": "locomotion",
+      "time_s": 59.267
+    }
+  ],
+  "num_heroes": 18,
+  "shadow_band_stats": {
+    "n_pairs": 186,
+    "median_L_drop_pct": 24.5,
+    "p25_p75_L_drop_pct": [
+      16.2,
+      40.4
+    ],
+    "median_hue_shift_deg": -1.7,
+    "median_chroma_change": -1.4
+  },
+  "lighting_medians": {
+    "vignette_corner_to_center_L": 0.945,
+    "grain_std_flat": 0.853,
+    "outline_ratio_black_on_edges": 0.026,
+    "mean_L": 56.15
+  },
+  "top_palette": [
+    "#7D846E",
+    "#A6A19D",
+    "#E4D8BF",
+    "#09101F",
+    "#C7BCAD",
+    "#1D2546",
+    "#B8924E",
+    "#482C24",
+    "#494758",
+    "#5B685E",
+    "#DDAA68",
+    "#D5D8E1"
+  ],
+  "audio": {
+    "integrated_lufs": -10.5,
+    "onsets_per_minute": 74.0,
+    "share_onsets_within_6f60_of_visual_event": 0.274,
+    "median_offset_frames_at_60fps_when_synced": 0
+  }
+}
