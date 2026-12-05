@@ -10,12 +10,16 @@ clips in `references/` (gitignored). Re-run it to regenerate everything here.
 | 1205_14 | 68.1 s | 1280×720, 30 fps | same pulldown |
 | 1205_15 | 71.8 s | 1280×720, 30 fps | same pulldown |
 
-**Committed vs local.** This repo is public, so frames from the reference footage are
-**not** committed: hero frames, 2× crops, contact sheets and onion skins stay local
-(see `.gitignore`). Committed: all JSON/CSV telemetry, `timeline.png` (charts only) and
-`spacing.png` (charts only). The sources are 720p, so the "1080p hero frames" are native
-720p PNGs; `--hero-1080` adds Lanczos-upscaled 1920×1080 copies for pixel-grid comparison
-with 1080p renders. Upscaling adds no detail.
+**Everything here is committed**, including frames from the reference footage, so a fresh
+session can study the references without the source videos. Hero frames are lossless PNG
+(use them for colour sampling). Contact sheets, onion skins and crops are JPEG q90–92 to keep
+the repo light. The sources are 720p, so hero frames are native 720p; `--hero-1080` adds
+Lanczos-upscaled 1920×1080 copies for pixel-grid comparison with 1080p renders (upscaling
+adds no detail).
+
+**Where to look first:** `<slug>/overview.jpg` (whole clip, one frame every 3 s) →
+`<slug>/hero/` (18 stills) → `<slug>/bursts/*/sheet.jpg` (every consecutive frame of an
+acting beat or cut) → `<slug>/bursts/*/crop_sheet.jpg` (the acting region enlarged).
 
 ## Per-clip layout
 
@@ -34,11 +38,12 @@ analysis/<slug>/
                       grain; merged per-clip palette
   audio_sync.json     high-frequency onsets (SFX) vs nearest cut or motion peak
   timeline.png        whole-clip chart: hist delta, residual motion, zoom, pan, cut markers
-  hero/               [local] 18 hero frames + heroes.json (committed) + crops/ (2×: char heads and
-                      bodies, background, shading bands, glow, grain at 6× contrast)
-  bursts/NN_kind_t/   [local] sheet.png = every consecutive frame of a 1.75 s window,
-                      crop_sheet.png = acting region enlarged, onion.png = onion skin + arc;
-                      [committed] spacing.png + frames.json
+  overview.jpg        whole clip, one frame every 3 s, timestamped
+  hero/               18 hero frames (PNG) + heroes.json + crops/ (2× JPEG: character heads and
+                      bodies, background, shading bands, glow; grain sample at 6× contrast, PNG)
+  bursts/NN_kind_t/   sheet.jpg = every consecutive frame of a 1.75 s window (=HOLD marks
+                      repeated frames), crop_sheet.jpg = acting region enlarged, onion.jpg =
+                      onion skin + motion arc, spacing.png = per-frame spacing chart, frames.json
 ```
 
 ## Headline measurements (all four clips)
@@ -62,7 +67,7 @@ analysis/<slug>/
 - Gesture beat median **18 f** (IQR 12–29); attack ≈ 10 f, settle ≈ 10 f (IQR 5–14);
   time-to-peak ratio median 0.50 (IQR 0.29–0.67).
 - Locomotion bursts median 66 f. In the bursts, walking characters mostly slide/bob rather
-  than doing full stride cycles (check `bursts/*locomotion*` locally).
+  than doing full stride cycles (see `bursts/*locomotion*`).
 - Blinks: 116 likely blinks; eyes closed for a median of **10 f @60** (≈ 4 drawings at 24 fps).
 
 **Colour and surface**
@@ -77,6 +82,15 @@ analysis/<slug>/
 **Audio**
 - About 64–74 high-frequency onsets/min; 24–31 % land within ±6 f@60 of a cut or motion
   peak, and synced onsets have a median offset of 0 f.
+
+## Decision: transition policy (set by the user after Phase 1)
+- **Default between shots: camera-bridged cuts**, as in the references. Each cut is a single
+  frame, and the camera is already moving in the outgoing shot and keeps moving in the incoming
+  one (continuous push-in/pull-out/pan), ideally with the horizon/layout held across the cut.
+- **Custom transitions (Phase 4: zoom-through portals, foreground wipes, flubber morphs) only at
+  section changes**, i.e. where the story moves to a new chapter, place or time.
+- Unacceptable: a cut between two locked-off shots (a "dead" cut), and decorative transitions
+  inside a section.
 
 ## Known limits of the heuristics
 - `layout_match_cut` means "before/after edge or luma layout correlates". It flags

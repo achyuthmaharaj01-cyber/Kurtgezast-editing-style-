@@ -27,7 +27,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_00_003.10s_char0_head.png",
+          "file": "hero_00_003.10s_char0_head.jpg",
           "box_src_px": [
             320,
             174,
@@ -37,7 +37,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_00_003.10s_char0_body.png",
+          "file": "hero_00_003.10s_char0_body.jpg",
           "box_src_px": [
             291,
             174,
@@ -47,7 +47,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_00_003.10s_shading_bands.png",
+          "file": "hero_00_003.10s_shading_bands.jpg",
           "box_src_px": [
             531,
             276,
@@ -57,7 +57,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_00_003.10s_glow.png",
+          "file": "hero_00_003.10s_glow.jpg",
           "box_src_px": [
             935,
             355,
@@ -67,7 +67,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_00_003.10s_background.png",
+          "file": "hero_00_003.10s_background.jpg",
           "box_src_px": [
             965,
             207,
@@ -100,7 +100,7 @@
       "crops": [
         {
           "tag": "shading_bands",
-          "file": "hero_01_007.60s_shading_bands.png",
+          "file": "hero_01_007.60s_shading_bands.jpg",
           "box_src_px": [
             537,
             486,
@@ -110,7 +110,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_01_007.60s_glow.png",
+          "file": "hero_01_007.60s_glow.jpg",
           "box_src_px": [
             543,
             487,
@@ -120,7 +120,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_01_007.60s_background.png",
+          "file": "hero_01_007.60s_background.jpg",
           "box_src_px": [
             568,
             204,
@@ -153,7 +153,7 @@
       "crops": [
         {
           "tag": "shading_bands",
-          "file": "hero_02_011.10s_shading_bands.png",
+          "file": "hero_02_011.10s_shading_bands.jpg",
           "box_src_px": [
             634,
             319,
@@ -163,7 +163,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_02_011.10s_glow.png",
+          "file": "hero_02_011.10s_glow.jpg",
           "box_src_px": [
             559,
             412,
@@ -173,7 +173,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_02_011.10s_background.png",
+          "file": "hero_02_011.10s_background.jpg",
           "box_src_px": [
             924,
             179,
@@ -206,7 +206,7 @@
       "crops": [
         {
           "tag": "shading_bands",
-          "file": "hero_03_015.60s_shading_bands.png",
+          "file": "hero_03_015.60s_shading_bands.jpg",
           "box_src_px": [
             470,
             544,
@@ -216,7 +216,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_03_015.60s_glow.png",
+          "file": "hero_03_015.60s_glow.jpg",
           "box_src_px": [
             565,
             537,
@@ -226,7 +226,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_03_015.60s_background.png",
+          "file": "hero_03_015.60s_background.jpg",
           "box_src_px": [
             968,
             173,
@@ -269,7 +269,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_04_018.93s_char0_head.png",
+          "file": "hero_04_018.93s_char0_head.jpg",
           "box_src_px": [
             477,
             318,
@@ -279,7 +279,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_04_018.93s_char0_body.png",
+          "file": "hero_04_018.93s_char0_body.jpg",
           "box_src_px": [
             445,
             318,
@@ -289,7 +289,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_04_018.93s_shading_bands.png",
+          "file": "hero_04_018.93s_shading_bands.jpg",
           "box_src_px": [
             639,
             231,
@@ -299,7 +299,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_04_018.93s_glow.png",
+          "file": "hero_04_018.93s_glow.jpg",
           "box_src_px": [
             793,
             101,
@@ -309,7 +309,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_04_018.93s_background.png",
+          "file": "hero_04_018.93s_background.jpg",
           "box_src_px": [
             216,
             195,
@@ -352,7 +352,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_05_022.43s_char0_head.png",
+          "file": "hero_05_022.43s_char0_head.jpg",
           "box_src_px": [
             211,
             152,
@@ -362,7 +362,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_05_022.43s_char0_body.png",
+          "file": "hero_05_022.43s_char0_body.jpg",
           "box_src_px": [
             175,
             152,
@@ -372,7 +372,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_05_022.43s_shading_bands.png",
+          "file": "hero_05_022.43s_shading_bands.jpg",
           "box_src_px": [
             251,
             217,
@@ -382,7 +382,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_05_022.43s_glow.png",
+          "file": "hero_05_022.43s_glow.jpg",
           "box_src_px": [
             839,
             293,
@@ -392,7 +392,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_05_022.43s_background.png",
+          "file": "hero_05_022.43s_background.jpg",
           "box_src_px": [
             818,
             216,
@@ -442,7 +442,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_06_024.93s_char0_head.png",
+          "file": "hero_06_024.93s_char0_head.jpg",
           "box_src_px": [
             128,
             86,
@@ -452,7 +452,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_06_024.93s_char0_body.png",
+          "file": "hero_06_024.93s_char0_body.jpg",
           "box_src_px": [
             80,
             86,
@@ -462,7 +462,7 @@
         },
         {
           "tag": "char1_head",
-          "file": "hero_06_024.93s_char1_head.png",
+          "file": "hero_06_024.93s_char1_head.jpg",
           "box_src_px": [
             793,
             97,
@@ -472,7 +472,7 @@
         },
         {
           "tag": "char1_body",
-          "file": "hero_06_024.93s_char1_body.png",
+          "file": "hero_06_024.93s_char1_body.jpg",
           "box_src_px": [
             746,
             97,
@@ -482,7 +482,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_06_024.93s_shading_bands.png",
+          "file": "hero_06_024.93s_shading_bands.jpg",
           "box_src_px": [
             236,
             223,
@@ -492,7 +492,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_06_024.93s_glow.png",
+          "file": "hero_06_024.93s_glow.jpg",
           "box_src_px": [
             913,
             194,
@@ -502,7 +502,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_06_024.93s_background.png",
+          "file": "hero_06_024.93s_background.jpg",
           "box_src_px": [
             507,
             208,
@@ -545,7 +545,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_07_029.43s_char0_head.png",
+          "file": "hero_07_029.43s_char0_head.jpg",
           "box_src_px": [
             214,
             0,
@@ -555,7 +555,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_07_029.43s_char0_body.png",
+          "file": "hero_07_029.43s_char0_body.jpg",
           "box_src_px": [
             163,
             0,
@@ -565,7 +565,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_07_029.43s_shading_bands.png",
+          "file": "hero_07_029.43s_shading_bands.jpg",
           "box_src_px": [
             439,
             48,
@@ -575,7 +575,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_07_029.43s_glow.png",
+          "file": "hero_07_029.43s_glow.jpg",
           "box_src_px": [
             512,
             498,
@@ -585,7 +585,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_07_029.43s_background.png",
+          "file": "hero_07_029.43s_background.jpg",
           "box_src_px": [
             916,
             64,
@@ -628,7 +628,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_08_036.43s_char0_head.png",
+          "file": "hero_08_036.43s_char0_head.jpg",
           "box_src_px": [
             283,
             444,
@@ -638,7 +638,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_08_036.43s_char0_body.png",
+          "file": "hero_08_036.43s_char0_body.jpg",
           "box_src_px": [
             266,
             444,
@@ -648,7 +648,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_08_036.43s_shading_bands.png",
+          "file": "hero_08_036.43s_shading_bands.jpg",
           "box_src_px": [
             860,
             138,
@@ -658,7 +658,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_08_036.43s_glow.png",
+          "file": "hero_08_036.43s_glow.jpg",
           "box_src_px": [
             624,
             482,
@@ -668,7 +668,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_08_036.43s_background.png",
+          "file": "hero_08_036.43s_background.jpg",
           "box_src_px": [
             838,
             157,
@@ -718,7 +718,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_09_038.27s_char0_head.png",
+          "file": "hero_09_038.27s_char0_head.jpg",
           "box_src_px": [
             584,
             18,
@@ -728,7 +728,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_09_038.27s_char0_body.png",
+          "file": "hero_09_038.27s_char0_body.jpg",
           "box_src_px": [
             534,
             18,
@@ -738,7 +738,7 @@
         },
         {
           "tag": "char1_head",
-          "file": "hero_09_038.27s_char1_head.png",
+          "file": "hero_09_038.27s_char1_head.jpg",
           "box_src_px": [
             251,
             166,
@@ -748,7 +748,7 @@
         },
         {
           "tag": "char1_body",
-          "file": "hero_09_038.27s_char1_body.png",
+          "file": "hero_09_038.27s_char1_body.jpg",
           "box_src_px": [
             203,
             166,
@@ -758,7 +758,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_09_038.27s_shading_bands.png",
+          "file": "hero_09_038.27s_shading_bands.jpg",
           "box_src_px": [
             61,
             280,
@@ -768,7 +768,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_09_038.27s_glow.png",
+          "file": "hero_09_038.27s_glow.jpg",
           "box_src_px": [
             237,
             499,
@@ -778,7 +778,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_09_038.27s_background.png",
+          "file": "hero_09_038.27s_background.jpg",
           "box_src_px": [
             0,
             169,
@@ -835,7 +835,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_10_047.77s_char0_head.png",
+          "file": "hero_10_047.77s_char0_head.jpg",
           "box_src_px": [
             358,
             0,
@@ -845,7 +845,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_10_047.77s_char0_body.png",
+          "file": "hero_10_047.77s_char0_body.jpg",
           "box_src_px": [
             295,
             0,
@@ -855,7 +855,7 @@
         },
         {
           "tag": "char1_head",
-          "file": "hero_10_047.77s_char1_head.png",
+          "file": "hero_10_047.77s_char1_head.jpg",
           "box_src_px": [
             106,
             283,
@@ -865,7 +865,7 @@
         },
         {
           "tag": "char1_body",
-          "file": "hero_10_047.77s_char1_body.png",
+          "file": "hero_10_047.77s_char1_body.jpg",
           "box_src_px": [
             81,
             283,
@@ -875,7 +875,7 @@
         },
         {
           "tag": "char2_head",
-          "file": "hero_10_047.77s_char2_head.png",
+          "file": "hero_10_047.77s_char2_head.jpg",
           "box_src_px": [
             223,
             323,
@@ -885,7 +885,7 @@
         },
         {
           "tag": "char2_body",
-          "file": "hero_10_047.77s_char2_body.png",
+          "file": "hero_10_047.77s_char2_body.jpg",
           "box_src_px": [
             208,
             323,
@@ -895,7 +895,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_10_047.77s_shading_bands.png",
+          "file": "hero_10_047.77s_shading_bands.jpg",
           "box_src_px": [
             262,
             308,
@@ -905,7 +905,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_10_047.77s_glow.png",
+          "file": "hero_10_047.77s_glow.jpg",
           "box_src_px": [
             1136,
             26,
@@ -915,7 +915,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_10_047.77s_background.png",
+          "file": "hero_10_047.77s_background.jpg",
           "box_src_px": [
             1087,
             33,
@@ -958,7 +958,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_11_049.27s_char0_head.png",
+          "file": "hero_11_049.27s_char0_head.jpg",
           "box_src_px": [
             7,
             0,
@@ -968,7 +968,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_11_049.27s_char0_body.png",
+          "file": "hero_11_049.27s_char0_body.jpg",
           "box_src_px": [
             0,
             0,
@@ -978,7 +978,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_11_049.27s_shading_bands.png",
+          "file": "hero_11_049.27s_shading_bands.jpg",
           "box_src_px": [
             62,
             75,
@@ -988,7 +988,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_11_049.27s_glow.png",
+          "file": "hero_11_049.27s_glow.jpg",
           "box_src_px": [
             33,
             536,
@@ -998,7 +998,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_11_049.27s_background.png",
+          "file": "hero_11_049.27s_background.jpg",
           "box_src_px": [
             0,
             0,
@@ -1041,7 +1041,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_12_056.27s_char0_head.png",
+          "file": "hero_12_056.27s_char0_head.jpg",
           "box_src_px": [
             317,
             67,
@@ -1051,7 +1051,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_12_056.27s_char0_body.png",
+          "file": "hero_12_056.27s_char0_body.jpg",
           "box_src_px": [
             257,
             67,
@@ -1061,7 +1061,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_12_056.27s_shading_bands.png",
+          "file": "hero_12_056.27s_shading_bands.jpg",
           "box_src_px": [
             85,
             450,
@@ -1071,7 +1071,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_12_056.27s_glow.png",
+          "file": "hero_12_056.27s_glow.jpg",
           "box_src_px": [
             470,
             295,
@@ -1081,7 +1081,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_12_056.27s_background.png",
+          "file": "hero_12_056.27s_background.jpg",
           "box_src_px": [
             0,
             112,
@@ -1124,7 +1124,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_13_058.10s_char0_head.png",
+          "file": "hero_13_058.10s_char0_head.jpg",
           "box_src_px": [
             389,
             0,
@@ -1134,7 +1134,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_13_058.10s_char0_body.png",
+          "file": "hero_13_058.10s_char0_body.jpg",
           "box_src_px": [
             324,
             0,
@@ -1144,7 +1144,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_13_058.10s_shading_bands.png",
+          "file": "hero_13_058.10s_shading_bands.jpg",
           "box_src_px": [
             737,
             56,
@@ -1154,7 +1154,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_13_058.10s_glow.png",
+          "file": "hero_13_058.10s_glow.jpg",
           "box_src_px": [
             743,
             576,
@@ -1164,7 +1164,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_13_058.10s_background.png",
+          "file": "hero_13_058.10s_background.jpg",
           "box_src_px": [
             62,
             77,
@@ -1207,7 +1207,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_14_062.77s_char0_head.png",
+          "file": "hero_14_062.77s_char0_head.jpg",
           "box_src_px": [
             73,
             0,
@@ -1217,7 +1217,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_14_062.77s_char0_body.png",
+          "file": "hero_14_062.77s_char0_body.jpg",
           "box_src_px": [
             0,
             0,
@@ -1227,7 +1227,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_14_062.77s_shading_bands.png",
+          "file": "hero_14_062.77s_shading_bands.jpg",
           "box_src_px": [
             432,
             446,
@@ -1237,7 +1237,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_14_062.77s_glow.png",
+          "file": "hero_14_062.77s_glow.jpg",
           "box_src_px": [
             520,
             415,
@@ -1247,7 +1247,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_14_062.77s_background.png",
+          "file": "hero_14_062.77s_background.jpg",
           "box_src_px": [
             1094,
             208,
@@ -1290,7 +1290,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_15_064.77s_char0_head.png",
+          "file": "hero_15_064.77s_char0_head.jpg",
           "box_src_px": [
             287,
             260,
@@ -1300,7 +1300,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_15_064.77s_char0_body.png",
+          "file": "hero_15_064.77s_char0_body.jpg",
           "box_src_px": [
             261,
             260,
@@ -1310,7 +1310,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_15_064.77s_shading_bands.png",
+          "file": "hero_15_064.77s_shading_bands.jpg",
           "box_src_px": [
             422,
             387,
@@ -1320,7 +1320,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_15_064.77s_glow.png",
+          "file": "hero_15_064.77s_glow.jpg",
           "box_src_px": [
             201,
             294,
@@ -1330,7 +1330,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_15_064.77s_background.png",
+          "file": "hero_15_064.77s_background.jpg",
           "box_src_px": [
             958,
             140,
@@ -1363,7 +1363,7 @@
       "crops": [
         {
           "tag": "shading_bands",
-          "file": "hero_16_066.60s_shading_bands.png",
+          "file": "hero_16_066.60s_shading_bands.jpg",
           "box_src_px": [
             680,
             7,
@@ -1373,7 +1373,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_16_066.60s_glow.png",
+          "file": "hero_16_066.60s_glow.jpg",
           "box_src_px": [
             223,
             391,
@@ -1383,7 +1383,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_16_066.60s_background.png",
+          "file": "hero_16_066.60s_background.jpg",
           "box_src_px": [
             892,
             216,
@@ -1440,7 +1440,7 @@
       "crops": [
         {
           "tag": "char0_head",
-          "file": "hero_17_071.27s_char0_head.png",
+          "file": "hero_17_071.27s_char0_head.jpg",
           "box_src_px": [
             690,
             43,
@@ -1450,7 +1450,7 @@
         },
         {
           "tag": "char0_body",
-          "file": "hero_17_071.27s_char0_body.png",
+          "file": "hero_17_071.27s_char0_body.jpg",
           "box_src_px": [
             616,
             43,
@@ -1460,7 +1460,7 @@
         },
         {
           "tag": "char1_head",
-          "file": "hero_17_071.27s_char1_head.png",
+          "file": "hero_17_071.27s_char1_head.jpg",
           "box_src_px": [
             123,
             26,
@@ -1470,7 +1470,7 @@
         },
         {
           "tag": "char1_body",
-          "file": "hero_17_071.27s_char1_body.png",
+          "file": "hero_17_071.27s_char1_body.jpg",
           "box_src_px": [
             53,
             26,
@@ -1480,7 +1480,7 @@
         },
         {
           "tag": "char2_head",
-          "file": "hero_17_071.27s_char2_head.png",
+          "file": "hero_17_071.27s_char2_head.jpg",
           "box_src_px": [
             398,
             357,
@@ -1490,7 +1490,7 @@
         },
         {
           "tag": "char2_body",
-          "file": "hero_17_071.27s_char2_body.png",
+          "file": "hero_17_071.27s_char2_body.jpg",
           "box_src_px": [
             392,
             357,
@@ -1500,7 +1500,7 @@
         },
         {
           "tag": "shading_bands",
-          "file": "hero_17_071.27s_shading_bands.png",
+          "file": "hero_17_071.27s_shading_bands.jpg",
           "box_src_px": [
             560,
             352,
@@ -1510,7 +1510,7 @@
         },
         {
           "tag": "glow",
-          "file": "hero_17_071.27s_glow.png",
+          "file": "hero_17_071.27s_glow.jpg",
           "box_src_px": [
             904,
             236,
@@ -1520,7 +1520,7 @@
         },
         {
           "tag": "background",
-          "file": "hero_17_071.27s_background.png",
+          "file": "hero_17_071.27s_background.jpg",
           "box_src_px": [
             0,
             0,

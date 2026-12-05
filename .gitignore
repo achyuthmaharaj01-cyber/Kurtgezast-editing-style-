@@ -5,11 +5,3 @@ references/*.mp4
 references/*.webm
 references/*.part
 __pycache__/
-
-# Frames extracted from third-party reference footage stay local (repo is public).
-# Numeric telemetry (json/csv) and footage-free charts are committed.
-# Regenerate with: npm run forensic
-analysis/*/hero/*.png
-analysis/*/hero/crops/
-analysis/*/bursts/*/*.png
-!analysis/*/bursts/*/spacing.png

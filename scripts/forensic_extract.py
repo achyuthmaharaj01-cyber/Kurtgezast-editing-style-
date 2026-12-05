@@ -12,18 +12,20 @@ For every video in --refs (default ./references/*.mp4) writes ./analysis/<slug>/
                         easing curves, per-shot camera move, how camera motion bridges cuts
   motion_events.json    all detected action beats (gesture, locomotion, blink, large action)
   bursts/NN_<kind>_<t>s/
-      sheet.png         EVERY consecutive frame of a 1.5-2 s window, labelled contact sheet
-      crop_sheet.png    same frames cropped to the acting region (limbs/face) and enlarged
-      onion.png         onion-skin overlay of the moving parts + motion-centroid arc
+      sheet.jpg         EVERY consecutive frame of a 1.5-2 s window, labelled contact sheet
+      crop_sheet.jpg    same frames cropped to the acting region (limbs/face) and enlarged
+      onion.jpg         onion-skin overlay of the moving parts + motion-centroid arc
       spacing.png       per-frame spacing chart (residual motion, centroid step, camera zoom)
       frames.json       per-frame numbers behind the charts
   hero/hero_NN_<t>s.png 15-20 sharp, low-motion, diverse hero frames at native resolution
-  hero/crops/*.png      2x Lanczos crops: character heads/bodies, background, shading bands, glow
+  hero/crops/*.jpg      2x Lanczos crops: character heads/bodies, background, shading bands, glow
+                        (JPEG q92 to keep the repo light; grain sample is PNG; hero PNGs are colour truth)
   color_data.json       per-scene Lab k-means palette with roles: base fills, shadow bands,
                         highlight bands (paired by adjacency + hue), ambient glow, background
                         gradient, vignette, grain; plus a merged per-video palette
   audio_sync.json       SFX/transient onsets vs nearest visual apex (cut, motion peak)
   timeline.png          one-glance chart of the whole clip
+  overview.jpg          one frame every 3 s, tiled 6 wide (the whole clip at a glance)
 
 and ./analysis/summary.json across all clips.
 
@@ -668,7 +670,7 @@ def write_burst(cap, outdir, k, ev, rows, fps, burst_sec, W, H, shots):
     ndup = sum(rows[a + j]["dup"] for j in range(len(frames)))
     title = (f"{kind}  frames {a}-{b} ({len(frames)} consecutive @ {fps:g}fps = {len(frames) / fps:.2f}s, "
              f"{len(frames) - ndup} unique drawings)  t={tc(a, fps)}  yellow = event frames, =HOLD repeated frame")
-    contact_sheet(frames, labels, title, tile_w=320, cols=8, highlight=hl).save(d / "sheet.png")
+    contact_sheet(frames, labels, title, tile_w=320, cols=8, highlight=hl).save(d / "sheet.jpg", quality=90)
     if ev.get("bbox") and kind not in ("hard_cut",) and ev.get("kind") != "transition":
         bb = list(ev["bbox"])
         if ev["kind"] == "blink_or_face":       # extend down to the mouth and out to the head
@@ -677,9 +679,9 @@ def write_burst(cap, outdir, k, ev, rows, fps, burst_sec, W, H, shots):
         X0, Y0, X1, Y1 = crop_box(bb, W, H, pad=0.3, min_frac=0.18, aspect=1.0)
         crops = [cv2.resize(f[Y0:Y1, X0:X1], (360, 360), interpolation=cv2.INTER_LANCZOS4) for f in frames]
         contact_sheet(crops, labels, title + f"  crop=({X0},{Y0})-({X1},{Y1})", tile_w=240, cols=10,
-                      highlight=hl).save(d / "crop_sheet.png")
+                      highlight=hl).save(d / "crop_sheet.jpg", quality=90)
     keep = [j for j in range(len(frames)) if not rows[a + j]["dup"]]
-    onion_skin([frames[j] for j in keep], [rows[a + j] for j in keep]).save(d / "onion.png")
+    onion_skin([frames[j] for j in keep], [rows[a + j] for j in keep]).save(d / "onion.jpg", quality=90)
     spacing_chart(rows[a:b + 1], fps, a, marks=(ev["start"], ev["end"])).save(d / "spacing.png")
     jdump(d / "frames.json", {"event": ev, "window": [a, b], "center": c,
                               "frames": [{k2: (round(v, 4) if isinstance(v, float) else v) for k2, v in r.items()}
@@ -812,8 +814,8 @@ def hero_crops(frame, name, cdir, heads):
             return
         c = frame[Y0:Y1, X0:X1]
         up = cv2.resize(c, ((X1 - X0) * 2, (Y1 - Y0) * 2), interpolation=cv2.INTER_LANCZOS4)
-        p = cdir / f"{name}_{tag}.png"
-        cv2.imwrite(str(p), up)
+        p = cdir / f"{name}_{tag}.jpg"
+        cv2.imwrite(str(p), up, [cv2.IMWRITE_JPEG_QUALITY, 92])
         out.append({"tag": tag, "file": p.name, "box_src_px": [X0, Y0, X1, Y1]})
     for hi, h in enumerate(heads[:3]):
         s = h["span"]
@@ -1093,6 +1095,17 @@ def timeline_png(rows, events, shots, motion, fps, path, slug):
     img.save(path)
 
 
+def overview_jpg(path, dst, duration, every_s=3, cols=6):
+    n_tiles = int(duration // every_s) + 1
+    label = r"text='%{pts\:hms}'"          # ffmpeg needs the colon inside %{} escaped
+    vf = (f"fps=1/{every_s},scale=320:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf:"
+          f"{label}:x=6:y=6:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.6,"
+          f"tile={cols}x{math.ceil(n_tiles / cols)}")
+    r = run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf", vf, "-frames:v", "1", "-q:v", "3", str(dst)])
+    if r.stderr.strip():
+        print(f"[overview] {r.stderr.strip()[:200]}", file=sys.stderr)
+
+
 # ============================================================ main per video
 def analyze(path, outroot, burst_sec, n_heroes, hero_1080):
     cv2.setNumThreads(1)
@@ -1206,6 +1219,7 @@ def analyze(path, outroot, burst_sec, n_heroes, hero_1080):
     au = audio_sync(path, fps, events, motion, pr["duration"])
     jdump(out / "audio_sync.json", au)
     timeline_png(rows, events, shots, motion + blinks, fps, out / "timeline.png", slug)
+    overview_jpg(path, out / "overview.jpg", pr["duration"])
     summary = {k: pacing[k] for k in pacing if k not in ("transitions", "shots")}
     summary.update({"slug": slug, "duration_s": pr["duration"], "resolution": [W, H], "bursts": bursts,
                     "num_heroes": len(hero_meta), "shadow_band_stats": col["shadow_band_stats"],

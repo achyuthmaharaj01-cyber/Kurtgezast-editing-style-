@@ -26,12 +26,12 @@
   "median_soft_transition_frames_at_60fps": 0,
   "share_cuts_bridged_by_camera_motion": 0.571,
   "camera_move_counts": {
+    "pan_right": 1,
     "push_in": 17,
-    "locked_off": 6,
     "tilt_down": 3,
+    "locked_off": 6,
     "pan_left": 5,
     "pull_out": 9,
-    "pan_right": 1,
     "tilt_up": 2
   },
   "share_shots_with_camera_motion": 0.86,
