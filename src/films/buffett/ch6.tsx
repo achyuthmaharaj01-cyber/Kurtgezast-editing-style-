@@ -94,6 +94,7 @@ const hearK = (T: T) =>
     at(0, 960, 520, 1.05),
     at(T.find(127, "congress") - 10, 760, 560, 1.4, 50),
     at(T.find(127, "lose") - 10, 960, 470, 1.0, 50),
+    at(T.find(127, "lose", 20) - 8, 780, 540, 1.38, 30),
     at(T.s(128) - 6, 960, 520, 1.1, 50),
     at(T.s(130) - 4, 760, 520, 1.5, 30),
   ]);
@@ -222,6 +223,9 @@ const chartK = (T: T) =>
     at(T.s(136) - 6, 760, 540, 1.3, 50),
     at(T.s(137) - 6, 1100, 460, 1.1, 50),
     at(T.s(139) - 6, 960, 460, 0.95, 50),
+    at(T.find(140, "berkshire") - 6, 1000, 500, 1.08, 40),
+    at(T.find(140, "30") - 10, 1060, 470, 1.3, 45),
+    at(T.find(140, "lost") - 10, 1330, 600, 1.2, 40),
     at(T.s(141) - 6, 900, 540, 1.12, 40),
   ]);
 
@@ -230,9 +234,9 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const pop = T.find(139, "popped");
   const warren: Act = {
     seed: 450,
-    expr: [[0, "neutral"], [T.s(136), "tired"], [T.s(137), "sad"], [pop, "curious"], [T.s(140), "happy"], [T.s(141), "proud"]],
-    gest: [[0, "rest"], [T.s(136), "hold"], [T.s(137), "rest"], [pop, "point"], [T.s(140), "hips"], [T.s(141), "cheer"]],
-    look: [[0, 1, -0.4], [T.s(136), 0.3, 0.4], [pop, 0.8, -0.8], [T.s(141), 0, 0]],
+    expr: [[0, "neutral"], [T.s(136), "tired"], [T.s(137), "sad"], [pop, "curious"], [T.s(140), "happy"], [T.find(140, "30"), "proud"], [T.find(140, "lost"), "scheming"], [T.s(141), "proud"]],
+    gest: [[0, "rest"], [T.s(136), "hold"], [T.s(137), "rest"], [pop, "point"], [T.s(140), "present"], [T.find(140, "lost") - 6, "shrug"], [T.find(140, "lost") + 60, "hips"], [T.s(141), "cheer"]],
+    look: [[0, 1, -0.4], [T.s(136), 0.3, 0.4], [pop, 0.8, -0.8], [T.s(140), 1, -0.3], [T.find(140, "lost"), 1, 0.1], [T.s(141), 0, 0]],
     turn: [[0, 0.35], [T.s(141), 0]],
     hop: [T.s(141) + 4],
   };
@@ -245,12 +249,13 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             points={[[0, 0.55], [0.25, 0.5], [0.5, 0.46], [0.75, 0.4], [1, 0.36]]} color={C.chartDown}
             second={{ points: [[0, 0.5], [0.25, 0.58], [0.5, 0.66], [0.75, 0.76], [1, 0.88]], color: C.slateBlue }}
             labels={[{ t: 1, text: "berkshire −20%", dy: 40 }]} out={T.s(137) + 10} />
-          <g opacity={clamp((f - T.s(137) - 10) / 14) * (1 - clamp((f - T.s(140) + 10) / 14))}>
+          <g opacity={clamp((f - T.s(137) - 10) / 14) * (1 - clamp((f - T.s(140) + 30) / 34))}>
             <LineChart f={f} at={T.s(137)} dur={100} x={1250} y={360} w={900} h={480} title="nasdaq · 1995 → 2000" color={C.slateBlue}
               points={[[0, 0.1], [0.3, 0.25], [0.6, 0.45], [0.85, 0.75], [1, 0.95]]} labels={[{ t: 1, text: "peak: mar 10, 2000", dy: -30 }]} />
           </g>
-          <Bars f={f} at={T.find(140, "berkshire") - 10} x={1250} y={620} maxH={360} barW={200} gap={200} out={T.e(141) + 200}
-            bars={[{ label: "berkshire", value: 30, color: C.chartUp, text: "+30%" }, { label: "s&p 500", value: 38, color: C.chartDown, text: "−38%" }]} />
+          <line x1={860} x2={1640} y1={520} y2={520} stroke={C.label} strokeWidth={5} strokeLinecap="round" opacity={0.7 * clamp((f - T.find(140, "berkshire") + 10) / 16) * (1 - clamp((f - T.e(141) - 200) / 18))} />
+          <Bars f={f} at={T.find(140, "berkshire") - 10} x={1250} y={520} maxH={300} barW={200} gap={200} out={T.e(141) + 200} stagger={T.find(140, "lost") - T.find(140, "berkshire")}
+            bars={[{ label: "berkshire", value: 30, color: C.chartUp, text: "+30%" }, { label: "s&p 500", value: -38, color: C.chartDown, text: "−38%" }]} />
         </Layer>
         <Layer depth={1} name="room">
           <Character design={WARREN_OLD} act={warren} f={f} x={560} y={GY + 30} scale={1.5} wallShadow={{ dx: -60, dy: -40 }}
@@ -270,7 +275,7 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <BigText f={f} at={T.find(137, "half") - 6} out={T.s(138)} text="down almost half" x={960} y={180} size={80} color={C.chartDown} />
         <Pop f={f} at={T.find(137, "march") - 6} out={T.s(139)} x={360} y={300}><CalendarCard text="mar 10, 2000" s={1.1} /></Pop>
         <BigText f={f} at={pop - 6} out={T.s(140)} text="pop." x={960} y={220} size={150} color={C.mustard} />
-        <BigText f={f} at={T.s(141)} out={T.e(141) + 40} text="old man stays winning" x={640} y={200} size={84} color={C.chartUp} />
+        <BigText f={f} at={T.s(141)} out={T.e(141) + 40} text="old man stays winning" x={960} y={110} size={84} color={C.chartUp} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -396,6 +401,7 @@ const Bnsf: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const betK = (T: T) =>
   moves([
     at(0, 960, 520, 1.0),
+    at(T.find(150, "hedge") - 10, 1240, 480, 1.12, 50),
     at(T.s(151) - 6, 960, 470, 1.05, 50),
     at(T.s(154) - 6, 1200, 520, 1.25, 50),
     at(T.s(155) - 6, 700, 560, 1.4, 50),
@@ -406,7 +412,7 @@ const Bet: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const warren: Act = {
     seed: 480,
     expr: [[0, "scheming"], [T.find(150, "million"), "happy"], [T.s(151), "proud"], [T.s(153), "joy"], [T.s(154), "happy"], [T.s(155), "earnest"]],
-    gest: [[0, "rest"], [T.find(150, "bet"), "show"], [T.s(151), "rest"], [T.s(153), "cheer"], [T.s(154), "present"], [T.s(155), "presentL"]],
+    gest: [[0, "rest"], [T.find(150, "bet"), "show"], [T.find(150, "hedge") - 6, "point"], [T.s(151), "rest"], [T.s(153), "cheer"], [T.s(154), "present"], [T.s(155), "presentL"]],
     talk: [[T.s(155), T.e(155)]],
     look: [[0, 1, 0], [T.s(155), 0, 0]],
     turn: [[0, 0.4], [T.s(155), 0]],
@@ -429,7 +435,7 @@ const Bet: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={1} name="room">
           <Character design={WARREN_OLD} act={warren} f={f} x={560} y={GY + 30} scale={1.5} wallShadow={{ dx: -60, dy: -40 }} />
           {fundGuys.map((d, i) => (
-            <Character key={i} design={d} act={{ seed: 490 + i, expr: [[0, "scheming"], [T.s(152), "nervous"], [T.s(153), "sad"]], gest: [[0, "hips"], [T.s(152), "clasp"]], look: [[0, -1, 0]], turn: [[0, -0.4]] }} f={f} x={1800 + i * 180} y={GY + 30 + (i % 2) * 10} scale={1.35} />
+            <Character key={i} design={d} act={{ seed: 490 + i, expr: [[0, "scheming"], [T.find(150, "hedge") + i * 8, "proud"], [T.s(152), "nervous"], [T.s(153), "sad"]], gest: [[0, "hips"], [T.find(150, "hedge") + i * 8, "fist"], [T.find(150, "hedge") + 70 + i * 8, "hips"], [T.s(152), "clasp"]], look: [[0, -1, 0]], turn: [[0, -0.4]], hop: [T.find(150, "hedge") + 4 + i * 8] }} f={f} x={1800 + i * 180} y={GY + 30 + (i % 2) * 10} scale={1.35} />
           ))}
           <Pop f={f} at={T.find(154, "girls") - 6} x={1180} y={GY - 360} rot={-5}>
             <Cheque amount="the winnings" to="girls inc. of omaha" w={600} h={240} />

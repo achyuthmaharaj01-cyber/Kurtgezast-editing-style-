@@ -135,7 +135,7 @@ export const LineChart: React.FC<{
 export const Bars: React.FC<{ f: number; at: number; x: number; y: number; bars: { label: string; value: number; color: string; text?: string }[]; maxH?: number; barW?: number; gap?: number; out?: number; stagger?: number }> = ({
   f, at, x, y, bars, maxH = 420, barW = 150, gap = 70, out, stagger = 24,
 }) => {
-  const vmax = Math.max(...bars.map((b) => b.value));
+  const vmax = Math.max(...bars.map((b) => Math.abs(b.value)));
   const total = bars.length * barW + (bars.length - 1) * gap;
   const o = out !== undefined ? tween(f, out, out + 18, 1, 0, E.inCubic) : 1;
   if (f < at - 1 || (out !== undefined && f > out + 20)) return null;
@@ -143,16 +143,18 @@ export const Bars: React.FC<{ f: number; at: number; x: number; y: number; bars:
     <g transform={`translate(${x},${y})`} opacity={o}>
       {bars.map((b, i) => {
         const g = spr(f, at + i * stagger, SPR.settle);
-        const h = (b.value / vmax) * maxH * g;
+        const down = b.value < 0;
+        const h = (Math.abs(b.value) / vmax) * maxH * g;
+        const top = down ? 0 : -h; // negative values hang below the baseline
         const bx = -total / 2 + i * (barW + gap);
         return (
           <g key={i}>
-            <rect x={bx + 8} y={-h + 10} width={barW} height={h} rx={12} fill="#000" opacity={0.18} />
-            <rect x={bx} y={-h} width={barW} height={h} rx={12} fill={b.color} />
-            <rect x={bx} y={-h} width={barW * 0.3} height={h} rx={12} fill="#FFFFFF" opacity={0.14} />
+            <rect x={bx + 8} y={top + 10} width={barW} height={h} rx={12} fill="#000" opacity={0.18} />
+            <rect x={bx} y={top} width={barW} height={h} rx={12} fill={b.color} />
+            <rect x={bx} y={top} width={barW * 0.3} height={h} rx={12} fill="#FFFFFF" opacity={0.14} />
             <g filter={`url(#${shadowId})`} opacity={clamp(g * 2)}>
-              <text x={bx + barW / 2} y={50} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill={C.label}>{b.label}</text>
-              {b.text && <text x={bx + barW / 2} y={-h - 22} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.label}>{b.text}</text>}
+              <text x={bx + barW / 2} y={down ? -22 : 50} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill={C.label}>{b.label}</text>
+              {b.text && <text x={bx + barW / 2} y={down ? h + 56 : -h - 22} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.label}>{b.text}</text>}
             </g>
           </g>
         );
