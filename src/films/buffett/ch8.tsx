@@ -117,7 +117,7 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = secretK(T);
   const curve = tween(f, T.s(177), T.find(177, "fiftieth") + 30, 0, 1, E.inOutSine);
   const mark = clamp((f - T.find(177, "fiftieth") + 10) / 20);
-  const boardOut = 1 - E.inOutSine(clamp((f - T.s(178) + 36) / 40));
+  const boardLift = E.inOutCubic(clamp((f - T.s(178) + 44) / 48));
   const warren: Act = {
     seed: 560,
     expr: [[0, "curious"], [T.s(177), "earnest"], [T.s(178), "proud"], [T.s(180), "scheming"], [T.s(181), "earnest"], [T.s(182), "happy"], [T.s(183), "tired"], [T.s(184), "happy"]],
@@ -131,7 +131,7 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomWall id="sc" x0={-900} x1={3200} wb={770} wall={C.wallCream} seams="stripes" stripe={C.wallCreamDark} wainscot={C.wainscot} />
           <Window id="sc-w" x={300} y={320} w={240} h={300} mode="dusk" f={f} curtain={C.royalRed} />
-          <g opacity={boardOut} transform="translate(1250,360)">
+          <g opacity={1 - clamp((boardLift - 0.7) / 0.3)} transform={`translate(1250,${360 - 820 * boardLift})`}>
             <WealthCurve p={curve} w={860} h={480} mark={mark} />
           </g>
           {CARDS.map(([sk, label, icon], i) => {

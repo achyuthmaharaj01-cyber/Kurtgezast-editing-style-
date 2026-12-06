@@ -114,7 +114,8 @@ function composite(t: Trans, p: number, a: React.ReactNode, b: React.ReactNode, 
       ];
     }
     case "iris": {
-      const r = E.inOutSine(p) * Math.hypot(W, H) * 1.05;
+      // grow the revealed AREA evenly (r ~ sqrt), so the change spreads over the whole transition
+      const r = Math.sqrt(E.inOutSine(p)) * Math.hypot(W, H) * 1.05;
       const fe = t.feather ?? 90;
       const mask = `radial-gradient(circle at ${t.x}px ${t.y}px, #000 ${Math.max(0, r - fe)}px, transparent ${r}px)`;
       return [
