@@ -1,0 +1,85 @@
+{
+  "video": "out/clockmaker_g5.mp4",
+  "fps": 60.0,
+  "frames": 2358,
+  "duration_s": 39.3,
+  "hard_cuts": 0,
+  "cut_list": [],
+  "duplicate_frame_share": 0.0,
+  "judder_score": 0.044,
+  "share_frames_with_motion": 1.0,
+  "max_static_run_s": 0.0,
+  "longest_calm_s": 1.0,
+  "edge_density": 0.0163,
+  "outline_ratio": 0.0005,
+  "grain_std": 1.185,
+  "soft_gradient_share": 0.4097,
+  "negative_space_ratio": 0.283,
+  "palette_mean_dE": 5.19,
+  "palette_worst_frames": [
+    {
+      "frame": 1890,
+      "dE": 7.326730079211366,
+      "accents": 2,
+      "sat": 0.2076329,
+      "worst": "#525646"
+    },
+    {
+      "frame": 750,
+      "dE": 6.892633619557749,
+      "accents": 0,
+      "sat": 0.40067359999999985,
+      "worst": "#3B6C6B"
+    },
+    {
+      "frame": 1830,
+      "dE": 6.874340268624844,
+      "accents": 1,
+      "sat": 0.22438080000000005,
+      "worst": "#CE9468"
+    },
+    {
+      "frame": 930,
+      "dE": 6.604436296884572,
+      "accents": 0,
+      "sat": 0.40410260000000003,
+      "worst": "#3B6D6B"
+    },
+    {
+      "frame": 1950,
+      "dE": 6.55414304624487,
+      "accents": 1,
+      "sat": 0.20845445455454448,
+      "worst": "#CA9362"
+    }
+  ],
+  "median_saturation": 0.382,
+  "max_accents_in_a_frame": 2,
+  "soft_transitions": [
+    {
+      "start": 0.02,
+      "frames": 26
+    },
+    {
+      "start": 5.07,
+      "frames": 26
+    },
+    {
+      "start": 10.88,
+      "frames": 16
+    },
+    {
+      "start": 25.35,
+      "frames": 18
+    },
+    {
+      "start": 29.4,
+      "frames": 38
+    },
+    {
+      "start": 38.55,
+      "frames": 45
+    }
+  ],
+  "transitions_shorter_than_10f": []
+}
