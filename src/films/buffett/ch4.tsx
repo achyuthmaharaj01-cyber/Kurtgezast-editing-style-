@@ -44,7 +44,10 @@ const partK = (T: T) =>
     at(T.s(62) - 6, 860, 600, 1.45, 40),
     at(T.s(64) - 6, 1300, 650, 1.5, 50),
     at(T.s(66) - 6, 1640, 440, 1.15, 60),
+    at(T.find(66, "twenty") - 8, 1780, 420, 1.32, 70),
+    at(T.s(67) - 6, 1620, 450, 1.12, 50),
     at(T.s(68) - 6, 1700, 470, 1.1, 50),
+    at(T.s(69) - 8, 1560, 560, 1.22, 30),
   ]);
 
 const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -53,10 +56,11 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const cigar = T.find(64, "cigar");
   const warren: Act = {
     seed: 250,
-    expr: [[0, "earnest"], [T.find(61, "partnership"), "happy"], [T.s(62), "curious"], [T.s(63), "nervous"], [T.s(63) + 50, "happy"], [cigar, "scheming"], [T.s(65), "proud"], [T.s(66), "earnest"], [T.s(69), "proud"]],
-    gest: [[0, "rest"], [T.find(61, "partnership"), "present"], [T.s(63) - 10, "show"], [T.s(64), "rest"], [cigar + 10, "show"], [T.s(65), "hips"], [T.s(66), "presentL"], [T.s(68), "point"]],
+    expr: [[0, "earnest"], [T.find(61, "partnership"), "happy"], [T.s(62), "curious"], [T.s(63), "nervous"], [T.s(63) + 50, "happy"], [cigar, "scheming"], [T.s(65), "proud"], [T.s(66), "earnest"], [T.find(66, "twenty"), "happy"], [T.s(67), "joy"], [T.s(68), "curious"], [T.s(69), "proud"]],
+    gest: [[0, "rest"], [T.find(61, "partnership"), "present"], [T.s(63) - 10, "show"], [T.s(64), "rest"], [cigar + 10, "show"], [T.s(65), "hips"], [T.s(66), "presentL"], [T.s(67) - 6, "cheer"], [T.s(67) + 70, "presentL"], [T.s(68), "point"], [T.s(69), "shrug"]],
     look: [[0, -0.6, 0], [T.s(62), 0, 0], [cigar + 10, 0.4, -0.6], [T.s(66), 1, -0.4]],
-    turn: [[0, -0.3], [T.s(62), 0], [T.s(66), 0.45]],
+    turn: [[0, -0.3], [T.s(62), 0], [T.s(66), 0.45], [T.s(67), 0.1], [T.s(68), 0.45]],
+    hop: [T.s(67) - 4],
   };
   const fam = [HOWARD, DORIS, EXTRAS.friend, EXTRAS.investorA];
   return (
@@ -67,7 +71,7 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Window id="pt-w" x={300} y={320} w={240} h={300} mode="day" f={f} curtain={C.sage} />
           <Frame x={840} y={250} w={240} h={110}><text y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={C.inkSoft}>buffett partnership ltd.</text></Frame>
           <g transform="translate(0,0)">
-            <LineChart f={f} at={T.s(66) - 10} dur={110} x={1700} y={380} w={820} h={480} title="1957 → 1969"
+            <LineChart f={f} at={T.s(66) - 10} dur={T.find(66, "twenty") - T.s(66) + 40} x={1700} y={380} w={820} h={480} title="1957 → 1969"
               points={[[0, 0.05], [0.2, 0.12], [0.4, 0.22], [0.6, 0.38], [0.8, 0.6], [1, 0.92]]}
               labels={[{ t: 0.8, text: "+29.5% / yr", dy: -60 }]} out={T.s(68) - 12} />
           </g>
