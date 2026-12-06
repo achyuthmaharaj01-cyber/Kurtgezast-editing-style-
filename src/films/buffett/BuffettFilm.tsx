@@ -80,6 +80,7 @@ const build = (): { spec: FilmSpec; starts: number[] } => {
 
 const BUILT = build();
 export const BUFFETT_STARTS = BUILT.starts;
+export const BUFFETT_TRANS = BUILT.spec.trans;
 
 export const BuffettFilm: React.FC = () => (
   <AbsoluteFill>
