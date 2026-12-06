@@ -131,9 +131,9 @@ const SEAS: [string, string][] = [
 ];
 const House58: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = moves([at(0, 960, 560, 1.25), at(T.s(71) - 10, 960, 520, 1.0, 120)]);
-  const st = tween(f, T.s(71) - 20, T.e(71) + 60, 0, 12, E.inOutSine);
+  const st = tween(f, T.s(71) - 20, T.e(71) + 60, 0, 4, E.linear);
   const i = Math.floor(st) % 4;
-  const u = E.inOutSine(clamp((st % 1) * 3 - 1));
+  const u = E.inOutSine(clamp((st % 1) * 1.5 - 0.25));
   const tc = mixHex(SEAS[i][0], SEAS[(i + 1) % 4][0], u);
   const tl = mixHex(SEAS[i][1], SEAS[(i + 1) % 4][1], u);
   return (
