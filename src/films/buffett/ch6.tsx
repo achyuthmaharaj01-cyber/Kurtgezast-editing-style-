@@ -401,6 +401,7 @@ const Bnsf: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const betK = (T: T) =>
   moves([
     at(0, 960, 520, 1.0),
+    at(T.find(150, "million") - 12, 1180, 420, 1.14, 50),
     at(T.find(150, "hedge") - 10, 1240, 480, 1.12, 50),
     at(T.s(151) - 6, 960, 470, 1.05, 50),
     at(T.s(154) - 6, 1200, 520, 1.25, 50),

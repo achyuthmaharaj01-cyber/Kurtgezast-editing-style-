@@ -518,7 +518,7 @@ export const CH3: BShot[] = [
   { id: "cities", first: 31, trans: () => ({ type: "whip", dur: 28, dir: -1 }), render: (f, T) => <Cities f={f} T={T} /> },
   { id: "harvard", first: 39, trans: () => ({ type: "whip", dur: 28, dir: 1 }), render: (f, T) => <Harvard f={f} T={T} /> },
   { id: "columbia", first: 44, trans: () => ({ type: "whip", dur: 28, dir: 1 }), render: (f, T) => <Columbia f={f} T={T} /> },
-  { id: "stage", first: 50, trans: () => ({ type: "iris", dur: 36, x: 960, y: 460 }), render: (f, T) => <Stage f={f} T={T} /> },
+  { id: "stage", first: 50, trans: () => ({ type: "iris", dur: 36, x: 960, y: 460, feather: 300 }), render: (f, T) => <Stage f={f} T={T} /> },
   { id: "certwall", first: 53, trans: () => ({ type: "whip", dur: 28, dir: 1 }), render: (f, T) => <CertWall f={f} T={T} /> },
   { id: "graham", first: 56, trans: () => ({ type: "whip", dur: 28, dir: -1 }), render: (f, T) => <GrahamOffice f={f} T={T} /> },
 ];
