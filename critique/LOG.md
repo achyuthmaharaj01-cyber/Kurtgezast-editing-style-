@@ -136,3 +136,12 @@ Weighted ~8.6. Ship bar met.
 Next ideas: a music bed under the narration; turnaround poses for the long walk-and-talk beats; denser
 background life (traffic, birds) in the exterior street shots; a CI step that runs `calm.py`/`hd.py` on
 patch seams automatically.
+
+## Gen 4 to 5
+- G4 (title removed): the full-film calm check came back at 2.77 s on "what's wrong, Warren?" (he stood behind
+  the paper for 2.8 s). The seam scan also found a one-frame pop at 30,918: the newspaper vanished
+  from his hand. Both were in earlier renders too.
+- G5: on "wrong" he lowers the paper to his side with a sad face (the first try, "chest", lifted the paper over his
+  face, so it was rejected from stills), and the paper now fades out over 20 frames.
+**All automated checks PASS** (calm 2.50 s, 0 hard cuts, 0 soft changes under 10 frames, judder 0.09). Seams verified on
+every patch boundary. Delivered as `out/buffett_delivery.mp4` (CRF 21, 244 MB). The master `out/buffett.mp4` is CRF 18.
