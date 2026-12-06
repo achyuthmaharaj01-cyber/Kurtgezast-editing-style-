@@ -9,3 +9,7 @@ analysis/*/keyframes/
 analysis/*/transitions/
 node_modules/.cache/
 __pycache__/
+
+# narration audio (user-supplied, large): keep local
+public/buffett/*.wav
+public/buffett/*.mp3

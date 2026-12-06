@@ -1,8 +1,10 @@
 import { SkinFamily } from "../../style/tokens";
 import { SpringCfg } from "../../lib/anim";
 
-export type HairStyle = "bald" | "short" | "spiky" | "braids" | "bun" | "scarf" | "swoop" | "ring";
-export type Overlay = "none" | "vest" | "apron" | "dress" | "tabard" | "coat";
+export type HairStyle = "bald" | "short" | "spiky" | "braids" | "bun" | "scarf" | "swoop" | "ring" | "sidepart" | "silver" | "bob";
+export type Overlay = "none" | "vest" | "apron" | "dress" | "tabard" | "coat" | "suit" | "sweater";
+export type GlassesStyle = { color: string; shape: "round" | "square"; size?: number; thick?: number };
+export type HatStyle = { style: "fedora" | "cap"; color: string; band?: string };
 export type HandShape = "relaxed" | "open" | "fist" | "point" | "hold";
 
 export type CharacterDesign = {
@@ -14,7 +16,13 @@ export type CharacterDesign = {
   hairColor: string;
   hairShade: string;
   beard?: { color: string; shade: string; style: "full" | "goatee" | "moustache" };
-  glasses?: boolean;
+  glasses?: boolean | GlassesStyle;
+  hat?: HatStyle;
+  /** tie colour (suit / shirt) */
+  tie?: string;
+  /** sleeve colour override (defaults: suit/sweater = overlay colour, else shirt) */
+  sleeve?: string;
+  sleeveShade?: string;
   browColor: string;
   browThick?: number; // 1 = default
   nose?: boolean;

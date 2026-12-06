@@ -113,7 +113,8 @@ export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, fac
           {d.beard && <Beard d={d} turn={pose.turn} />}
           <FaceFeatures d={d} pose={pose} uid={uid} />
           <HairFront d={d} pose={pose} vol={vol} />
-          {d.glasses && <Glasses turn={pose.turn} es={(d.eyeSize ?? 1) * pose.face.eyeScale} />}
+          {d.hat && <Hat d={d} turn={pose.turn} />}
+          {d.glasses && <Glasses turn={pose.turn} es={(d.eyeSize ?? 1) * pose.face.eyeScale} st={typeof d.glasses === "object" ? d.glasses : undefined} />}
         </g>
 
         {/* arms in front */}
@@ -139,7 +140,36 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
       {d.overlay === "coat" && (
         <path d={`M${-bw},${waistY - 10} L${-bw - 8},${skirtBot} L${bw + 8},${skirtBot} L${bw},${waistY - 10} Z`} fill={os} />
       )}
-      <path d={body} fill={d.overlay === "dress" ? oc : d.shirt} />
+      <path d={body} fill={d.overlay === "dress" || d.overlay === "suit" || d.overlay === "sweater" ? oc : d.shirt} />
+      {d.overlay === "suit" && (
+        <g>
+          {/* shirt V + tie */}
+          <path d={`M-15,${sy} L15,${sy} L0,${sy + 54} Z`} fill={d.shirt} />
+          {d.tie && (
+            <g>
+              <path d={`M-4.5,${sy + 5} L4.5,${sy + 5} L3,${sy + 12} L-3,${sy + 12} Z`} fill={shade(d.tie, -0.15)} />
+              <path d={`M-3,${sy + 12} L3,${sy + 12} L6.5,${sy + 44} L0,${sy + 52} L-6.5,${sy + 44} Z`} fill={d.tie} />
+              <path d={`M-1,${sy + 16} L1.5,${sy + 16} L3,${sy + 40} L0.5,${sy + 44} Z`} fill="#FFFFFF" opacity={0.12} />
+            </g>
+          )}
+          {/* lapels */}
+          {[-1, 1].map((k) => (
+            <path key={k} transform={`scale(${k},1)`} d={`M-15,${sy - 1} L-24,${sy + 2} L-17,${sy + 18} L-21,${sy + 24} L0,${sy + 56} L-2,${sy + 56} Z`} fill={os} />
+          ))}
+          <path d={`M-30,${sy + 26} L-22,${sy + 26}`} stroke={d.accent ?? C.label} strokeWidth={3} strokeLinecap="round" />
+          {[0, 1].map((i) => <circle key={i} cx={2.5} cy={sy + 64 + i * 13} r={2.3} fill={shade(oc, -0.35)} />)}
+          <path d={`M0,${sy + 56} L0,${hy - 2}`} stroke={shade(oc, -0.22)} strokeWidth={1.6} />
+        </g>
+      )}
+      {d.overlay === "sweater" && (
+        <g>
+          <path d={`M-12,${sy - 1} Q0,${sy + 12} 12,${sy - 1}`} fill={d.shirt} stroke={os} strokeWidth={3} />
+          {[0, 1, 2, 3].map((i) => (
+            <path key={i} d={`M${-bw + 4},${sy + 30 + i * 18} L${bw - 4},${sy + 30 + i * 18}`} stroke={os} strokeWidth={2} opacity={0.35} />
+          ))}
+          <rect x={-bw + 1} y={hy - 9} width={bw * 2 - 2} height={8} rx={3} fill={os} />
+        </g>
+      )}
       {d.overlay === "dress" && (
         <path d={`M${-bw + 2},${waistY} L${-bw - 14},${skirtBot - 4} Q0,${skirtBot + 6} ${bw + 14},${skirtBot - 4} L${bw - 2},${waistY} Z`} fill={vol} />
       )}
@@ -170,7 +200,7 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
       {/* collar */}
       {d.collar && <path d={`M-13,${sy - 1} L0,${sy + 13} L13,${sy - 1} L7,${sy - 2} L0,${sy + 6} L-7,${sy - 2} Z`} fill={d.collar} />}
       {/* belt */}
-      {d.overlay !== "dress" && d.overlay !== "apron" && (
+      {d.overlay !== "dress" && d.overlay !== "apron" && d.overlay !== "suit" && d.overlay !== "sweater" && (
         <g>
           <rect x={-bw * 0.98} y={waistY + 14} width={bw * 1.96} height={7} fill={shade(d.pants, -0.25)} />
           <rect x={-5} y={waistY + 13} width={10} height={9} rx={1.5} fill={d.accent ?? C.brass} />
@@ -184,6 +214,9 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
 };
 
 // ---------------------------------------------------------------- arms & hands
+const sleeve = (d: CharacterDesign) => d.sleeve ?? (d.overlay === "suit" || d.overlay === "sweater" ? d.overlayColor ?? d.shirt : d.shirt);
+const sleeveShade = (d: CharacterDesign) =>
+  d.sleeveShade ?? (d.overlay === "suit" || d.overlay === "sweater" ? d.overlayShade ?? d.shirtShade : d.shirtShade);
 const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number; vol: string; prop?: React.ReactNode }> = ({ side, arm, d, g, tw, prop }) => {
   const sx = tw - 10;
   const syy = g.sy + 14;
@@ -203,8 +236,11 @@ const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: CharacterDesign; g: (typeof
   const scaleH = d.kind === "adult" ? 1.15 : 1.02;
   return (
     <g transform={`scale(${side},1)`}>
-      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={d.shirtShade} strokeWidth={g.armW} strokeLinecap="round" fill="none" />
-      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={d.shirt} strokeWidth={g.armW - 3.5} strokeLinecap="round" fill="none" transform="translate(-1,-1)" />
+      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={sleeveShade(d)} strokeWidth={g.armW} strokeLinecap="round" fill="none" />
+      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={sleeve(d)} strokeWidth={g.armW - 3.5} strokeLinecap="round" fill="none" transform="translate(-1,-1)" />
+      {(d.overlay === "suit" || d.overlay === "sweater") && (
+        <circle cx={wx - Math.sin(deg(handAngle)) * -1} cy={wy + Math.cos(deg(handAngle)) * -1} r={g.armW * 0.42} fill={d.overlay === "suit" ? d.shirt : sleeveShade(d)} />
+      )}
       {side === 1 && prop && (
         <g transform={`translate(${wx - Math.sin(deg(handAngle)) * 11 * scaleH},${wy + Math.cos(deg(handAngle)) * 11 * scaleH})`}>{prop}</g>
       )}
@@ -423,6 +459,18 @@ const HairBack: React.FC<{ d: CharacterDesign; pose: Pose }> = ({ d, pose }) => 
   if (d.hair === "ring") {
     return <path d="M-54,-16 C-58,18 -44,36 -30,38 L30,38 C44,36 58,18 54,-16 C46,-28 -46,-28 -54,-16 Z" fill={d.hairColor} />;
   }
+  if (d.hair === "silver" || d.hair === "sidepart") {
+    return (
+      <g>
+        {[-1, 1].map((k) => (
+          <ellipse key={k} cx={k * 44} cy={-14} rx={9} ry={20} fill={d.hairShade} />
+        ))}
+      </g>
+    );
+  }
+  if (d.hair === "bob") {
+    return <path d="M-52,-20 C-58,20 -50,34 -36,36 L36,36 C50,34 58,20 52,-20 Z" fill={d.hairShade} />;
+  }
   if (d.hair === "bun") {
     return <circle cx={0} cy={-58} r={20} fill={d.hairShade} />;
   }
@@ -449,6 +497,15 @@ const HairFront: React.FC<{ d: CharacterDesign; pose: Pose; vol: string }> = ({ 
     case "swoop":
       p = "M-48,-4 C-52,-48 -26,-62 2,-62 C30,-62 52,-46 48,-6 L44,-22 C30,-30 10,-30 -10,-40 C-24,-30 -34,-24 -44,-14 Z";
       break;
+    case "sidepart":
+      p = "M-47,-6 C-52,-46 -30,-63 -2,-63 C30,-63 52,-48 47,-6 L42,-20 C38,-34 26,-40 8,-40 C-4,-40 -12,-44 -16,-48 C-22,-38 -34,-30 -42,-18 Z";
+      break;
+    case "silver":
+      p = "M-47,-4 C-50,-28 -42,-44 -30,-50 C-18,-58 10,-60 28,-54 C44,-46 50,-28 47,-4 L44,-16 C42,-30 36,-40 26,-44 C14,-48 -2,-49 -14,-47 C-26,-44 -38,-34 -44,-16 Z";
+      break;
+    case "bob":
+      p = "M-50,18 C-56,-46 -28,-62 0,-62 C28,-62 56,-46 50,18 L44,20 C44,-14 38,-30 22,-36 L-6,-30 L-24,-36 C-38,-28 -44,-14 -44,20 Z";
+      break;
     case "scarf":
       p = "M-53,12 C-58,-52 -28,-68 0,-68 C28,-68 58,-52 53,12 L45,16 C47,-22 30,-42 0,-44 C-30,-42 -47,-22 -45,16 Z";
       break;
@@ -462,9 +519,41 @@ const HairFront: React.FC<{ d: CharacterDesign; pose: Pose; vol: string }> = ({ 
       <path d={p} fill={vol} />
       {d.hair === "scarf" &&
         [-30, -12, 8, 26, -20, 0, 20].map((xx, i) => <circle key={i} cx={xx} cy={i < 4 ? -52 : -36} r={2.6} fill="#FFFFFF" opacity={0.35} />)}
-      {(d.hair === "short" || d.hair === "spiky" || d.hair === "swoop") && (
+      {d.hair === "sidepart" && <path d="M-16,-48 Q-6,-56 4,-61" stroke={shade(col, -0.25)} strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={0.7} />}
+      {d.hair === "silver" && (
+        <g>
+          <path d="M-26,-50 Q-4,-62 24,-52" stroke={shade(col, -0.16)} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.55} />
+          <path d="M-12,-49 Q2,-60 18,-60 Q8,-54 6,-48" fill={col} />
+        </g>
+      )}
+      {(d.hair === "short" || d.hair === "spiky" || d.hair === "swoop" || d.hair === "sidepart" || d.hair === "silver") && (
         <path d="M-18,-50 Q-6,-56 8,-52" stroke={shade(col, 0.25)} strokeWidth={2.5} fill="none" strokeLinecap="round" opacity={0.6} />
       )}
+    </g>
+  );
+};
+
+const Hat: React.FC<{ d: CharacterDesign; turn: number }> = ({ d, turn }) => {
+  const h = d.hat!;
+  const t = turn * 5;
+  if (h.style === "cap") {
+    return (
+      <g transform={`translate(${t},0)`}>
+        <path d="M-50,-30 C-52,-62 -24,-74 2,-74 C30,-74 54,-60 50,-30 Z" fill={h.color} />
+        <path d="M-50,-30 C-30,-40 30,-40 50,-30 L56,-26 C30,-34 -30,-34 -56,-26 Z" fill={shade(h.color, -0.25)} />
+        <path d="M18,-34 C40,-36 62,-30 68,-22 C50,-24 32,-26 14,-26 Z" fill={shade(h.color, -0.15)} />
+        <circle cx={2} cy={-72} r={4} fill={shade(h.color, -0.2)} />
+        <path d="M-30,-60 Q0,-70 30,-60" stroke="#FFFFFF" strokeWidth={2} opacity={0.1} fill="none" />
+      </g>
+    );
+  }
+  return (
+    <g transform={`translate(${t},0)`}>
+      <ellipse cx={0} cy={-38} rx={68} ry={11} fill={shade(h.color, -0.2)} />
+      <path d="M-40,-40 C-42,-74 -24,-86 0,-80 C24,-86 42,-74 40,-40 Z" fill={h.color} />
+      <path d="M-12,-82 Q0,-74 12,-82" stroke={shade(h.color, -0.3)} strokeWidth={3} fill="none" />
+      <path d="M-40,-48 L40,-48 L40,-40 L-40,-40 Z" fill={h.band ?? shade(h.color, -0.4)} />
+      <ellipse cx={-18} cy={-68} rx={10} ry={6} fill="#FFFFFF" opacity={0.08} />
     </g>
   );
 };
@@ -487,22 +576,29 @@ const Beard: React.FC<{ d: CharacterDesign; turn: number }> = ({ d, turn }) => {
   );
 };
 
-const Glasses: React.FC<{ turn: number; es: number }> = ({ turn, es }) => {
+const Glasses: React.FC<{ turn: number; es: number; st?: import("./types").GlassesStyle }> = ({ turn, es, st }) => {
   const t = turn * 10;
-  const r = 18.5 * es;
+  const k = st?.size ?? 1;
+  const r = 18.5 * es * k;
   const cx = 19 * es;
+  const col = st?.color ?? C.brassDark;
+  const sw = 3 * (st?.thick ?? 1);
+  const sq = st?.shape === "square";
   return (
     <g transform={`translate(${t},-3)`}>
       {[-1, 1].map((s) => (
         <g key={s}>
-          <circle cx={s * cx} cy={0} r={r} fill="#FFFFFF" fillOpacity={0.06} stroke={C.brassDark} strokeWidth={3} />
+          {sq ? (
+            <rect x={s * cx - r * 1.04} y={-r * 0.9} width={r * 2.08} height={r * 1.8} rx={r * 0.55} fill="#FFFFFF" fillOpacity={0.07} stroke={col} strokeWidth={sw} />
+          ) : (
+            <circle cx={s * cx} cy={0} r={r} fill="#FFFFFF" fillOpacity={0.06} stroke={col} strokeWidth={sw} />
+          )}
           <path d={`M${s * cx - r * 0.62},${-r * 0.4} Q${s * cx - r * 0.25},${-r * 0.78} ${s * cx + r * 0.2},${-r * 0.74}`} stroke="#FFFFFF" strokeWidth={2.2} opacity={0.45} fill="none" strokeLinecap="round" />
+          {/* temple arm toward the ear */}
+          <path d={`M${s * (cx + (sq ? r * 1.04 : r))},${-r * 0.25} L${s * 46},${-2}`} stroke={col} strokeWidth={sw * 0.8} strokeLinecap="round" />
         </g>
       ))}
-      <path d={`M${-cx + r * 0.94},${-r * 0.3} Q0,${-r * 0.55} ${cx - r * 0.94},${-r * 0.3}`} stroke={C.brassDark} strokeWidth={2.8} fill="none" />
-      {[-1, 1].map((s) => (
-        <line key={s} x1={s * (cx + r)} y1={-2} x2={s * 44} y2={-4} stroke={C.brassDark} strokeWidth={2.6} />
-      ))}
+      <path d={`M${-cx + r * (sq ? 1.0 : 0.94)},${-r * 0.3} Q0,${-r * 0.55} ${cx - r * (sq ? 1.0 : 0.94)},${-r * 0.3}`} stroke={col} strokeWidth={sw * 0.93} fill="none" />
     </g>
   );
 };
