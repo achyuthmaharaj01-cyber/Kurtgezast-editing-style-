@@ -105,6 +105,9 @@ const secretK = (T: T) =>
     at(0, 760, 560, 1.3),
     at(T.s(177) - 6, 1200, 400, 1.15, 50),
     at(T.s(178) - 6, 1180, 560, 0.92, 60),
+    at(T.s(180) - 6, 1080, 550, 1.0, 50),
+    at(T.s(181) - 6, 1300, 540, 1.02, 50),
+    at(T.find(182, "time") - 12, 1640, 520, 1.16, 60),
     at(T.s(183) - 6, 1180, 540, 0.95, 40),
     at(T.s(184) - 4, 900, 520, 1.1, 34),
   ]);
@@ -113,7 +116,7 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = secretK(T);
   const curve = tween(f, T.s(177), T.find(177, "fiftieth") + 30, 0, 1, E.inOutSine);
   const mark = clamp((f - T.find(177, "fiftieth") + 10) / 20);
-  const boardOut = 1 - clamp((f - T.s(178) + 20) / 20);
+  const boardOut = 1 - E.inOutSine(clamp((f - T.s(178) + 36) / 40));
   const warren: Act = {
     seed: 560,
     expr: [[0, "curious"], [T.s(177), "earnest"], [T.s(178), "proud"], [T.s(180), "scheming"], [T.s(181), "earnest"], [T.s(182), "happy"], [T.s(183), "tired"], [T.s(184), "happy"]],
@@ -177,12 +180,13 @@ const qK = (T: T) =>
     at(0, 960, 480, 0.95),
     at(T.s(186) - 6, 960, 600, 1.45, 90),
     at(T.s(187) - 6, 960, 560, 1.2, 60),
+    at(T.s(187) + 60, 990, 640, 1.42, 110),
   ], 54, 0.02, 8);
 
 const Question: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = qK(T);
   const inside = tween(f, T.s(186) - 30, T.s(186) + 40, 0, 1, E.inOutSine);
-  const card = clamp((f - T.s(188) + 10) / 24);
+  const card = E.inOutSine(clamp((f - T.s(188) + 30) / 44));
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="q" float={0.6}>
