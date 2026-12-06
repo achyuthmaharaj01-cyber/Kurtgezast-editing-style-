@@ -245,7 +245,7 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="dot" float={0.8}>
         <Layer depth={0.85} name="wall">
           <RoomWall id="dc" x0={-900} x1={2900} wb={770} wall={C.wallCream} seams="stripes" wainscot={C.wainscot} />
-          <LineChart f={f} at={T.s(135) - 10} dur={110} x={1250} y={360} w={900} h={480} title="1999"
+          <LineChart f={f} at={T.s(135) - 10} dur={110} x={1250} y={360} w={900} h={480} title=""
             points={[[0, 0.55], [0.25, 0.5], [0.5, 0.46], [0.75, 0.4], [1, 0.36]]} color={C.chartDown}
             second={{ points: [[0, 0.5], [0.25, 0.58], [0.5, 0.66], [0.75, 0.76], [1, 0.88]], color: C.slateBlue }}
             labels={[{ t: 1, text: "berkshire −20%", dy: 40 }]} out={T.s(137) + 10} />
