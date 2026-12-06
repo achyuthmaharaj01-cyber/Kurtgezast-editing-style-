@@ -17,7 +17,7 @@ Flat-color vector cartoon built like a **miniature diorama**: chunky, rounded, o
 with *soft* volume (a gentle radial gradient on every major form), lit by one clear key light with a
 warm/cool temperature split, sitting in deep, layered sets with atmospheric perspective, contact
 shadows, floating dust motes and a whisper of grain. Characters are big-headed, stubby-limbed,
-pose-to-pose actors whose **giant overlapping eye-whites** carry the whole performance. Nothing is
+pose-to-pose actors whose **giant, separate eye-whites** carry the whole performance. Nothing is
 ever fully still: the camera breathes, characters sway and blink, particles drift.
 
 ## 1. Measured fingerprint (targets for every render)
@@ -117,8 +117,16 @@ Encoded in `src/style/tokens.ts`. **Use tokens only; never type a raw hex in a s
   braids, hood, round glasses, big beard, headscarf).
 
 ### 4.2 Face construction (the most important part)
-* **Eyes** = two large overlapping white ellipses covering about 45% of face width each, set at
-  45 to 55% of head height. They overlap at the bridge; the near eye sits slightly in front.
+* **Eyes** = two large white ellipses set at 45 to 55% of head height. **House rule: the eyes
+  never overlap or touch, on any character** (a deliberate change from the references, whose
+  whites overlap at the bridge).
+  * Two separate, slightly taller ovals (width 17, height 19 units x eyeSize, about 38% of face
+    width each) with a clear skin gap between the whites of about 9% of face width.
+  * On 3/4 turns the far eye narrows and moves in so both stay inside the head outline, still
+    with a gap.
+  * Brows sit centred over each eye. Iris size is the same for every layout.
+  * Glasses wearers: each eye sits inside its lens (eye 15.5 x 16.5 units in a lens of radius 18.5),
+    separated by the bridge.
 * **Iris** small (about 28% of eye width), blue-grey or brown with a darker ring; **pupil** black;
   **one white specular dot** up-left. Pupils converge slightly (gives the "earnest" look).
 * **Eyelids** are skin-colored shapes that crop the eye-white with a *straight or slightly curved

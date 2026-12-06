@@ -22,7 +22,9 @@ render. Be strict: the bar is "best-looking animation on the platform", not "acc
 ### A. Character design (weight 2)
 - [ ] Silhouette reads in solid black; each character has one signature shape (glasses, braids, hood, beard).
 - [ ] Proportions: adult ~3 heads, child ~2.4 heads; head widest at the cheeks; stubby tube limbs.
-- [ ] Eyes: two big overlapping whites, small iris with ring + pupil + one specular dot, pupils slightly converged.
+- [ ] Eyes: two big whites, small iris with ring + pupil + one specular dot, pupils slightly converged.
+      **Eyes never overlap or touch on any character** (clear skin gap, also on 3/4 turns, behind
+      glasses and in every expression). Overlapping eyes = Blocker.
 - [ ] Lids crop the eye with a straight/curved edge in skin tone, with a crease line; the lid angle sells the emotion.
 - [ ] Brows thick, tapered, ink-dark (or hair-coloured); clearly separated from the eye.
 - [ ] No outlines on silhouettes; interior lines only, in a darker local tone.

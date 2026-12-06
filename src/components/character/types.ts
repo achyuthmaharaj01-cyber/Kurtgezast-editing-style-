@@ -30,6 +30,9 @@ export type CharacterDesign = {
   shoes: string;
   scarfColor?: string;
   eyeSize?: number; // 1 = default (children ~1.12)
+  /** eye layout: "apart" (default, the house rule) = two separate taller ovals with a clear gap;
+   *  "overlap" = whites overlap at the bridge as in the references (not used: off-model now). */
+  eyes?: "overlap" | "apart";
   build?: number; // torso width multiplier
   personality: {
     timing: SpringCfg; // gesture spring

@@ -46,7 +46,7 @@ From the user's script/idea write `films/<slug>/PLAN.md`:
 
 Define `CharacterDesign`s in `src/films/<slug>/cast.ts` (see `src/films/clockmaker/cast.ts`):
 `kind` adult|child, `skin` family, `iris`, `hair` (`bald|short|spiky|braids|bun|scarf|swoop|ring`),
-`beard`, `glasses`, `overlay` (`none|vest|apron|dress|tabard|coat`), colours, `eyeSize`, `build`,
+`beard`, `glasses`, `eyes` (default `apart`: eyes never overlap on any character; keep it), `overlay` (`none|vest|apron|dress|tabard|coat`), colours, `eyeSize`, `build`,
 and `personality` (spring timing, idleAmp, blinkEvery, talkRate). Give each a signature silhouette
 shape and casting contrast (kids bouncy, elders heavy, villains deliberate).
 Check them on the sheet: add them to `src/films/CharacterSheet.tsx`, render

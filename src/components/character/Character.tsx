@@ -1,5 +1,5 @@
 // Parametric "soft-diorama" character rig (DESIGN_BIBLE §4).
-// Outline-free shapes, soft radial volume, giant overlapping eye-whites, mitten hands.
+// Outline-free shapes, soft radial volume, giant eye-whites (always separate, never overlapping), mitten hands.
 // Units: 1 head height = 100. Origin = ground point between the feet.
 import React from "react";
 import { C } from "../../style/tokens";
@@ -277,19 +277,27 @@ const Ears: React.FC<{ d: CharacterDesign; turn: number }> = ({ d, turn }) => (
   </g>
 );
 
+const EYE_GAP = 2.5;
 const FaceFeatures: React.FC<{ d: CharacterDesign; pose: Pose; uid: string }> = ({ d, pose, uid }) => {
   const fc = pose.face;
   const es = (d.eyeSize ?? 1) * fc.eyeScale;
   const turn = pose.turn;
   const shift = turn * 10;
   const eyeY = -3;
-  const rxBase = 19 * es;
-  const ryBase = 17 * es;
+  // "apart" eyes (default for every character): taller ovals, never overlapping. Gap between whites = 2 * EYE_GAP units
+  // (~9% of face width); the far eye's offset compresses on 3/4 turns so both stay inside the head.
+  const apart = (d.eyes ?? "apart") === "apart";
+  // glasses wearers: eyes sit inside the lenses (lens r = 18.5*es at x = ±19*es), with a gap between
+  const rxBase = (d.glasses ? 15.5 : apart ? 17 : 19) * es;
+  const ryBase = (d.glasses ? 16.5 : apart ? 19 : 17) * es;
   const lidTop = clamp(fc.lidTop + (1 - fc.lidTop) * pose.blink);
   const eyes = [1, -1].map((s) => {
-    const far = turn * s > 0 ? 1 - 0.16 * Math.abs(turn) : 1;
-    return { s, cx: s * (d.glasses ? 18 * es : 13.5) + shift, rx: rxBase * far, ry: ryBase };
+    const isFar = turn * s > 0;
+    const far = isFar ? 1 - 0.16 * Math.abs(turn) : 1;
+    const off = d.glasses ? 19 * es : apart ? (rxBase + EYE_GAP) * (isFar ? 1 - 0.14 * Math.abs(turn) : 1) : 13.5;
+    return { s, cx: s * off + shift, rx: rxBase * far, ry: ryBase };
   });
+  const browX = d.glasses ? 19 * es : apart ? rxBase + EYE_GAP : 15;
   // draw far eye first
   if (turn < 0) eyes.reverse();
   const [irisC, ringC] = IRIS[d.iris];
@@ -306,7 +314,7 @@ const FaceFeatures: React.FC<{ d: CharacterDesign; pose: Pose; uid: string }> = 
           const rot = s > 0 ? -fc.lidTilt : fc.lidTilt;
           const ix = cx + pose.lookX * rx * 0.42 - s * 1.6;
           const iy = eyeY + pose.lookY * ry * 0.36 + 1;
-          const ir = rxBase * 0.33 * (0.9 + 0.1 * fc.pupilScale);
+          const ir = 19 * es * 0.33 * (0.9 + 0.1 * fc.pupilScale);
           return (
             <g key={s}>
               <clipPath id={id}>
@@ -344,7 +352,7 @@ const FaceFeatures: React.FC<{ d: CharacterDesign; pose: Pose; uid: string }> = 
       )}
       {/* brows */}
       {[1, -1].map((s) => {
-        const bx = s * 15 + shift * 1.05;
+        const bx = s * browX + shift * 1.05;
         const by = eyeY - ryBase - 9 - fc.browY * 9 - (s > 0 ? fc.browAsym * 6 : -fc.browAsym * 2) + pose.blink * 2;
         const rot = (s > 0 ? -fc.browRot : fc.browRot) + s * 3;
         return (

@@ -81,3 +81,15 @@ Weighted ~8.4. Top fix: rebuild the watch transition as an exact zoom-match.
 Weighted ~8.7. Ship bar met (all >= 8, avg >= 8.5, automated PASS: see below).
 Next ideas: narration + SFX pass; a second set of characters' turnarounds (full profile view);
 a scripted cloth/hair secondary-motion layer for wind in the meadow.
+
+## Gen 5: user notes "the girl character's eyes are overlapping" / "other characters too"
+- Rule change (bible §4.2, rubric A): **eyes never overlap or touch, on any character**. This is a
+  deliberate change from the references. New design field `eyes` defaults to `"apart"`.
+- Before: Lena and Bruno/Mira's eye whites were centred at ±13.5 with half-widths of 19 to 21.3,
+  so they overlapped by 11 to 16 units. Otto's glasses eyes (±18 x 0.92, rx 17.5) overlapped by about 2.
+- Now: taller ovals (17 x 19 units x eyeSize) centred at ±(rx + 2.5), with a 5-unit skin gap
+  (about 9% of face width). The far eye narrows and moves in on 3/4 turns so both stay inside the
+  head; brows are centred over each eye; iris size unchanged. Glasses wearers: 15.5 x 16.5 eyes
+  centred in each lens (±19), gap at the bridge.
+- Checked on the character sheet (all 4, Lena/Otto expressions), in the workshop 3/4 turns and
+  in the meadow close shot.
