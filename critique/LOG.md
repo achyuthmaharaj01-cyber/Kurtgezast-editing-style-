@@ -93,3 +93,46 @@ a scripted cloth/hair secondary-motion layer for wind in the meadow.
   centred in each lens (±19), gap at the bridge.
 - Checked on the character sheet (all 4, Lena/Otto expressions), in the workshop 3/4 turns and
   in the meadow close shot.
+
+# Film 2: "How Warren Buffett actually built his empire" (`BuffettFilm`, 12:03, 43,388 frames)
+
+Narration: the user's 721.3 s voiceover, aligned word by word (`scripts/align.py` →
+`src/films/buffett/timing.json`). There are 45 shots in 8 chapters, every shot start sits in a sentence gap,
+and there are 44 transitions (31 whips, 4 dissolveZooms, 3 pushes, 3 irises, 3 blooms) with no hard cuts. The
+transition SFX bed comes from `trans.json` (`scripts/sfx_track.py`: a whoosh per whip and a soft swell on
+the others), sitting about 25 LU under the voice. Rendering was done in 4 muted segments plus frame-exact
+patch ranges, joined by `scripts/finalize.mjs`.
+
+## Gen 1 (per-segment critic, then full film)
+Segment critics failed: 9 soft changes under 10 frames, 3 calm stretches of 3.2 to 5.4 s, and 1 hard cut.
+- Season time-lapses (Omaha street, the 1958 house) flipped colours in about 8 frames. They now run on a linear clock
+  with each change eased over about 2/3 of its slot, and the house runs one cycle instead of twelve.
+- The iris grew on inOutCubic, so its histogram change was packed into 6 to 8 frames.
+- Pacing: the partnership chart (4 s on a held frame) now pushes into the curve, Warren cheers and hops on "$1.7 million",
+  and the camera pushes to the Dow bar. On the 2000 crash, the loss bar hangs below a baseline (new
+  `Bars` negative values) and pops on "lost", with the camera following each bar. The hearing gets a push-in on the
+  "ruthless" line, and the bet card gets the fund managers' fist-pump.
+- The end-card dim started linearly, which read as a hard cut at 43,098. It is now eased over 44 frames.
+- Patching lesson: a new camera key flips the hold-drift direction of every later key, and it also changes the
+  hold before the new key. A patch has to start at the previous key's end, or else at the shot start. Two
+  seams jumped (gray diff 3.4 vs 0.1) until the patches were re-rendered from there.
+Full film G1: everything passed except longest calm (4.18 s) and two soft changes under 10 frames.
+
+## Gen 2
+Added a push onto the Munger ✓, a push on the bet card at "million", a push on the 99% curve, and a slow push
+on the night house while the upstairs light dims. The stage iris got a wider feather.
+Result: calm 2.50 s PASS, still 3 soft changes under 10 frames (the stage iris, plus the lessons board fade crossing a histogram
+bin edge).
+
+## Gen 3
+The iris now grows its revealed area evenly (r ~ sqrt(ease)), and the lessons board lifts away instead of
+fading in place. **All automated checks PASS**: 0 hard cuts, 0 soft changes under 10 frames, calm 2.50 s,
+judder 0.09, palette dE 6.6.
+Visual review (contact sheets every 10 s) found one legibility flaw: the "1999" chart title collided with the
+headline. The title was removed and that range re-rendered (G4 report).
+
+| A 8.5 | B 8.5 | C 8.5 | D 8.5 | E 8.5 | F 8.5 | G 9 | H 8.5 |
+Weighted ~8.6. Ship bar met.
+Next ideas: a music bed under the narration; turnaround poses for the long walk-and-talk beats; denser
+background life (traffic, birds) in the exterior street shots; a CI step that runs `calm.py`/`hd.py` on
+patch seams automatically.
