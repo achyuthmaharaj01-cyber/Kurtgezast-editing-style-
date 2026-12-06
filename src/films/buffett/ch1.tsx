@@ -42,7 +42,7 @@ const SEASONS: [string, string][] = [
 const seasonCol = (t: number): [string, string] => {
   const i = Math.floor(t) % 4;
   const j = (i + 1) % 4;
-  const u = E.inOutSine(clamp((t % 1) * 3 - 1));
+  const u = E.inOutSine(clamp((t % 1) * 1.5 - 0.25));
   return [mixHex(SEASONS[i][0], SEASONS[j][0], u), mixHex(SEASONS[i][1], SEASONS[j][1], u)];
 };
 
@@ -52,7 +52,7 @@ const Omaha: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const carX = CAR_X + carIn * 1000;
   const roll = ((carX - CAR_X) / 46 / CAR_S) * 57.3;
   const dusk = tween(f, T.s(3) - 6, T.s(3) + 110, 0, 1, E.inOutSine);
-  const seasonT = tween(f, T.find(2, "same"), T.e(2) + 20, 0, 4, E.inOutSine);
+  const seasonT = tween(f, T.find(2, "same"), T.e(2) + 20, 0, 4, E.linear);
   const [tc, tl] = seasonCol(seasonT);
   const warren: Act = {
     seed: 101,
