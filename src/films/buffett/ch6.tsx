@@ -234,9 +234,9 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const pop = T.find(139, "popped");
   const warren: Act = {
     seed: 450,
-    expr: [[0, "neutral"], [T.s(136), "tired"], [T.s(137), "sad"], [pop, "curious"], [T.s(140), "happy"], [T.find(140, "30"), "proud"], [T.find(140, "lost"), "scheming"], [T.s(141), "proud"]],
-    gest: [[0, "rest"], [T.s(136), "hold"], [T.s(137), "rest"], [pop, "point"], [T.s(140), "present"], [T.find(140, "lost") - 6, "shrug"], [T.find(140, "lost") + 60, "hips"], [T.s(141), "cheer"]],
-    look: [[0, 1, -0.4], [T.s(136), 0.3, 0.4], [pop, 0.8, -0.8], [T.s(140), 1, -0.3], [T.find(140, "lost"), 1, 0.1], [T.s(141), 0, 0]],
+    expr: [[0, "neutral"], [T.s(136), "tired"], [T.find(136, "wrong") - 4, "sad"], [T.s(137), "sad"], [pop, "curious"], [T.s(140), "happy"], [T.find(140, "30"), "proud"], [T.find(140, "lost"), "scheming"], [T.s(141), "proud"]],
+    gest: [[0, "rest"], [T.s(136), "hold"], [T.find(136, "wrong") - 8, "rest"], [T.s(137), "rest"], [pop, "point"], [T.s(140), "present"], [T.find(140, "lost") - 6, "shrug"], [T.find(140, "lost") + 60, "hips"], [T.s(141), "cheer"]],
+    look: [[0, 1, -0.4], [T.s(136), 0.3, 0.4], [T.find(136, "wrong"), 0, 0.1], [pop, 0.8, -0.8], [T.s(140), 1, -0.3], [T.find(140, "lost"), 1, 0.1], [T.s(141), 0, 0]],
     turn: [[0, 0.35], [T.s(141), 0]],
     hop: [T.s(141) + 4],
   };
@@ -259,7 +259,7 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="room">
           <Character design={WARREN_OLD} act={warren} f={f} x={560} y={GY + 30} scale={1.5} wallShadow={{ dx: -60, dy: -40 }}
-            rightProp={f > T.s(136) - 10 && f < T.s(137) + 40 ? <g transform="translate(20,-10) rotate(-8)"><Newspaper w={150} h={200} title="what's wrong, warren?" /></g> : undefined} />
+            rightProp={f > T.s(136) - 10 && f < T.s(137) + 34 ? <g transform="translate(20,-10) rotate(-8)" opacity={1 - clamp((f - T.s(137) - 12) / 20)}><Newspaper w={150} h={200} title="what's wrong, warren?" /></g> : undefined} />
           {BUBS.slice(0, 6).map(([x, d, r, label], i) => {
             const p = clamp((f - pop - i * 4) / 16);
             return <g key={i} transform={`translate(${200 + x * 0.9},${180 + d * 3 + 10 * Math.sin(f / 30 + i)})`} opacity={f > T.s(139) - 40 ? 1 : 0}><Bubble r={r * 0.7} label={label} pop={p} f={f} seed={i} /></g>;
