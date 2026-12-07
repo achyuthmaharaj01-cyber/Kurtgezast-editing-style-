@@ -304,7 +304,7 @@ const Munger: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <g key={i} transform={`translate(${-260 + i * 90},-260)`}><Cigar s={0.9} f={f} /></g>
             ))}
             <rect x={120} y={-330} width={180} height={330} fill={C.woodDark} />
-            <Pop f={f} at={T.find(110, "shop") - 4} x={-130} y={-300} from={2.6} cfg={SPR.snap}>
+            <Pop f={f} at={T.find(110, "shop") - 4} x={10} y={-300} from={1.6} cfg={SPR.snap}>
               <Stamp text="sold" s={1.8} />
             </Pop>
           </g>

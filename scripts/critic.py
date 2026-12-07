@@ -146,6 +146,8 @@ def main():
         r = r + 1 if c else 0
         runs.append(r)
     longest_calm = max(runs) / fps if runs else 0
+    calm_end = int(np.argmax(runs)) if runs else 0
+    longest_calm_at = round((calm_end - (max(runs) if runs else 0) + 1) / fps, 2)
 
     # 5 & 6. surface + palette on 1 fps samples
     surf, pals = [], []
@@ -179,7 +181,7 @@ def main():
         "hard_cuts": len(cuts), "cut_list": cuts,
         "duplicate_frame_share": round(dup, 4), "judder_score": round(judder, 3),
         "share_frames_with_motion": round(float(moving.mean()), 4),
-        "max_static_run_s": round(max_static, 2), "longest_calm_s": round(longest_calm, 2),
+        "max_static_run_s": round(max_static, 2), "longest_calm_s": round(longest_calm, 2), "longest_calm_at_s": longest_calm_at,
         **{k: round(v, 4) for k, v in agg.items()},
         "palette_mean_dE": round(float(np.mean([p["dE"] for p in pals])), 2),
         "palette_worst_frames": sorted(pals, key=lambda p: -p["dE"])[:5],

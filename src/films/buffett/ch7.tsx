@@ -335,7 +335,7 @@ const Handover: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const nightK = (T: T) =>
   moves([
     at(0, 1160, 560, 1.4),
-    at(T.find(174, "died") - 12, 1080, 520, 1.62, 150),
+    at(T.find(174, "december") - 4, 1080, 520, 1.76, 160),
     at(T.s(175) - 10, 960, 520, 0.95, 140),
   ], 54, 0.02, 8);
 

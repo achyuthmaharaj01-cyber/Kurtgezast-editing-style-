@@ -75,10 +75,10 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-70} y={18} width={140} height={3} fill={C.brassDark} opacity={0.7} />
             <FitText text="omaha" x={0} y={36} w={200} size={16} weight={800} fill={C.inkSoft} opacity={0.75} />
           </Frame>
-          <g transform="translate(0,0)">
+          <g opacity={1 - clamp((f - T.s(68) + 30) / 30)}>
             <LineChart f={f} at={T.s(66) - 10} dur={T.find(66, "twenty") - T.s(66) + 40} x={1700} y={380} w={820} h={480} title="1957 – 1969"
               points={[[0, 0.05], [0.2, 0.12], [0.4, 0.22], [0.6, 0.38], [0.8, 0.6], [1, 0.92]]}
-              labels={[{ t: 0.8, text: "+29.5% / yr", dy: -60 }]} out={T.s(68) - 12} />
+              labels={[{ t: 0.8, text: "+29.5% / yr", dy: -60 }]} />
           </g>
         </Layer>
         <Layer depth={1} name="room">
@@ -108,7 +108,7 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <g transform="scale(0.6)"><Factory x={0} y={0} w={300} h={180} f={f} color={C.stone} /></g>
             <g filter="url(#info-shadow)"><FitText text="ugly + cheap" x={0} y={60} w={300} size={34} vc={false} /></g>
           </Pop>
-          <g opacity={clamp((f - T.s(68) + 10) / 16)}>
+          <g opacity={clamp((f - T.s(68) + 14) / 30)}>
             <Bars f={f} at={T.s(67) + 10} x={1700} y={GY - 60} maxH={420} barW={180} gap={150} bars={[
               { label: "buffett", value: 1.7, color: C.chartUp, text: "$1.7M" },
               { label: "the dow", value: 0.25, color: C.slateBlue, text: f > T.find(69, "250,000") - 6 ? "$250k" : "?" },
@@ -124,7 +124,7 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Counter f={f} at={T.find(61, "105,100") - 10} dur={70} from={0} to={105100} format={(v) => fmtMoney(v)} x={1460} y={190} size={100} out={T.s(62) + 20} />
         <BigText f={f} at={T.find(63, "hundred") - 10} out={T.s(64) + 10} text="$100" x={860} y={240} size={70} color={C.mustard} />
         <BigText f={f} at={T.find(65, "ridiculously") - 6} out={T.s(66)} text="it worked." x={1200} y={200} size={90} color={C.chartUp} />
-        <BigText f={f} at={T.find(67, "hundred") - 6} out={T.e(67) + 10} text="$100,000 to $1.7 million" x={960} y={170} size={74} />
+        <BigText f={f} at={T.find(67, "hundred") - 6} out={T.e(67) + 10} text="$100,000 to $1.7 million" x={960} y={95} size={74} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -270,6 +270,7 @@ const Teaser: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const millK = (T: T) =>
   moves([
     at(0, 960, 500, 0.95),
+    at(T.find(78, "buying") - 10, 900, 520, 1.08, 90),
     at(T.s(79) - 6, 960, 520, 1.1, 60),
     at(T.s(80) - 6, 1500, 600, 1.4, 50),
     at(T.s(81) - 6, 1350, 560, 1.3, 40),
@@ -438,7 +439,7 @@ const Grudge: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Hills y={820} color={mixHex(C.hillShade, C.duskTop, dusk * 0.4)} seed={51} />
           <Factory x={700} y={860} w={900} h={360} f={f} color={mixHex(C.brickWall, C.duskTop, dusk * 0.3)} />
           <g opacity={1 - dusk}><Smoke x={940} y={300} f={f} s={1.2} /></g>
-          <Pop f={f} at={closed - 4} x={700} y={700} from={2.4} cfg={SPR.snap}>
+          <Pop f={f} at={closed - 4} x={700} y={700} from={1.6} cfg={SPR.snap}>
             <Stamp text="closed 1985" s={1.4} />
           </Pop>
         </Layer>

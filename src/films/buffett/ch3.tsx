@@ -76,6 +76,7 @@ const citiesK = (T: T) =>
     at(T.s(35) - 6, 1300, 450, 1.08, 60),
     at(T.s(36) - 4, 760, 600, 1.55, 24),
     at(T.s(37) - 6, 960, 540, 1.12, 60),
+    at(T.find(37, "money") - 6, 960, 530, 1.2, 70),
   ]);
 
 const Cities: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -137,11 +138,11 @@ const Cities: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.s(36)} out={T.s(37) - 4} text="ouch." x={1300} y={250} size={130} color={C.chartDown} />
-        <Pop f={f} at={T.find(37, "buying") - 4} out={T.s(38) + 20} x={420} y={160}>
+        <Pop f={f} at={T.find(37, "buying") - 4} out={T.s(38) + 20} x={690} y={160}>
           <g filter="url(#info-shadow)"><FitText text="buying" x={0} y={0} w={400} size={70} vc={false} /></g>
           <g transform="translate(0,-24) scale(0.7)"><CrossOut f={f} at={T.find(37, "buying") + 10} /></g>
         </Pop>
-        <Pop f={f} at={T.find(37, "selling") - 4} out={T.s(38) + 20} x={420} y={280}>
+        <Pop f={f} at={T.find(37, "selling") - 4} out={T.s(38) + 20} x={690} y={280}>
           <g filter="url(#info-shadow)"><FitText text="selling" x={0} y={0} w={400} size={70} vc={false} /></g>
           <g transform="translate(0,-24) scale(0.7)"><CrossOut f={f} at={T.find(37, "selling") + 10} /></g>
         </Pop>

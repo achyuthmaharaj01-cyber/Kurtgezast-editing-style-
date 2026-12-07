@@ -416,6 +416,7 @@ const betK = (T: T) =>
     at(T.s(151) - 6, 960, 470, 1.05, 50),
     at(T.s(154) - 6, 1200, 520, 1.25, 50),
     at(T.s(155) - 6, 700, 560, 1.4, 50),
+    at(T.find(155, "regular") - 6, 760, 540, 1.56, 90),
   ]);
 
 const Bet: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -423,7 +424,7 @@ const Bet: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const warren: Act = {
     seed: 480,
     expr: [[0, "scheming"], [T.find(150, "million"), "happy"], [T.s(151), "proud"], [T.s(153), "joy"], [T.s(154), "happy"], [T.s(155), "earnest"]],
-    gest: [[0, "rest"], [T.find(150, "bet"), "show"], [T.find(150, "hedge") - 6, "point"], [T.s(151), "rest"], [T.s(153), "cheer"], [T.s(154), "present"], [T.s(155), "presentL"]],
+    gest: [[0, "rest"], [T.find(150, "bet"), "show"], [T.find(150, "hedge") - 6, "point"], [T.s(151), "rest"], [T.s(153), "cheer"], [T.s(154), "present"], [T.s(155), "presentL"], [T.find(155, "index") - 4, "present"]],
     talk: [[T.s(155), T.e(155)]],
     look: [[0, 1, 0], [T.s(155), 0, 0]],
     turn: [[0, 0.4], [T.s(155), 0]],
