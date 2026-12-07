@@ -30,7 +30,9 @@ const measure = () => {
     const r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4) return;
     // the em box is taller than the glyphs: keep the ink band
-    texts.push({ l: r.left, r: r.right, t: r.top + r.height * 0.22, b: r.bottom - r.height * 0.2, label });
+    // captions and labels (screen space) are marked [o]; words painted in the set pan with the camera
+    const o = el.closest("[data-overlay]") ? " [o]" : "";
+    texts.push({ l: r.left, r: r.right, t: r.top + r.height * 0.22, b: r.bottom - r.height * 0.2, label: label + o });
   });
   const heads: Box[] = [];
   document.querySelectorAll("[data-head]").forEach((el) => {

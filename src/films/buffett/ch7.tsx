@@ -202,7 +202,7 @@ const Drive: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <FitText text="$2.61" x={0} y={34} w={340} size={60} fill={C.inkSoft} />
         </Pop>
         <BigText f={f} at={T.find(165, "six-year-old") - 6} out={T.find(165, "lowest") - 6} text="“I eat like a six-year-old”" x={960} y={200} size={74} />
-        <BigText f={f} at={T.find(166, "quarter") - 6} out={T.e(166) + 40} text="¼ coca-cola" x={1650} y={180} size={90} color={C.cola} />
+        <BigText f={f} at={T.find(166, "quarter") - 6} out={T.e(166) + 40} text="¼ coca-cola" x={1400} y={180} size={90} color={C.cola} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -325,7 +325,7 @@ const Handover: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <BigText f={f} at={T.find(172, "november") - 6} out={T.s(173)} text="charlie munger · nov 2023 · age 99" x={960} y={180} size={64} />
         <Tag f={f} at={T.find(173, "greg")} hold={160} text="greg abel" k={k} {...headAt(1180, GY + 30, 1.5)} dx={330} dy={150} r={120} />
         <BigText f={f} at={T.find(173, "january") - 6} out={T.find(173, "stepped")} text="ceo: jan 1, 2026" x={960} y={190} size={74} color={C.mustard} />
-        <BigText f={f} at={T.find(173, "stepped") - 6} out={T.e(173) + 30} text="chairman: stepped down that september" x={960} y={190} size={60} />
+        <BigText f={f} at={T.find(173, "stepped") + 8} out={T.e(173) + 30} text="chairman: stepped down that september" x={960} y={190} size={60} />
       </Overlay>
     </AbsoluteFill>
   );

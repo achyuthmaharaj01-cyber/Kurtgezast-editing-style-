@@ -12,9 +12,10 @@ export const Pop: React.FC<{ f: number; at: number; out?: number; x?: number; y?
   f, at, out, x = 0, y = 0, cfg = SPR.bouncy, children, from = 0, rot = 0,
 }) => {
   if (f < at - 1) return null;
-  if (out !== undefined && f > out + 20) return null;
+  if (out !== undefined && f > out + 14) return null;
   const p = spr(f, at, cfg);
-  const o = out !== undefined ? tween(f, out, out + 18, 1, 0, E.inCubic) : 1;
+  // leave quickly, so the next caption in the same place never shows through it
+  const o = out !== undefined ? tween(f, out, out + 12, 1, 0, E.outCubic) : 1;
   const s = lerp(from, 1, p) * (0.8 + 0.2 * o);
   return (
     <g transform={`translate(${x},${y}) scale(${Math.max(0.001, s)}) rotate(${rot * (1 - p)})`} opacity={clamp(p * 3) * o}>

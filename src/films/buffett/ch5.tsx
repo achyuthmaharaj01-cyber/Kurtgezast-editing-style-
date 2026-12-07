@@ -88,7 +88,7 @@ const Cart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomWall id="ct2" x0={-900} x1={3600} wb={770} wall={C.wallCream} seams="plain" wainscot={null} tiles floor={C.stone} floorDark={C.slate} />
           {[0, 1, 2].map((r) => (
-            <Shelf key={r} x={1400} y={250 + r * 180} w={2600}>
+            <Shelf key={r} x={1400} y={140 + r * 130} w={2600}>
               {Array.from({ length: 18 }, (_, i) => (
                 <g key={i} transform={`translate(${-1250 + i * 145},0)`}>
                   <rect x={-50} y={-110} width={100} height={110} rx={8} fill={[C.brick, C.teal, C.mustard, C.sage, C.slateBlue, C.cream][(i + r * 2) % 6]} />
@@ -234,7 +234,7 @@ const Float: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <BigText f={f} at={T.find(99, "genius") - 6} out={T.s(100)} text="genius." x={500} y={260} size={90} />
         <BigText f={f} at={T.find(100, "collect")} out={T.s(101)} text="money in today…" x={420} y={220} size={60} />
         <BigText f={f} at={T.find(100, "later")} out={T.s(101)} text="…claims out later" x={1300} y={720} size={60} />
-        <Counter f={f} at={T.find(104, "176") - 10} dur={70} from={0} to={176} format={(v) => `$${Math.round(v)} billion`} x={960} y={190} size={110} out={T.s(105)} />
+        <Counter f={f} at={T.find(104, "176") - 10} dur={70} from={0} to={176} format={(v) => `$${Math.round(v)} billion`} x={450} y={300} size={96} out={T.s(105)} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -246,7 +246,7 @@ const mungerK = (T: T) =>
     at(0, 760, 540, 1.2),
     at(T.s(108) - 6, 1100, 470, 1.1, 50),
     at(T.find(108, "fair", 10) - 24, 1240, 430, 1.3, 50),
-    at(T.s(109) - 6, 800, 640, 1.45, 40),
+    at(T.s(109) - 6, 1020, 520, 1.2, 40),
     at(T.s(110) - 6, 2000, 520, 1.15, 40),
   ]);
 
@@ -279,8 +279,8 @@ const Munger: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={1} name="street">
           <Street y={GY} x0={-1400} x1={4400} />
           {/* billboard */}
-          <g transform="translate(1100,480)">
-            <rect x={-12} y={140} width={24} height={300} fill={C.steelDark} />
+          <g transform="translate(1100,330)">
+            <rect x={-12} y={140} width={24} height={450} fill={C.steelDark} />
             <rect x={-480} y={-200} width={960} height={340} rx={14} fill={C.woodDark} />
             <rect x={-460} y={-180} width={920} height={300} rx={8} fill={C.chalk} />
             <g opacity={clamp((f - T.s(108)) / 12)}>

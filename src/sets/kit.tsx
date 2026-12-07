@@ -110,17 +110,6 @@ export const RoomWall: React.FC<{
       <rect x={x0} y={wb - 30} width={w} height={5} fill="#FFFFFF" opacity={0.16} />
       <rect x={x0} y={wb - 8} width={w} height={10} fill={shade(wainscot ?? wall, -0.3)} />
       <rect x={x0} y={wb} width={w} height={12} fill="#000" opacity={0.18} />
-      {/* wall outlets just above the skirting */}
-      {Array.from({ length: Math.ceil(w / 1100) }, (_, i) => (
-        <g key={`o${i}`} transform={`translate(${x0 + 520 + i * 1100},${wb - 64})`}>
-          <rect x={-14} y={-20} width={28} height={40} rx={4} fill={C.paper} />
-          <rect x={-14} y={16} width={28} height={4} rx={2} fill="#000" opacity={0.12} />
-          <rect x={-6} y={-11} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
-          <rect x={3} y={-11} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
-          <rect x={-6} y={4} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
-          <rect x={3} y={4} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
-        </g>
-      ))}
     </g>
   );
 };

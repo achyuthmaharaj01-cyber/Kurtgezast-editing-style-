@@ -121,12 +121,12 @@ const Cities: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Character design={WARREN_KID} act={warren} f={f} x={720} y={GY + 30} scale={1.45} wallShadow={{ dx: -60, dy: -40 }} />
           <Character design={DORIS} act={doris} f={f} x={980} y={GY + 34} scale={1.45} wallShadow={{ dx: 60, dy: -40 }} />
           {[0, 1, 2].map((i) => (
-            <Pop key={i} f={f} at={T.find(32, "three") - 4 + i * 8} out={T.s(33) - 20} x={560 + i * 90} y={GY - 360 - i * 18} rot={-8}>
+            <Pop key={i} f={f} at={T.find(32, "three") - 4 + i * 8} out={T.s(33) - 20} x={560 + i * 90} y={GY - 480 - i * 18} rot={-8}>
               <Certificate w={150} h={100} title="1 share" sub="cities service" />
             </Pop>
           ))}
           {[0, 1, 2].map((i) => (
-            <Pop key={i} f={f} at={T.find(32, "doris") - 4 + i * 8} out={T.s(33) - 20} x={960 + i * 90} y={GY - 380 - i * 18} rot={8}>
+            <Pop key={i} f={f} at={T.find(32, "doris") - 4 + i * 8} out={T.s(33) - 20} x={960 + i * 90} y={GY - 480 - i * 18} rot={8}>
               <Certificate w={150} h={100} title="1 share" sub="for doris" />
             </Pop>
           ))}
@@ -203,8 +203,8 @@ const Harvard: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-90} y={-14} width={180} height={28} fill={C.paper} />
             <rect x={-90} y={-14} width={180} height={4} fill={C.paperShade} />
           </g>
-          <Pop f={f} at={rej - 2} x={1160} y={GY - 190} from={3} cfg={SPR.snap}>
-            <Stamp text="rejected" s={1.15} />
+          <Pop f={f} at={rej - 2} x={1120} y={GY - 186} from={3} cfg={SPR.snap}>
+            <Stamp text="rejected" s={0.7} />
           </Pop>
         </Layer>
         <Layer depth={1.05} name="air">
@@ -213,7 +213,7 @@ const Harvard: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(40, "nineteen")} out={T.s(41) - 6} text="age 19" x={480} y={200} size={72} />
-        <BigText f={f} at={T.find(43, "harvard")} out={T.e(43) + 50} text="that one's on you." x={1240} y={220} size={84} color={C.mustard} />
+        <BigText f={f} at={T.find(43, "harvard")} out={T.e(43) + 50} text="that one's on you." x={1240} y={120} size={84} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -349,9 +349,9 @@ const Stage: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           })}
           <Pop f={f} at={T.find(52, "hundred") - 6} x={1450} y={460}>
             <Cheque amount="$100" to="public speaking course" w={460} h={200} />
-            <g transform="translate(0,10)">
+            <g transform="translate(0,190)">
               <Pop f={f} at={T.find(52, "stopped") + 4} from={2.6} cfg={SPR.snap}>
-                <Stamp text="stopped" s={1.2} />
+                <Stamp text="stopped" s={0.85} />
               </Pop>
             </g>
           </Pop>
@@ -389,7 +389,7 @@ const CertWall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const warren: Act = {
     seed: 230,
     expr: [[0, "nervous"], [T.find(53, "finished"), "proud"], [T.find(53, "certificate"), "happy"]],
-    gest: [[0, "hold"], [T.find(53, "finished"), "show"], [T.find(53, "certificate") - 10, "rest"]],
+    gest: [[0, "hold"], [T.find(53, "finished"), "present"], [T.find(53, "certificate") - 10, "rest"]],
     look: [[0, 0, 0], [T.find(53, "certificate"), 0.6, -0.8]],
     turn: [[0, 0.1], [T.find(53, "certificate"), 0.4]],
     hop: [T.find(53, "finished")],
@@ -400,19 +400,19 @@ const CertWall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomWall id="cw" x0={-900} x1={2900} wb={770} wall={C.wallGreen} seams="stripes" wainscot={C.wainscot} />
           <g opacity={1 - 0.55 * dimCol}>
-            <Frame x={620} y={380} w={260} h={190} color={C.brassDark}>
+            <Frame x={620} y={290} w={260} h={190} color={C.brassDark}>
               <Certificate w={210} h={140} title="columbia" sub="m.s. economics" />
             </Frame>
-            <g transform="translate(620,380)"><CrossOut f={f} at={T.find(53, "columbia") + 4} s={0.9} /></g>
+            <g transform="translate(620,290)"><CrossOut f={f} at={T.find(53, "columbia") + 4} s={0.9} /></g>
           </g>
           <g opacity={1 - 0.55 * dimNeb}>
-            <Frame x={960} y={380} w={260} h={190} color={C.brassDark}>
+            <Frame x={960} y={290} w={260} h={190} color={C.brassDark}>
               <Certificate w={210} h={140} title="nebraska" sub="b.s. business" />
             </Frame>
-            <g transform="translate(960,380)"><CrossOut f={f} at={T.find(54, "nebraska") + 4} s={0.9} /></g>
+            <g transform="translate(960,290)"><CrossOut f={f} at={T.find(54, "nebraska") + 4} s={0.9} /></g>
           </g>
-          <Glow id="cw-g" x={1300} y={380} r={260} color={C.glowWarm} opacity={0.6 * glow} f={f} />
-          <g transform={`translate(1300,380) scale(${1 + 0.06 * glow})`}>
+          <Glow id="cw-g" x={1300} y={290} r={260} color={C.glowWarm} opacity={0.6 * glow} f={f} />
+          <g transform={`translate(1300,290) scale(${1 + 0.06 * glow})`}>
             <Frame x={0} y={0} w={260} h={190} color={C.woodDark}>
               <Certificate w={210} h={140} title="public speaking" sub="course certificate" />
             </Frame>
@@ -421,7 +421,7 @@ const CertWall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="room">
           <Character design={WARREN_YOUNG} act={warren} f={f} x={560} y={GY + 20} scale={1.5} wallShadow={{ dx: -60, dy: -40 }}
-            rightProp={f < T.find(53, "certificate") - 10 ? <g transform="translate(0,-40)"><Certificate w={120} h={80} title="passed!" sub="" /></g> : undefined} />
+            rightProp={f < T.find(53, "certificate") - 10 ? <g transform="translate(70,-10)"><Certificate w={120} h={80} title="passed!" sub="" /></g> : undefined} />
         </Layer>
         <Layer depth={1.05} name="air">
           <Motes f={f} n={20} seed={19} color={C.glowWarm} />

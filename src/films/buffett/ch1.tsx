@@ -244,8 +244,8 @@ const Hall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
                 <FitText text={ln} x={-370} y={i * 70} w={420} size={46} anchor="start" vc={false} fill={C.chalkLine} />
               </g>
             ))}
-            <Pop f={f} at={T.find(7, "boring")} x={240} y={60} from={2.4} cfg={SPR.snap}>
-              <Stamp text="boring" s={1.5} />
+            <Pop f={f} at={T.find(7, "boring")} x={232} y={40} from={2.4} cfg={SPR.snap}>
+              <Stamp text="boring" s={0.8} w={380} />
             </Pop>
           </g>
           <PendantLamp id="hall-l1" x={300} y={-60} f={f} />
@@ -257,7 +257,7 @@ const Hall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </g>
           <Character design={WARREN_OLD} act={warren} f={f} x={420} y={GY + 10} scale={1.45} wallShadow={{ dx: -50, dy: -40 }} />
           {AUD.map((d, i) => {
-            const x = 1250 + i * 190;
+            const x = 1380 + i * 190;
             const awake = i === 0 ? wake : 1e9;
             const a: Act = {
               seed: 200 + i,
@@ -379,7 +379,7 @@ const Omaha1930: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Pop f={f} at={T.find(10, "august") - 6} out={T.s(11) + 10} x={1500} y={280}>
           <CalendarCard text="aug 30, 1930" s={1.2} />
         </Pop>
-        <BigText f={f} at={T.find(10, "omaha")} out={T.find(10, "omaha") + 140} text="Omaha, Nebraska" x={960} y={560} size={96} />
+        <BigText f={f} at={T.find(10, "omaha")} out={Math.min(T.find(10, "omaha") + 140, T.s(11) - 24)} text="Omaha, Nebraska" x={960} y={560} size={96} />
         <BigText f={f} at={T.find(11, "great")} out={T.s(12) + 4} text="the great depression" x={960} y={180} size={80} />
       </Overlay>
     </AbsoluteFill>

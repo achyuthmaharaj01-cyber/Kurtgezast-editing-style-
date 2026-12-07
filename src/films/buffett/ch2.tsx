@@ -74,7 +74,7 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Tree x={3800} y={790} s={1.05} f={f} seed={8} />
           <RoomWall id="gr" x0={-900} x1={1720} wb={770} wall={C.wallOchre} seams="planks" wainscot={C.wood} />
           <rect x={1700} y={-500} width={60} height={1300} fill={C.woodDark} />
-          <Shelf x={600} y={280} w={700}>
+          <Shelf x={600} y={200} w={700}>
             {[0, 1, 2, 3, 4, 5, 6].map((i) => (
               <g key={i} transform={`translate(${-300 + i * 100},0)`}>
                 <rect x={-30} y={-70} width={60} height={70} rx={6} fill={[C.brick, C.mustard, C.teal, C.sage, C.royalRed, C.cream, C.slateBlue][i]} />
@@ -82,14 +82,14 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               </g>
             ))}
           </Shelf>
-          <Shelf x={600} y={480} w={700}>
+          <Shelf x={600} y={360} w={700}>
             {[0, 1, 2, 3, 4].map((i) => (
               <g key={i} transform={`translate(${-280 + i * 140},0)`}>
                 <ColaCrate s={0.45} n={6} />
               </g>
             ))}
           </Shelf>
-          <g transform="translate(1250,180)">
+          <g transform="translate(1250,330)">
             <rect x={-170} y={-50} width={340} height={100} rx={12} fill={C.woodDark} />
             <FitText text="grocery" x={0} y={0} w={300} size={46} fill={C.cream} />
           </g>
@@ -169,7 +169,7 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <BigText key={i} f={f} at={nickel - 18 + i * 12} out={T.s(18) - 4} text="5¢" x={760 + i * 80} y={240 - (i % 2) * 30} size={56} color={C.mustard} />
         ))}
-        <BigText f={f} at={T.s(18)} out={T.s(20) - 10} text="25¢ to 30¢" x={960} y={170} size={80} />
+        <BigText f={f} at={T.s(18) + 8} out={T.s(20) - 10} text="25¢ to 30¢" x={960} y={170} size={80} />
         <BigText f={f} at={T.find(18, "twenty")} out={T.s(20) - 10} text="+20%" x={960} y={280} size={110} color={C.chartUp} />
         <BigText f={f} at={T.s(19)} out={T.s(20) - 10} text="age 6" x={1540} y={320} size={64} />
       </Overlay>
@@ -270,7 +270,7 @@ const taxK = (T: T) =>
     at(0, 960, 560, 1.15),
     at(T.s(24) - 6, 1180, 600, 1.45, 44),
     at(T.s(25) - 6, 820, 560, 1.18, 50),
-    at(T.s(26) - 6, 900, 540, 1.32, 50),
+    at(T.s(26) - 6, 760, 540, 1.22, 50),
   ]);
 
 const Taxes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -380,7 +380,7 @@ const Barber: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <path key={i} d={`M-26,${-100 + ((i * 60 + f * 0.8) % 240)} L26,${-130 + ((i * 60 + f * 0.8) % 240)}`} stroke={C.royalRed} strokeWidth={14} />
             ))}
           </g>
-          <g transform="translate(900,170)">
+          <g transform="translate(900,300)">
             <rect x={-180} y={-46} width={360} height={92} rx={12} fill={C.woodDark} />
             <FitText text="barber" x={0} y={0} w={320} size={44} fill={C.cream} />
           </g>
@@ -423,7 +423,7 @@ const Barber: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </Pop>
         ))}
         <Counter f={f} at={T.find(29, "twelve") - 10} dur={60} from={25} to={1200} format={(v) => fmtMoney(v)} x={1350} y={230} size={120} out={T.s(30) + 10} />
-        <BigText f={f} at={T.find(30, "franchise") - 10} out={T.e(30) + 40} text="a teenage franchise" x={1250} y={200} size={80} />
+        <BigText f={f} at={T.find(30, "franchise") - 10} out={T.e(30) + 40} text="a teenage franchise" x={1400} y={110} size={70} />
       </Overlay>
     </AbsoluteFill>
   );

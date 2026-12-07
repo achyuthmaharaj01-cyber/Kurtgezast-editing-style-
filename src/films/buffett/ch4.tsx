@@ -42,7 +42,7 @@ const partK = (T: T) =>
   moves([
     at(0, 760, 540, 1.12),
     at(T.s(62) - 6, 860, 600, 1.45, 40),
-    at(T.s(64) - 6, 1300, 650, 1.5, 50),
+    at(T.s(64) - 6, 1420, 650, 1.5, 50),
     at(T.s(66) - 6, 1640, 440, 1.15, 60),
     at(T.find(66, "twenty") - 8, 1780, 420, 1.32, 70),
     at(T.s(67) - 6, 1620, 450, 1.12, 50),
@@ -120,8 +120,8 @@ const Partnership: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <BigText f={f} at={T.find(61, "1956")} out={T.find(61, "105,100") - 10} text="1956 · age 25" x={1460} y={190} size={76} />
-        <Counter f={f} at={T.find(61, "105,100") - 10} dur={70} from={0} to={105100} format={(v) => fmtMoney(v)} x={700} y={200} size={100} out={T.s(62) + 20} />
+        <BigText f={f} at={T.find(61, "1956")} out={T.find(61, "105,100") - 16} text="1956 · age 25" x={1460} y={190} size={76} />
+        <Counter f={f} at={T.find(61, "105,100") - 10} dur={70} from={0} to={105100} format={(v) => fmtMoney(v)} x={1460} y={190} size={100} out={T.s(62) + 20} />
         <BigText f={f} at={T.find(63, "hundred") - 10} out={T.s(64) + 10} text="$100" x={860} y={240} size={70} color={C.mustard} />
         <BigText f={f} at={T.find(65, "ridiculously") - 6} out={T.s(66)} text="it worked." x={1200} y={200} size={90} color={C.chartUp} />
         <BigText f={f} at={T.find(67, "hundred") - 6} out={T.e(67) + 10} text="$100,000 to $1.7 million" x={960} y={170} size={74} />
@@ -374,11 +374,14 @@ const Control: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="ctl" float={0.8}>
         <Layer depth={0.85} name="wall">
           <RoomWall id="ct" x0={-900} x1={3000} wb={770} wall={C.wallGreen} seams="planks" wainscot={C.woodDark} />
-          <Window id="ct-w" x={500} y={320} w={260} h={300} mode="day" f={f} />
+          <Window id="ct-w" x={200} y={320} w={260} h={300} mode="day" f={f} />
           <Door x={2000} y={770} w={200} h={380} color={C.woodDark} />
-          <Frame x={1300} y={270} w={240} h={150} color={C.woodDark}>
-            <rect x={-100} y={-50} width={200} height={100} rx={4} fill="none" stroke={C.brassDark} strokeWidth={2} />
-            <FitText text="board room" x={0} y={0} w={170} size={28} fill={C.inkSoft} />
+          <Frame x={1650} y={300} w={240} h={170} color={C.woodDark}>
+            {/* a small landscape painting: no words on the wall behind the captions */}
+            <rect x={-100} y={-65} width={200} height={130} fill={C.duskTop} />
+            <rect x={-100} y={-5} width={200} height={70} fill={C.sage} />
+            <path d="M-100,10 Q-40,-30 20,5 Q60,-20 100,0 L100,65 L-100,65 Z" fill={C.pine} />
+            <circle cx={50} cy={-35} r={14} fill={C.mustard} />
           </Frame>
         </Layer>
         <Layer depth={1} name="room">
@@ -398,7 +401,7 @@ const Control: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Overlay>
         <BigText f={f} at={T.find(83, "mature")} out={T.s(84)} text="the mature thing" x={1200} y={200} size={84} />
         <BigText f={f} at={T.find(84, "1965") - 6} out={T.s(85)} text="stanton: out (1965)" x={1300} y={200} size={74} />
-        <BigText f={f} at={T.find(85, "twelve") - 6} out={T.e(85) + 40} text="all over 12½¢" x={1150} y={210} size={96} color={C.mustard} />
+        <BigText f={f} at={T.find(85, "twelve") - 6} out={T.e(85) + 40} text="all over 12½¢" x={640} y={200} size={96} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );

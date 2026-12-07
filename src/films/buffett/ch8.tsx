@@ -154,8 +154,8 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               </Pop>
             );
           })}
-          <Pop f={f} at={T.find(183, "boring") - 4} x={1360} y={380} from={3} cfg={SPR.snap}>
-            <Stamp text="boring" s={2.2} />
+          <Pop f={f} at={T.find(183, "boring") - 4} x={1360} y={700} from={3} cfg={SPR.snap}>
+            <Stamp text="boring" s={1.6} />
           </Pop>
         </Layer>
         <Layer depth={1} name="room">

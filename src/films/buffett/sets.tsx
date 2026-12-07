@@ -14,7 +14,7 @@ import { scr } from "./tl";
 /** Screen-space overlay (labels, big numbers). */
 export const Overlay: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{children}</svg>
+    <svg data-overlay="1" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{children}</svg>
   </AbsoluteFill>
 );
 
