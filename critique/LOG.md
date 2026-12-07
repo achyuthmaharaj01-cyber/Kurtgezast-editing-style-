@@ -145,3 +145,29 @@ patch seams automatically.
   face, so it was rejected from stills), and the paper now fades out over 20 frames.
 **All automated checks PASS** (calm 2.50 s, 0 hard cuts, 0 soft changes under 10 frames, judder 0.09). Seams verified on
 every patch boundary. Delivered as `out/buffett_delivery.mp4` (CRF 21, 244 MB). The master `out/buffett.mp4` is CRF 18.
+
+## Revision 2 (client notes)
+Client notes, about 80 timestamped fixes plus four global requests, all applied:
+- Poppins everywhere, with text that fits its container. Sentence case and capitalised names come from `caseText`.
+- Removed the captions the client listed, retimed after cutting 11:13–11:18 from the audio, and added more detail to every set kit (wallpaper, cornices, street furniture, skyline, birds).
+- New overlap audit (`OverlapAudit` + `scripts/audit.mjs`). It measures every text box and head in the browser and flags:
+  - text over text;
+  - text over a face;
+  - overlay text going off-screen.
+  Two audit passes cleared stamps over words, counters over signs, captions over heads and crossfading captions.
+- Name labels: the arrow leaves from the side of the word when the target is level with it, so it never crosses its own word.
+
+First full render: two critic FAILs.
+- Longest calm was 3.07 s, over four held moments: the Cities Service chart, the 1962 mill, the empty wall after the winnings cheque, and the night house.
+- Four soft changes were under 10 frames:
+  - three stamp slams starting at 2.4–3× scale;
+  - the line chart vanishing with the faster 12-frame Pop exit.
+
+Fixes, and the critic now reports `longest_calm_at_s`:
+- slow camera pushes on those beats;
+- stamps start at 1.6×;
+- a 30-frame chart-to-bars crossfade.
+
+Eight patch ranges were re-rendered.
+
+**All automated checks PASS**: 0 hard cuts, 0 soft changes under 10 frames, calm 2.25 s, judder 0.09, palette dE 6.6.
