@@ -2,6 +2,7 @@
 // Every piece follows the house surface rules: flat fills, soft gradient volume, bevel highlight,
 // contact shadow, no outlines. Scenes assemble sets from these parts and dress them with props.
 import React from "react";
+import { FitText } from "../components/info";
 import { C } from "../style/tokens";
 import { noise1, rand, shade, mixHex } from "../lib/anim";
 import { Glow } from "../components/fx/fx";
@@ -322,7 +323,9 @@ export const Tree: React.FC<{ x: number; y: number; s?: number; f: number; kind?
 
 export const House: React.FC<{
   x: number; y: number; w?: number; h?: number; wall?: string; roof?: string; door?: string; trim?: string; lit?: boolean; f: number; porch?: boolean; dormer?: boolean; chimney?: boolean;
-}> = ({ x, y, w = 420, h = 260, wall = C.timberWhite, roof = C.roofSlate, door = C.royalRed, trim = C.shirtWhite, lit = false, f, porch = false, dormer = false, chimney = true }) => {
+  /** name board on the wall between the roof line and the door (or porch roof); text always fits */
+  sign?: string; signShow?: number;
+}> = ({ x, y, w = 420, h = 260, wall = C.timberWhite, roof = C.roofSlate, door = C.royalRed, trim = C.shirtWhite, lit = false, f, porch = false, dormer = false, chimney = true, sign, signShow = 1 }) => {
   const win = lit ? C.windowWarm : C.slateBlue;
   return (
     <g transform={`translate(${x},${y})`}>
@@ -363,6 +366,21 @@ export const House: React.FC<{
           <rect x={-w / 2 - 20} y={-14} width={w + 40} height={14} fill={shade(wall, -0.25)} />
         </g>
       )}
+      {sign && (() => {
+        const top = -h + 14;
+        const bot = porch ? -h * 0.78 - 4 : -h * 0.62 - 6;
+        const bh = Math.min(64, bot - top - 8);
+        const bw = w - 40;
+        const cy = (top + bot) / 2;
+        return (
+          <g transform={`translate(0,${cy}) scale(${Math.max(0.001, signShow)})`} opacity={Math.min(1, signShow * 2)}>
+            <rect x={-bw / 2 + 4} y={-bh / 2 + 5} width={bw} height={bh} rx={6} fill="#000" opacity={0.22} />
+            <rect x={-bw / 2} y={-bh / 2} width={bw} height={bh} rx={6} fill={C.woodDark} />
+            <rect x={-bw / 2 + 4} y={-bh / 2 + 4} width={bw - 8} height={bh - 8} rx={4} fill={C.cream} />
+            <FitText text={sign} x={0} y={0} w={bw - 30} size={bh * 0.6} fill={C.ink} />
+          </g>
+        );
+      })()}
     </g>
   );
 };

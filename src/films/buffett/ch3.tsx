@@ -6,7 +6,7 @@ import { Camera, Layer } from "../../components/camera/Camera";
 import { Character } from "../../components/character/Character";
 import { Act } from "../../components/character/types";
 import { Motes, Glow, LightShaft } from "../../components/fx/fx";
-import { BigText, Bars, Drop, Pop, DrawArrow } from "../../components/info";
+import { BigText, Bars, Drop, FitText, Pop, DrawArrow } from "../../components/info";
 import { Book, Certificate, Cheque, Lectern, Newspaper, Stamp } from "../../components/props/biz";
 import { Books, Lamp, WallClock } from "../../components/props/props";
 import { ColumnBuilding, Desk, Factory, Frame, PendantLamp, Plant, RoomWall, Rug, Shelf, Window, Chair } from "../../sets/kit";
@@ -14,7 +14,7 @@ import { C, FONT, SPR } from "../../style/tokens";
 import { E, clamp, lerp, noise1, tween } from "../../lib/anim";
 import { BShot } from "./shot";
 import { T, at, moves } from "./tl";
-import { Check, CrossOut, Overlay, Tag, Zzz } from "./sets";
+import { Check, CrossOut, Overlay, Tag, Zzz, headAt } from "./sets";
 import { DORIS, EXTRAS, GRAHAM, INTERVIEWER, WARREN_KID, WARREN_YOUNG } from "./cast";
 
 const GY = 905;
@@ -52,16 +52,16 @@ const ZoomChart: React.FC<{ f: number; reveal: number; zoom: number; w: number; 
       <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={16} fill={C.woodDark} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} fill={C.chalk} />
       <path d={`M${-w / 2 + 50},${-h / 2 + 40} L${-w / 2 + 50},${h / 2 - 40} L${w / 2 - 40},${h / 2 - 40}`} stroke={C.chalkLine} strokeWidth={4} fill="none" opacity={0.7} />
-      <text x={-w / 2 + 70} y={-h / 2 + 52} fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.chalkLine}>cities service preferred</text>
+      <FitText text="cities service preferred" x={-w / 2 + 70} y={-h / 2 + 52} w={w - 140} size={30} anchor="start" vc={false} fill={C.chalkLine} />
       <path d={d.join(" ")} stroke={C.chartUp} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {reveal > 0.01 && <circle cx={X(reveal)} cy={Y(v)} r={11} fill={C.chartUp} />}
       {reveal > 0.01 && (
-        <text x={X(reveal) + 18} y={Y(v) - 14} fontFamily={FONT} fontWeight={900} fontSize={36} fill={C.chalkLine}>${Math.round(v)}</text>
+        <FitText text={`$${Math.round(v)}`} x={Math.min(X(reveal) + 18, w / 2 - 110)} y={Y(v) - 14} w={100} size={36} anchor="start" vc={false} fill={C.chalkLine} />
       )}
       {f >= soldAt && (
         <Pop f={f} at={soldAt} x={X(0.44)} y={Y(sold)}>
           <circle r={16} fill="none" stroke={C.mustard} strokeWidth={6} />
-          <text y={52} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.mustard}>sold</text>
+          <FitText text="sold" x={0} y={52} w={120} size={34} vc={false} fill={C.mustard} />
         </Pop>
       )}
     </g>
@@ -136,15 +136,13 @@ const Cities: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <BigText f={f} at={T.find(31, "lesson")} out={T.s(32) + 10} text="lesson from a loss" x={960} y={180} size={84} />
-        <BigText f={f} at={T.find(32, "eleven")} out={T.s(33) - 10} text="age 11" x={400} y={200} size={72} />
         <BigText f={f} at={T.s(36)} out={T.s(37) - 4} text="ouch." x={1300} y={250} size={130} color={C.chartDown} />
         <Pop f={f} at={T.find(37, "buying") - 4} out={T.s(38) + 20} x={420} y={160}>
-          <text textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={70} fill={C.label} filter="url(#info-shadow)">buying</text>
+          <g filter="url(#info-shadow)"><FitText text="buying" x={0} y={0} w={400} size={70} vc={false} /></g>
           <g transform="translate(0,-24) scale(0.7)"><CrossOut f={f} at={T.find(37, "buying") + 10} /></g>
         </Pop>
         <Pop f={f} at={T.find(37, "selling") - 4} out={T.s(38) + 20} x={420} y={280}>
-          <text textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={70} fill={C.label} filter="url(#info-shadow)">selling</text>
+          <g filter="url(#info-shadow)"><FitText text="selling" x={0} y={0} w={400} size={70} vc={false} /></g>
           <g transform="translate(0,-24) scale(0.7)"><CrossOut f={f} at={T.find(37, "selling") + 10} /></g>
         </Pop>
         <BigText f={f} at={T.find(38, "waiting") - 6} text="it's in the waiting." x={960} y={400} size={110} color={C.mustard} />
@@ -188,7 +186,7 @@ const Harvard: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Window id="hv-w" x={300} y={320} w={240} h={320} mode="day" f={f} />
           <g transform="translate(960,190)">
             <rect x={-300} y={-50} width={600} height={100} rx={14} fill={C.woodDark} />
-            <text x={0} y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.cream}>harvard business school</text>
+            <FitText text="harvard business school" x={0} y={0} w={550} size={40} fill={C.cream} />
           </g>
           <g transform="translate(1650,330)">
             <WallClock x={0} y={0} s={0.9} f={f * (tween(f, T.s(41), T.e(41), 1, 60) )} id="hv-clock" />
@@ -215,7 +213,6 @@ const Harvard: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(40, "nineteen")} out={T.s(41) - 6} text="age 19" x={480} y={200} size={72} />
-        <BigText f={f} at={T.find(41, "ten")} out={T.s(42) - 4} text="~10 minutes" x={960} y={200} size={90} />
         <BigText f={f} at={T.find(43, "harvard")} out={T.e(43) + 50} text="that one's on you." x={1240} y={220} size={84} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
@@ -227,8 +224,8 @@ const LotteryTicket: React.FC = () => (
   <g>
     <rect x={-110} y={-60} width={220} height={120} rx={10} fill={C.mustard} />
     <rect x={-96} y={-46} width={192} height={92} rx={6} fill="none" stroke={C.cream} strokeWidth={4} strokeDasharray="10 8" />
-    <text y={-4} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.inkSoft}>lottery</text>
-    <text y={34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill={C.inkSoft}>7 · 13 · 42</text>
+    <FitText text="lottery" x={0} y={-16} w={170} size={34} fill={C.inkSoft} />
+    <FitText text="7 · 13 · 42" x={0} y={22} w={170} size={28} fill={C.inkSoft} />
   </g>
 );
 
@@ -236,7 +233,8 @@ const columbiaK = (T: T) =>
   moves([
     at(0, 960, 540, 1.08),
     at(T.find(44, "graham") - 10, 640, 560, 1.35, 50),
-    at(T.s(45) - 6, 1100, 470, 1.2, 50),
+    at(T.find(44, "intelligent") - 30, 1080, 470, 0.98, 50),
+    at(T.s(45) + 40, 1100, 470, 1.2, 50),
     at(T.s(48) - 6, 1200, 470, 1.18, 40),
     at(T.s(49) - 4, 1500, 620, 1.55, 30),
   ]);
@@ -268,7 +266,7 @@ const Columbia: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <g transform="translate(1150,340)">
             <rect x={-560} y={-230} width={1120} height={460} rx={16} fill={C.woodDark} />
             <rect x={-540} y={-210} width={1080} height={420} rx={8} fill={C.chalk} />
-            <text x={-500} y={-150} fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.chalkLine} opacity={clamp((f - T.s(45)) / 12)}>a stock is...</text>
+            <FitText text="a stock is..." x={-500} y={-150} w={600} size={40} anchor="start" vc={false} fill={C.chalkLine} opacity={clamp((f - T.s(45)) / 12)} />
             <Pop f={f} at={T.find(46, "lottery") - 4} x={-260} y={10}>
               <LotteryTicket />
               <CrossOut f={f} at={T.find(46, "ticket") + 4} s={1} />
@@ -299,8 +297,8 @@ const Columbia: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <Character key={i} design={d} act={{ seed: 210 + i, expr: [[0, "curious"]], gest: [[0, "rest"]], look: [[0, -1, -0.3]], turn: [[0, -0.4]] }} f={f} x={1750 + i * 220} y={GY + 40} scale={1.4} />
           ))}
           <Character design={WARREN_YOUNG} act={warren} f={f} x={1500} y={GY + 40} scale={1.45} />
-          <Pop f={f} at={T.find(44, "intelligent") - 6} out={T.s(45) + 20} x={1500} y={GY - 520}>
-            <Book w={200} h={260} color={C.teal} title={"the\nintelligent\ninvestor"} />
+          <Pop f={f} at={T.find(44, "intelligent") - 40} out={T.s(45) + 70} x={1500} y={GY - 540}>
+            <Book w={230} h={300} color={C.teal} title={"the\nintelligent\ninvestor"} />
           </Pop>
         </Layer>
         <Layer depth={1.05} name="air">
@@ -308,9 +306,8 @@ const Columbia: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(44, "columbia")} hold={100} text="columbia" k={k} wx={960} wy={130} dx={-300} dy={60} depth={0.85} />
-        <Tag f={f} at={T.find(44, "graham") - 4} hold={140} text="benjamin graham" k={k} wx={560} wy={GY - 420} dx={260} dy={-120} />
-        <BigText f={f} at={T.s(49)} out={T.e(49) + 50} text="hooked." x={1200} y={200} size={100} color={C.mustard} />
+        <BigText f={f} at={T.find(44, "columbia")} out={T.find(44, "graham") - 14} text="Columbia" x={960} y={560} size={110} />
+        <Tag f={f} at={T.find(44, "graham") - 4} hold={140} text="benjamin graham" k={k} {...headAt(560, GY + 20, 1.5)} dx={360} dy={-200} r={120} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -370,7 +367,6 @@ const Stage: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.s(50)} out={T.s(51) + 6} text="one problem." x={960} y={200} size={90} />
-        <BigText f={f} at={T.find(51, "terrified")} out={T.s(52) + 10} text="terrified of public speaking" x={960} y={180} size={74} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -431,9 +427,6 @@ const CertWall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Motes f={f} n={20} seed={19} color={C.glowWarm} />
         </Layer>
       </Camera>
-      <Overlay>
-        <BigText f={f} at={T.find(53, "second")} out={T.find(53, "rest")} text="second try: passed" x={1250} y={200} size={72} />
-      </Overlay>
     </AbsoluteFill>
   );
 };
@@ -477,7 +470,13 @@ const GrahamOffice: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <RoomWall id="go" x0={-900} x1={2900} wb={770} wall={C.wallOchre} seams="plain" wainscot={C.woodDark} />
           <Window id="go-w" x={960} y={320} w={300} h={320} mode="day" f={f} />
           <Shelf x={1650} y={360} w={420}><Books x={-180} y={0} n={8} seed={12} /></Shelf>
-          <Frame x={340} y={300} w={200} h={150}><text y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.inkSoft}>graham-newman</text></Frame>
+          <Frame x={340} y={300} w={260} h={170} color={C.woodDark}>
+            <rect x={-104} y={-56} width={208} height={112} rx={4} fill="none" stroke={C.brassDark} strokeWidth={2} />
+            <rect x={-60} y={-40} width={120} height={3} fill={C.brassDark} opacity={0.7} />
+            <FitText text="graham-newman" x={0} y={-4} w={190} size={30} fill={C.inkSoft} />
+            <FitText text="investment partners" x={0} y={30} w={170} size={16} weight={800} fill={C.inkSoft} opacity={0.75} />
+            <rect x={-60} y={44} width={120} height={3} fill={C.brassDark} opacity={0.7} />
+          </Frame>
         </Layer>
         <Layer depth={1} name="room">
           <Character design={WARREN_YOUNG} act={warren} f={f} x={760} y={GY + 20} scale={1.5} wallShadow={{ dx: -60, dy: -40 }} />
@@ -503,9 +502,9 @@ const GrahamOffice: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Pop f={f} at={retire - 6} x={960} y={250}>
           <rect x={-420} y={-110} width={840} height={220} rx={24} fill={C.cream} />
           <circle cx={290} cy={-10} r={16} fill={C.royalRed} />
-          <text x={290} y={46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.inkSoft}>new york</text>
+          <FitText text="new york" x={290} y={46} w={240} size={34} vc={false} fill={C.inkSoft} />
           <circle cx={-290} cy={-10} r={16} fill={C.royalRed} />
-          <text x={-290} y={46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.inkSoft}>omaha</text>
+          <FitText text="omaha" x={-290} y={46} w={240} size={34} vc={false} fill={C.inkSoft} />
         </Pop>
         <DrawArrow f={f} at={T.find(60, "omaha") - 30} x1={1230} y1={225} x2={690} y2={225} bend={0.18} color={C.royalRed} />
       </Overlay>

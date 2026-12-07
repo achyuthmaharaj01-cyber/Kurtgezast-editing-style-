@@ -4,6 +4,7 @@
 import React from "react";
 import { C, FONT } from "../../style/tokens";
 import { noise1, shade, clamp } from "../../lib/anim";
+import { FitText } from "../info";
 
 export const ContactShadow: React.FC<{ rx: number; ry?: number; y?: number; o?: number }> = ({ rx, ry = rx * 0.16, y = 0, o = 0.24 }) => (
   <ellipse cx={0} cy={y} rx={rx} ry={ry} fill="#000" opacity={o} />
@@ -59,7 +60,7 @@ export const MoneyBag: React.FC<{ s?: number; f?: number; label?: string }> = ({
     <path d="M-40,-150 Q-120,-110 -110,-40 Q-104,-16 -70,-6 Q-96,-60 -60,-130 Z" fill="#FFFFFF" opacity={0.18} />
     <path d="M60,-120 Q100,-90 100,-40 Q96,-10 50,-4 Q80,-50 60,-120 Z" fill="#000" opacity={0.08} />
     <rect x={-46} y={-158} width={92} height={16} rx={8} fill={C.brick} />
-    <text y={-46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={96} fill={C.moneyDark} transform={`rotate(${2 * noise1(f / 80, 2)})`}>{label}</text>
+    <FitText text={label} x={0} y={-70} w={170} size={96} fill={C.moneyDark} rot={2 * noise1(f / 80, 2)} />
   </g>
 );
 
@@ -86,7 +87,7 @@ export const ColaCrate: React.FC<{ s?: number; n?: number }> = ({ s = 1, n = 6 }
     ))}
     <rect x={-115} y={-60} width={230} height={60} rx={6} fill={C.cola} />
     <rect x={-115} y={-60} width={230} height={8} fill={shade(C.cola, 0.15)} />
-    <text y={-20} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill={C.shirtWhite} opacity={0.9}>cola</text>
+    <FitText text="cola" x={0} y={-28} w={200} size={28} fill={C.shirtWhite} opacity={0.9} />
   </g>
 );
 
@@ -102,21 +103,38 @@ export const Newspaper: React.FC<{ w?: number; h?: number; title?: string; rolle
     <g transform={`rotate(${rot})`}>
       <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} fill="#000" opacity={0.15} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={C.paper} />
-      <text x={0} y={-h / 2 + 34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={w * 0.11} fill={C.inkSoft}>{title}</text>
+      <FitText text={title} x={0} y={-h / 2 + 24} w={w - 28} size={w * 0.11} fill={C.inkSoft} />
       <rect x={-w / 2 + 12} y={-h / 2 + 44} width={w - 24} height={3} fill={C.inkSoft} />
       <rect x={-w / 2 + 14} y={-h / 2 + 56} width={w * 0.48} height={h * 0.34} fill={C.paperShade} />
-      {Array.from({ length: 12 }, (_, i) => (
-        <rect key={i} x={i < 5 ? w * 0.04 : -w / 2 + 14} y={-h / 2 + 60 + (i < 5 ? i * 18 : (i - 5) * 16 + h * 0.4)} width={i < 5 ? w * 0.4 : w - 28} height={6} rx={3} fill={C.paperShade} />
-      ))}
+      {(() => {
+        // copy lines: beside the photo, then full width below it, always inside the page
+        const top = -h / 2 + 56;
+        const ph = h * 0.34;
+        const gap = Math.max(11, h * 0.06);
+        const side = Math.max(1, Math.floor(ph / gap));
+        const below: number[] = [];
+        for (let y = top + ph + gap; y < h / 2 - 12; y += gap) below.push(y);
+        return [
+          ...Array.from({ length: side }, (_, i) => <rect key={`s${i}`} x={w * 0.04} y={top + 4 + i * gap} width={w * 0.4 * (i === side - 1 ? 0.7 : 1)} height={Math.max(3, h * 0.02)} rx={2} fill={C.paperShade} />),
+          ...below.map((y, i) => <rect key={`b${i}`} x={-w / 2 + 14} y={y} width={(w - 28) * (i % 3 === 2 ? 0.75 : 1)} height={Math.max(3, h * 0.02)} rx={2} fill={C.paperShade} />),
+        ];
+      })()}
     </g>
   );
 
-export const Bicycle: React.FC<{ s?: number; roll?: number; color?: string }> = ({ s = 1, roll = 0, color = C.royalRed }) => (
+export const Bicycle: React.FC<{ s?: number; roll?: number; color?: string; halo?: boolean }> = ({ s = 1, roll = 0, color = C.royalRed, halo = false }) => (
   <g transform={`scale(${s})`}>
+    {halo && (
+      <g>
+        <ellipse cx={0} cy={-92} rx={210} ry={138} fill={C.glowWarm} opacity={0.2} />
+        <ellipse cx={0} cy={-92} rx={182} ry={116} fill={C.cream} opacity={0.5} />
+      </g>
+    )}
     <ContactShadow rx={150} y={4} />
     {[-90, 90].map((wx, i) => (
       <g key={i} transform={`translate(${wx},-62)`}>
         <circle r={60} fill="none" stroke={C.ink} strokeWidth={10} />
+        <circle r={53} fill="none" stroke={C.steel} strokeWidth={3} />
         <circle r={6} fill={C.steel} />
         <g transform={`rotate(${roll})`}>
           {[0, 30, 60, 90, 120, 150].map((a) => (
@@ -149,7 +167,10 @@ export const Pinball: React.FC<{ s?: number; f: number }> = ({ s = 1, f }) => (
     <path d="M-60,-222 L-20,-232 M60,-222 L20,-232" stroke={C.mustard} strokeWidth={8} strokeLinecap="round" />
     <rect x={-110} y={-520} width={220} height={140} rx={10} fill={C.royalRed} />
     <rect x={-96} y={-506} width={192} height={112} rx={6} fill={C.suitNavyDark} />
-    <text y={-436} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.glowWarm} opacity={0.75 + 0.25 * Math.sin(f / 9)}>tilt!</text>
+    <g opacity={0.8 + 0.2 * Math.sin(f / 9)}>
+      <FitText text="pinball" x={0} y={-472} w={170} size={40} fill={C.glowWarm} />
+      <FitText text="machine" x={0} y={-424} w={170} size={40} fill={C.glowWarm} />
+    </g>
     {Array.from({ length: 8 }, (_, i) => (
       <circle key={i} cx={-90 + i * 25.7} cy={-516} r={5} fill={i % 2 === Math.floor(f / 10) % 2 ? C.glowWarm : C.mustard} />
     ))}
@@ -162,8 +183,8 @@ export const Certificate: React.FC<{ w?: number; h?: number; title?: string; sub
     <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={C.paper} />
     <rect x={-w / 2 + 10} y={-h / 2 + 10} width={w - 20} height={h - 20} fill="none" stroke={color} strokeWidth={5} />
     <rect x={-w / 2 + 18} y={-h / 2 + 18} width={w - 36} height={h - 36} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray="5 4" />
-    <text y={-h * 0.12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={w * 0.09} fill={color}>{title}</text>
-    {sub && <text y={h * 0.08} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={w * 0.055} fill={C.inkSoft}>{sub}</text>}
+    <FitText text={title} x={0} y={-h * 0.15} w={w - 60} size={w * 0.09} fill={color} />
+    {sub && <FitText text={sub} x={0} y={h * 0.06} w={w - 70} size={w * 0.055} weight={800} fill={C.inkSoft} />}
     <circle cx={w * 0.3} cy={h * 0.26} r={h * 0.12} fill={C.royalRed} />
     <path d={`M${w * 0.27},${h * 0.34} L${w * 0.25},${h * 0.46} M${w * 0.33},${h * 0.34} L${w * 0.35},${h * 0.46}`} stroke={C.royalRed} strokeWidth={6} />
     <path d={`M${-w * 0.36},${h * 0.3} Q${-w * 0.25},${h * 0.2} ${-w * 0.12},${h * 0.3}`} stroke={C.inkSoft} strokeWidth={3} fill="none" />
@@ -178,7 +199,7 @@ export const Book: React.FC<{ w?: number; h?: number; color?: string; title?: st
     <rect x={w / 2 - 8} y={-h / 2 + 6} width={8} height={h - 12} fill={C.paper} />
     <rect x={-w / 2 + 30} y={-h / 2 + 30} width={w - 56} height={h * 0.42} rx={4} fill={shade(color, 0.12)} />
     {title.split("\n").map((ln, i) => (
-      <text key={i} x={8} y={-h / 2 + 64 + i * w * 0.13} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={w * 0.12} fill={C.cream}>{ln}</text>
+      <FitText key={i} text={ln} x={8} y={-h / 2 + 30 + h * 0.21 + (i - (title.split("\n").length - 1) / 2) * w * 0.14} w={w - 70} size={w * 0.12} fill={C.cream} />
     ))}
     <rect x={-w / 2} y={-h / 2} width={w} height={6} fill="#FFFFFF" opacity={0.12} />
   </g>
@@ -274,9 +295,10 @@ export const Cheque: React.FC<{ w?: number; h?: number; amount: string; to?: str
     <rect x={-w / 2 + 8} y={-h / 2 + 10} width={w} height={h} rx={8} fill="#000" opacity={0.16} />
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} fill={C.moneyLight} />
     <rect x={-w / 2} y={-h / 2} width={w} height={h * 0.2} rx={8} fill={C.money} />
-    {to && <text x={-w / 2 + 30} y={-h * 0.02} fontFamily={FONT} fontWeight={800} fontSize={h * 0.13} fill={C.inkSoft}>pay to: {to}</text>}
-    <rect x={w * 0.08} y={h * 0.06} width={w * 0.36} height={h * 0.24} rx={6} fill={C.paper} />
-    <text x={w * 0.26} y={h * 0.24} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={h * 0.17} fill={C.moneyDark}>{amount}</text>
+    {to && <FitText text={`pay to: ${to}`} x={-w / 2 + 30} y={-h * 0.08} w={w - 60} size={h * 0.13} weight={800} anchor="start" fill={C.inkSoft} />}
+    <rect x={w * 0.03} y={h * 0.06} width={w * 0.44} height={h * 0.24} rx={6} fill={C.paper} />
+    <rect x={w * 0.03} y={h * 0.06} width={w * 0.44} height={h * 0.24} rx={6} fill="none" stroke={C.moneyDark} strokeWidth={2} opacity={0.4} />
+    <FitText text={amount} x={w * 0.25} y={h * 0.18} w={w * 0.44 - 26} size={h * 0.17} fill={C.moneyDark} />
     <path d={`M${-w / 2 + 30},${h * 0.34} Q${-w * 0.25},${h * 0.2} ${-w * 0.05},${h * 0.34}`} stroke={C.inkSoft} strokeWidth={3} fill="none" />
   </g>
 );
@@ -343,26 +365,54 @@ export const Bubble: React.FC<{ r: number; label?: string; pop?: number; f: numb
       <circle r={r} fill={C.magicTeal} opacity={0.18} />
       <circle r={r} fill="none" stroke={C.label} strokeWidth={4} opacity={0.6} />
       <path d={`M${-r * 0.55},${-r * 0.35} Q${-r * 0.4},${-r * 0.65} ${-r * 0.05},${-r * 0.72}`} stroke="#FFFFFF" strokeWidth={r * 0.1} opacity={0.6} fill="none" strokeLinecap="round" />
-      {label && <text y={r * 0.12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 0.38} fill={C.label}>{label}</text>}
+      {label && <FitText text={label} x={0} y={0} w={r * 1.55} size={r * 0.38} />}
     </g>
   );
 };
 
-export const TaxForm: React.FC<{ w?: number; h?: number; owed?: string }> = ({ w = 240, h = 300, owed = "$7" }) => (
-  <g>
-    <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} fill="#000" opacity={0.15} />
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={C.paper} />
-    <text y={-h / 2 + 36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={w * 0.11} fill={C.inkSoft}>tax return</text>
-    {["bicycle ✓", "watch repair ✓", "income"].map((t, i) => (
-      <g key={i}>
-        <text x={-w / 2 + 20} y={-h / 2 + 84 + i * 40} fontFamily={FONT} fontWeight={800} fontSize={w * 0.075} fill={C.inkSoft}>{t}</text>
-        <rect x={-w / 2 + 18} y={-h / 2 + 92 + i * 40} width={w - 36} height={2} fill={C.paperShade} />
-      </g>
-    ))}
-    <text x={-w / 2 + 20} y={h / 2 - 34} fontFamily={FONT} fontWeight={900} fontSize={w * 0.1} fill={C.inkSoft}>owed:</text>
-    <text x={w / 2 - 24} y={h / 2 - 34} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={w * 0.14} fill={C.royalRed}>{owed}</text>
-  </g>
-);
+/** A hand-filled tax return: header band, ruled rows with ticked boxes, a total box and a
+ *  signature. Every word fits inside the page. */
+export const TaxForm: React.FC<{ w?: number; h?: number; owed?: string; rows?: string[] }> = ({ w = 300, h = 400, owed = "$7", rows = ["bicycle", "watch", "income"] }) => {
+  const x0 = -w / 2;
+  const y0 = -h / 2;
+  const tick = (cx: number, cy: number, r: number) => (
+    <path d={`M${cx - r * 0.55},${cy} L${cx - r * 0.12},${cy + r * 0.45} L${cx + r * 0.6},${cy - r * 0.5}`} stroke={C.chartUp} strokeWidth={r * 0.32} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  );
+  return (
+    <g>
+      <rect x={x0 + 8} y={y0 + 10} width={w} height={h} rx={4} fill="#000" opacity={0.18} />
+      <rect x={x0} y={y0} width={w} height={h} rx={4} fill={C.paper} />
+      {/* folded corner */}
+      <path d={`M${w / 2 - 34},${y0} L${w / 2},${y0 + 34} L${w / 2 - 34},${y0 + 34} Z`} fill={C.paperShade} />
+      {/* header band */}
+      <rect x={x0 + 14} y={y0 + 16} width={w - 62} height={52} rx={4} fill={C.slateBlue} opacity={0.9} />
+      <FitText text="tax return" x={x0 + 14 + (w - 62) / 2} y={y0 + 42} w={w - 90} size={w * 0.1} fill={C.paper} />
+      {/* name / year line */}
+      <rect x={x0 + 18} y={y0 + 82} width={w * 0.38} height={6} rx={3} fill={C.paperShade} />
+      <rect x={x0 + 26 + w * 0.38} y={y0 + 82} width={w * 0.22} height={6} rx={3} fill={C.paperShade} />
+      <rect x={x0 + 18} y={y0 + 96} width={w * 0.6} height={5} rx={2.5} fill={C.paperShade} opacity={0.7} />
+      {rows.map((t, i) => {
+        const ry = y0 + 132 + i * 54;
+        return (
+          <g key={i}>
+            <rect x={x0 + 14} y={ry - 22} width={w - 28} height={44} rx={3} fill={i % 2 ? C.paper : C.chalk} opacity={i % 2 ? 1 : 0.06} />
+            <FitText text={t} x={x0 + 24} y={ry} w={w - 110} size={w * 0.085} weight={800} anchor="start" fill={C.inkSoft} />
+            <rect x={w / 2 - 56} y={ry - 17} width={34} height={34} rx={4} fill="none" stroke={C.inkSoft} strokeWidth={2.5} opacity={0.6} />
+            {i < rows.length - 1 && tick(w / 2 - 39, ry, 18)}
+            <rect x={x0 + 18} y={ry + 22} width={w - 36} height={2} fill={C.paperShade} />
+          </g>
+        );
+      })}
+      {/* total */}
+      <FitText text="owed" x={x0 + 24} y={h / 2 - 84} w={w * 0.4} size={w * 0.09} anchor="start" fill={C.inkSoft} />
+      <rect x={w / 2 - 22 - w * 0.4} y={h / 2 - 112} width={w * 0.4} height={56} rx={6} fill="none" stroke={C.royalRed} strokeWidth={3} />
+      <FitText text={owed} x={w / 2 - 22 - w * 0.2} y={h / 2 - 84} w={w * 0.4 - 20} size={w * 0.13} fill={C.royalRed} />
+      {/* signature */}
+      <path d={`M${x0 + 26},${h / 2 - 22} q14,-22 26,-4 t24,-6 q10,-16 20,2 t28,-4`} stroke={C.inkSoft} strokeWidth={3} fill="none" strokeLinecap="round" />
+      <rect x={x0 + 20} y={h / 2 - 16} width={w * 0.5} height={2} fill={C.paperShade} />
+    </g>
+  );
+};
 
 export const ShoppingCart: React.FC<{ s?: number; roll?: number; children?: React.ReactNode }> = ({ s = 1, roll = 0, children }) => (
   <g transform={`scale(${s})`}>
@@ -408,10 +458,15 @@ export const Telephone: React.FC<{ s?: number; ring?: number }> = ({ s = 1, ring
   </g>
 );
 
-export const Stamp: React.FC<{ text: string; s?: number; color?: string; rot?: number }> = ({ text, s = 1, color = C.royalRed, rot = -12 }) => (
+/** Rubber stamp: ink frame + word on a light card so it reads on any background. The word always
+ *  fits inside the frame. */
+export const Stamp: React.FC<{ text: string; s?: number; color?: string; rot?: number; w?: number }> = ({ text, s = 1, color = C.royalRed, rot = -12, w = 400 }) => (
   <g transform={`scale(${s}) rotate(${rot})`}>
-    <rect x={-200} y={-58} width={400} height={116} rx={14} fill="none" stroke={color} strokeWidth={10} opacity={0.9} />
-    <text y={26} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={76} fill={color} opacity={0.92} style={{ letterSpacing: 4 }}>{text}</text>
+    <rect x={-w / 2 + 6} y={-58 + 8} width={w} height={116} rx={14} fill="#000" opacity={0.22} />
+    <rect x={-w / 2} y={-58} width={w} height={116} rx={14} fill={C.paper} opacity={0.94} />
+    <rect x={-w / 2 + 8} y={-50} width={w - 16} height={100} rx={10} fill="none" stroke={color} strokeWidth={9} />
+    <rect x={-w / 2 + 20} y={-38} width={w - 40} height={76} rx={6} fill="none" stroke={color} strokeWidth={2.5} opacity={0.7} />
+    <FitText text={text} x={0} y={0} w={w - 70} size={64} fill={color} ls={3} />
   </g>
 );
 
@@ -419,7 +474,7 @@ export const SubscribeButton: React.FC<{ s?: number; pressed?: number; bell?: nu
   <g transform={`scale(${s})`}>
     <rect x={-210} y={-60 + 4} width={420} height={120} rx={60} fill="#000" opacity={0.2} />
     <rect x={-210} y={-60 + pressed * 4} width={420} height={120} rx={60} fill={pressed > 0.5 ? C.greyCloth : C.cola} />
-    <text y={20 + pressed * 4} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={58} fill={C.label}>{pressed > 0.5 ? "subscribed" : "subscribe"}</text>
+    <FitText text={pressed > 0.5 ? "subscribed" : "subscribe"} x={0} y={pressed * 4} w={360} size={58} />
     <g transform={`translate(290,0) rotate(${18 * Math.sin(bell * 20) * (1 - clamp(bell))})`}>
       <path d="M-34,24 Q-34,-40 0,-44 Q34,-40 34,24 L44,34 L-44,34 Z" fill={C.mustard} />
       <circle cy={42} r={10} fill={C.mustard} />
@@ -428,13 +483,80 @@ export const SubscribeButton: React.FC<{ s?: number; pressed?: number; bell?: nu
   </g>
 );
 
+/** Tear-off calendar page; the date always fits inside the white area. */
 export const CalendarCard: React.FC<{ text: string; s?: number }> = ({ text, s = 1 }) => (
   <g transform={`scale(${s})`}>
     <rect x={-96} y={-70} width={192} height={150} rx={10} fill="#000" opacity={0.18} transform="translate(6,8)" />
     <rect x={-96} y={-70} width={192} height={150} rx={10} fill={C.paper} />
     <rect x={-96} y={-70} width={192} height={42} rx={10} fill={C.royalRed} />
     <rect x={-96} y={-40} width={192} height={12} fill={C.royalRed} />
+    <rect x={-96} y={60} width={192} height={20} rx={10} fill={C.paperShade} opacity={0.6} />
     {[-50, 50].map((rx) => <rect key={rx} x={rx - 6} y={-84} width={12} height={30} rx={6} fill={C.steelDark} />)}
-    <text y={46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill={C.inkSoft}>{text}</text>
+    <FitText text={text} x={0} y={20} w={160} size={60} fill={C.inkSoft} />
   </g>
 );
+
+/** A detailed newspaper front page that stays inside its w x h box: masthead between double
+ *  rules, date strip, a bold two-line headline, a photo (little skyline + sun), three columns of
+ *  copy and a small boxed story. Text never leaves the page. */
+export const FrontPage: React.FC<{ w: number; h: number; title?: string; headline?: string }> = ({ w, h, title = "the post", headline }) => {
+  const m = Math.max(6, w * 0.05);
+  const x0 = -w / 2 + m;
+  const iw = w - 2 * m;
+  const y0 = -h / 2 + m;
+  const mh = h * 0.16; // masthead height
+  const bar = Math.max(2, h * 0.018);
+  const colTop = y0 + mh + h * 0.2;
+  const colW = (iw - 2 * m * 0.6) / 3;
+  const lineGap = Math.max(5, h * 0.045);
+  const photoW = colW * 2 + m * 0.6;
+  const photoH = h * 0.3;
+  return (
+    <g>
+      <rect x={-w / 2 + 4} y={-h / 2 + 5} width={w} height={h} fill="#000" opacity={0.14} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={C.paper} />
+      {/* masthead */}
+      <rect x={x0} y={y0} width={iw} height={bar * 0.7} fill={C.inkSoft} />
+      <FitText text={title} x={0} y={y0 + mh / 2 + bar * 0.2} w={iw * 0.8} size={mh * 0.78} fill={C.ink} />
+      <rect x={x0} y={y0 + mh} width={iw} height={bar * 0.7} fill={C.inkSoft} />
+      <rect x={x0} y={y0 + mh + bar * 1.2} width={iw} height={bar * 0.35} fill={C.inkSoft} />
+      {/* date strip */}
+      <rect x={x0} y={y0 + mh + bar * 2.4} width={iw * 0.22} height={bar * 0.8} rx={1} fill={C.paperShade} />
+      <rect x={x0 + iw * 0.78} y={y0 + mh + bar * 2.4} width={iw * 0.22} height={bar * 0.8} rx={1} fill={C.paperShade} />
+      {/* headline */}
+      {headline ? (
+        <FitText text={headline} x={0} y={y0 + mh + h * 0.11} w={iw} size={h * 0.075} fill={C.ink} />
+      ) : (
+        <>
+          <rect x={x0} y={y0 + mh + h * 0.065} width={iw} height={h * 0.04} rx={2} fill={C.inkSoft} opacity={0.85} />
+          <rect x={x0 + iw * 0.12} y={y0 + mh + h * 0.125} width={iw * 0.76} height={h * 0.04} rx={2} fill={C.inkSoft} opacity={0.85} />
+        </>
+      )}
+      {/* photo */}
+      <g transform={`translate(${x0},${colTop})`}>
+        <rect width={photoW} height={photoH} fill={C.skyDayBottom} />
+        <circle cx={photoW * 0.78} cy={photoH * 0.3} r={photoH * 0.13} fill={C.cream} />
+        {[0.05, 0.2, 0.32, 0.5, 0.63, 0.8].map((px, i) => {
+          const bh = photoH * (0.3 + ((i * 37) % 5) * 0.08);
+          return <rect key={i} x={px * photoW} y={photoH - bh} width={photoW * 0.13} height={bh} fill={i % 2 ? C.slateBlue : C.steelDark} />;
+        })}
+        <rect y={photoH * 0.88} width={photoW} height={photoH * 0.12} fill={C.inkSoft} opacity={0.5} />
+        <rect y={photoH + 3} width={photoW * 0.7} height={Math.max(2, bar * 0.6)} fill={C.paperShade} />
+      </g>
+      {/* copy lines: under the photo for cols 1-2, full height for col 3 */}
+      {[0, 1, 2].map((c) => {
+        const cx = x0 + c * (colW + m * 0.6);
+        const start = c < 2 ? colTop + photoH + lineGap * 1.6 : colTop;
+        const lines: number[] = [];
+        for (let y = start; y < h / 2 - m - 2; y += lineGap) lines.push(y);
+        return lines.map((y, i) => (
+          <rect key={`${c}-${i}`} x={cx} y={y} width={colW * (i % 4 === 3 ? 0.6 : 1)} height={Math.max(1.5, lineGap * 0.38)} rx={1} fill={C.paperShade} />
+        ));
+      })}
+      {/* boxed story in col 3 */}
+      <rect x={x0 + 2 * (colW + m * 0.6) - 1} y={colTop + photoH * 0.55} width={colW + 2} height={photoH * 0.7} fill="none" stroke={C.inkSoft} strokeWidth={Math.max(1, bar * 0.5)} opacity={0.6} />
+      <rect x={x0 + 2 * (colW + m * 0.6) + 2} y={colTop + photoH * 0.55 + 3} width={colW - 4} height={photoH * 0.7 - 6} fill={C.paper} />
+      <rect x={x0 + 2 * (colW + m * 0.6) + 5} y={colTop + photoH * 0.62} width={colW - 10} height={lineGap * 0.6} fill={C.inkSoft} opacity={0.7} />
+    </g>
+  );
+};

@@ -1,47 +1,74 @@
-// Lowercase name label with hand-drawn curved arrow (DESIGN_BIBLE §8).
+// Name label with a hand-drawn round hook arrow (DESIGN_BIBLE §8).
+// Matches the reference: a bold word beside the head; the arrow leaves from under the word,
+// drops, then curls round and arrives horizontally, stopping short of the face (never touching it).
 import React from "react";
 import { C, FONT, SPR } from "../style/tokens";
 import { clamp, spr, tween, E } from "../lib/anim";
+import { textWidth } from "../style/textMetrics";
+import { caseText } from "../style/caseText";
 
 export const NameLabel: React.FC<{
   f: number; at: number; hold?: number; text: string; x: number; y: number;
-  /** arrow end, relative to label anchor */
+  /** arrow end (tip), relative to the label anchor (centre of the text baseline) */
   ax: number; ay: number; size?: number; side?: 1 | -1;
-}> = ({ f, at, hold = 110, text, x, y, ax, ay, size = 64, side = 1 }) => {
+  /** false: just the word, no arrow */
+  arrow?: boolean;
+  /** "h": arrives horizontally (beside a head); "v": drops onto the target from above */
+  arrive?: "h" | "v";
+}> = ({ f, at, hold = 110, text: raw, x, y, ax, ay, size = 64, arrow = true, arrive = "h" }) => {
+  const text = caseText(raw);
   if (f < at - 1 || f > at + hold + 40) return null;
   const pop = spr(f, at, SPR.bouncy);
   const out = tween(f, at + hold, at + hold + 18, 1, 0, E.inCubic);
-  const draw = clamp(tween(f, at + 6, at + 26, 0, 1, E.outCubic));
+  const draw = clamp(tween(f, at + 8, at + 32, 0, 1, E.inOutSine));
   const s = pop * (0.85 + 0.15 * out);
-  // hand-drawn arrow: starts under the text, curls toward target
-  const sx = side * 20;
-  const sy = size * 0.45;
-  const c1x = sx + side * 10;
-  const c1y = sy + (ay - sy) * 0.9;
-  const path = `M${sx},${sy} Q${c1x},${c1y} ${ax},${ay}`;
-  const len = Math.hypot(ax - sx, ay - sy) * 1.25;
-  const ang = Math.atan2(ay - c1y, ax - c1x);
-  const hs = 14;
+  const tw = textWidth(text, size, 900, -1);
+  const dirx = Math.sign(ax) || 1;
+  // start under the word, on the side facing the target
+  const sx = dirx * Math.min(tw * 0.28, Math.max(0, Math.abs(ax) - 60));
+  const sy = size * 0.38;
+  const v = ay - sy; // vertical run (down is +)
+  const h = ax - sx; // horizontal run
+  // quarter-ellipse hook: leaves vertically, arrives horizontally
+  const k = 0.62;
+  // "v": leaves the side of the word horizontally and drops onto the target from above
+  const vx = dirx * (tw / 2 + 14);
+  const vy = -size * 0.33;
+  const path =
+    arrive === "v"
+      ? `M${vx},${vy} C${vx + (ax - vx) * k},${vy} ${ax},${ay - (ay - vy) * k} ${ax},${ay}`
+      : Math.abs(v) > 30
+        ? `M${sx},${sy} C${sx},${sy + v * k} ${ax - h * k},${ay} ${ax},${ay}`
+        : `M${vx},${vy} C${vx + (ax - vx) * 0.5},${vy - 40} ${ax - h * 0.3},${ay} ${ax},${ay}`;
+  const ang = arrive === "v" ? (ay >= vy ? Math.PI / 2 : -Math.PI / 2) : h >= 0 ? 0 : Math.PI;
+  const len = (Math.abs(v) + Math.abs(h)) * 1.05 + 40;
+  const hs = 18 + size * 0.06;
+  const sw = 5 + size * 0.03;
+  const fid = `nl-${text.replace(/[^a-z0-9]/gi, "")}`;
   return (
     <g transform={`translate(${x},${y})`} opacity={out}>
       <defs>
-        <filter id={`nl-${text}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#000" floodOpacity="0.35" />
+        <filter id={fid} x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4.5" floodColor="#1E1A26" floodOpacity="0.45" />
         </filter>
       </defs>
-      <g filter={`url(#nl-${text})`}>
+      <g filter={`url(#${fid})`}>
         <g transform={`scale(${s})`}>
           <text x={0} y={0} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill={C.label} style={{ letterSpacing: -1 }}>
             {text}
           </text>
         </g>
-        <path d={path} stroke={C.label} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - draw)} />
-        {draw > 0.92 && (
-          <path
-            d={`M${ax - hs * Math.cos(ang - 0.5)},${ay - hs * Math.sin(ang - 0.5)} L${ax},${ay} L${ax - hs * Math.cos(ang + 0.5)},${ay - hs * Math.sin(ang + 0.5)}`}
-            stroke={C.label} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round"
-            opacity={clamp((draw - 0.92) / 0.08)}
-          />
+        {arrow && (
+          <>
+            <path d={path} stroke={C.label} strokeWidth={sw} fill="none" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - draw)} />
+            {draw > 0.9 && (
+              <path
+                d={`M${ax - hs * Math.cos(ang - 0.55)},${ay - hs * Math.sin(ang - 0.55)} L${ax},${ay} L${ax - hs * Math.cos(ang + 0.55)},${ay - hs * Math.sin(ang + 0.55)}`}
+                stroke={C.label} strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round"
+                opacity={clamp((draw - 0.9) / 0.1)}
+              />
+            )}
+          </>
         )}
       </g>
     </g>

@@ -4,6 +4,8 @@
 import React from "react";
 import { C, FONT, SPR } from "../style/tokens";
 import { clamp, E, lerp, spr, tween } from "../lib/anim";
+import { CAP, fitSize } from "../style/textMetrics";
+import { caseText } from "../style/caseText";
 
 /** Scale-pop wrapper: springs in at `at` (with overshoot), fades/shrinks out at `out` (if given). */
 export const Pop: React.FC<{ f: number; at: number; out?: number; x?: number; y?: number; cfg?: import("../lib/anim").SpringCfg; children: React.ReactNode; from?: number; rot?: number }> = ({
@@ -44,19 +46,42 @@ export const InfoDefs: React.FC = () => (
   </defs>
 );
 
-export const BigText: React.FC<{ f: number; at: number; out?: number; text: string; x: number; y: number; size?: number; color?: string; anchor?: "middle" | "start" | "end"; rot?: number }> = ({
-  f, at, out, text, x, y, size = 90, color = C.label, anchor = "middle", rot = 0,
+/** Caption text: always white (C.label) with a soft dark rim + shadow so it reads on any
+ *  background; each line shrinks to fit `maxW` (default: the safe width of the frame). */
+export const BigText: React.FC<{ f: number; at: number; out?: number; text: string; x: number; y: number; size?: number; color?: string; anchor?: "middle" | "start" | "end"; rot?: number; maxW?: number }> = ({
+  f, at, out, text, x, y, size = 90, anchor = "middle", rot = 0, maxW = 1700,
 }) => (
   <Pop f={f} at={at} out={out} x={x} y={y} rot={rot}>
     <g filter={`url(#${shadowId})`}>
-      {text.split("\n").map((ln, i) => (
-        <text key={i} y={i * size * 1.05} textAnchor={anchor} fontFamily={FONT} fontWeight={900} fontSize={size} fill={color} style={{ letterSpacing: -1 }}>
-          {ln}
-        </text>
-      ))}
+      {caseText(text).split("\n").map((ln, i) => {
+        const fs = fitSize(ln, size, maxW);
+        return (
+          <text key={i} y={i * size * 1.12} textAnchor={anchor} fontFamily={FONT} fontWeight={900} fontSize={fs} fill={C.label}
+            stroke={C.ink} strokeOpacity={0.28} strokeWidth={Math.max(3, fs * 0.07)} strokeLinejoin="round" style={{ letterSpacing: -1, paintOrder: "stroke" }}>
+            {ln}
+          </text>
+        );
+      })}
     </g>
   </Pop>
 );
+
+/** Text that always fits its container: shrinks (never grows) so its width stays inside `w`
+ *  (pass the container's inner width minus padding). `vc`: y is the vertical centre of the text's
+ *  capital letters, so it sits optically centred in a box; otherwise y is the baseline. */
+export const FitText: React.FC<{ text: string; x: number; y: number; w: number; size: number; weight?: number; anchor?: "middle" | "start" | "end"; fill?: string; opacity?: number; vc?: boolean; ls?: number; rot?: number }> = ({
+  text: raw, x, y, w, size, weight = 900, anchor = "middle", fill = C.label, opacity, vc = true, ls = 0, rot,
+}) => {
+  const text = caseText(raw);
+  const fs = fitSize(text, size, w, weight);
+  const by = vc ? y + (CAP * fs) / 2 : y;
+  return (
+    <text x={x} y={by} textAnchor={anchor} fontFamily={FONT} fontWeight={weight} fontSize={fs} fill={fill} opacity={opacity}
+      style={ls ? { letterSpacing: ls } : undefined} transform={rot ? `rotate(${rot},${x},${y})` : undefined}>
+      {text}
+    </text>
+  );
+};
 
 export const fmtMoney = (v: number, dec = 0) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
@@ -110,7 +135,7 @@ export const LineChart: React.FC<{
       )}
       <path d={`M${-w / 2 + 50},${-h / 2 + 40} L${-w / 2 + 50},${h / 2 - 40} L${w / 2 - 40},${h / 2 - 40}`} stroke={ink} strokeWidth={4} fill="none" opacity={0.7} strokeLinecap="round" />
       {title && (
-        <text x={-w / 2 + 70} y={-h / 2 + 52} fontFamily={FONT} fontWeight={900} fontSize={34} fill={ink} opacity={0.9}>{title}</text>
+        <FitText text={title} x={-w / 2 + 70} y={-h / 2 + 52} w={w - 140} size={34} anchor="start" vc={false} fill={ink} opacity={0.9} />
       )}
       {second && (
         <path d={path(second.points)} stroke={second.color} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round"
@@ -153,8 +178,8 @@ export const Bars: React.FC<{ f: number; at: number; x: number; y: number; bars:
             <rect x={bx} y={top} width={barW} height={h} rx={12} fill={b.color} />
             <rect x={bx} y={top} width={barW * 0.3} height={h} rx={12} fill="#FFFFFF" opacity={0.14} />
             <g filter={`url(#${shadowId})`} opacity={clamp(g * 2)}>
-              <text x={bx + barW / 2} y={down ? -22 : 50} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill={C.label}>{b.label}</text>
-              {b.text && <text x={bx + barW / 2} y={down ? h + 56 : -h - 22} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.label}>{b.text}</text>}
+              <FitText text={b.label} x={bx + barW / 2} y={down ? -22 : 50} w={barW + gap * 0.8} size={38} vc={false} />
+              {b.text && <FitText text={b.text} x={bx + barW / 2} y={down ? h + 56 : -h - 22} w={barW + gap * 0.8} size={46} vc={false} />}
             </g>
           </g>
         );

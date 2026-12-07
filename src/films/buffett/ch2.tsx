@@ -6,15 +6,15 @@ import { Camera, Layer } from "../../components/camera/Camera";
 import { Character } from "../../components/character/Character";
 import { Act, CharacterDesign } from "../../components/character/types";
 import { Motes, Glow } from "../../components/fx/fx";
-import { BigText, Counter, Drop, Pop, fmtMoney, DrawArrow } from "../../components/info";
-import { Bicycle, Coin, ColaBottle, ColaCrate, ContactShadow, Newspaper, Pinball, Stamp, TaxForm, CoinStack } from "../../components/props/biz";
+import { BigText, Counter, Drop, FitText, Pop, fmtMoney, DrawArrow } from "../../components/info";
+import { Bicycle, Coin, FrontPage, ColaBottle, ColaCrate, ContactShadow, Newspaper, Pinball, Stamp, TaxForm, CoinStack } from "../../components/props/biz";
 import { Books, Lamp, PocketWatch } from "../../components/props/props";
 import { ColumnBuilding, Counter as ShopCounter, Desk, Frame, Hills, House, Lamppost, PendantLamp, RoomWall, Shelf, Sky, Street, Tree, Window, Fence, Chair } from "../../sets/kit";
 import { C, FONT, SPR } from "../../style/tokens";
-import { E, clamp, noise1, tween } from "../../lib/anim";
+import { E, clamp, noise1, spr, tween } from "../../lib/anim";
 import { BShot } from "./shot";
 import { T, at, moves, scr } from "./tl";
-import { Overlay, Tag, Thought } from "./sets";
+import { Overlay, Tag, Thought, headAt } from "./sets";
 import { EXTRAS, GRANDPA, WARREN_KID, WARREN_PAPERBOY, WARREN_TEEN } from "./cast";
 
 const GY = 905;
@@ -91,7 +91,7 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </Shelf>
           <g transform="translate(1250,180)">
             <rect x={-170} y={-50} width={340} height={100} rx={12} fill={C.woodDark} />
-            <text x={0} y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.cream}>grocery</text>
+            <FitText text="grocery" x={0} y={0} w={300} size={46} fill={C.cream} />
           </g>
         </Layer>
         <Layer depth={1} name="room">
@@ -111,7 +111,7 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-190} y={-430} width={16} height={260} fill={C.woodDark} />
             <rect x={174} y={-430} width={16} height={260} fill={C.woodDark} />
             <rect x={-200} y={-460} width={400} height={70} rx={8} fill={C.cream} />
-            <text x={0} y={-412} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.brick}>cola 5¢</text>
+            <FitText text="cola 5¢" x={0} y={-425} w={360} size={44} fill={C.brick} />
           </g>
           <Character design={WARREN_KID} act={kid} f={f} x={kidX} y={GY + 30} scale={1.4} />
           {[0, 1, 2, 3, 4, 5].map((i) => {
@@ -154,8 +154,8 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           />
           <Pop f={f} at={T.find(20, "bedtime") - 10} x={3420} y={420}>
             <Thought x={0} y={0} r={110} tail={[-1, 1]}>
-              <text y={-6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.ink}>5 more</text>
-              <text y={32} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.ink}>minutes?</text>
+              <FitText text="5 more" x={0} y={-18} w={170} size={34} fill={C.ink} />
+              <FitText text="minutes?" x={0} y={22} w={170} size={34} fill={C.ink} />
             </Thought>
           </Pop>
         </Layer>
@@ -165,12 +165,11 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(16, "profitable")} out={T.s(17) + 10} text="a very profitable strange kid" x={960} y={170} size={70} />
-        <Tag f={f} at={T.find(17, "grandfather")} hold={100} text="grandpa's store" k={k} wx={560} wy={GY - 470} dx={-240} dy={-80} />
-        <BigText f={f} at={buy} out={sell} text="6 bottles = 25¢" x={1220} y={190} size={72} />
+        <Tag f={f} at={T.find(17, "grandfather")} hold={100} text="Grandpa" k={k} {...headAt(560, GY - 40, 1.45)} dx={330} dy={-190} r={115} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <BigText key={i} f={f} at={nickel - 18 + i * 12} out={T.s(18) - 4} text="5¢" x={760 + i * 80} y={240 - (i % 2) * 30} size={56} color={C.mustard} />
         ))}
-        <BigText f={f} at={T.s(18)} out={T.s(20) - 10} text="25¢ → 30¢" x={960} y={170} size={80} />
+        <BigText f={f} at={T.s(18)} out={T.s(20) - 10} text="25¢ to 30¢" x={960} y={170} size={80} />
         <BigText f={f} at={T.find(18, "twenty")} out={T.s(20) - 10} text="+20%" x={960} y={280} size={110} color={C.chartUp} />
         <BigText f={f} at={T.s(19)} out={T.s(20) - 10} text="age 6" x={1540} y={320} size={64} />
       </Overlay>
@@ -211,7 +210,6 @@ const PaperRoute: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     look: [[0, 0.6, 0], [T.find(22, "senators"), 0, 0]],
     turn: [[0, 0.5], [T.find(22, "senators"), 0.1]],
   };
-  const senators = [EXTRAS.senatorA, EXTRAS.senatorB, EXTRAS.senatorC, EXTRAS.senatorA, EXTRAS.senatorB, EXTRAS.senatorC];
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="route" float={0.6}>
@@ -228,7 +226,8 @@ const PaperRoute: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Hills y={880} color={C.hill} seed={22} amp={30} x0={-1400} x1={6200} />
           {ROUTE.map((x, i) => (
             <g key={i}>
-              <House x={x} y={870} w={360} h={240} f={f} wall={[C.timberWhite, C.wallCream, C.brickWall, C.stone][i % 4]} roof={i % 2 ? C.roofSlate : C.brickWall} porch dormer={i % 2 === 0} />
+              <House x={x} y={870} w={i === 6 ? 460 : 380} h={300} f={f} wall={[C.timberWhite, C.wallCream, C.brickWall, C.stone][i % 4]} roof={i % 2 ? C.roofSlate : C.brickWall} porch dormer={i % 2 === 0}
+                sign={i === 6 ? "supreme court justice" : "senator"} signShow={spr(f, i === 6 ? T.find(22, "supreme") - 6 : T.find(22, "senators") - 10 + i * 5, SPR.bouncy)} />
               <Tree x={x + 300} y={872} s={0.9} f={f} seed={40 + i} />
             </g>
           ))}
@@ -260,10 +259,6 @@ const PaperRoute: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(22, "washington")} out={T.find(22, "senators") - 10} text="the washington post" x={960} y={170} size={70} />
-        {senators.map((_, i) => (
-          <BigText key={i} f={f} at={T.find(22, "senators") - 6 + i * 6} out={T.e(22) + 10} text="senator" x={260 + i * 280} y={260 + (i % 2) * 40} size={40} />
-        ))}
-        <BigText f={f} at={T.find(22, "supreme")} out={T.e(22) + 30} text="+ a supreme court justice" x={960} y={170} size={66} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -274,7 +269,7 @@ const taxK = (T: T) =>
   moves([
     at(0, 960, 560, 1.15),
     at(T.s(24) - 6, 1180, 600, 1.45, 44),
-    at(T.s(25) - 6, 1000, 560, 1.22, 50),
+    at(T.s(25) - 6, 820, 560, 1.18, 50),
     at(T.s(26) - 6, 900, 540, 1.32, 50),
   ]);
 
@@ -293,8 +288,8 @@ const Taxes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomWall id="tx" x0={-900} x1={2900} wb={770} wall={C.wallBlue} seams="plain" wainscot={C.wainscot} />
           <Window id="tx-w" x={400} y={330} w={260} h={300} mode="night" f={f} curtain={C.slateBlue} />
-          <Frame x={1500} y={280} w={180} h={130}>
-            <Newspaper w={120} h={90} title="the post" />
+          <Frame x={1500} y={280} w={270} h={200}>
+            <FrontPage w={226} h={156} title="the post" />
           </Frame>
           <Glow id="tx-g" x={1260} y={560} r={420} color={C.glowWarm} opacity={0.35} f={f} />
         </Layer>
@@ -302,22 +297,24 @@ const Taxes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Character design={WARREN_TEEN} act={teen} f={f} x={880} y={GY + 20} scale={1.5} wallShadow={{ dx: -70, dy: -40 }} />
           <Desk x={1250} y={GY + 20} w={520} h={180} />
           <Lamp x={1430} y={GY - 160} s={1} f={f} />
-          <g transform={`translate(1180,${GY - 175}) rotate(-6)`}>
-            <TaxForm w={200} h={130} owed="" />
+          <g transform={`translate(1180,${GY - 190}) rotate(-8) scale(0.42)`}>
+            <TaxForm owed="$7" />
           </g>
-          <Pop f={f} at={T.find(25, "bicycle") - 4} x={560} y={GY - 40}>
-            <Bicycle s={0.75} color={C.royalRed} />
-            <g transform="translate(0,-170)">
+          <Pop f={f} at={T.find(25, "bicycle") - 4} x={480} y={GY - 40}>
+            <Bicycle s={0.75} color={C.royalRed} halo />
+            <g transform="translate(0,-230)">
               <Pop f={f} at={T.find(25, "bicycle") + 14} from={2.2} cfg={SPR.snap}>
-                <Stamp text="deducted" s={0.8} />
+                <Stamp text="deducted" s={0.55} rot={-8} />
               </Pop>
             </g>
           </Pop>
-          <Pop f={f} at={T.find(25, "watch") - 4} x={1480} y={400}>
-            <PocketWatch f={f} id="tx-watch" s={1.1} />
-            <g transform="translate(0,120)">
+          <Pop f={f} at={T.find(25, "watch") - 4} x={200} y={GY - 110}>
+            <circle r={112} fill={C.glowWarm} opacity={0.2} />
+            <circle r={94} fill={C.cream} opacity={0.5} />
+            <g transform="translate(0,-122)"><PocketWatch f={f} id="tx-watch" s={2.4} amp={0.3} /></g>
+            <g transform="translate(0,-160)">
               <Pop f={f} at={T.find(25, "watch") + 14} from={2.2} cfg={SPR.snap}>
-                <Stamp text="deducted" s={0.8} />
+                <Stamp text="deducted" s={0.55} rot={6} />
               </Pop>
             </g>
           </Pop>
@@ -327,12 +324,13 @@ const Taxes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <BigText f={f} at={T.find(23, "fourteen")} out={T.e(23) + 30} text="age 14" x={1500} y={190} size={80} />
-        <Pop f={f} at={T.find(23, "tax") - 2} out={T.s(25) - 4} x={1400} y={560}>
-          <TaxForm w={280} h={360} owed="$7" />
+        {(() => {
+          const hd = scr(k, f, 880, GY + 20 - 252 * 1.5);
+          return <BigText f={f} at={T.find(23, "fourteen")} out={T.e(23) + 30} text="age 14" x={hd.x - 120 * hd.s - 130} y={hd.y + 20} size={60} />;
+        })()}
+        <Pop f={f} at={T.find(23, "tax") - 2} out={T.s(25) - 4} x={1420} y={540}>
+          <TaxForm w={320} h={420} owed="$7" />
         </Pop>
-        <BigText f={f} at={T.find(24, "seven")} out={T.s(25) - 4} text="owed: $7" x={1400} y={300} size={80} color={C.mustard} />
-        <BigText f={f} at={T.find(26, "irs")} out={T.e(26) + 30} text="fighting the irs for every dollar" x={960} y={170} size={66} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -384,7 +382,7 @@ const Barber: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </g>
           <g transform="translate(900,170)">
             <rect x={-180} y={-46} width={360} height={92} rx={12} fill={C.woodDark} />
-            <text x={0} y={16} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.cream}>barber</text>
+            <FitText text="barber" x={0} y={0} w={320} size={44} fill={C.cream} />
           </g>
         </Layer>
         <Layer depth={1} name="room">
@@ -413,9 +411,13 @@ const Barber: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <BigText f={f} at={T.find(27, "twenty")} out={T.s(28) - 6} text="$25" x={1360} y={220} size={110} color={C.mustard} />
         {[0, 1, 2].map((i) => (
           <Pop key={i} f={f} at={T.find(28, "three") - 6 + i * 12} out={T.s(29) + 10} x={520 + i * 440} y={210}>
-            <rect x={-150} y={-70} width={300} height={140} rx={20} fill={C.cream} />
-            <text x={0} y={-20} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={C.inkSoft}>location {i + 1}</text>
-            <g transform="translate(0,58) scale(0.28)">
+            <rect x={-150 + 6} y={-120 + 8} width={300} height={240} rx={20} fill="#000" opacity={0.2} />
+            <rect x={-150} y={-120} width={300} height={240} rx={20} fill={C.cream} />
+            <rect x={-150} y={-120} width={300} height={58} rx={20} fill={C.woodDark} />
+            <rect x={-150} y={-82} width={300} height={20} fill={C.woodDark} />
+            <FitText text={`location ${i + 1}`} x={0} y={-91} w={250} size={34} fill={C.cream} />
+            <ellipse cx={0} cy={104} rx={70} ry={8} fill="#000" opacity={0.15} />
+            <g transform="translate(0,104) scale(0.3)">
               <Pinball f={f} />
             </g>
           </Pop>

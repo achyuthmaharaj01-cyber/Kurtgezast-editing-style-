@@ -13,7 +13,7 @@ import { C, FONT, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, noise1, tween } from "../../lib/anim";
 import { BShot } from "./shot";
 import { T, at, moves } from "./tl";
-import { BuffettHouse, CarSide, CrossOut, Kiosk, Overlay, Tag, Thought } from "./sets";
+import { BuffettHouse, CarSide, DRIVER, CrossOut, Kiosk, Overlay, Tag, Thought } from "./sets";
 import { ASTRID, EXTRAS, MUNGER, WARREN_KID, WARREN_OLD } from "./cast";
 
 const GY = 905;
@@ -183,7 +183,7 @@ const Drive: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Street y={GY} />
           <Kiosk x={430} y={GY} f={f} />
           <CarSide x={1020} y={GY + 40} s={1.45} color={C.slateBlue}>
-            <Character design={WARREN_OLD} act={warren} f={f} x={-50} y={-6} scale={0.58} shadow={false} />
+            <Character design={WARREN_OLD} act={warren} f={f} x={DRIVER.x} y={DRIVER.y} scale={DRIVER.scale} shadow={false} />
           </CarSide>
           <Pop f={f} at={T.find(164, "cheaper") - 6} x={830} y={GY - 230}><BreakfastBag s={0.45} /></Pop>
           {/* a quarter of warren is cola */}

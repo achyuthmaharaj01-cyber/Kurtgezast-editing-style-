@@ -5,7 +5,10 @@ import { C, FONT, W, H } from "../../style/tokens";
 import { noise1, rand, shade } from "../../lib/anim";
 import { CamKeys } from "../../components/camera/Camera";
 import { NameLabel } from "../../components/NameLabel";
+import { textWidth } from "../../style/textMetrics";
+import { caseText } from "../../style/caseText";
 import { ContactShadow } from "../../components/props/biz";
+import { FitText } from "../../components/info";
 import { scr } from "./tl";
 
 /** Screen-space overlay (labels, big numbers). */
@@ -15,19 +18,35 @@ export const Overlay: React.FC<{ children: React.ReactNode }> = ({ children }) =
   </AbsoluteFill>
 );
 
-/** Name label in screen space pointing at a world point that moves with the camera. */
-export const Tag: React.FC<{ f: number; at: number; hold?: number; text: string; k: CamKeys; wx: number; wy: number; dx: number; dy: number; size?: number; depth?: number }> = ({
-  f, at, hold = 150, text, k, wx, wy, dx, dy, size = 60, depth = 1,
+/** Name label in screen space. (wx, wy) = the subject's head centre in world space (moves with
+ *  the camera); the label sits at screen offset (dx, dy) from it and its round hook arrow stops
+ *  `r` world px short of the head centre, arriving horizontally (never overlapping the face).
+ *  arrow=false: a centred word only. */
+export const Tag: React.FC<{ f: number; at: number; hold?: number; text: string; k: CamKeys; wx: number; wy: number; dx: number; dy: number; size?: number; depth?: number; r?: number; arrow?: boolean; arrive?: "h" | "v" }> = ({
+  f, at, hold = 150, text, k, wx, wy, dx, dy, size = 64, depth = 1, r = 110, arrow = true, arrive = "h",
 }) => {
   const p = scr(k, f, wx, wy, depth);
-  return <NameLabel f={f} at={at} hold={hold} text={text} x={p.x + dx} y={p.y + dy} ax={-dx * 0.8} ay={-dy * 0.8 - size * 0.25} size={size} side={dx > 0 ? -1 : 1} />;
+  const gap = r * p.s;
+  // keep the whole word on screen; the arrow tip stays where it belongs
+  const hw = textWidth(caseText(text), size) / 2 + 40;
+  const lx = Math.min(1920 - hw, Math.max(hw, p.x + dx));
+  const ly = Math.min(1000, Math.max(size + 30, p.y + dy));
+  const tx = arrive === "v" ? p.x : p.x + Math.sign(dx) * gap;
+  const ty = arrive === "v" ? p.y - Math.sign(-dy || 1) * gap : p.y;
+  return <NameLabel f={f} at={at} hold={hold} text={text} x={lx} y={ly} ax={tx - lx} ay={ty - ly} size={size} arrow={arrow} arrive={arrive} />;
 };
+
+/** Head centre (world) of a character placed at (x, y) with `scale`. */
+export const headAt = (x: number, y: number, scale: number, kind: "adult" | "child" = "adult") => ({ wx: x, wy: y - (kind === "adult" ? 252 : 196) * scale });
+
+/** Driver placement that keeps the whole face inside the front window. */
+export const DRIVER = { x: -40, y: -34, scale: 0.42 };
 
 /** Side-on car you can see the driver in: back body, driver (children), then the door panel
  *  with the window cut out. Origin = ground under the car centre; faces left. */
 export const CarSide: React.FC<{ x: number; y: number; s?: number; color?: string; roll?: number; children?: React.ReactNode }> = ({ x, y, s = 1, color = C.suitNavy, roll = 0, children }) => {
   const body = "M-240,-40 Q-244,-96 -180,-104 L-120,-110 Q-80,-186 0,-188 L80,-186 Q130,-180 160,-112 L220,-102 Q256,-92 250,-40 Z";
-  const win = "M-104,-114 Q-70,-172 -6,-172 L-6,-114 Z M8,-172 L70,-170 Q110,-162 132,-114 L8,-114 Z";
+  const win = "M-110,-104 Q-74,-174 -6,-174 L-6,-104 Z M8,-174 L70,-172 Q112,-164 136,-104 L8,-104 Z";
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
       <ContactShadow rx={260} y={6} o={0.3} />
@@ -40,11 +59,11 @@ export const CarSide: React.FC<{ x: number; y: number; s?: number; color?: strin
       <path d={win} fill={shade(C.suitNavyDark, -0.2)} />
       <g clipPath={`url(#car-win-${Math.round(x)})`}>{children}</g>
       <path d={`${body} ${win}`} fill={color} fillRule="evenodd" />
-      <path d="M-104,-114 Q-70,-172 -6,-172 L-6,-114 Z" fill="#FFFFFF" opacity={0.06} />
+      <path d="M-110,-104 Q-74,-174 -6,-174 L-6,-104 Z" fill="#FFFFFF" opacity={0.06} />
       <path d="M-230,-92 L230,-92" stroke="#FFFFFF" strokeWidth={4} opacity={0.12} />
       <rect x={-246} y={-54} width={496} height={14} rx={7} fill={C.steel} />
       <ellipse cx={-236} cy={-72} rx={12} ry={9} fill={C.windowGlow} />
-      <path d="M0,-112 L0,-44" stroke={shade(color, -0.3)} strokeWidth={3} />
+      <path d="M0,-102 L0,-44" stroke={shade(color, -0.3)} strokeWidth={3} />
       <rect x={30} y={-92} width={30} height={7} rx={3.5} fill={C.steel} />
       {[-150, 150].map((wx, i) => (
         <g key={i} transform={`translate(${wx},-30)`}>
@@ -81,7 +100,7 @@ export const Kiosk: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }
     {[0, 1, 2, 3].map((i) => (
       <rect key={i} x={118} y={-270 + i * 40} width={i % 2 ? 80 : 110} height={10} rx={5} fill={C.chalkLine} opacity={0.6} />
     ))}
-    <text x={0} y={-386} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.cream}>breakfast</text>
+    <FitText text="breakfast" x={0} y={-395} w={540} size={40} fill={C.cream} />
     {/* sign pole */}
     <rect x={-380} y={-520} width={18} height={520} fill={C.steelDark} />
     <circle cx={-371} cy={-560} r={70} fill={C.brick} />
@@ -183,4 +202,114 @@ export const Check: React.FC<{ f: number; at: number; s?: number; color?: string
   const a = Math.min(1, (f - at) / 14);
   const L = 220 * s;
   return <path d={`M${-60 * s},${0} L${-15 * s},${45 * s} L${70 * s},${-55 * s}`} stroke={color} strokeWidth={18 * s} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - a)} />;
+};
+
+/** Framed painting of a domed capitol (for "congressman"): sky, clouds, a stepped domed building
+ *  with columns, a flag, lawn and trees, all clipped inside the mat, plus a brass plaque under
+ *  the frame whose caption always fits. Origin = frame centre. */
+export const CapitolPicture: React.FC<{ x: number; y: number; w?: number; h?: number; f: number; caption?: string; show?: number }> = ({ x, y, w = 320, h = 230, f, caption, show = 1 }) => {
+  const iw = w - 28;
+  const ih = h - 28;
+  const id = `cap-${Math.round(x)}-${Math.round(y)}`;
+  const gy = ih / 2 - 34; // lawn line inside the mat
+  const bw = iw * 0.62; // building width
+  const flag = Math.sin(f / 9) * 4;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <rect x={-w / 2 + 8} y={-h / 2 + 12} width={w} height={h} rx={4} fill="#000" opacity={0.2} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={4} fill={C.brassDark} />
+      <rect x={-w / 2 + 5} y={-h / 2 + 5} width={w - 10} height={h - 10} rx={3} fill={C.brass} />
+      <rect x={-w / 2 + 10} y={-h / 2 + 10} width={w - 20} height={h - 20} fill={C.brassDark} />
+      <defs>
+        <clipPath id={id}><rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} /></clipPath>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={C.skyDayTop} />
+          <stop offset="1" stopColor={C.skyDayBottom} />
+        </linearGradient>
+      </defs>
+      <g clipPath={`url(#${id})`}>
+        <rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} fill={`url(#${id}-sky)`} />
+        {[[-0.3, -0.32, 1], [0.32, -0.38, 0.8]].map(([cx, cy, s], i) => (
+          <g key={i} transform={`translate(${cx * iw + 6 * Math.sin(f / 200 + i)},${cy * ih}) scale(${s})`} opacity={0.9}>
+            <ellipse rx={30} ry={11} fill={C.cloud} />
+            <ellipse cx={-14} cy={-7} rx={15} ry={10} fill={C.cloud} />
+            <ellipse cx={10} cy={-9} rx={17} ry={12} fill={C.cloud} />
+          </g>
+        ))}
+        {/* far trees */}
+        {[-0.46, -0.36, 0.36, 0.47].map((tx, i) => (
+          <g key={i} transform={`translate(${tx * iw},${gy})`}>
+            <rect x={-2} y={-18} width={4} height={18} fill={C.woodDark} />
+            <ellipse cy={-26} rx={15} ry={19} fill={i % 2 ? C.pine : C.pineDark} />
+            <ellipse cx={-4} cy={-31} rx={8} ry={9} fill={C.pineLight} opacity={0.6} />
+          </g>
+        ))}
+        {/* dome */}
+        <g transform={`translate(0,${gy - 70})`}>
+          <rect x={-bw * 0.16} y={-34} width={bw * 0.32} height={34} fill={C.marbleShade} />
+          {Array.from({ length: 7 }, (_, i) => (
+            <rect key={i} x={-bw * 0.15 + i * (bw * 0.3) / 6 - 1.5} y={-30} width={3} height={28} fill={C.marble} />
+          ))}
+          <rect x={-bw * 0.19} y={-40} width={bw * 0.38} height={7} fill={C.marble} />
+          <path d={`M${-bw * 0.17},-40 Q${-bw * 0.17},-92 0,-96 Q${bw * 0.17},-92 ${bw * 0.17},-40 Z`} fill={C.marble} />
+          <path d={`M${-bw * 0.17},-40 Q${-bw * 0.17},-90 0,-96 L0,-40 Z`} fill="#FFFFFF" opacity={0.25} />
+          {[-0.09, 0, 0.09].map((rx, i) => (
+            <path key={i} d={`M${rx * bw},-42 Q${rx * bw * 0.9},-80 0,-95`} stroke={C.marbleShade} strokeWidth={1.5} fill="none" />
+          ))}
+          <rect x={-5} y={-112} width={10} height={16} fill={C.marble} />
+          <circle cx={0} cy={-114} r={5} fill={C.marble} />
+          <rect x={-1} y={-150} width={2} height={38} fill={C.steelDark} />
+          <path d={`M1,-150 Q12,${-152 + flag} 22,-148 L22,-136 Q12,${-140 + flag} 1,-138 Z`} fill={C.royalRed} />
+          <path d={`M1,-146 L22,-144 M1,-142 L22,-140`} stroke={C.shirtWhite} strokeWidth={1.5} />
+          <rect x={1} y={-150} width={8} height={7} fill={C.slateBlue} />
+        </g>
+        {/* main block with portico */}
+        <g transform={`translate(0,${gy})`}>
+          <rect x={-bw / 2} y={-62} width={bw} height={62} fill={C.marbleShade} />
+          <rect x={-bw / 2 - 6} y={-70} width={bw + 12} height={9} fill={C.marble} />
+          {Array.from({ length: 10 }, (_, i) => {
+            const cx = -bw / 2 + 10 + (i * (bw - 20)) / 9;
+            const wing = i < 3 || i > 6;
+            return wing ? (
+              <rect key={i} x={cx - 4} y={-50} width={8} height={14} rx={1} fill={C.slateBlue} opacity={0.8} />
+            ) : (
+              <g key={i}>
+                <rect x={cx - 3.5} y={-58} width={7} height={52} fill={C.marble} />
+                <rect x={cx - 3.5} y={-58} width={2.5} height={52} fill="#FFFFFF" opacity={0.3} />
+              </g>
+            );
+          })}
+          {Array.from({ length: 10 }, (_, i) => {
+            const cx = -bw / 2 + 10 + (i * (bw - 20)) / 9;
+            return i < 3 || i > 6 ? <rect key={`l${i}`} x={cx - 4} y={-28} width={8} height={14} rx={1} fill={C.slateBlue} opacity={0.8} /> : null;
+          })}
+          <path d={`M${-bw * 0.17},-70 L0,-90 L${bw * 0.17},-70 Z`} fill={C.marble} />
+          <path d={`M${-bw * 0.13},-71 L0,-85 L${bw * 0.13},-71 Z`} fill={C.marbleShade} />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={-bw * 0.2 - i * 6} y={-6 + i * 4} width={bw * 0.4 + i * 12} height={4} fill={i % 2 ? C.marbleShade : C.marble} />
+          ))}
+        </g>
+        {/* lawn + path */}
+        <rect x={-iw / 2} y={gy + 6} width={iw} height={ih} fill={C.grass} />
+        <rect x={-iw / 2} y={gy + 6} width={iw} height={5} fill={C.grassLight} />
+        <path d={`M-14,${gy + 6} L14,${gy + 6} L44,${ih / 2} L-44,${ih / 2} Z`} fill={C.stone} />
+        {[-0.3, 0.3].map((bx, i) => (
+          <ellipse key={i} cx={bx * iw} cy={gy + 14} rx={20} ry={8} fill={C.pine} />
+        ))}
+        {/* varnish sheen */}
+        <path d={`M${-iw / 2},${-ih / 2} L${-iw / 2 + 60},${-ih / 2} L${-iw / 2},${-ih / 2 + 60} Z`} fill="#FFFFFF" opacity={0.08} />
+      </g>
+      <rect x={-iw / 2} y={-ih / 2} width={iw} height={ih} fill="none" stroke="#000" strokeOpacity={0.25} strokeWidth={3} />
+      {caption && (
+        <g transform={`translate(0,${h / 2 + 40})`} opacity={show}>
+          <rect x={-w * 0.36 + 4} y={-22 + 5} width={w * 0.72} height={44} rx={6} fill="#000" opacity={0.2} />
+          <rect x={-w * 0.36} y={-22} width={w * 0.72} height={44} rx={6} fill={C.brass} />
+          <rect x={-w * 0.36 + 4} y={-18} width={w * 0.72 - 8} height={36} rx={4} fill="none" stroke={C.brassDark} strokeWidth={2} />
+          <circle cx={-w * 0.36 + 12} cy={0} r={3} fill={C.brassDark} />
+          <circle cx={w * 0.36 - 12} cy={0} r={3} fill={C.brassDark} />
+          <FitText text={caption} x={0} y={0} w={w * 0.72 - 44} size={28} fill={C.ink} />
+        </g>
+      )}
+    </g>
+  );
 };

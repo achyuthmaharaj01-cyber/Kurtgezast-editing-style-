@@ -6,7 +6,7 @@ import { Camera, Layer } from "../../components/camera/Camera";
 import { Character } from "../../components/character/Character";
 import { Act } from "../../components/character/types";
 import { Motes, LightShaft, Glow } from "../../components/fx/fx";
-import { BigText, Counter, Drop, Pop, fmtMoney } from "../../components/info";
+import { BigText, Counter, Drop, FitText, Pop, fmtMoney } from "../../components/info";
 import { BreakfastBag, Certificate, ColaBottle, ContactShadow, FruitPhone, Lectern, Newspaper, Stamp, CalendarCard } from "../../components/props/biz";
 import { Books, Lamp } from "../../components/props/props";
 import { ColumnBuilding, Counter as ShopCounter, Desk, Fence, Frame, Hills, House, Lamppost, PendantLamp, Plant, RoomWall, Rug, Shelf, Sky, Skyline, Street, Tree, Window, Chair } from "../../sets/kit";
@@ -14,7 +14,7 @@ import { C, FONT, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, noise1, spr, tween } from "../../lib/anim";
 import { BShot, Desat } from "./shot";
 import { T, at, moves, scr } from "./tl";
-import { BuffettHouse, CarSide, Check, CrossOut, Kiosk, Overlay, Tag, Thought, Zzz } from "./sets";
+import { BuffettHouse, CapitolPicture, CarSide, DRIVER, headAt, Check, CrossOut, Kiosk, Overlay, Tag, Thought, Zzz } from "./sets";
 import { EXTRAS, HOWARD, WARREN_KID, WARREN_OLD } from "./cast";
 
 const GY = 905;
@@ -92,7 +92,7 @@ const Omaha: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Tree x={HOUSE_X - 560} y={GY} s={1.35} f={f} seed={9} color={tc} light={tl} />
           <Tree x={HOUSE_X + 560} y={GY} s={1.2} f={f} seed={11} color={tc} light={tl} />
           <CarSide x={carX} y={GY + 40} s={CAR_S} color={C.slateBlue} roll={roll}>
-            <Character design={WARREN_OLD} act={warren} f={f} x={-50} y={-6} scale={0.58} shadow={false} />
+            <Character design={WARREN_OLD} act={warren} f={f} x={DRIVER.x} y={DRIVER.y} scale={DRIVER.scale} shadow={false} />
           </CarSide>
           <Drop f={f} at={T.find(0, "breakfast")} x={CAR_X - 190} y={GY - 190} h={120}>
             <BreakfastBag s={0.55} />
@@ -111,8 +111,6 @@ const Omaha: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Overlay>
         <rect width={1920} height={1080} fill={C.duskTop} opacity={0.18 * dusk} style={{ mixBlendMode: "multiply" }} />
         <Counter f={f} at={T.find(0, "three") - 6} dur={50} from={0} to={3.17} format={(v) => fmtMoney(v, 2)} x={1310} y={300} size={120} out={T.s(1) + 30} />
-        <BigText f={f} at={T.find(1, "five")} out={T.e(1) + 20} text="×5 a day" x={1500} y={330} size={84} />
-        <Tag f={f} at={T.find(2, "house")} hold={170} text="same house" k={k} wx={HOUSE_X} wy={GY - 560} dx={-330} dy={-60} />
         <Counter f={f} at={T.find(2, "seventy") - 24} dur={70} from={0} to={70} format={(v) => `~${Math.round(v)} years`} x={1350} y={950} size={96} out={T.s(3) + 20} />
         <Counter f={f} at={T.find(3, "150") - 4} dur={80} from={0} to={150} format={(v) => `$${Math.round(v)} billion`} x={960} y={250} size={130} />
       </Overlay>
@@ -239,11 +237,11 @@ const Hall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-430} y={-200} width={860} height={400} rx={16} fill={C.woodDark} />
             <rect x={-410} y={-180} width={820} height={360} rx={8} fill={C.chalk} />
             <g opacity={clamp((f - (T.find(7, "boring") - 60)) / 10)}>
-              <text x={-370} y={-90} fontFamily={FONT} fontWeight={900} fontSize={56} fill={C.chalkLine}>how to get rich:</text>
+              <FitText text="how to get rich:" x={-370} y={-90} w={740} size={56} anchor="start" vc={false} fill={C.chalkLine} />
             </g>
             {["1. buy good companies", "2. wait", "3. keep waiting"].map((ln, i) => (
               <g key={i} opacity={clamp((f - (T.find(7, "boring") - 46 + i * 14)) / 10) * 0.85}>
-                <text x={-370} y={i * 70} fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.chalkLine}>{ln}</text>
+                <FitText text={ln} x={-370} y={i * 70} w={420} size={46} anchor="start" vc={false} fill={C.chalkLine} />
               </g>
             ))}
             <Pop f={f} at={T.find(7, "boring")} x={240} y={60} from={2.4} cfg={SPR.snap}>
@@ -282,9 +280,6 @@ const Hall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Motes f={f} n={24} seed={8} color={C.glowWarm} />
         </Layer>
       </Camera>
-      <Overlay>
-        <BigText f={f} at={T.find(7, "biggest")} out={T.find(7, "boring") - 50} text={"one of the biggest\nempires in history"} x={1420} y={140} size={70} />
-      </Overlay>
     </AbsoluteFill>
   );
 };
@@ -328,7 +323,7 @@ const Title: React.FC<{ f: number; T: T }> = ({ f, T }) => (
     </Camera>
     <Overlay>
       <BigText f={f} at={T.s(9) + 2} out={T.e(9) + 6} text="how warren buffett" x={960} y={400} size={92} />
-      <BigText f={f} at={T.find(9, "actually")} out={T.e(9) + 10} text="actually built his empire" x={960} y={510} size={104} color={C.mustard} />
+      <BigText f={f} at={T.find(9, "actually")} out={T.e(9) + 10} text="actually built his empire" x={960} y={520} size={104} />
     </Overlay>
   </AbsoluteFill>
 );
@@ -362,7 +357,7 @@ const Omaha1930: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-260} y={-380} width={520} height={380} fill={C.brickWall} />
             <rect x={-200} y={-300} width={400} height={170} fill={C.slateBlue} />
             <rect x={-290} y={-420} width={580} height={60} rx={6} fill={C.woodDark} />
-            <text x={0} y={-378} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.cream}>free soup</text>
+            <FitText text="free soup" x={0} y={-390} w={540} size={40} fill={C.cream} />
             <rect x={-60} y={-120} width={120} height={120} fill={C.woodDark} />
           </g>
           {BREAD.map((d, i) => {
@@ -384,9 +379,8 @@ const Omaha1930: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Pop f={f} at={T.find(10, "august") - 6} out={T.s(11) + 10} x={1500} y={280}>
           <CalendarCard text="aug 30, 1930" s={1.2} />
         </Pop>
-        <Tag f={f} at={T.find(10, "omaha")} hold={140} text="omaha, nebraska" k={k} wx={900} wy={760} dx={-260} dy={-200} />
+        <BigText f={f} at={T.find(10, "omaha")} out={T.find(10, "omaha") + 140} text="Omaha, Nebraska" x={960} y={560} size={96} />
         <BigText f={f} at={T.find(11, "great")} out={T.s(12) + 4} text="the great depression" x={960} y={180} size={80} />
-        <BigText f={f} at={T.s(12)} out={T.e(12) + 60} text="great timing, warren." x={1180} y={250} size={76} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -442,11 +436,9 @@ const Dinner: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomWall id="dn" x0={-900} x1={2900} wb={770} wall={C.wallGreen} seams="stripes" wainscot={C.wainscot} />
           <Window id="dn-w" x={960} y={330} w={280} h={300} mode="dusk" f={f} curtain={C.mustard} />
-          <Frame x={420} y={300} w={200} h={150}>
-            <Pop f={f} at={T.find(13, "congressman")} from={0.6}>
-              <ColumnBuilding x={0} y={50} w={150} h={90} dome cols={4} steps={false} />
-            </Pop>
-          </Frame>
+          <Pop f={f} at={T.find(13, "congressman") - 4} from={0.7} x={400} y={290} cfg={SPR.settle}>
+            <CapitolPicture x={0} y={0} w={330} h={240} f={f} caption="congressman" />
+          </Pop>
           <Plant x={1700} y={770} f={f} s={1.1} />
           <PendantLamp id="dn-l" x={960} y={-80} f={f} color={C.brass} />
         </Layer>
@@ -477,10 +469,7 @@ const Dinner: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(13, "howard")} hold={T.find(13, "stockbroker") - T.find(13, "howard") + 10} text="dad: howard" k={k} wx={700} wy={GY - 400} dx={-260} dy={-110} />
-        <Tag f={f} at={T.find(13, "stockbroker")} hold={T.find(13, "congressman") - T.find(13, "stockbroker")} text="stockbroker" k={k} wx={700} wy={GY - 400} dx={-260} dy={-110} />
-        <Tag f={f} at={T.find(13, "congressman")} hold={110} text="congressman" k={k} wx={420} wy={300} dx={300} dy={-130} depth={0.85} />
-        <BigText f={f} at={T.find(14, "baseball")} out={T.find(14, "warren") + 10} text="other kids" x={1560} y={190} size={60} />
+        <Tag f={f} at={T.find(13, "howard")} hold={T.find(13, "stockbroker") - T.find(13, "howard") + 10} text="Howard" k={k} {...headAt(700, GY + 10, 1.5)} dx={-330} dy={-170} r={120} />
       </Overlay>
     </AbsoluteFill>
   );
