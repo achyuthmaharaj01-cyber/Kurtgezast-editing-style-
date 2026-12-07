@@ -516,7 +516,19 @@ export const Skyline: React.FC<{ y: number; seed?: number; color: string; lit?: 
     out.push(
       <g key={i}>
         <rect x={x} y={y - h} width={w - 8} height={h + 10} fill={c} />
+        {/* lit side, roof ledge and a few rooftop details */}
+        <rect x={x} y={y - h} width={(w - 8) * 0.22} height={h + 10} fill="#FFFFFF" opacity={0.05} />
+        <rect x={x - 4} y={y - h - 8} width={w} height={10} fill={shade(c, 0.1)} />
         {rand(i + 7, seed) > 0.6 && <rect x={x + w * 0.3} y={y - h - 40} width={w * 0.3} height={40} fill={c} />}
+        {rand(i + 17, seed) > 0.72 && (
+          <g transform={`translate(${x + w * 0.7},${y - h - 8})`}>
+            <rect x={-3} y={-22} width={4} height={22} fill={shade(c, -0.25)} />
+            <rect x={13} y={-22} width={4} height={22} fill={shade(c, -0.25)} />
+            <path d="M-6,-22 L20,-22 L20,-50 Q7,-58 -6,-50 Z" fill={shade(c, -0.12)} />
+            <path d="M-8,-50 L7,-64 L22,-50 Z" fill={shade(c, -0.2)} />
+          </g>
+        )}
+        {rand(i + 27, seed) > 0.75 && <rect x={x + w * 0.18} y={y - h - 70} width={3} height={62} fill={shade(c, -0.3)} />}
         {Array.from({ length: Math.floor(h / 46) }, (_, r) =>
           Array.from({ length: Math.floor((w - 20) / 34) }, (_, k) => {
             const on = rand(i * 31 + r * 7 + k, seed + 3) > (lit ? 0.45 : 0.7);
