@@ -4,6 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { Film, FilmSpec, Trans } from "../../components/transitions/Film";
+import { OverlapAudit } from "../../components/OverlapAudit";
 import { Finish } from "../../components/fx/fx";
 import { InfoDefs } from "../../components/info";
 import { AUDIO_SEC, SENT, fr, makeT } from "./tl";
@@ -72,6 +73,7 @@ const build = (): { spec: FilmSpec; starts: number[] } => {
             <InfoDefs />
           </svg>
           <Finish f={F} />
+          <OverlapAudit />
         </>
       ),
     },

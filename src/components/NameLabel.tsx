@@ -26,7 +26,8 @@ export const NameLabel: React.FC<{
   const dirx = Math.sign(ax) || 1;
   // start under the word, on the side facing the target
   const sx = dirx * Math.min(tw * 0.28, Math.max(0, Math.abs(ax) - 60));
-  const sy = size * 0.38;
+  // target below: leave from under the word; target above: leave from its top
+  const sy = ay < -size ? -size * 0.95 : size * 0.38;
   const v = ay - sy; // vertical run (down is +)
   const h = ax - sx; // horizontal run
   // quarter-ellipse hook: leaves vertically, arrives horizontally

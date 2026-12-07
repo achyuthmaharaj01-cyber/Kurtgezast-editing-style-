@@ -5,7 +5,7 @@ import { Camera, Layer } from "../../components/camera/Camera";
 import { Character } from "../../components/character/Character";
 import { Act, CharacterDesign } from "../../components/character/types";
 import { Motes, Glow, LightShaft } from "../../components/fx/fx";
-import { BigText, Bars, Counter, Drop, Pop } from "../../components/info";
+import { BigText, Bars, Counter, Drop, FitText, Pop } from "../../components/info";
 import { BreakfastBag, CandyBox, Cheque, Coin, CoffeeCup, ColaBottle, ContactShadow, FruitPhone, Lectern, Certificate } from "../../components/props/biz";
 import { Books, Lamp } from "../../components/props/props";
 import { Counter as ShopCounter, Desk, Frame, Hills, Lamppost, PendantLamp, Plant, RoomWall, Shelf, Sky, Street, Tree, Window, Chair } from "../../sets/kit";
@@ -13,7 +13,7 @@ import { C, FONT, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, noise1, tween } from "../../lib/anim";
 import { BShot } from "./shot";
 import { T, at, moves } from "./tl";
-import { BuffettHouse, CarSide, DRIVER, CrossOut, Kiosk, Overlay, Tag, Thought } from "./sets";
+import { BuffettHouse, CarSide, DRIVER, CrossOut, Kiosk, Overlay, Tag, Thought, headAt } from "./sets";
 import { ASTRID, EXTRAS, MUNGER, WARREN_KID, WARREN_OLD } from "./cast";
 
 const GY = 905;
@@ -63,7 +63,7 @@ const AppleShot: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             );
           })}
           <Pop f={f} at={T.find(158, "tech") - 6} out={T.s(159) + 10} x={1150} y={GY - 520}>
-            <text textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={90} fill={C.label} filter="url(#info-shadow)">tech</text>
+            <g filter="url(#info-shadow)"><FitText text="tech" x={0} y={0} w={400} size={90} vc={false} /></g>
             <g transform="translate(0,-30)"><CrossOut f={f} at={T.find(158, "tech") + 6} /></g>
           </Pop>
           <Pop f={f} at={T.find(160, "camera") - 20} x={1150} y={GY - 330}>
@@ -146,11 +146,10 @@ const Kitchen: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           return (
             <Pop key={i} f={f} at={at0} out={T.s(163) + 30} x={560 + i * 400} y={220}>
               <rect x={-150} y={-80} width={300} height={160} rx={22} fill={C.cream} />
-              <text y={28} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={80} fill={C.inkSoft}>${n}</text>
+              <FitText text={`$${n}`} x={0} y={0} w={260} size={80} fill={C.inkSoft} />
             </Pop>
           );
         })}
-        <BigText f={f} at={T.find(163, "breakfast") - 10} out={T.e(163) + 40} text="exact change = today's breakfast" x={960} y={200} size={66} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -198,11 +197,11 @@ const Drive: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Overlay>
         <Pop f={f} at={T.find(164, "down") - 6} out={T.s(165)} x={1380} y={250}>
           <rect x={-200} y={-90} width={400} height={180} rx={22} fill={C.cream} />
-          <text y={-10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.chartDown}>market ↓</text>
-          <text y={56} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill={C.inkSoft}>$2.61</text>
+          <FitText text="market" x={-36} y={-38} w={240} size={40} fill={C.chartDown} />
+          <path d="M66,-62 L66,-26 M50,-40 L66,-22 L82,-40" stroke={C.chartDown} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none" transform="translate(30,6)" />
+          <FitText text="$2.61" x={0} y={34} w={340} size={60} fill={C.inkSoft} />
         </Pop>
         <BigText f={f} at={T.find(165, "six-year-old") - 6} out={T.find(165, "lowest") - 6} text="“I eat like a six-year-old”" x={960} y={200} size={74} />
-        <BigText f={f} at={T.find(165, "lowest") - 6} out={T.s(166)} text="lowest death rate of any age" x={960} y={200} size={70} color={C.mustard} />
         <BigText f={f} at={T.find(166, "quarter") - 6} out={T.e(166) + 40} text="¼ coca-cola" x={1650} y={180} size={90} color={C.cola} />
       </Overlay>
     </AbsoluteFill>
@@ -239,7 +238,7 @@ const Giving: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <circle r={190} fill={C.cream} />
             {pie > 0.001 && <path d={`M0,0 L0,-190 A190,190 0 ${pie > 0.5 ? 1 : 0} 1 ${190 * Math.sin(pie * Math.PI * 2)},${-190 * Math.cos(pie * Math.PI * 2)} Z`} fill={C.heart} />}
             <circle r={190} fill="none" stroke={C.woodDark} strokeWidth={8} />
-            <text y={24} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={84} fill={C.cream}>{Math.round(pie * 100)}%</text>
+            <FitText text={`${Math.round(pie * 100)}%`} x={0} y={0} w={300} size={84} fill={C.inkSoft} />
           </g>
         </Layer>
         <Layer depth={1} name="stage">
@@ -272,10 +271,8 @@ const Giving: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <BigText f={f} at={T.find(167, "money") - 10} out={T.s(168)} text="what he did with it" x={960} y={200} size={84} />
         <BigText f={f} at={T.find(168, "2006")} out={T.find(168, "36.1") - 10} text="2006" x={1250} y={200} size={90} />
         <BigText f={f} at={T.find(168, "biggest") - 6} out={T.s(169)} text="the biggest charitable gift ever" x={1100} y={190} size={66} color={C.mustard} />
-        <BigText f={f} at={T.find(170, "99") - 10} out={T.e(170) + 40} text="promised to charity" x={1500} y={600} size={60} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -318,7 +315,7 @@ const Handover: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Pop f={f} at={hand} x={970} y={GY - 360}>
             <rect x={-60} y={-12} width={120} height={24} rx={12} fill={C.brass} />
             <circle cx={-60} r={26} fill="none" stroke={C.brass} strokeWidth={10} />
-            <text y={70} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={32} fill={C.label} filter="url(#info-shadow)">ceo</text>
+            <g filter="url(#info-shadow)"><FitText text="ceo" x={0} y={70} w={200} size={32} vc={false} /></g>
           </Pop>
         </Layer>
         <Layer depth={1.05} name="air"><Motes f={f} n={16} seed={29} color={C.glowWarm} /></Layer>
@@ -326,7 +323,7 @@ const Handover: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Overlay>
         <BigText f={f} at={T.s(171)} out={T.s(172)} text="the ending" x={960} y={200} size={90} />
         <BigText f={f} at={T.find(172, "november") - 6} out={T.s(173)} text="charlie munger · nov 2023 · age 99" x={960} y={180} size={64} />
-        <Tag f={f} at={T.find(173, "greg")} hold={160} text="greg abel" k={k} wx={1180} wy={GY - 470} dx={280} dy={-120} />
+        <Tag f={f} at={T.find(173, "greg")} hold={160} text="greg abel" k={k} {...headAt(1180, GY + 30, 1.5)} dx={330} dy={150} r={120} />
         <BigText f={f} at={T.find(173, "january") - 6} out={T.find(173, "stepped")} text="ceo: jan 1, 2026" x={960} y={190} size={74} color={C.mustard} />
         <BigText f={f} at={T.find(173, "stepped") - 6} out={T.e(173) + 30} text="chairman: stepped down that september" x={960} y={190} size={60} />
       </Overlay>
@@ -366,7 +363,6 @@ const Night: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <rect width={1920} height={1080} fill={C.nightTop} opacity={0.18} style={{ mixBlendMode: "multiply" }} />
         <BigText f={f} at={T.find(174, "december") - 4} out={T.s(175) + 10} text="dec 1, 2026" x={960} y={200} size={80} />
         <BigText f={f} at={T.find(174, "96") - 6} out={T.s(175) + 10} text="warren buffett · 1930 – 2026" x={960} y={300} size={70} color={C.mustard} />
-        <BigText f={f} at={T.find(175, "31,500") - 10} text="still the guy in the $31,500 house" x={960} y={200} size={70} />
       </Overlay>
     </AbsoluteFill>
   );

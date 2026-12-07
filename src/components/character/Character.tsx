@@ -104,7 +104,7 @@ export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, fac
         <Torso d={d} g={g} tw={tw} bw={bw} waistY={waistY} vol={`url(#${uid}-volc)`} />
 
         {/* head */}
-        <g transform={`translate(${pose.headX},${g.headCY + pose.headY}) rotate(${pose.headTilt},0,48)`}>
+        <g data-head="1" transform={`translate(${pose.headX},${g.headCY + pose.headY}) rotate(${pose.headTilt},0,48)`}>
           <HairBack d={d} pose={pose} />
           <Ears d={d} turn={pose.turn} />
           <path d={HEAD_PATH} fill={skM} />

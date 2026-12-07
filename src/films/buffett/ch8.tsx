@@ -5,12 +5,13 @@ import { Camera, Layer } from "../../components/camera/Camera";
 import { Character } from "../../components/character/Character";
 import { Act } from "../../components/character/types";
 import { Motes, Glow, LightShaft } from "../../components/fx/fx";
-import { BigText, Pop } from "../../components/info";
+import { BigText, FitText, Pop } from "../../components/info";
 import { Certificate, ContactShadow, Stamp } from "../../components/props/biz";
 import { Books, Lamp } from "../../components/props/props";
 import { Chair, Desk, Factory, Frame, Hills, RoomWall, Shelf, Sky, Skyline, Street, Window, Lamppost } from "../../sets/kit";
 import { C, FONT, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, tween } from "../../lib/anim";
+import { caseText } from "../../style/caseText";
 import { BShot } from "./shot";
 import { T, at, moves } from "./tl";
 import { Check, Overlay, Thought } from "./sets";
@@ -44,13 +45,13 @@ const WealthCurve: React.FC<{ p: number; w: number; h: number; mark: number }> =
       <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={16} fill={C.woodDark} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} fill={C.chalk} />
       <path d={`M${-w / 2 + 50},${-h / 2 + 40} L${-w / 2 + 50},${h / 2 - 40} L${w / 2 - 40},${h / 2 - 40}`} stroke={C.chalkLine} strokeWidth={4} fill="none" opacity={0.7} />
-      <text x={-w / 2 + 70} y={-h / 2 + 52} fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.chalkLine}>his wealth, by age</text>
+      <FitText text="his wealth, by age" x={-w / 2 + 70} y={-h / 2 + 52} w={w - 140} size={30} anchor="start" vc={false} fill={C.chalkLine} />
       {area.length > 0 && <path d={area.join(" ")} fill={C.mustard} opacity={0.35 * mark} />}
       <path d={d.join(" ")} stroke={C.chartUp} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <g opacity={mark}>
         <path d={`M${X(t50)},${-h / 2 + 70} L${X(t50)},${h / 2 - 40}`} stroke={C.cream} strokeWidth={4} strokeDasharray="12 10" />
-        <text x={X(t50)} y={h / 2 - 10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.chalkLine}>age 50</text>
-        <text x={X(0.82)} y={-h / 2 + 140} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={64} fill={C.mustard}>99%</text>
+        <FitText text="age 50" x={X(t50)} y={h / 2 - 10} w={160} size={30} vc={false} fill={C.chalkLine} />
+        <FitText text="99%" x={X(0.82)} y={-h / 2 + 140} w={220} size={64} vc={false} fill={C.mustard} />
       </g>
     </g>
   );
@@ -142,13 +143,13 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
                 <rect x={-128} y={-160} width={256} height={320} rx={14} fill={C.paper} />
                 <circle cx={0} cy={-150} r={10} fill={C.royalRed} />
                 <g transform="translate(0,-40)"><CardIcon kind={icon} f={f} /></g>
-                {label.split(" ").reduce<string[]>((rows, w) => {
+                {caseText(label).split(" ").reduce<string[]>((rows, w) => {
                   const last = rows[rows.length - 1];
                   if (last && (last + " " + w).length <= 14) rows[rows.length - 1] = last + " " + w;
                   else rows.push(w);
                   return rows;
                 }, []).map((ln, j) => (
-                  <text key={j} y={70 + j * 34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.inkSoft}>{ln}</text>
+                  <FitText key={j} text={ln} noCase x={0} y={70 + j * 34} w={226} size={30} vc={false} fill={C.inkSoft} />
                 ))}
               </Pop>
             );
@@ -161,16 +162,12 @@ const Secret: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Character design={WARREN_OLD} act={warren} f={f} x={480} y={GY + 30} scale={1.5} wallShadow={{ dx: -60, dy: -40 }} />
           <Pop f={f} at={T.s(176)} out={T.s(177) + 10} x={520} y={GY - 560}>
             <Thought x={0} y={0} r={90} tail={[0, 1]}>
-              <text y={30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={100} fill={C.ink}>?</text>
+              <FitText text="?" x={0} y={0} w={120} size={100} fill={C.ink} />
             </Thought>
           </Pop>
         </Layer>
         <Layer depth={1.05} name="air"><Motes f={f} n={20} seed={31} color={C.glowWarm} /></Layer>
       </Camera>
-      <Overlay>
-        <BigText f={f} at={T.find(176, "secret") - 6} out={T.s(177)} text="the real secret?" x={1250} y={200} size={90} />
-        <BigText f={f} at={T.find(184, "whole") - 6} out={T.e(184) + 40} text="that was the whole point." x={1200} y={200} size={84} color={C.mustard} />
-      </Overlay>
     </AbsoluteFill>
   );
 };
@@ -203,7 +200,7 @@ const Question: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <rect key={`${r}-${c}`} x={-430 + c * 100} y={-560 + r * 66} width={60} height={40} fill={C.windowWarm} opacity={(r * 9 + c) % 5 ? 0.75 : 0.2} />
             )))}
             <rect x={-300} y={-660} width={600} height={70} rx={8} fill={C.woodDark} />
-            <text y={-612} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={C.cream}>berkshire hathaway</text>
+            <FitText text="berkshire hathaway" x={0} y={-625} w={560} size={40} fill={C.cream} />
           </g>
           {/* inside: the empty chair, his glasses on the desk */}
           <g opacity={inside}>
@@ -223,7 +220,6 @@ const Question: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(185, "question") - 6} out={T.s(186)} text="the question nobody can answer yet" x={960} y={190} size={66} />
-        <BigText f={f} at={T.find(186, "gone") - 6} out={T.s(187)} text="built around one man." x={960} y={190} size={74} />
         <BigText f={f} at={T.s(187) + 4} out={T.s(188) - 4} text="berkshire without buffett?" x={960} y={190} size={84} color={C.mustard} />
         <g opacity={card}>
           <rect width={1920} height={1080} fill={C.vignette} opacity={0.55} />
@@ -236,12 +232,12 @@ const Question: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-480} y={-600} width={960} height={600} fill={C.stone} />
             <rect x={-300} y={-660} width={600} height={70} rx={8} fill={C.woodDark} />
           </g>
-          <text y={-60} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={110} fill={C.cream}>?</text>
-          <text y={222} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill={C.inkSoft}>berkshire after buffett</text>
+          <FitText text="?" x={0} y={-100} w={200} size={110} fill={C.cream} />
+          <FitText text="berkshire after buffett" x={0} y={205} w={860} size={50} fill={C.inkSoft} />
         </Pop>
         <g opacity={clamp((f - T.s(189)) / 12)} transform={`translate(960,${930 + 6 * Math.sin(f / 8)})`}>
           <rect x={-200} y={-50} width={400} height={100} rx={50} fill={C.cola} />
-          <text y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill={C.label}>watch next</text>
+          <FitText text="watch next" x={0} y={0} w={340} size={52} fill={C.label} />
         </g>
       </Overlay>
     </AbsoluteFill>

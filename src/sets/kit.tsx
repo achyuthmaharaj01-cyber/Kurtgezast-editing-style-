@@ -25,8 +25,29 @@ export const RoomWall: React.FC<{
           <stop offset="0" stopColor={floorDark} />
           <stop offset="1" stopColor={floor} />
         </linearGradient>
+        {/* small repeating wallpaper motif: a diamond with four dots */}
+        <pattern id={`${id}-pat`} x={x0} y={0} width={70} height={84} patternUnits="userSpaceOnUse">
+          <path d="M35,30 L43,42 L35,54 L27,42 Z" fill={shade(wall, -0.16)} />
+          <circle cx={35} cy={42} r={2.6} fill={shade(wall, 0.14)} />
+          <circle cx={0} cy={0} r={3} fill={shade(wall, -0.14)} />
+          <circle cx={70} cy={0} r={3} fill={shade(wall, -0.14)} />
+          <circle cx={0} cy={84} r={3} fill={shade(wall, -0.14)} />
+          <circle cx={70} cy={84} r={3} fill={shade(wall, -0.14)} />
+        </pattern>
       </defs>
       <rect x={x0} y={-500} width={w} height={wb + 500} fill={`url(#${id}-wall)`} />
+      {seams !== "bricks" && <rect x={x0} y={-500} width={w} height={wb + 500} fill={`url(#${id}-pat)`} opacity={0.42} />}
+      {/* cornice and ceiling line */}
+      <rect x={x0} y={-500} width={w} height={500} fill="#000" opacity={0.12} />
+      <rect x={x0} y={-14} width={w} height={34} fill={shade(wall, 0.1)} />
+      <rect x={x0} y={20} width={w} height={8} fill={shade(wall, -0.24)} />
+      <rect x={x0} y={-14} width={w} height={5} fill="#FFFFFF" opacity={0.25} />
+      {Array.from({ length: Math.ceil(w / 36) }, (_, i) => (
+        <rect key={`dt${i}`} x={x0 + i * 36} y={0} width={18} height={12} fill={shade(wall, -0.12)} />
+      ))}
+      {/* picture rail */}
+      <rect x={x0} y={92} width={w} height={6} fill={shade(wall, -0.2)} opacity={0.8} />
+      <rect x={x0} y={92} width={w} height={2} fill="#FFFFFF" opacity={0.2} />
       {seams === "planks" &&
         Array.from({ length: Math.ceil(w / 115) }, (_, i) => (
           <g key={i}>
@@ -74,8 +95,32 @@ export const RoomWall: React.FC<{
           const vx = (x0 + x1) / 2;
           return <line key={`t${i}`} x1={x} y1={wb} x2={x + (x - vx) * 1.2} y2={wb + 800} stroke={floorDark} strokeWidth={2} opacity={0.3} />;
         })}
+      {/* plank joints and knots */}
+      {boards &&
+        !tiles &&
+        Array.from({ length: Math.ceil(w / 100) * 3 }, (_, i) => {
+          const col = i % Math.ceil(w / 100);
+          const row = Math.floor(i / Math.ceil(w / 100));
+          const yy = wb + 40 + row * 95 + rand(i, 41) * 50;
+          const x = x0 + col * 100 + ((x0 + col * 100) - (x0 + x1) / 2) * 0.9 * ((yy - wb) / 800);
+          return <rect key={`j${i}`} x={x + 30} y={yy} width={46 + row * 12} height={3} fill={floorDark} opacity={0.3} />;
+        })}
+      {/* skirting board */}
+      <rect x={x0} y={wb - 30} width={w} height={32} fill={shade(wainscot ?? wall, -0.12)} />
+      <rect x={x0} y={wb - 30} width={w} height={5} fill="#FFFFFF" opacity={0.16} />
       <rect x={x0} y={wb - 8} width={w} height={10} fill={shade(wainscot ?? wall, -0.3)} />
       <rect x={x0} y={wb} width={w} height={12} fill="#000" opacity={0.18} />
+      {/* wall outlets just above the skirting */}
+      {Array.from({ length: Math.ceil(w / 1100) }, (_, i) => (
+        <g key={`o${i}`} transform={`translate(${x0 + 520 + i * 1100},${wb - 64})`}>
+          <rect x={-14} y={-20} width={28} height={40} rx={4} fill={C.paper} />
+          <rect x={-14} y={16} width={28} height={4} rx={2} fill="#000" opacity={0.12} />
+          <rect x={-6} y={-11} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
+          <rect x={3} y={-11} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
+          <rect x={-6} y={4} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
+          <rect x={3} y={4} width={3} height={8} rx={1} fill={C.inkSoft} opacity={0.7} />
+        </g>
+      ))}
     </g>
   );
 };
@@ -271,6 +316,18 @@ export const Sky: React.FC<{ id: string; mode: "day" | "dusk" | "night" | "storm
         {mode === "night" && <circle cx={sun[0] + 18} cy={sun[1] - 10} r={12} fill={C.moonShade} opacity={0.6} />}
       </g>
     )}
+    {(mode === "day" || mode === "dusk") &&
+      Array.from({ length: 7 }, (_, i) => {
+        const span = x1 - x0;
+        const bx = x0 + ((rand(i, 61) * span + f * (0.9 + 0.5 * rand(i, 62))) % span);
+        const by = -120 + rand(i, 63) * 260 + 10 * Math.sin(f / 50 + i);
+        const flap = 6 + 5 * Math.sin(f / 5 + i * 1.7);
+        const bs = 0.7 + rand(i, 64) * 0.6;
+        return (
+          <path key={`b${i}`} d={`M${-14 * bs},${-flap * bs * 0.4} Q${-7 * bs},${-flap * bs} 0,0 Q${7 * bs},${-flap * bs} ${14 * bs},${-flap * bs * 0.4}`}
+            transform={`translate(${bx},${by})`} stroke={mode === "dusk" ? C.inkSoft : shade(C.slate, -0.2)} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} />
+        );
+      })}
     {mode !== "night" &&
       Array.from({ length: clouds }, (_, i) => {
         const span = x1 - x0;
@@ -293,7 +350,29 @@ export const Sky: React.FC<{ id: string; mode: "day" | "dusk" | "night" | "storm
 export const Hills: React.FC<{ y: number; color: string; seed?: number; amp?: number; x0?: number; x1?: number }> = ({ y, color, seed = 1, amp = 60, x0 = -1400, x1 = 3400 }) => {
   const pts: string[] = [];
   for (let x = x0; x <= x1; x += 200) pts.push(`${x},${y - amp * (0.5 + 0.5 * noise1(x / 700, seed))}`);
-  return <path d={`M${x0},${y + 900} L${pts.join(" L")} L${x1},${y + 900} Z`} fill={color} />;
+  const ridge = (x: number) => y - amp * (0.5 + 0.5 * noise1(x / 700, seed));
+  return (
+    <g>
+      {/* small far trees along the ridge */}
+      {Array.from({ length: Math.ceil((x1 - x0) / 90) }, (_, i) => {
+        if (rand(i, seed + 70) < 0.55) return null;
+        const x = x0 + i * 90 + rand(i, seed + 71) * 40;
+        const r = 14 + rand(i, seed + 72) * 12;
+        return (
+          <g key={`t${i}`} transform={`translate(${x},${ridge(x) + r * 0.6})`}>
+            <rect x={-2} y={-r * 0.4} width={4} height={r} fill={shade(color, -0.3)} />
+            <circle cx={0} cy={-r * 0.7} r={r} fill={shade(color, -0.14)} />
+            <circle cx={-r * 0.25} cy={-r * 0.95} r={r * 0.55} fill={shade(color, -0.04)} />
+          </g>
+        );
+      })}
+      <path d={`M${x0},${y + 900} L${pts.join(" L")} L${x1},${y + 900} Z`} fill={color} />
+      {/* field rows */}
+      {Array.from({ length: 5 }, (_, r) => (
+        <path key={`r${r}`} d={`M${x0},${y + 30 + r * r * 14} Q${(x0 + x1) / 2},${y + 10 + r * r * 14} ${x1},${y + 30 + r * r * 14}`} stroke={shade(color, -0.08)} strokeWidth={4 + r} fill="none" opacity={0.5} />
+      ))}
+    </g>
+  );
 };
 
 export const Tree: React.FC<{ x: number; y: number; s?: number; f: number; kind?: "round" | "pine"; seed?: number; color?: string; light?: string }> = ({ x, y, s = 1, f, kind = "round", seed = 1, color = C.pine, light = C.pineLight }) => (
@@ -392,7 +471,32 @@ export const Street: React.FC<{ y: number; x0?: number; x1?: number; road?: stri
       <rect key={i} x={x0 + i * 150} y={y} width={3} height={60} fill={shade(walk, -0.2)} />
     ))}
     <rect x={x0} y={y + 60} width={x1 - x0} height={14} fill={shade(walk, -0.25)} />
+    {Array.from({ length: Math.ceil((x1 - x0) / 75) }, (_, i) => (
+      <rect key={`k${i}`} x={x0 + i * 75} y={y + 60} width={2} height={14} fill={shade(walk, -0.4)} opacity={0.6} />
+    ))}
+    {Array.from({ length: Math.ceil((x1 - x0) / 150) }, (_, i) =>
+      rand(i, 81) > 0.7 ? (
+        <path key={`c${i}`} d={`M${x0 + i * 150 + 30},${y + 8} l14,16 l-6,12 l12,18`} stroke={shade(walk, -0.22)} strokeWidth={2} fill="none" opacity={0.7} />
+      ) : null,
+    )}
+    <rect x={x0} y={y} width={x1 - x0} height={4} fill="#FFFFFF" opacity={0.18} />
     <rect x={x0} y={y + 74} width={x1 - x0} height={900} fill={road} />
+    <rect x={x0} y={y + 74} width={x1 - x0} height={18} fill="#000" opacity={0.14} />
+    {Array.from({ length: Math.ceil((x1 - x0) / 700) }, (_, i) => (
+      <g key={`d${i}`} transform={`translate(${x0 + 340 + i * 700},${y + 84})`}>
+        <rect x={-34} y={0} width={68} height={12} rx={3} fill={shade(road, -0.3)} />
+        {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={-28 + k * 13} y={2} width={6} height={8} fill={shade(road, -0.5)} />)}
+      </g>
+    ))}
+    {Array.from({ length: Math.ceil((x1 - x0) / 900) }, (_, i) => (
+      <g key={`m${i}`} transform={`translate(${x0 + 620 + i * 900},${y + 160})`}>
+        <ellipse rx={56} ry={13} fill={shade(road, -0.22)} />
+        <ellipse rx={46} ry={9} fill="none" stroke={shade(road, 0.12)} strokeWidth={2} opacity={0.6} />
+      </g>
+    ))}
+    {Array.from({ length: 40 }, (_, i) => (
+      <rect key={`g${i}`} x={x0 + rand(i, 91) * (x1 - x0)} y={y + 100 + rand(i, 92) * 300} width={10 + rand(i, 93) * 30} height={3} rx={1.5} fill={shade(road, rand(i, 94) > 0.5 ? 0.1 : -0.15)} opacity={0.6} />
+    ))}
     {Array.from({ length: Math.ceil((x1 - x0) / 260) }, (_, i) => (
       <rect key={i} x={x0 + i * 260} y={y + 230} width={130} height={10} rx={5} fill={C.cream} opacity={0.55} />
     ))}
@@ -563,5 +667,16 @@ export const Rain: React.FC<{ f: number; n?: number; x0?: number; x1?: number; o
       const y = ((rand(i, 32) * 1400 + f * (22 + 8 * rand(i, 33))) % 1400) - 200;
       return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 34} stroke={C.rain} strokeWidth={2} strokeLinecap="round" />;
     })}
+  </g>
+);
+
+/** Wall sconce: brass plate, curved arm, small shade, warm glow. Origin = wall plate centre. */
+export const Sconce: React.FC<{ id: string; x: number; y: number; s?: number; f: number; lit?: boolean }> = ({ id, x, y, s = 1, f, lit = true }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    {lit && <Glow id={`${id}-g`} x={0} y={-46} r={110} color={C.glowWarm} opacity={0.32} f={f} />}
+    <rect x={-9} y={-16} width={18} height={40} rx={8} fill={C.brassDark} />
+    <path d="M0,6 Q22,6 22,-24" stroke={C.brassDark} strokeWidth={6} fill="none" strokeLinecap="round" />
+    <path d="M8,-26 L36,-26 L30,-60 L14,-60 Z" fill={lit ? C.windowWarm : C.paper} />
+    <path d="M8,-26 L36,-26 L33,-34 L11,-34 Z" fill="#000" opacity={0.08} />
   </g>
 );

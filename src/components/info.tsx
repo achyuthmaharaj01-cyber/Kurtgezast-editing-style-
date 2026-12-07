@@ -77,10 +77,11 @@ export const BigText: React.FC<{ f: number; at: number; out?: number; text: stri
 /** Text that always fits its container: shrinks (never grows) so its width stays inside `w`
  *  (pass the container's inner width minus padding). `vc`: y is the vertical centre of the text's
  *  capital letters, so it sits optically centred in a box; otherwise y is the baseline. */
-export const FitText: React.FC<{ text: string; x: number; y: number; w: number; size: number; weight?: number; anchor?: "middle" | "start" | "end"; fill?: string; opacity?: number; vc?: boolean; ls?: number; rot?: number }> = ({
-  text: raw, x, y, w, size, weight = 900, anchor = "middle", fill = C.label, opacity, vc = true, ls = 0, rot,
+export const FitText: React.FC<{ text: string; x: number; y: number; w: number; size: number; weight?: number; anchor?: "middle" | "start" | "end"; fill?: string; opacity?: number; vc?: boolean; ls?: number; rot?: number; noCase?: boolean }> = ({
+  text: raw, x, y, w, size, weight = 900, anchor = "middle", fill = C.label, opacity, vc = true, ls = 0, rot, noCase = false,
 }) => {
-  const text = caseText(raw);
+  // noCase: a continuation line of a wrapped sentence, already cased by the caller
+  const text = noCase ? raw : caseText(raw);
   const fs = fitSize(text, size, w, weight);
   const by = vc ? y + (CAP * fs) / 2 : y;
   return (
