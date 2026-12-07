@@ -82,7 +82,7 @@ const AppleShot: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Counter f={f} at={T.find(157, "174") - 24} dur={80} from={31} to={174} format={(v) => `$${Math.round(v)} billion`} x={1250} y={200} size={110} out={T.s(158)} color={C.chartUp} />
         <BigText f={f} at={T.find(157, "31") - 6} out={T.find(157, "174") - 40} text="$31 billion in" x={1250} y={200} size={90} color={C.mustard} />
         <BigText f={f} at={T.find(159, "love") - 6} out={T.s(160)} text="loved. never left." x={1300} y={200} size={80} />
-        <BigText f={f} at={T.find(160, "camera") - 6} out={T.e(160) + 40} text="see's candies with a camera" x={1000} y={200} size={76} color={C.mustard} />
+        <BigText f={f} at={T.find(160, "camera") - 6} out={T.e(160) + 40} text="see's candies with a camera" x={1000} y={200} size={70} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );

@@ -189,7 +189,7 @@ const Float: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             ))}
           </g>
           {/* fuel gauge */}
-          <g transform="translate(1650,520)" opacity={clamp((f - T.s(105) + 10) / 12)}>
+          <g transform="translate(1720,400)" opacity={clamp((f - T.s(105) + 10) / 12)}>
             <path d="M-140,0 A140,140 0 0 1 140,0" stroke={C.inkSoft} strokeWidth={26} fill="none" />
             <path d="M-140,0 A140,140 0 0 1 -60,-126" stroke={C.chartDown} strokeWidth={26} fill="none" />
             <path d="M60,-126 A140,140 0 0 1 140,0" stroke={C.chartUp} strokeWidth={26} fill="none" />

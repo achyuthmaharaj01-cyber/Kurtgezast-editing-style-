@@ -27,7 +27,9 @@ export const NameLabel: React.FC<{
   // start under the word, on the side facing the target
   const sx = dirx * Math.min(tw * 0.28, Math.max(0, Math.abs(ax) - 60));
   // target below: leave from under the word; target above: leave from its top
-  const sy = ay < -size ? -size * 0.95 : size * 0.38;
+  const above = ay < -size * 0.95 - 30;
+  const below = ay > size * 0.38 + 30;
+  const sy = above ? -size * 0.95 : size * 0.38;
   const v = ay - sy; // vertical run (down is +)
   const h = ax - sx; // horizontal run
   // quarter-ellipse hook: leaves vertically, arrives horizontally
@@ -38,7 +40,7 @@ export const NameLabel: React.FC<{
   const path =
     arrive === "v"
       ? `M${vx},${vy} C${vx + (ax - vx) * k},${vy} ${ax},${ay - (ay - vy) * k} ${ax},${ay}`
-      : Math.abs(v) > 30
+      : above || below
         ? `M${sx},${sy} C${sx},${sy + v * k} ${ax - h * k},${ay} ${ax},${ay}`
         : `M${vx},${vy} C${vx + (ax - vx) * 0.5},${vy - 40} ${ax - h * 0.3},${ay} ${ax},${ay}`;
   const ang = arrive === "v" ? (ay >= vy ? Math.PI / 2 : -Math.PI / 2) : h >= 0 ? 0 : Math.PI;

@@ -213,7 +213,7 @@ const Harvard: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <BigText f={f} at={T.find(40, "nineteen")} out={T.s(41) - 6} text="age 19" x={480} y={200} size={72} />
-        <BigText f={f} at={T.find(43, "harvard")} out={T.e(43) + 50} text="that one's on you." x={1240} y={120} size={84} color={C.mustard} />
+        <BigText f={f} at={T.find(43, "harvard")} out={T.e(43) + 50} text="that one's on you." x={1200} y={140} size={80} color={C.mustard} />
       </Overlay>
     </AbsoluteFill>
   );

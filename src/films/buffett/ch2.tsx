@@ -164,8 +164,8 @@ const Grocery: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <BigText f={f} at={T.find(16, "profitable")} out={T.s(17) + 10} text="a very profitable strange kid" x={960} y={170} size={70} />
-        <Tag f={f} at={T.find(17, "grandfather")} hold={100} text="Grandpa" k={k} {...headAt(560, GY - 40, 1.45)} dx={330} dy={-190} r={115} />
+        <BigText f={f} at={T.find(16, "profitable")} out={T.s(17) + 10} text="a very profitable strange kid" x={1350} y={380} size={64} />
+        <Tag f={f} at={T.find(17, "grandfather")} hold={100} text="Grandpa" k={k} {...headAt(560, GY - 40, 1.45)} dx={370} dy={190} r={115} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <BigText key={i} f={f} at={nickel - 18 + i * 12} out={T.s(18) - 4} text="5¢" x={760 + i * 80} y={240 - (i % 2) * 30} size={56} color={C.mustard} />
         ))}
@@ -423,7 +423,7 @@ const Barber: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </Pop>
         ))}
         <Counter f={f} at={T.find(29, "twelve") - 10} dur={60} from={25} to={1200} format={(v) => fmtMoney(v)} x={1350} y={230} size={120} out={T.s(30) + 10} />
-        <BigText f={f} at={T.find(30, "franchise") - 10} out={T.e(30) + 40} text="a teenage franchise" x={1400} y={110} size={70} />
+        <BigText f={f} at={T.find(30, "franchise") - 10} out={T.e(30) + 40} text="a teenage franchise" x={1340} y={110} size={70} />
       </Overlay>
     </AbsoluteFill>
   );

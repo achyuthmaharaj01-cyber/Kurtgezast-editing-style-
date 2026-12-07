@@ -261,7 +261,7 @@ const DotChart: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="room">
           <Character design={WARREN_OLD} act={warren} f={f} x={560} y={GY + 30} scale={1.5} wallShadow={{ dx: -60, dy: -40 }}
-            rightProp={f > T.s(136) - 10 && f < T.s(137) + 34 ? <g transform="translate(20,-10) rotate(-8)" opacity={1 - clamp((f - T.s(137) - 12) / 20)}><Newspaper w={150} h={200} title="what's wrong, warren?" /></g> : undefined} />
+            rightProp={f > T.s(136) - 10 && f < T.s(137) + 34 ? <g transform="translate(20,24) rotate(-8)" opacity={1 - clamp((f - T.s(137) - 12) / 20)}><Newspaper w={150} h={200} title="what's wrong, warren?" /></g> : undefined} />
           {BUBS.slice(0, 6).map(([x, d, r, label], i) => {
             const p = clamp((f - pop - i * 4) / 16);
             return <g key={i} transform={`translate(${200 + x * 0.9},${180 + d * 3 + 10 * Math.sin(f / 30 + i)})`} opacity={f > T.s(139) - 40 ? 1 : 0}><Bubble r={r * 0.7} label={label} pop={p} f={f} seed={i} /></g>;
@@ -338,7 +338,7 @@ const Crisis: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <g transform={`translate(990,${GY + 20})`}>
             <ShoppingCart s={1.0} />
           </g>
-          <Pop f={f} at={T.find(143, "five") - 6} x={1500} y={GY - 460} rot={-6}>
+          <Pop f={f} at={T.find(143, "five") - 6} x={1500} y={GY - 570} rot={-6}>
             <Cheque amount="$5 billion" to="goldman sachs" w={560} h={230} />
           </Pop>
         </Layer>
