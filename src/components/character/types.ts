@@ -117,7 +117,9 @@ export type GestName =
   | "clasp"
   | "think"
   | "cheer"
-  | "show";
+  | "show"
+  | "brolly"
+  | "brollyL";
 
 export type Act = {
   seed: number;

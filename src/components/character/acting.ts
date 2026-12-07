@@ -44,6 +44,8 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   think: [R(-14, -96, "fist"), R(-8, -150, "fist", 0)],
   cheer: [R(128, 22, "fist"), R(128, 22, "fist")],
   show: [R(9, 6), R(60, -200, "fist", 0)],
+  brolly: [R(9, 6), R(28, 132, "fist", 0)],
+  brollyL: [R(62, 38, "open", -20), R(28, 132, "fist", 0)],
 };
 
 const blendFace = (a: Face, b: Face, t: number): Face => {

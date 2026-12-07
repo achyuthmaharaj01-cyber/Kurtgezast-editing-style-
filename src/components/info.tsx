@@ -4,7 +4,7 @@
 import React from "react";
 import { C, FONT, SPR } from "../style/tokens";
 import { clamp, E, lerp, spr, tween } from "../lib/anim";
-import { CAP, fitSize } from "../style/textMetrics";
+import { CAP, fitSize, textWidth } from "../style/textMetrics";
 import { caseText } from "../style/caseText";
 
 /** Scale-pop wrapper: springs in at `at` (with overshoot), fades/shrinks out at `out` (if given). */
@@ -48,10 +48,18 @@ export const InfoDefs: React.FC = () => (
 
 /** Caption text: always white (C.label) with a soft dark rim + shadow so it reads on any
  *  background; each line shrinks to fit `maxW` (default: the safe width of the frame). */
-export const BigText: React.FC<{ f: number; at: number; out?: number; text: string; x: number; y: number; size?: number; color?: string; anchor?: "middle" | "start" | "end"; rot?: number; maxW?: number }> = ({
-  f, at, out, text, x, y, size = 90, anchor = "middle", rot = 0, maxW = 1700,
+export const BigText: React.FC<{ f: number; at: number; out?: number; text: string; x: number; y: number; size?: number; color?: string; anchor?: "middle" | "start" | "end"; rot?: number; maxW?: number; plate?: boolean }> = ({
+  f, at, out, text, x, y, size = 90, anchor = "middle", rot = 0, maxW = 1700, plate = false,
 }) => (
   <Pop f={f} at={at} out={out} x={x} y={y} rot={rot}>
+    {plate && (() => {
+      // dark rounded plate behind the words, for light busy backgrounds
+      const lines = caseText(text).split("\n");
+      const w = Math.max(...lines.map((ln) => textWidth(ln, fitSize(ln, size, maxW), 900, -1))) + size * 0.7;
+      const h = size * 1.12 * (lines.length - 1) + size * 1.2;
+      const x0 = anchor === "middle" ? -w / 2 : anchor === "start" ? -size * 0.35 : -w + size * 0.35;
+      return <rect x={x0} y={-size * 0.92} width={w} height={h} rx={size * 0.3} fill={C.ink} opacity={0.55} />;
+    })()}
     <g filter={`url(#${shadowId})`}>
       {caseText(text).split("\n").map((ln, i) => {
         const fs = fitSize(ln, size, maxW);
@@ -86,11 +94,11 @@ export const FitText: React.FC<{ text: string; x: number; y: number; w: number; 
 export const fmtMoney = (v: number, dec = 0) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 /** Counting number. format turns the eased value into text. */
-export const Counter: React.FC<{ f: number; at: number; dur?: number; from: number; to: number; format?: (v: number) => string; x: number; y: number; size?: number; out?: number; color?: string }> = ({
-  f, at, dur = 60, from, to, format = (v) => Math.round(v).toLocaleString("en-US"), x, y, size = 110, out, color = C.label,
+export const Counter: React.FC<{ f: number; at: number; dur?: number; from: number; to: number; format?: (v: number) => string; x: number; y: number; size?: number; out?: number; color?: string; plate?: boolean }> = ({
+  f, at, dur = 60, from, to, format = (v) => Math.round(v).toLocaleString("en-US"), x, y, size = 110, out, color = C.label, plate,
 }) => {
   const v = tween(f, at + 6, at + 6 + dur, from, to, E.outCubic);
-  return <BigText f={f} at={at} out={out} text={format(v)} x={x} y={y} size={size} color={color} />;
+  return <BigText f={f} at={at} out={out} text={format(v)} x={x} y={y} size={size} color={color} plate={plate} />;
 };
 
 /** A chalkboard / paper board with an animated line chart. points: [x 0..1, y 0..1]. */
@@ -147,8 +155,13 @@ export const LineChart: React.FC<{
         const [lx, ly] = toXY(points.reduce((best, q) => (Math.abs(q[0] - lb.t) < Math.abs(best[0] - lb.t) ? q : best), points[0]));
         const show = p >= lb.t;
         return show ? (
-          <Pop key={i} f={f} at={at + 10 + lb.t * dur} x={lx} y={ly + (lb.dy ?? -26)}>
-            <text textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill={ink}>{lb.text}</text>
+          <Pop key={i} f={f} at={at + 10 + lb.t * dur} x={(() => {
+            // keep the whole label on the board
+            const fs = fitSize(caseText(lb.text), 34, w - 80);
+            const hw = textWidth(caseText(lb.text), fs, 900, -1) / 2 + 24;
+            return Math.min(w / 2 - hw, Math.max(-w / 2 + hw, lx));
+          })()} y={Math.min(h / 2 - 60, Math.max(-h / 2 + 50, ly + (lb.dy ?? -26)))}>
+            <FitText text={lb.text} x={0} y={0} w={w - 80} size={34} vc={false} fill={ink} />
           </Pop>
         ) : null;
       })}
