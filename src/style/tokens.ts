@@ -184,4 +184,4 @@ export const SPR = {
   settle: { damping: 18, stiffness: 120, mass: 1 },
 } as const;
 
-export const FONT = "'NunitoK', 'Nunito', 'Inter', sans-serif";
+export const FONT = "'PoppinsK', 'Poppins', sans-serif";
