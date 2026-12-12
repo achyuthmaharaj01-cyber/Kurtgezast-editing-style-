@@ -1,0 +1,2892 @@
+{
+  "k": 6,
+  "num_keyframes": 29,
+  "median_accents_per_frame": 1.0,
+  "max_accents_per_frame": 2,
+  "median_max_fg_contrast": 5.68,
+  "role_hexes": {
+    "background": [
+      "#070B1E",
+      "#080C1F",
+      "#0D152D",
+      "#130A1C",
+      "#1B243E",
+      "#242D4C",
+      "#4C434C",
+      "#544D57",
+      "#56B35E",
+      "#727954",
+      "#76413B",
+      "#787F5B",
+      "#797D5D",
+      "#808567",
+      "#81865F",
+      "#8D8378",
+      "#99B4D1",
+      "#9A7A54",
+      "#9C7D55",
+      "#AAA59C",
+      "#AF7C57",
+      "#B5B3AE",
+      "#BBB8B2",
+      "#BD8A50",
+      "#BEB4A8",
+      "#BFB5A3",
+      "#C6AC91",
+      "#CFC5AA",
+      "#D1C8B4",
+      "#DED6BE",
+      "#DFD3B9",
+      "#E6DAB7",
+      "#ECE1C9"
+    ],
+    "surface": [
+      "#192452",
+      "#1B2148",
+      "#212455",
+      "#24412B",
+      "#263054",
+      "#275B35",
+      "#2D6537",
+      "#2F6E39",
+      "#31703D",
+      "#31723E",
+      "#323244",
+      "#347B40",
+      "#357246",
+      "#37534A",
+      "#382A29",
+      "#393E57",
+      "#3C3C57",
+      "#3E3129",
+      "#461211",
+      "#47516B",
+      "#482A25",
+      "#4A9D52",
+      "#4B516E",
+      "#4B5B49",
+      "#4C516D",
+      "#4C9853",
+      "#4E3327",
+      "#4F6753",
+      "#502D25",
+      "#505F51",
+      "#515745",
+      "#54161C",
+      "#55382A",
+      "#565A42",
+      "#57412E",
+      "#576050",
+      "#5A8A69",
+      "#5B382E",
+      "#5C5A3B",
+      "#5C9365",
+      "#626E94",
+      "#63926B",
+      "#675B34",
+      "#6C563D",
+      "#6F5B53",
+      "#704A38",
+      "#70665C",
+      "#724230",
+      "#747B88",
+      "#788A85",
+      "#7C553E",
+      "#81725B",
+      "#819089",
+      "#858387",
+      "#868885",
+      "#868D84",
+      "#8A8A95",
+      "#8B2912",
+      "#8B342F",
+      "#8CA0B2",
+      "#8D9391",
+      "#8D9594",
+      "#8DBDF7",
+      "#919D5C",
+      "#91BFF7",
+      "#94A9C2",
+      "#95A7BC",
+      "#969B64",
+      "#96ADC9",
+      "#97948A",
+      "#9A9DA0",
+      "#9C9E9F",
+      "#A3A3A3",
+      "#A5BFB8",
+      "#A8C5E3",
+      "#AE9E8C",
+      "#AFAC95",
+      "#B39156",
+      "#B79D7E",
+      "#B8A49B",
+      "#B9B3A4",
+      "#BD9B72",
+      "#BFB2AE",
+      "#C9C9BA",
+      "#CBA07E",
+      "#CDCBCC",
+      "#D3C5B5",
+      "#D3D0CD",
+      "#D3D4C9",
+      "#D75515",
+      "#D7CCB1",
+      "#D7D3CC",
+      "#D7D4CF",
+      "#DDA238",
+      "#E1B07F",
+      "#E9BC94",
+      "#EECBA3",
+      "#F2BE97"
+    ],
+    "accent": [
+      "#336AA8",
+      "#3C6EA9",
+      "#4D9D57",
+      "#529857",
+      "#568FE1",
+      "#A04037",
+      "#AB2327",
+      "#AB9350",
+      "#B2894E",
+      "#B2964B",
+      "#B38741",
+      "#B5994A",
+      "#B7973A",
+      "#B7985A",
+      "#B9983F",
+      "#BF944C",
+      "#C09F5B",
+      "#C0A149",
+      "#C88850",
+      "#CCA66D",
+      "#CEA63D",
+      "#D59A61",
+      "#E5A26A",
+      "#F28228",
+      "#F5C069"
+    ],
+    "highlight": [
+      "#CED6E1",
+      "#D5DCDF",
+      "#E1D6BB",
+      "#E3D5BE",
+      "#E3DDD4",
+      "#E5D5B7",
+      "#E9E2D7",
+      "#EDE4DD",
+      "#EFE6D9",
+      "#F3D4B9",
+      "#F3E8DB"
+    ],
+    "shadow": [
+      "#0F1C0F",
+      "#101A0E",
+      "#121C13",
+      "#151F12",
+      "#172536",
+      "#1F1614",
+      "#37271B"
+    ]
+  },
+  "frames": [
+    {
+      "keyframe": "shot_000_0000.98s.png",
+      "shot": 0,
+      "colors": [
+        {
+          "hex": "#070B1E",
+          "rgb": [
+            7,
+            11,
+            30
+          ],
+          "share": 0.6749,
+          "h": 229.6,
+          "s": 0.763,
+          "v": 0.119,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#1B2148",
+          "rgb": [
+            27,
+            33,
+            72
+          ],
+          "share": 0.1564,
+          "h": 231.8,
+          "s": 0.632,
+          "v": 0.283,
+          "contrast_vs_bg": 1.26,
+          "role": "surface"
+        },
+        {
+          "hex": "#969B64",
+          "rgb": [
+            150,
+            155,
+            100
+          ],
+          "share": 0.0469,
+          "h": 65.4,
+          "s": 0.353,
+          "v": 0.608,
+          "contrast_vs_bg": 6.67,
+          "role": "surface"
+        },
+        {
+          "hex": "#D3D4C9",
+          "rgb": [
+            211,
+            212,
+            201
+          ],
+          "share": 0.0456,
+          "h": 65.3,
+          "s": 0.051,
+          "v": 0.832,
+          "contrast_vs_bg": 13.04,
+          "role": "surface"
+        },
+        {
+          "hex": "#3C6EA9",
+          "rgb": [
+            60,
+            110,
+            169
+          ],
+          "share": 0.0441,
+          "h": 212.5,
+          "s": 0.646,
+          "v": 0.662,
+          "contrast_vs_bg": 3.71,
+          "role": "accent"
+        },
+        {
+          "hex": "#565A42",
+          "rgb": [
+            86,
+            90,
+            66
+          ],
+          "share": 0.0321,
+          "h": 71.4,
+          "s": 0.27,
+          "v": 0.354,
+          "contrast_vs_bg": 2.73,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#070B1E",
+      "max_fg_contrast": 13.04
+    },
+    {
+      "keyframe": "shot_001_0002.57s.png",
+      "shot": 1,
+      "colors": [
+        {
+          "hex": "#AAA59C",
+          "rgb": [
+            170,
+            165,
+            156
+          ],
+          "share": 0.3093,
+          "h": 36.4,
+          "s": 0.084,
+          "v": 0.668,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#212455",
+          "rgb": [
+            33,
+            36,
+            85
+          ],
+          "share": 0.2337,
+          "h": 236.8,
+          "s": 0.609,
+          "v": 0.334,
+          "contrast_vs_bg": 5.92,
+          "role": "surface"
+        },
+        {
+          "hex": "#D7CCB1",
+          "rgb": [
+            215,
+            204,
+            177
+          ],
+          "share": 0.1917,
+          "h": 42.4,
+          "s": 0.176,
+          "v": 0.843,
+          "contrast_vs_bg": 1.54,
+          "role": "surface"
+        },
+        {
+          "hex": "#5C9365",
+          "rgb": [
+            92,
+            147,
+            101
+          ],
+          "share": 0.0938,
+          "h": 129.5,
+          "s": 0.369,
+          "v": 0.575,
+          "contrast_vs_bg": 1.47,
+          "role": "surface"
+        },
+        {
+          "hex": "#31703D",
+          "rgb": [
+            49,
+            112,
+            61
+          ],
+          "share": 0.0881,
+          "h": 131.5,
+          "s": 0.564,
+          "v": 0.438,
+          "contrast_vs_bg": 2.44,
+          "role": "surface"
+        },
+        {
+          "hex": "#AB9350",
+          "rgb": [
+            171,
+            147,
+            80
+          ],
+          "share": 0.0835,
+          "h": 44.3,
+          "s": 0.535,
+          "v": 0.67,
+          "contrast_vs_bg": 1.22,
+          "role": "accent"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#AAA59C",
+      "max_fg_contrast": 5.92
+    },
+    {
+      "keyframe": "shot_002_0003.62s.png",
+      "shot": 2,
+      "colors": [
+        {
+          "hex": "#BBB8B2",
+          "rgb": [
+            187,
+            184,
+            178
+          ],
+          "share": 0.326,
+          "h": 38.8,
+          "s": 0.045,
+          "v": 0.732,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#E9E2D7",
+          "rgb": [
+            233,
+            226,
+            215
+          ],
+          "share": 0.2065,
+          "h": 36.9,
+          "s": 0.077,
+          "v": 0.913,
+          "contrast_vs_bg": 1.54,
+          "role": "highlight"
+        },
+        {
+          "hex": "#8D9594",
+          "rgb": [
+            141,
+            149,
+            148
+          ],
+          "share": 0.1627,
+          "h": 172.3,
+          "s": 0.053,
+          "v": 0.584,
+          "contrast_vs_bg": 1.55,
+          "role": "surface"
+        },
+        {
+          "hex": "#C09F5B",
+          "rgb": [
+            192,
+            159,
+            91
+          ],
+          "share": 0.1547,
+          "h": 40.5,
+          "s": 0.525,
+          "v": 0.751,
+          "contrast_vs_bg": 1.27,
+          "role": "accent"
+        },
+        {
+          "hex": "#4B516E",
+          "rgb": [
+            75,
+            81,
+            110
+          ],
+          "share": 0.1105,
+          "h": 229.4,
+          "s": 0.32,
+          "v": 0.431,
+          "contrast_vs_bg": 3.93,
+          "role": "surface"
+        },
+        {
+          "hex": "#91BFF7",
+          "rgb": [
+            145,
+            191,
+            247
+          ],
+          "share": 0.0395,
+          "h": 212.8,
+          "s": 0.412,
+          "v": 0.968,
+          "contrast_vs_bg": 1.04,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#BBB8B2",
+      "max_fg_contrast": 3.93
+    },
+    {
+      "keyframe": "shot_003_0004.98s.png",
+      "shot": 3,
+      "colors": [
+        {
+          "hex": "#ECE1C9",
+          "rgb": [
+            236,
+            225,
+            201
+          ],
+          "share": 0.3055,
+          "h": 40.4,
+          "s": 0.148,
+          "v": 0.926,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#BEB4A8",
+          "rgb": [
+            190,
+            180,
+            168
+          ],
+          "share": 0.2996,
+          "h": 33.7,
+          "s": 0.115,
+          "v": 0.745,
+          "contrast_vs_bg": 1.57,
+          "role": "background"
+        },
+        {
+          "hex": "#3C3C57",
+          "rgb": [
+            60,
+            60,
+            87
+          ],
+          "share": 0.1391,
+          "h": 239.2,
+          "s": 0.318,
+          "v": 0.343,
+          "contrast_vs_bg": 8.19,
+          "role": "surface"
+        },
+        {
+          "hex": "#2D6537",
+          "rgb": [
+            45,
+            101,
+            55
+          ],
+          "share": 0.121,
+          "h": 130.1,
+          "s": 0.551,
+          "v": 0.396,
+          "contrast_vs_bg": 5.34,
+          "role": "surface"
+        },
+        {
+          "hex": "#BF944C",
+          "rgb": [
+            191,
+            148,
+            76
+          ],
+          "share": 0.0876,
+          "h": 37.3,
+          "s": 0.601,
+          "v": 0.749,
+          "contrast_vs_bg": 2.14,
+          "role": "accent"
+        },
+        {
+          "hex": "#151F12",
+          "rgb": [
+            21,
+            31,
+            18
+          ],
+          "share": 0.0472,
+          "h": 107.0,
+          "s": 0.427,
+          "v": 0.122,
+          "contrast_vs_bg": 13.08,
+          "role": "shadow"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#ECE1C9",
+      "max_fg_contrast": 13.08
+    },
+    {
+      "keyframe": "shot_004_0006.55s.png",
+      "shot": 4,
+      "colors": [
+        {
+          "hex": "#CFC5AA",
+          "rgb": [
+            207,
+            197,
+            170
+          ],
+          "share": 0.2939,
+          "h": 42.7,
+          "s": 0.178,
+          "v": 0.812,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#31723E",
+          "rgb": [
+            49,
+            114,
+            62
+          ],
+          "share": 0.2027,
+          "h": 131.5,
+          "s": 0.569,
+          "v": 0.447,
+          "contrast_vs_bg": 3.39,
+          "role": "surface"
+        },
+        {
+          "hex": "#4D9D57",
+          "rgb": [
+            77,
+            157,
+            87
+          ],
+          "share": 0.1921,
+          "h": 127.3,
+          "s": 0.509,
+          "v": 0.615,
+          "contrast_vs_bg": 1.95,
+          "role": "accent"
+        },
+        {
+          "hex": "#9C9E9F",
+          "rgb": [
+            156,
+            158,
+            159
+          ],
+          "share": 0.1527,
+          "h": 187.0,
+          "s": 0.015,
+          "v": 0.623,
+          "contrast_vs_bg": 1.57,
+          "role": "surface"
+        },
+        {
+          "hex": "#B7973A",
+          "rgb": [
+            183,
+            151,
+            58
+          ],
+          "share": 0.0965,
+          "h": 44.5,
+          "s": 0.686,
+          "v": 0.718,
+          "contrast_vs_bg": 1.63,
+          "role": "accent"
+        },
+        {
+          "hex": "#121C13",
+          "rgb": [
+            18,
+            28,
+            19
+          ],
+          "share": 0.0621,
+          "h": 128.3,
+          "s": 0.359,
+          "v": 0.108,
+          "contrast_vs_bg": 10.17,
+          "role": "shadow"
+        }
+      ],
+      "num_accents": 2,
+      "bg_hex": "#CFC5AA",
+      "max_fg_contrast": 10.17
+    },
+    {
+      "keyframe": "shot_005_0008.43s.png",
+      "shot": 5,
+      "colors": [
+        {
+          "hex": "#4C434C",
+          "rgb": [
+            76,
+            67,
+            76
+          ],
+          "share": 0.4371,
+          "h": 296.8,
+          "s": 0.116,
+          "v": 0.298,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#DDA238",
+          "rgb": [
+            221,
+            162,
+            56
+          ],
+          "share": 0.2385,
+          "h": 38.3,
+          "s": 0.745,
+          "v": 0.868,
+          "contrast_vs_bg": 4.2,
+          "role": "surface"
+        },
+        {
+          "hex": "#6F5B53",
+          "rgb": [
+            111,
+            91,
+            83
+          ],
+          "share": 0.1006,
+          "h": 16.1,
+          "s": 0.245,
+          "v": 0.433,
+          "contrast_vs_bg": 1.49,
+          "role": "surface"
+        },
+        {
+          "hex": "#AB2327",
+          "rgb": [
+            171,
+            35,
+            39
+          ],
+          "share": 0.1002,
+          "h": 358.2,
+          "s": 0.797,
+          "v": 0.67,
+          "contrast_vs_bg": 1.36,
+          "role": "accent"
+        },
+        {
+          "hex": "#54161C",
+          "rgb": [
+            84,
+            22,
+            28
+          ],
+          "share": 0.0898,
+          "h": 354.3,
+          "s": 0.733,
+          "v": 0.329,
+          "contrast_vs_bg": 1.47,
+          "role": "surface"
+        },
+        {
+          "hex": "#F2BE97",
+          "rgb": [
+            242,
+            190,
+            151
+          ],
+          "share": 0.0338,
+          "h": 25.7,
+          "s": 0.375,
+          "v": 0.948,
+          "contrast_vs_bg": 5.68,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#4C434C",
+      "max_fg_contrast": 5.68
+    },
+    {
+      "keyframe": "shot_006_0010.90s.png",
+      "shot": 6,
+      "colors": [
+        {
+          "hex": "#8D8378",
+          "rgb": [
+            141,
+            131,
+            120
+          ],
+          "share": 0.2844,
+          "h": 32.4,
+          "s": 0.149,
+          "v": 0.552,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#5B382E",
+          "rgb": [
+            91,
+            56,
+            46
+          ],
+          "share": 0.2087,
+          "h": 13.6,
+          "s": 0.495,
+          "v": 0.355,
+          "contrast_vs_bg": 2.76,
+          "role": "surface"
+        },
+        {
+          "hex": "#AE9E8C",
+          "rgb": [
+            174,
+            158,
+            140
+          ],
+          "share": 0.1671,
+          "h": 32.5,
+          "s": 0.199,
+          "v": 0.684,
+          "contrast_vs_bg": 1.43,
+          "role": "surface"
+        },
+        {
+          "hex": "#70665C",
+          "rgb": [
+            112,
+            102,
+            92
+          ],
+          "share": 0.1459,
+          "h": 30.2,
+          "s": 0.175,
+          "v": 0.439,
+          "contrast_vs_bg": 1.51,
+          "role": "surface"
+        },
+        {
+          "hex": "#37534A",
+          "rgb": [
+            55,
+            83,
+            74
+          ],
+          "share": 0.126,
+          "h": 161.5,
+          "s": 0.34,
+          "v": 0.325,
+          "contrast_vs_bg": 2.26,
+          "role": "surface"
+        },
+        {
+          "hex": "#E3D5BE",
+          "rgb": [
+            227,
+            213,
+            190
+          ],
+          "share": 0.0679,
+          "h": 37.1,
+          "s": 0.162,
+          "v": 0.891,
+          "contrast_vs_bg": 2.57,
+          "role": "highlight"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#8D8378",
+      "max_fg_contrast": 2.76
+    },
+    {
+      "keyframe": "shot_007_0012.98s.png",
+      "shot": 7,
+      "colors": [
+        {
+          "hex": "#E6DAB7",
+          "rgb": [
+            230,
+            218,
+            183
+          ],
+          "share": 0.2494,
+          "h": 44.8,
+          "s": 0.207,
+          "v": 0.903,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#B39156",
+          "rgb": [
+            179,
+            145,
+            86
+          ],
+          "share": 0.2493,
+          "h": 38.3,
+          "s": 0.521,
+          "v": 0.703,
+          "contrast_vs_bg": 2.12,
+          "role": "surface"
+        },
+        {
+          "hex": "#C9C9BA",
+          "rgb": [
+            201,
+            201,
+            186
+          ],
+          "share": 0.2349,
+          "h": 60.3,
+          "s": 0.075,
+          "v": 0.788,
+          "contrast_vs_bg": 1.2,
+          "role": "surface"
+        },
+        {
+          "hex": "#81725B",
+          "rgb": [
+            129,
+            114,
+            91
+          ],
+          "share": 0.1363,
+          "h": 37.6,
+          "s": 0.296,
+          "v": 0.505,
+          "contrast_vs_bg": 3.36,
+          "role": "surface"
+        },
+        {
+          "hex": "#675B34",
+          "rgb": [
+            103,
+            91,
+            52
+          ],
+          "share": 0.0756,
+          "h": 46.3,
+          "s": 0.492,
+          "v": 0.404,
+          "contrast_vs_bg": 4.83,
+          "role": "surface"
+        },
+        {
+          "hex": "#AFAC95",
+          "rgb": [
+            175,
+            172,
+            149
+          ],
+          "share": 0.0546,
+          "h": 51.9,
+          "s": 0.152,
+          "v": 0.688,
+          "contrast_vs_bg": 1.65,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#E6DAB7",
+      "max_fg_contrast": 4.83
+    },
+    {
+      "keyframe": "shot_008_0014.53s.png",
+      "shot": 8,
+      "colors": [
+        {
+          "hex": "#130A1C",
+          "rgb": [
+            19,
+            10,
+            28
+          ],
+          "share": 0.2907,
+          "h": 271.8,
+          "s": 0.658,
+          "v": 0.11,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#D75515",
+          "rgb": [
+            215,
+            85,
+            21
+          ],
+          "share": 0.2169,
+          "h": 19.9,
+          "s": 0.901,
+          "v": 0.842,
+          "contrast_vs_bg": 4.78,
+          "role": "surface"
+        },
+        {
+          "hex": "#461211",
+          "rgb": [
+            70,
+            18,
+            17
+          ],
+          "share": 0.1799,
+          "h": 1.4,
+          "s": 0.762,
+          "v": 0.275,
+          "contrast_vs_bg": 1.25,
+          "role": "surface"
+        },
+        {
+          "hex": "#F28228",
+          "rgb": [
+            242,
+            130,
+            40
+          ],
+          "share": 0.1651,
+          "h": 26.9,
+          "s": 0.836,
+          "v": 0.95,
+          "contrast_vs_bg": 7.35,
+          "role": "accent"
+        },
+        {
+          "hex": "#8B2912",
+          "rgb": [
+            139,
+            41,
+            18
+          ],
+          "share": 0.1069,
+          "h": 11.3,
+          "s": 0.87,
+          "v": 0.546,
+          "contrast_vs_bg": 2.23,
+          "role": "surface"
+        },
+        {
+          "hex": "#F5C069",
+          "rgb": [
+            245,
+            192,
+            105
+          ],
+          "share": 0.0406,
+          "h": 37.0,
+          "s": 0.572,
+          "v": 0.963,
+          "contrast_vs_bg": 11.61,
+          "role": "accent"
+        }
+      ],
+      "num_accents": 2,
+      "bg_hex": "#130A1C",
+      "max_fg_contrast": 11.61
+    },
+    {
+      "keyframe": "shot_009_0015.97s.png",
+      "shot": 9,
+      "colors": [
+        {
+          "hex": "#DED6BE",
+          "rgb": [
+            222,
+            214,
+            190
+          ],
+          "share": 0.3274,
+          "h": 45.8,
+          "s": 0.142,
+          "v": 0.87,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#A3A3A3",
+          "rgb": [
+            163,
+            163,
+            163
+          ],
+          "share": 0.2376,
+          "h": 155.9,
+          "s": 0.001,
+          "v": 0.638,
+          "contrast_vs_bg": 1.74,
+          "role": "surface"
+        },
+        {
+          "hex": "#357246",
+          "rgb": [
+            53,
+            114,
+            70
+          ],
+          "share": 0.1713,
+          "h": 137.1,
+          "s": 0.534,
+          "v": 0.446,
+          "contrast_vs_bg": 3.97,
+          "role": "surface"
+        },
+        {
+          "hex": "#63926B",
+          "rgb": [
+            99,
+            146,
+            107
+          ],
+          "share": 0.119,
+          "h": 129.5,
+          "s": 0.321,
+          "v": 0.574,
+          "contrast_vs_bg": 2.47,
+          "role": "surface"
+        },
+        {
+          "hex": "#C0A149",
+          "rgb": [
+            192,
+            161,
+            73
+          ],
+          "share": 0.0932,
+          "h": 44.4,
+          "s": 0.618,
+          "v": 0.752,
+          "contrast_vs_bg": 1.72,
+          "role": "accent"
+        },
+        {
+          "hex": "#172536",
+          "rgb": [
+            23,
+            37,
+            54
+          ],
+          "share": 0.0516,
+          "h": 212.0,
+          "s": 0.576,
+          "v": 0.211,
+          "contrast_vs_bg": 10.68,
+          "role": "shadow"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#DED6BE",
+      "max_fg_contrast": 10.68
+    },
+    {
+      "keyframe": "shot_010_0017.72s.png",
+      "shot": 10,
+      "colors": [
+        {
+          "hex": "#BFB5A3",
+          "rgb": [
+            191,
+            181,
+            163
+          ],
+          "share": 0.2637,
+          "h": 39.4,
+          "s": 0.145,
+          "v": 0.748,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#B2964B",
+          "rgb": [
+            178,
+            150,
+            75
+          ],
+          "share": 0.1958,
+          "h": 43.9,
+          "s": 0.581,
+          "v": 0.697,
+          "contrast_vs_bg": 1.41,
+          "role": "accent"
+        },
+        {
+          "hex": "#E1D6BB",
+          "rgb": [
+            225,
+            214,
+            187
+          ],
+          "share": 0.194,
+          "h": 42.2,
+          "s": 0.168,
+          "v": 0.883,
+          "contrast_vs_bg": 1.4,
+          "role": "highlight"
+        },
+        {
+          "hex": "#263054",
+          "rgb": [
+            38,
+            48,
+            84
+          ],
+          "share": 0.1199,
+          "h": 226.7,
+          "s": 0.552,
+          "v": 0.33,
+          "contrast_vs_bg": 6.34,
+          "role": "surface"
+        },
+        {
+          "hex": "#97948A",
+          "rgb": [
+            151,
+            148,
+            138
+          ],
+          "share": 0.1155,
+          "h": 46.9,
+          "s": 0.085,
+          "v": 0.591,
+          "contrast_vs_bg": 1.5,
+          "role": "surface"
+        },
+        {
+          "hex": "#529857",
+          "rgb": [
+            82,
+            152,
+            87
+          ],
+          "share": 0.1111,
+          "h": 124.9,
+          "s": 0.463,
+          "v": 0.596,
+          "contrast_vs_bg": 1.73,
+          "role": "accent"
+        }
+      ],
+      "num_accents": 2,
+      "bg_hex": "#BFB5A3",
+      "max_fg_contrast": 6.34
+    },
+    {
+      "keyframe": "shot_011_0020.62s.png",
+      "shot": 11,
+      "colors": [
+        {
+          "hex": "#D1C8B4",
+          "rgb": [
+            209,
+            200,
+            180
+          ],
+          "share": 0.2796,
+          "h": 40.6,
+          "s": 0.14,
+          "v": 0.82,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#9A9DA0",
+          "rgb": [
+            154,
+            157,
+            160
+          ],
+          "share": 0.2114,
+          "h": 212.4,
+          "s": 0.034,
+          "v": 0.627,
+          "contrast_vs_bg": 1.64,
+          "role": "surface"
+        },
+        {
+          "hex": "#275B35",
+          "rgb": [
+            39,
+            91,
+            53
+          ],
+          "share": 0.1861,
+          "h": 136.1,
+          "s": 0.574,
+          "v": 0.356,
+          "contrast_vs_bg": 4.8,
+          "role": "surface"
+        },
+        {
+          "hex": "#5A8A69",
+          "rgb": [
+            90,
+            138,
+            105
+          ],
+          "share": 0.1512,
+          "h": 138.3,
+          "s": 0.347,
+          "v": 0.542,
+          "contrast_vs_bg": 2.4,
+          "role": "surface"
+        },
+        {
+          "hex": "#B5994A",
+          "rgb": [
+            181,
+            153,
+            74
+          ],
+          "share": 0.1016,
+          "h": 44.0,
+          "s": 0.59,
+          "v": 0.711,
+          "contrast_vs_bg": 1.66,
+          "role": "accent"
+        },
+        {
+          "hex": "#568FE1",
+          "rgb": [
+            86,
+            143,
+            225
+          ],
+          "share": 0.0701,
+          "h": 215.6,
+          "s": 0.618,
+          "v": 0.883,
+          "contrast_vs_bg": 1.97,
+          "role": "accent"
+        }
+      ],
+      "num_accents": 2,
+      "bg_hex": "#D1C8B4",
+      "max_fg_contrast": 4.8
+    },
+    {
+      "keyframe": "shot_012_0024.85s.png",
+      "shot": 12,
+      "colors": [
+        {
+          "hex": "#C6AC91",
+          "rgb": [
+            198,
+            172,
+            145
+          ],
+          "share": 0.2923,
+          "h": 30.4,
+          "s": 0.267,
+          "v": 0.778,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#4A9D52",
+          "rgb": [
+            74,
+            157,
+            82
+          ],
+          "share": 0.2283,
+          "h": 126.0,
+          "s": 0.532,
+          "v": 0.616,
+          "contrast_vs_bg": 1.56,
+          "role": "surface"
+        },
+        {
+          "hex": "#2F6E39",
+          "rgb": [
+            47,
+            110,
+            57
+          ],
+          "share": 0.1986,
+          "h": 129.7,
+          "s": 0.573,
+          "v": 0.433,
+          "contrast_vs_bg": 2.85,
+          "role": "surface"
+        },
+        {
+          "hex": "#B38741",
+          "rgb": [
+            179,
+            135,
+            65
+          ],
+          "share": 0.1594,
+          "h": 36.9,
+          "s": 0.637,
+          "v": 0.703,
+          "contrast_vs_bg": 1.5,
+          "role": "accent"
+        },
+        {
+          "hex": "#101A0E",
+          "rgb": [
+            16,
+            26,
+            14
+          ],
+          "share": 0.0717,
+          "h": 105.9,
+          "s": 0.467,
+          "v": 0.101,
+          "contrast_vs_bg": 8.26,
+          "role": "shadow"
+        },
+        {
+          "hex": "#EFE6D9",
+          "rgb": [
+            239,
+            230,
+            217
+          ],
+          "share": 0.0496,
+          "h": 35.1,
+          "s": 0.091,
+          "v": 0.936,
+          "contrast_vs_bg": 1.75,
+          "role": "highlight"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#C6AC91",
+      "max_fg_contrast": 8.26
+    },
+    {
+      "keyframe": "shot_013_0027.75s.png",
+      "shot": 13,
+      "colors": [
+        {
+          "hex": "#56B35E",
+          "rgb": [
+            86,
+            179,
+            94
+          ],
+          "share": 0.2377,
+          "h": 125.2,
+          "s": 0.52,
+          "v": 0.703,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#B8A49B",
+          "rgb": [
+            184,
+            164,
+            155
+          ],
+          "share": 0.2275,
+          "h": 19.1,
+          "s": 0.158,
+          "v": 0.72,
+          "contrast_vs_bg": 1.1,
+          "role": "surface"
+        },
+        {
+          "hex": "#347B40",
+          "rgb": [
+            52,
+            123,
+            64
+          ],
+          "share": 0.1846,
+          "h": 130.5,
+          "s": 0.577,
+          "v": 0.481,
+          "contrast_vs_bg": 1.98,
+          "role": "surface"
+        },
+        {
+          "hex": "#E5D5B7",
+          "rgb": [
+            229,
+            213,
+            183
+          ],
+          "share": 0.1809,
+          "h": 39.5,
+          "s": 0.201,
+          "v": 0.896,
+          "contrast_vs_bg": 1.82,
+          "role": "highlight"
+        },
+        {
+          "hex": "#CEA63D",
+          "rgb": [
+            206,
+            166,
+            61
+          ],
+          "share": 0.1094,
+          "h": 43.4,
+          "s": 0.702,
+          "v": 0.808,
+          "contrast_vs_bg": 1.14,
+          "role": "accent"
+        },
+        {
+          "hex": "#0F1C0F",
+          "rgb": [
+            15,
+            28,
+            15
+          ],
+          "share": 0.06,
+          "h": 122.4,
+          "s": 0.471,
+          "v": 0.11,
+          "contrast_vs_bg": 6.71,
+          "role": "shadow"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#56B35E",
+      "max_fg_contrast": 6.71
+    },
+    {
+      "keyframe": "shot_014_0029.50s.png",
+      "shot": 14,
+      "colors": [
+        {
+          "hex": "#DFD3B9",
+          "rgb": [
+            223,
+            211,
+            185
+          ],
+          "share": 0.2974,
+          "h": 40.3,
+          "s": 0.171,
+          "v": 0.875,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#B9B3A4",
+          "rgb": [
+            185,
+            179,
+            164
+          ],
+          "share": 0.2448,
+          "h": 42.4,
+          "s": 0.117,
+          "v": 0.726,
+          "contrast_vs_bg": 1.41,
+          "role": "surface"
+        },
+        {
+          "hex": "#4C9853",
+          "rgb": [
+            76,
+            152,
+            83
+          ],
+          "share": 0.2336,
+          "h": 125.2,
+          "s": 0.499,
+          "v": 0.598,
+          "contrast_vs_bg": 2.39,
+          "role": "surface"
+        },
+        {
+          "hex": "#868885",
+          "rgb": [
+            134,
+            136,
+            133
+          ],
+          "share": 0.0983,
+          "h": 100.9,
+          "s": 0.019,
+          "v": 0.532,
+          "contrast_vs_bg": 2.41,
+          "role": "surface"
+        },
+        {
+          "hex": "#B9983F",
+          "rgb": [
+            185,
+            152,
+            63
+          ],
+          "share": 0.094,
+          "h": 43.7,
+          "s": 0.661,
+          "v": 0.726,
+          "contrast_vs_bg": 1.86,
+          "role": "accent"
+        },
+        {
+          "hex": "#24412B",
+          "rgb": [
+            36,
+            65,
+            43
+          ],
+          "share": 0.0318,
+          "h": 134.0,
+          "s": 0.448,
+          "v": 0.255,
+          "contrast_vs_bg": 7.59,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#DFD3B9",
+      "max_fg_contrast": 7.59
+    },
+    {
+      "keyframe": "shot_015_0031.83s.png",
+      "shot": 15,
+      "colors": [
+        {
+          "hex": "#B5B3AE",
+          "rgb": [
+            181,
+            179,
+            174
+          ],
+          "share": 0.2915,
+          "h": 38.2,
+          "s": 0.038,
+          "v": 0.71,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#8D9391",
+          "rgb": [
+            141,
+            147,
+            145
+          ],
+          "share": 0.2011,
+          "h": 159.3,
+          "s": 0.037,
+          "v": 0.575,
+          "contrast_vs_bg": 1.49,
+          "role": "surface"
+        },
+        {
+          "hex": "#E3DDD4",
+          "rgb": [
+            227,
+            221,
+            212
+          ],
+          "share": 0.1991,
+          "h": 37.2,
+          "s": 0.067,
+          "v": 0.889,
+          "contrast_vs_bg": 1.55,
+          "role": "highlight"
+        },
+        {
+          "hex": "#B7985A",
+          "rgb": [
+            183,
+            152,
+            90
+          ],
+          "share": 0.1579,
+          "h": 40.1,
+          "s": 0.507,
+          "v": 0.716,
+          "contrast_vs_bg": 1.31,
+          "role": "accent"
+        },
+        {
+          "hex": "#4C516D",
+          "rgb": [
+            76,
+            81,
+            109
+          ],
+          "share": 0.1084,
+          "h": 229.9,
+          "s": 0.304,
+          "v": 0.426,
+          "contrast_vs_bg": 3.71,
+          "role": "surface"
+        },
+        {
+          "hex": "#8DBDF7",
+          "rgb": [
+            141,
+            189,
+            247
+          ],
+          "share": 0.042,
+          "h": 213.1,
+          "s": 0.428,
+          "v": 0.969,
+          "contrast_vs_bg": 1.07,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#B5B3AE",
+      "max_fg_contrast": 3.71
+    },
+    {
+      "keyframe": "shot_016_0036.32s.png",
+      "shot": 16,
+      "colors": [
+        {
+          "hex": "#1B243E",
+          "rgb": [
+            27,
+            36,
+            62
+          ],
+          "share": 0.4184,
+          "h": 225.2,
+          "s": 0.564,
+          "v": 0.245,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#8A8A95",
+          "rgb": [
+            138,
+            138,
+            149
+          ],
+          "share": 0.1584,
+          "h": 239.0,
+          "s": 0.078,
+          "v": 0.586,
+          "contrast_vs_bg": 4.49,
+          "role": "surface"
+        },
+        {
+          "hex": "#47516B",
+          "rgb": [
+            71,
+            81,
+            107
+          ],
+          "share": 0.1436,
+          "h": 222.0,
+          "s": 0.339,
+          "v": 0.419,
+          "contrast_vs_bg": 1.94,
+          "role": "surface"
+        },
+        {
+          "hex": "#BFB2AE",
+          "rgb": [
+            191,
+            178,
+            174
+          ],
+          "share": 0.1269,
+          "h": 15.1,
+          "s": 0.089,
+          "v": 0.748,
+          "contrast_vs_bg": 7.45,
+          "role": "surface"
+        },
+        {
+          "hex": "#7C553E",
+          "rgb": [
+            124,
+            85,
+            62
+          ],
+          "share": 0.1105,
+          "h": 22.1,
+          "s": 0.503,
+          "v": 0.488,
+          "contrast_vs_bg": 2.36,
+          "role": "surface"
+        },
+        {
+          "hex": "#C88850",
+          "rgb": [
+            200,
+            136,
+            80
+          ],
+          "share": 0.0422,
+          "h": 27.7,
+          "s": 0.601,
+          "v": 0.786,
+          "contrast_vs_bg": 5.18,
+          "role": "accent"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#1B243E",
+      "max_fg_contrast": 7.45
+    },
+    {
+      "keyframe": "shot_017_0040.28s.png",
+      "shot": 17,
+      "colors": [
+        {
+          "hex": "#AF7C57",
+          "rgb": [
+            175,
+            124,
+            87
+          ],
+          "share": 0.2366,
+          "h": 25.5,
+          "s": 0.503,
+          "v": 0.686,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#323244",
+          "rgb": [
+            50,
+            50,
+            68
+          ],
+          "share": 0.1833,
+          "h": 240.0,
+          "s": 0.261,
+          "v": 0.268,
+          "contrast_vs_bg": 3.49,
+          "role": "surface"
+        },
+        {
+          "hex": "#724230",
+          "rgb": [
+            114,
+            66,
+            48
+          ],
+          "share": 0.183,
+          "h": 16.7,
+          "s": 0.582,
+          "v": 0.446,
+          "contrast_vs_bg": 2.3,
+          "role": "surface"
+        },
+        {
+          "hex": "#858387",
+          "rgb": [
+            133,
+            131,
+            135
+          ],
+          "share": 0.1508,
+          "h": 266.6,
+          "s": 0.03,
+          "v": 0.529,
+          "contrast_vs_bg": 1.04,
+          "role": "surface"
+        },
+        {
+          "hex": "#1F1614",
+          "rgb": [
+            31,
+            22,
+            20
+          ],
+          "share": 0.1311,
+          "h": 14.3,
+          "s": 0.37,
+          "v": 0.122,
+          "contrast_vs_bg": 4.94,
+          "role": "shadow"
+        },
+        {
+          "hex": "#D3C5B5",
+          "rgb": [
+            211,
+            197,
+            181
+          ],
+          "share": 0.1151,
+          "h": 32.9,
+          "s": 0.144,
+          "v": 0.828,
+          "contrast_vs_bg": 2.13,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#AF7C57",
+      "max_fg_contrast": 4.94
+    },
+    {
+      "keyframe": "shot_018_0041.82s.png",
+      "shot": 18,
+      "colors": [
+        {
+          "hex": "#0D152D",
+          "rgb": [
+            13,
+            21,
+            45
+          ],
+          "share": 0.5104,
+          "h": 226.4,
+          "s": 0.701,
+          "v": 0.176,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#242D4C",
+          "rgb": [
+            36,
+            45,
+            76
+          ],
+          "share": 0.3614,
+          "h": 225.5,
+          "s": 0.53,
+          "v": 0.297,
+          "contrast_vs_bg": 1.34,
+          "role": "background"
+        },
+        {
+          "hex": "#393E57",
+          "rgb": [
+            57,
+            62,
+            87
+          ],
+          "share": 0.0882,
+          "h": 229.9,
+          "s": 0.345,
+          "v": 0.342,
+          "contrast_vs_bg": 1.72,
+          "role": "surface"
+        },
+        {
+          "hex": "#626E94",
+          "rgb": [
+            98,
+            110,
+            148
+          ],
+          "share": 0.0273,
+          "h": 226.1,
+          "s": 0.335,
+          "v": 0.58,
+          "contrast_vs_bg": 3.59,
+          "role": "surface"
+        },
+        {
+          "hex": "#CCA66D",
+          "rgb": [
+            204,
+            166,
+            109
+          ],
+          "share": 0.0097,
+          "h": 36.3,
+          "s": 0.463,
+          "v": 0.798,
+          "contrast_vs_bg": 7.95,
+          "role": "accent"
+        },
+        {
+          "hex": "#EDE4DD",
+          "rgb": [
+            237,
+            228,
+            221
+          ],
+          "share": 0.0031,
+          "h": 28.0,
+          "s": 0.068,
+          "v": 0.929,
+          "contrast_vs_bg": 14.4,
+          "role": "highlight"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#0D152D",
+      "max_fg_contrast": 14.4
+    },
+    {
+      "keyframe": "shot_019_0043.97s.png",
+      "shot": 19,
+      "colors": [
+        {
+          "hex": "#9A7A54",
+          "rgb": [
+            154,
+            122,
+            84
+          ],
+          "share": 0.3047,
+          "h": 33.1,
+          "s": 0.454,
+          "v": 0.603,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#6C563D",
+          "rgb": [
+            108,
+            86,
+            61
+          ],
+          "share": 0.1697,
+          "h": 31.8,
+          "s": 0.441,
+          "v": 0.424,
+          "contrast_vs_bg": 1.74,
+          "role": "surface"
+        },
+        {
+          "hex": "#D59A61",
+          "rgb": [
+            213,
+            154,
+            97
+          ],
+          "share": 0.1687,
+          "h": 29.5,
+          "s": 0.544,
+          "v": 0.834,
+          "contrast_vs_bg": 1.63,
+          "role": "accent"
+        },
+        {
+          "hex": "#382A29",
+          "rgb": [
+            56,
+            42,
+            41
+          ],
+          "share": 0.1592,
+          "h": 4.6,
+          "s": 0.265,
+          "v": 0.22,
+          "contrast_vs_bg": 3.45,
+          "role": "surface"
+        },
+        {
+          "hex": "#8B342F",
+          "rgb": [
+            139,
+            52,
+            47
+          ],
+          "share": 0.1073,
+          "h": 3.1,
+          "s": 0.662,
+          "v": 0.545,
+          "contrast_vs_bg": 2.01,
+          "role": "surface"
+        },
+        {
+          "hex": "#EECBA3",
+          "rgb": [
+            238,
+            203,
+            163
+          ],
+          "share": 0.0903,
+          "h": 32.1,
+          "s": 0.316,
+          "v": 0.935,
+          "contrast_vs_bg": 2.59,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#9A7A54",
+      "max_fg_contrast": 3.45
+    },
+    {
+      "keyframe": "shot_020_0046.00s.png",
+      "shot": 20,
+      "colors": [
+        {
+          "hex": "#797D5D",
+          "rgb": [
+            121,
+            125,
+            93
+          ],
+          "share": 0.4176,
+          "h": 66.9,
+          "s": 0.25,
+          "v": 0.488,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#8CA0B2",
+          "rgb": [
+            140,
+            160,
+            178
+          ],
+          "share": 0.1626,
+          "h": 209.0,
+          "s": 0.213,
+          "v": 0.699,
+          "contrast_vs_bg": 1.59,
+          "role": "surface"
+        },
+        {
+          "hex": "#505F51",
+          "rgb": [
+            80,
+            95,
+            81
+          ],
+          "share": 0.1571,
+          "h": 122.7,
+          "s": 0.157,
+          "v": 0.373,
+          "contrast_vs_bg": 1.58,
+          "role": "surface"
+        },
+        {
+          "hex": "#4E3327",
+          "rgb": [
+            78,
+            51,
+            39
+          ],
+          "share": 0.1018,
+          "h": 18.9,
+          "s": 0.493,
+          "v": 0.304,
+          "contrast_vs_bg": 2.68,
+          "role": "surface"
+        },
+        {
+          "hex": "#D7D3CC",
+          "rgb": [
+            215,
+            211,
+            204
+          ],
+          "share": 0.0926,
+          "h": 37.6,
+          "s": 0.054,
+          "v": 0.844,
+          "contrast_vs_bg": 2.87,
+          "role": "surface"
+        },
+        {
+          "hex": "#CBA07E",
+          "rgb": [
+            203,
+            160,
+            126
+          ],
+          "share": 0.0683,
+          "h": 27.0,
+          "s": 0.381,
+          "v": 0.795,
+          "contrast_vs_bg": 1.81,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#797D5D",
+      "max_fg_contrast": 2.87
+    },
+    {
+      "keyframe": "shot_021_0047.77s.png",
+      "shot": 21,
+      "colors": [
+        {
+          "hex": "#99B4D1",
+          "rgb": [
+            153,
+            180,
+            209
+          ],
+          "share": 0.3588,
+          "h": 211.3,
+          "s": 0.265,
+          "v": 0.818,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#787F5B",
+          "rgb": [
+            120,
+            127,
+            91
+          ],
+          "share": 0.2687,
+          "h": 70.6,
+          "s": 0.282,
+          "v": 0.496,
+          "contrast_vs_bg": 1.97,
+          "role": "background"
+        },
+        {
+          "hex": "#819089",
+          "rgb": [
+            129,
+            144,
+            137
+          ],
+          "share": 0.1304,
+          "h": 151.2,
+          "s": 0.108,
+          "v": 0.565,
+          "contrast_vs_bg": 1.56,
+          "role": "surface"
+        },
+        {
+          "hex": "#4F6753",
+          "rgb": [
+            79,
+            103,
+            83
+          ],
+          "share": 0.1292,
+          "h": 129.6,
+          "s": 0.23,
+          "v": 0.404,
+          "contrast_vs_bg": 2.89,
+          "role": "surface"
+        },
+        {
+          "hex": "#CED6E1",
+          "rgb": [
+            206,
+            214,
+            225
+          ],
+          "share": 0.0861,
+          "h": 214.5,
+          "s": 0.084,
+          "v": 0.884,
+          "contrast_vs_bg": 1.46,
+          "role": "highlight"
+        },
+        {
+          "hex": "#57412E",
+          "rgb": [
+            87,
+            65,
+            46
+          ],
+          "share": 0.0267,
+          "h": 27.1,
+          "s": 0.47,
+          "v": 0.341,
+          "contrast_vs_bg": 4.45,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#99B4D1",
+      "max_fg_contrast": 4.45
+    },
+    {
+      "keyframe": "shot_022_0049.77s.png",
+      "shot": 22,
+      "colors": [
+        {
+          "hex": "#080C1F",
+          "rgb": [
+            8,
+            12,
+            31
+          ],
+          "share": 0.4017,
+          "h": 229.7,
+          "s": 0.746,
+          "v": 0.122,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#919D5C",
+          "rgb": [
+            145,
+            157,
+            92
+          ],
+          "share": 0.1784,
+          "h": 71.6,
+          "s": 0.416,
+          "v": 0.617,
+          "contrast_vs_bg": 6.63,
+          "role": "surface"
+        },
+        {
+          "hex": "#192452",
+          "rgb": [
+            25,
+            36,
+            82
+          ],
+          "share": 0.1641,
+          "h": 228.4,
+          "s": 0.689,
+          "v": 0.321,
+          "contrast_vs_bg": 1.31,
+          "role": "surface"
+        },
+        {
+          "hex": "#336AA8",
+          "rgb": [
+            51,
+            106,
+            168
+          ],
+          "share": 0.1478,
+          "h": 211.6,
+          "s": 0.698,
+          "v": 0.658,
+          "contrast_vs_bg": 3.48,
+          "role": "accent"
+        },
+        {
+          "hex": "#A8C5E3",
+          "rgb": [
+            168,
+            197,
+            227
+          ],
+          "share": 0.0685,
+          "h": 210.1,
+          "s": 0.26,
+          "v": 0.889,
+          "contrast_vs_bg": 10.86,
+          "role": "surface"
+        },
+        {
+          "hex": "#5C5A3B",
+          "rgb": [
+            92,
+            90,
+            59
+          ],
+          "share": 0.0395,
+          "h": 56.6,
+          "s": 0.362,
+          "v": 0.361,
+          "contrast_vs_bg": 2.75,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#080C1F",
+      "max_fg_contrast": 10.86
+    },
+    {
+      "keyframe": "shot_023_0051.47s.png",
+      "shot": 23,
+      "colors": [
+        {
+          "hex": "#808567",
+          "rgb": [
+            128,
+            133,
+            103
+          ],
+          "share": 0.407,
+          "h": 69.6,
+          "s": 0.227,
+          "v": 0.521,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#576050",
+          "rgb": [
+            87,
+            96,
+            80
+          ],
+          "share": 0.1576,
+          "h": 94.6,
+          "s": 0.168,
+          "v": 0.378,
+          "contrast_vs_bg": 1.71,
+          "role": "surface"
+        },
+        {
+          "hex": "#95A7BC",
+          "rgb": [
+            149,
+            167,
+            188
+          ],
+          "share": 0.1285,
+          "h": 212.5,
+          "s": 0.211,
+          "v": 0.739,
+          "contrast_vs_bg": 1.56,
+          "role": "surface"
+        },
+        {
+          "hex": "#55382A",
+          "rgb": [
+            85,
+            56,
+            42
+          ],
+          "share": 0.123,
+          "h": 19.3,
+          "s": 0.509,
+          "v": 0.333,
+          "contrast_vs_bg": 2.75,
+          "role": "surface"
+        },
+        {
+          "hex": "#BD9B72",
+          "rgb": [
+            189,
+            155,
+            114
+          ],
+          "share": 0.1044,
+          "h": 32.4,
+          "s": 0.398,
+          "v": 0.742,
+          "contrast_vs_bg": 1.48,
+          "role": "surface"
+        },
+        {
+          "hex": "#D7D4CF",
+          "rgb": [
+            215,
+            212,
+            207
+          ],
+          "share": 0.0795,
+          "h": 36.3,
+          "s": 0.041,
+          "v": 0.845,
+          "contrast_vs_bg": 2.6,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#808567",
+      "max_fg_contrast": 2.75
+    },
+    {
+      "keyframe": "shot_024_0053.43s.png",
+      "shot": 24,
+      "colors": [
+        {
+          "hex": "#544D57",
+          "rgb": [
+            84,
+            77,
+            87
+          ],
+          "share": 0.2758,
+          "h": 278.6,
+          "s": 0.109,
+          "v": 0.341,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#76413B",
+          "rgb": [
+            118,
+            65,
+            59
+          ],
+          "share": 0.2743,
+          "h": 5.5,
+          "s": 0.498,
+          "v": 0.464,
+          "contrast_vs_bg": 1.01,
+          "role": "background"
+        },
+        {
+          "hex": "#502D25",
+          "rgb": [
+            80,
+            45,
+            37
+          ],
+          "share": 0.2497,
+          "h": 10.6,
+          "s": 0.533,
+          "v": 0.314,
+          "contrast_vs_bg": 1.48,
+          "role": "surface"
+        },
+        {
+          "hex": "#E9BC94",
+          "rgb": [
+            233,
+            188,
+            148
+          ],
+          "share": 0.1138,
+          "h": 27.9,
+          "s": 0.366,
+          "v": 0.914,
+          "contrast_vs_bg": 4.69,
+          "role": "surface"
+        },
+        {
+          "hex": "#B2894E",
+          "rgb": [
+            178,
+            137,
+            78
+          ],
+          "share": 0.0604,
+          "h": 35.4,
+          "s": 0.564,
+          "v": 0.697,
+          "contrast_vs_bg": 2.55,
+          "role": "accent"
+        },
+        {
+          "hex": "#F3E8DB",
+          "rgb": [
+            243,
+            232,
+            219
+          ],
+          "share": 0.026,
+          "h": 31.6,
+          "s": 0.099,
+          "v": 0.954,
+          "contrast_vs_bg": 6.75,
+          "role": "highlight"
+        }
+      ],
+      "num_accents": 1,
+      "bg_hex": "#544D57",
+      "max_fg_contrast": 6.75
+    },
+    {
+      "keyframe": "shot_025_0056.63s.png",
+      "shot": 25,
+      "colors": [
+        {
+          "hex": "#727954",
+          "rgb": [
+            114,
+            121,
+            84
+          ],
+          "share": 0.3855,
+          "h": 72.0,
+          "s": 0.304,
+          "v": 0.474,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#96ADC9",
+          "rgb": [
+            150,
+            173,
+            201
+          ],
+          "share": 0.1644,
+          "h": 212.4,
+          "s": 0.252,
+          "v": 0.787,
+          "contrast_vs_bg": 1.99,
+          "role": "surface"
+        },
+        {
+          "hex": "#868D84",
+          "rgb": [
+            134,
+            141,
+            132
+          ],
+          "share": 0.1531,
+          "h": 105.6,
+          "s": 0.067,
+          "v": 0.555,
+          "contrast_vs_bg": 1.34,
+          "role": "surface"
+        },
+        {
+          "hex": "#4B5B49",
+          "rgb": [
+            75,
+            91,
+            73
+          ],
+          "share": 0.117,
+          "h": 115.9,
+          "s": 0.191,
+          "v": 0.356,
+          "contrast_vs_bg": 1.58,
+          "role": "surface"
+        },
+        {
+          "hex": "#482A25",
+          "rgb": [
+            72,
+            42,
+            37
+          ],
+          "share": 0.0981,
+          "h": 9.1,
+          "s": 0.493,
+          "v": 0.284,
+          "contrast_vs_bg": 2.8,
+          "role": "surface"
+        },
+        {
+          "hex": "#CDCBCC",
+          "rgb": [
+            205,
+            203,
+            204
+          ],
+          "share": 0.082,
+          "h": 323.2,
+          "s": 0.014,
+          "v": 0.806,
+          "contrast_vs_bg": 2.84,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#727954",
+      "max_fg_contrast": 2.84
+    },
+    {
+      "keyframe": "shot_026_0059.80s.png",
+      "shot": 26,
+      "colors": [
+        {
+          "hex": "#9C7D55",
+          "rgb": [
+            156,
+            125,
+            85
+          ],
+          "share": 0.2728,
+          "h": 34.5,
+          "s": 0.457,
+          "v": 0.61,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#E1B07F",
+          "rgb": [
+            225,
+            176,
+            127
+          ],
+          "share": 0.2357,
+          "h": 29.9,
+          "s": 0.436,
+          "v": 0.881,
+          "contrast_vs_bg": 1.96,
+          "role": "surface"
+        },
+        {
+          "hex": "#704A38",
+          "rgb": [
+            112,
+            74,
+            56
+          ],
+          "share": 0.1894,
+          "h": 18.7,
+          "s": 0.5,
+          "v": 0.441,
+          "contrast_vs_bg": 2.01,
+          "role": "surface"
+        },
+        {
+          "hex": "#37271B",
+          "rgb": [
+            55,
+            39,
+            27
+          ],
+          "share": 0.1602,
+          "h": 24.1,
+          "s": 0.508,
+          "v": 0.218,
+          "contrast_vs_bg": 3.73,
+          "role": "shadow"
+        },
+        {
+          "hex": "#D5DCDF",
+          "rgb": [
+            213,
+            220,
+            223
+          ],
+          "share": 0.086,
+          "h": 197.5,
+          "s": 0.045,
+          "v": 0.876,
+          "contrast_vs_bg": 2.76,
+          "role": "highlight"
+        },
+        {
+          "hex": "#747B88",
+          "rgb": [
+            116,
+            123,
+            136
+          ],
+          "share": 0.0558,
+          "h": 218.2,
+          "s": 0.146,
+          "v": 0.532,
+          "contrast_vs_bg": 1.11,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#9C7D55",
+      "max_fg_contrast": 3.73
+    },
+    {
+      "keyframe": "shot_027_0063.30s.png",
+      "shot": 27,
+      "colors": [
+        {
+          "hex": "#81865F",
+          "rgb": [
+            129,
+            134,
+            95
+          ],
+          "share": 0.3153,
+          "h": 66.8,
+          "s": 0.29,
+          "v": 0.524,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#515745",
+          "rgb": [
+            81,
+            87,
+            69
+          ],
+          "share": 0.227,
+          "h": 79.8,
+          "s": 0.207,
+          "v": 0.34,
+          "contrast_vs_bg": 1.97,
+          "role": "surface"
+        },
+        {
+          "hex": "#788A85",
+          "rgb": [
+            120,
+            138,
+            133
+          ],
+          "share": 0.1805,
+          "h": 163.2,
+          "s": 0.13,
+          "v": 0.541,
+          "contrast_vs_bg": 1.05,
+          "role": "surface"
+        },
+        {
+          "hex": "#94A9C2",
+          "rgb": [
+            148,
+            169,
+            194
+          ],
+          "share": 0.1231,
+          "h": 213.2,
+          "s": 0.239,
+          "v": 0.762,
+          "contrast_vs_bg": 1.58,
+          "role": "surface"
+        },
+        {
+          "hex": "#D3D0CD",
+          "rgb": [
+            211,
+            208,
+            205
+          ],
+          "share": 0.079,
+          "h": 22.5,
+          "s": 0.028,
+          "v": 0.828,
+          "contrast_vs_bg": 2.48,
+          "role": "surface"
+        },
+        {
+          "hex": "#B79D7E",
+          "rgb": [
+            183,
+            157,
+            126
+          ],
+          "share": 0.0752,
+          "h": 33.3,
+          "s": 0.311,
+          "v": 0.716,
+          "contrast_vs_bg": 1.48,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 0,
+      "bg_hex": "#81865F",
+      "max_fg_contrast": 2.48
+    },
+    {
+      "keyframe": "shot_028_0066.82s.png",
+      "shot": 28,
+      "colors": [
+        {
+          "hex": "#BD8A50",
+          "rgb": [
+            189,
+            138,
+            80
+          ],
+          "share": 0.4925,
+          "h": 32.0,
+          "s": 0.574,
+          "v": 0.741,
+          "contrast_vs_bg": 1.0,
+          "role": "background"
+        },
+        {
+          "hex": "#A04037",
+          "rgb": [
+            160,
+            64,
+            55
+          ],
+          "share": 0.1859,
+          "h": 5.3,
+          "s": 0.654,
+          "v": 0.626,
+          "contrast_vs_bg": 2.11,
+          "role": "accent"
+        },
+        {
+          "hex": "#E5A26A",
+          "rgb": [
+            229,
+            162,
+            106
+          ],
+          "share": 0.1294,
+          "h": 27.5,
+          "s": 0.539,
+          "v": 0.898,
+          "contrast_vs_bg": 1.4,
+          "role": "accent"
+        },
+        {
+          "hex": "#3E3129",
+          "rgb": [
+            62,
+            49,
+            41
+          ],
+          "share": 0.1004,
+          "h": 25.1,
+          "s": 0.341,
+          "v": 0.242,
+          "contrast_vs_bg": 4.13,
+          "role": "surface"
+        },
+        {
+          "hex": "#F3D4B9",
+          "rgb": [
+            243,
+            212,
+            185
+          ],
+          "share": 0.0645,
+          "h": 27.7,
+          "s": 0.24,
+          "v": 0.953,
+          "contrast_vs_bg": 2.16,
+          "role": "highlight"
+        },
+        {
+          "hex": "#A5BFB8",
+          "rgb": [
+            165,
+            191,
+            184
+          ],
+          "share": 0.0273,
+          "h": 162.7,
+          "s": 0.14,
+          "v": 0.75,
+          "contrast_vs_bg": 1.55,
+          "role": "surface"
+        }
+      ],
+      "num_accents": 2,
+      "bg_hex": "#BD8A50",
+      "max_fg_contrast": 4.13
+    }
+  ]
+}

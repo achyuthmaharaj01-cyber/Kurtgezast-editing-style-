@@ -1,0 +1,603 @@
+{
+  "integrated_lufs": -10.5,
+  "loudness_range_lu": 2.2,
+  "true_peak_dbfs": 0.0,
+  "speech_median_rms_dbfs": -13.7,
+  "num_pauses_ge_250ms": 0,
+  "median_pause_ms": 0,
+  "num_transients": 84,
+  "transients_per_minute": 74.0,
+  "share_transients_in_pauses": 0.0,
+  "median_transient_peak_dbfs": -6.9,
+  "transients": [
+    {
+      "t": 0.35,
+      "peak_dbfs": -5.2,
+      "rms_dbfs": -13.6,
+      "relative_to_speech_db": 0.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 0.88,
+      "peak_dbfs": -3.6,
+      "rms_dbfs": -11.9,
+      "relative_to_speech_db": 1.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 2.58,
+      "peak_dbfs": -5.2,
+      "rms_dbfs": -14.9,
+      "relative_to_speech_db": -1.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 2.73,
+      "peak_dbfs": -3.6,
+      "rms_dbfs": -13.0,
+      "relative_to_speech_db": 0.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 3.75,
+      "peak_dbfs": -9.5,
+      "rms_dbfs": -17.0,
+      "relative_to_speech_db": -3.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 4.65,
+      "peak_dbfs": -5.0,
+      "rms_dbfs": -15.7,
+      "relative_to_speech_db": -2.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 5.31,
+      "peak_dbfs": -3.9,
+      "rms_dbfs": -10.4,
+      "relative_to_speech_db": 3.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 6.2,
+      "peak_dbfs": -5.9,
+      "rms_dbfs": -20.9,
+      "relative_to_speech_db": -7.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 6.67,
+      "peak_dbfs": -6.4,
+      "rms_dbfs": -17.3,
+      "relative_to_speech_db": -3.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 7.46,
+      "peak_dbfs": -6.3,
+      "rms_dbfs": -12.8,
+      "relative_to_speech_db": 0.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 7.75,
+      "peak_dbfs": -7.8,
+      "rms_dbfs": -18.3,
+      "relative_to_speech_db": -4.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 8.13,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -16.5,
+      "relative_to_speech_db": -2.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 8.94,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -12.0,
+      "relative_to_speech_db": 1.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 9.76,
+      "peak_dbfs": -11.5,
+      "rms_dbfs": -23.7,
+      "relative_to_speech_db": -9.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 9.91,
+      "peak_dbfs": -4.5,
+      "rms_dbfs": -14.9,
+      "relative_to_speech_db": -1.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 10.52,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -12.0,
+      "relative_to_speech_db": 1.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 10.75,
+      "peak_dbfs": -2.7,
+      "rms_dbfs": -14.4,
+      "relative_to_speech_db": -0.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 12.22,
+      "peak_dbfs": -2.8,
+      "rms_dbfs": -13.7,
+      "relative_to_speech_db": 0.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 13.13,
+      "peak_dbfs": -5.7,
+      "rms_dbfs": -18.0,
+      "relative_to_speech_db": -4.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 14.28,
+      "peak_dbfs": -9.1,
+      "rms_dbfs": -18.8,
+      "relative_to_speech_db": -5.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 14.68,
+      "peak_dbfs": -10.9,
+      "rms_dbfs": -18.1,
+      "relative_to_speech_db": -4.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 14.83,
+      "peak_dbfs": -7.7,
+      "rms_dbfs": -19.9,
+      "relative_to_speech_db": -6.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 16.03,
+      "peak_dbfs": -9.6,
+      "rms_dbfs": -16.8,
+      "relative_to_speech_db": -3.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 16.97,
+      "peak_dbfs": -7.6,
+      "rms_dbfs": -15.5,
+      "relative_to_speech_db": -1.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 18.85,
+      "peak_dbfs": -8.4,
+      "rms_dbfs": -21.7,
+      "relative_to_speech_db": -7.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 19.11,
+      "peak_dbfs": -10.2,
+      "rms_dbfs": -19.6,
+      "relative_to_speech_db": -5.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 19.28,
+      "peak_dbfs": -9.1,
+      "rms_dbfs": -14.3,
+      "relative_to_speech_db": -0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 19.66,
+      "peak_dbfs": -7.2,
+      "rms_dbfs": -17.1,
+      "relative_to_speech_db": -3.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 20.52,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -20.5,
+      "relative_to_speech_db": -6.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 21.37,
+      "peak_dbfs": -10.9,
+      "rms_dbfs": -20.2,
+      "relative_to_speech_db": -6.4,
+      "in_narration_pause": false
+    },
+    {
+      "t": 22.2,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -20.6,
+      "relative_to_speech_db": -6.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 23.68,
+      "peak_dbfs": -6.2,
+      "rms_dbfs": -14.7,
+      "relative_to_speech_db": -1.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 24.26,
+      "peak_dbfs": -8.3,
+      "rms_dbfs": -18.6,
+      "relative_to_speech_db": -4.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 25.2,
+      "peak_dbfs": -12.7,
+      "rms_dbfs": -20.2,
+      "relative_to_speech_db": -6.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 25.5,
+      "peak_dbfs": -7.0,
+      "rms_dbfs": -17.9,
+      "relative_to_speech_db": -4.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 26.04,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -17.4,
+      "relative_to_speech_db": -3.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 28.47,
+      "peak_dbfs": -8.9,
+      "rms_dbfs": -17.4,
+      "relative_to_speech_db": -3.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 29.58,
+      "peak_dbfs": -4.3,
+      "rms_dbfs": -15.6,
+      "relative_to_speech_db": -1.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 30.18,
+      "peak_dbfs": -4.3,
+      "rms_dbfs": -14.6,
+      "relative_to_speech_db": -0.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 31.05,
+      "peak_dbfs": -6.7,
+      "rms_dbfs": -19.7,
+      "relative_to_speech_db": -6.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 31.5,
+      "peak_dbfs": -12.5,
+      "rms_dbfs": -19.3,
+      "relative_to_speech_db": -5.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 32.04,
+      "peak_dbfs": -12.6,
+      "rms_dbfs": -20.2,
+      "relative_to_speech_db": -6.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 33.11,
+      "peak_dbfs": -8.7,
+      "rms_dbfs": -21.2,
+      "relative_to_speech_db": -7.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 33.36,
+      "peak_dbfs": -6.7,
+      "rms_dbfs": -14.3,
+      "relative_to_speech_db": -0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 34.17,
+      "peak_dbfs": -8.7,
+      "rms_dbfs": -16.7,
+      "relative_to_speech_db": -2.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 35.76,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -22.5,
+      "relative_to_speech_db": -8.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 37.78,
+      "peak_dbfs": -12.7,
+      "rms_dbfs": -22.0,
+      "relative_to_speech_db": -8.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 37.97,
+      "peak_dbfs": -5.2,
+      "rms_dbfs": -19.4,
+      "relative_to_speech_db": -5.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 38.31,
+      "peak_dbfs": -6.8,
+      "rms_dbfs": -20.4,
+      "relative_to_speech_db": -6.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 38.91,
+      "peak_dbfs": -6.1,
+      "rms_dbfs": -15.6,
+      "relative_to_speech_db": -1.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 40.69,
+      "peak_dbfs": -11.1,
+      "rms_dbfs": -20.8,
+      "relative_to_speech_db": -7.1,
+      "in_narration_pause": false
+    },
+    {
+      "t": 41.1,
+      "peak_dbfs": -11.7,
+      "rms_dbfs": -21.2,
+      "relative_to_speech_db": -7.4,
+      "in_narration_pause": false
+    },
+    {
+      "t": 42.46,
+      "peak_dbfs": -7.1,
+      "rms_dbfs": -15.1,
+      "relative_to_speech_db": -1.4,
+      "in_narration_pause": false
+    },
+    {
+      "t": 43.05,
+      "peak_dbfs": -11.1,
+      "rms_dbfs": -22.3,
+      "relative_to_speech_db": -8.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 43.37,
+      "peak_dbfs": -12.2,
+      "rms_dbfs": -17.5,
+      "relative_to_speech_db": -3.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 44.56,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -15.9,
+      "relative_to_speech_db": -2.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 44.8,
+      "peak_dbfs": -9.9,
+      "rms_dbfs": -20.6,
+      "relative_to_speech_db": -6.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 45.46,
+      "peak_dbfs": -5.1,
+      "rms_dbfs": -14.6,
+      "relative_to_speech_db": -0.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 45.98,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -17.0,
+      "relative_to_speech_db": -3.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 47.34,
+      "peak_dbfs": -10.8,
+      "rms_dbfs": -18.4,
+      "relative_to_speech_db": -4.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 48.75,
+      "peak_dbfs": -4.5,
+      "rms_dbfs": -13.1,
+      "relative_to_speech_db": 0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 49.1,
+      "peak_dbfs": -4.9,
+      "rms_dbfs": -17.4,
+      "relative_to_speech_db": -3.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 49.28,
+      "peak_dbfs": -13.6,
+      "rms_dbfs": -20.6,
+      "relative_to_speech_db": -6.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 55.46,
+      "peak_dbfs": -5.4,
+      "rms_dbfs": -14.3,
+      "relative_to_speech_db": -0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 55.9,
+      "peak_dbfs": -4.0,
+      "rms_dbfs": -11.7,
+      "relative_to_speech_db": 2.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 56.42,
+      "peak_dbfs": -3.8,
+      "rms_dbfs": -12.7,
+      "relative_to_speech_db": 1.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 57.09,
+      "peak_dbfs": -7.7,
+      "rms_dbfs": -16.0,
+      "relative_to_speech_db": -2.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 57.73,
+      "peak_dbfs": -5.8,
+      "rms_dbfs": -14.3,
+      "relative_to_speech_db": -0.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 58.2,
+      "peak_dbfs": -6.8,
+      "rms_dbfs": -13.2,
+      "relative_to_speech_db": 0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 58.78,
+      "peak_dbfs": -3.9,
+      "rms_dbfs": -14.8,
+      "relative_to_speech_db": -1.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 60.49,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -8.3,
+      "relative_to_speech_db": 5.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 61.56,
+      "peak_dbfs": -3.4,
+      "rms_dbfs": -10.9,
+      "relative_to_speech_db": 2.8,
+      "in_narration_pause": false
+    },
+    {
+      "t": 61.82,
+      "peak_dbfs": -7.2,
+      "rms_dbfs": -17.1,
+      "relative_to_speech_db": -3.4,
+      "in_narration_pause": false
+    },
+    {
+      "t": 62.34,
+      "peak_dbfs": -8.4,
+      "rms_dbfs": -16.1,
+      "relative_to_speech_db": -2.4,
+      "in_narration_pause": false
+    },
+    {
+      "t": 62.53,
+      "peak_dbfs": -7.0,
+      "rms_dbfs": -13.2,
+      "relative_to_speech_db": 0.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 63.33,
+      "peak_dbfs": -8.6,
+      "rms_dbfs": -16.5,
+      "relative_to_speech_db": -2.7,
+      "in_narration_pause": false
+    },
+    {
+      "t": 63.56,
+      "peak_dbfs": -3.8,
+      "rms_dbfs": -17.7,
+      "relative_to_speech_db": -4.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 64.24,
+      "peak_dbfs": -5.6,
+      "rms_dbfs": -10.3,
+      "relative_to_speech_db": 3.5,
+      "in_narration_pause": false
+    },
+    {
+      "t": 64.64,
+      "peak_dbfs": -6.1,
+      "rms_dbfs": -13.1,
+      "relative_to_speech_db": 0.6,
+      "in_narration_pause": false
+    },
+    {
+      "t": 65.57,
+      "peak_dbfs": -6.3,
+      "rms_dbfs": -15.6,
+      "relative_to_speech_db": -1.9,
+      "in_narration_pause": false
+    },
+    {
+      "t": 66.94,
+      "peak_dbfs": -8.6,
+      "rms_dbfs": -16.7,
+      "relative_to_speech_db": -3.0,
+      "in_narration_pause": false
+    },
+    {
+      "t": 67.14,
+      "peak_dbfs": -4.7,
+      "rms_dbfs": -11.6,
+      "relative_to_speech_db": 2.2,
+      "in_narration_pause": false
+    },
+    {
+      "t": 67.69,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -9.5,
+      "relative_to_speech_db": 4.3,
+      "in_narration_pause": false
+    },
+    {
+      "t": 68.05,
+      "peak_dbfs": -5.3,
+      "rms_dbfs": -15.2,
+      "relative_to_speech_db": -1.5,
+      "in_narration_pause": false
+    }
+  ],
+  "pauses": []
+}

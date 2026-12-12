@@ -1,0 +1,77 @@
+Picture a quiet conference room in Japan in 1996. A thirty-three-year-old founder sits across from Shoichiro Irimajiri, one of the top executives at Sega. The founder's startup is roughly thirty days from running out of money. He has already had to admit the worst news possible: the graphics chip Sega hired him to build will not work.
+
+Then he does something nobody in Silicon Valley would dare to do. He tells Sega to find another partner. And in the very same breath, he asks Sega to keep its $5 million lifeline intact anyway so his company can survive.
+
+Fast forward three decades. That same founder runs a company bringing in more than $215 billion a year, the first business on Earth to cross $5 trillion in value. He started out washing dishes at a Denny's diner and wears a black leather jacket on stage. Even today, he wakes up acting like he is thirty days from going broke. This is the entire history of Jensen Huang. Our story begins far from Silicon Valley, in Taipei, Taiwan, with a boy named Jen-Hsun Huang. He was born on February 17th, 1963, the middle of three sons. His father was a chemical engineer, and his mother taught grade school. When Jensen was five, his father took an oil refinery job in Thailand, and the family moved to Bangkok.
+
+For four years, life felt steady. Then history intervened. Political unrest erupted in Thailand in 1973 while the Vietnam War raged nearby. His father had once visited New York during a work training trip for an American air-conditioning company. He never forgot what he saw, and he decided his boys needed a safer future in America.
+
+His mother barely spoke English. Still, she bought a dictionary, picked ten random words every day, and drilled her sons until they memorized them. A year later, she enrolled Jensen at an international school in Bangkok.
+
+Then came the scene that shaped everything that followed. At just nine years old, Jensen and his older brother Jeff boarded a plane to Tacoma, Washington, to stay with an uncle. Their parents stayed behind in Thailand to save money and find a way to follow.
+
+Their uncle chose Oneida Baptist Institute in Kentucky, thinking it was an elite boarding school. Jensen's parents sold nearly everything they owned for tuition. Only after the boys arrived did the truth sink in. Oneida was a rural reform academy.
+
+At nine, Jensen was too young to even attend the main campus, so he went to a local elementary school nearby. Back in the dorms, he was regularly bullied for his background. To blend in, Jen-Hsun shortened his name to Jensen. Two lonely years in rural Kentucky did not break him. They built an armor of quiet toughness that never came off.
+
+Two years later, his parents finally made it to the United States, and the family reunited in Oregon. At Aloha High School near Portland, the quiet outsider suddenly caught fire. He skipped two grades and joined the math and computer clubs. When the school bought an Apple II in 1977, he spent hours playing a text-based Star Trek game.
+
+After school, he lived at the table tennis table. People who played against him didn't call him a natural star. They called him a grinder, someone who refused to let a single point die. At fifteen, that grit carried him to third place in junior doubles at the 1978 U.S. Open.
+
+Around that same time, he took his first job at a local Denny's restaurant. He washed dishes, cleared tables, and waited on booths. Jensen was painfully shy back then. Waiting tables forced him to look strangers in the eye and stay calm when every booth was packed. Decades later, he would still joke that nobody could carry more coffee cups than he could.
+
+He graduated high school at sixteen and headed to Oregon State University to study electrical engineering. In one of his early lab classes, almost every student in the room was male. Seventeen-year-old Jensen got paired with nineteen-year-old Lori Mills. He promised her straight A's if she did homework with him on Sundays, finishing early just so he could teach it to her. It worked. By twenty, he promised Lori he would be a CEO before thirty. They married in 1985.
+
+After college, Jensen went to work designing microchips at AMD and later moved to LSI Logic, earning his master's degree part-time at Stanford in 1992. Working inside the semiconductor world, he spotted a wave nobody else was taking seriously. Personal computers were getting faster every year, yet their graphics were still flat and clunky. Video games were about to explode, and standard computer processors could not keep up.
+
+In early 1993, the story circled right back to a Denny's diner, this time in San Jose, California. Over coffee and meals in a red booth, Jensen met with two veteran chip engineers, Chris Malachowsky and Curtis Priem. Together they sketched out a company built to bring real 3D graphics to personal computers. Jensen turned thirty in February. On April 5th, 1993, they founded the company with $40,000 in capital, and Chris and Curtis named Jensen CEO. He had kept his promise to Lori.
+
+Now they needed a name. Primal Graphics blended Chris and Curtis's last names, which left Jensen out. Mashing all three names together gave them ugly options like Huaprimal. Curtis had been labeling his design files "NV" for "next version." They considered "NVision," only to discover a toilet paper brand already owned it. So they hunted for words with those two letters and landed on "invidia," the Latin word for envy. Drop the first letter, and you get Nvidia. Years later, when Nvidia's stock hit $100, Jensen got that logo tattooed on himself. Today, that emblem and his black leather jacket are recognized worldwide. In 1993, though, almost nobody believed they would survive.
+
+Venture firms backed him with $20 million. Two years later, in 1995, Nvidia launched the NV1, packing 2D graphics, 3D graphics, sound, and controller ports onto one card.
+
+Then came the plot twist that almost ended the movie early. Nvidia built the NV1 around curved shapes called quadratic surfaces. Right as it shipped, Microsoft released DirectX, making flat triangles the standard for every PC game. Almost overnight, Jensen's chip was obsolete. Nvidia shipped roughly 100,000 units, returns piled up, and by early 1996 the NV1 was dead.
+
+That brings us back to that quiet room in Japan. Nvidia was down to roughly thirty days of cash. Its only lifeline was a Sega console contract built on the same broken design. Finish it, and the chip would fail. Stop, and the company would die.
+
+So Jensen looked Shoichiro Irimajiri in the eye, admitted failure, and asked Sega to keep its $5 million investment anyway. Irimajiri could have ended Nvidia right there. Instead, he bet on Jensen's honesty and convinced Sega's leadership to stay in. That $5 million bought Nvidia six months to live. Sega later sold its Nvidia shares in 2000 for $15 million and walked away happy, never knowing what that tiny startup would one day become.
+
+With six months on the clock, Jensen bet everything on one final chip, the RIVA 128. No more unusual shortcuts. Nvidia embraced triangles and built for raw speed. When it launched in 1997, it saved the company, selling roughly one million units within months.
+
+On January 22nd, 1999, Jensen took Nvidia public on the Nasdaq at $12 a share. The company had just 184 employees and had lost money almost every year since founding. Later that same year, Nvidia released the GeForce 256 and marketed it as the world's first graphics processing unit, or GPU.
+
+Here was the turning point of the entire film. A normal computer processor handles a few hard tasks in a row. A GPU splits a massive job into thousands of tiny calculations all at once. Most rivals thought they were just selling faster video game cards. Jensen saw deeper. The video game was never the real opportunity. Parallel computing was.
+
+In the early 2000s, Stanford researcher Ian Buck proved graphics chips could run scientific math far faster than normal processors. Nvidia hired him in 2004, and Jensen made the loneliest bet of his career.
+
+In 2006, Nvidia launched CUDA, a free software platform that let programmers write general-purpose code for Nvidia GPUs. To make it work, Jensen added extra computing circuitry to every gaming chip Nvidia sold. Gamers didn't ask for it and wouldn't pay extra for it. Wall Street hated the cost. Margins shrank, and during the 2008 financial downturn, investors begged Jensen to stop funding a market that didn't exist. He refused. Developers learned CUDA because it was free and already sat inside millions of machines. Once their code relied on CUDA, switching to a rival meant rewriting everything. That lock between hardware and software is still how Nvidia works today.
+
+While waiting for the world to catch up, Jensen outlasted early rivals. Nvidia bought the assets of pioneer 3dfx in December 2000, won a $200 million advance for Microsoft's original Xbox, and battled ATI and AMD for years.
+
+Behind closed doors, he also built one of the strangest cultures in Silicon Valley. Most CEOs manage five to eight executives. Jensen kept around sixty direct reports to strip out layers of middle management. He skipped private one-on-one meetings entirely, choosing to reason through strategy in front of everyone so nobody could hoard information.
+
+He had no private office, wore no watch, and worked seven days a week. Every week or two, employees sent short "Top-5 Things" emails listing what they saw on the front lines. Jensen read hundreds himself so bad news never got polished away. He rarely fired people, preferring to push them relentlessly. Speaking to Stanford students, he famously wished them ample doses of pain and suffering. For thirty-three years, he also repeated one unofficial motto: our company is thirty days from going out of business.
+
+If you're enjoying this story, hit subscribe to the channel so you never miss the next full history.
+
+For six long years after CUDA launched, mostly university labs cared. Then came September 2012, the moment the whole bet ignited.
+
+At the University of Toronto, Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton trained a neural network called AlexNet on 1.2 million images over five to six days. They didn't use a room of giant servers. They used two $500 Nvidia GeForce GTX 580 gaming cards programmed with CUDA. AlexNet crushed every rival in a global image contest by more than ten percentage points.
+
+Jensen saw the signal immediately and pivoted the entire company toward artificial intelligence. In 2016, he personally hand-delivered one of the first DGX-1 AI supercomputers to a small San Francisco nonprofit called OpenAI. In April 2020, he bought Israeli networking firm Mellanox for roughly $7 billion, letting Nvidia wire thousands of GPUs together so entire data centers acted like one giant computer.
+
+Dominance brought pushback. In September 2020, Jensen tried to buy British chip designer Arm for $40 billion. Tech giants protested, the U.S. Federal Trade Commission voted unanimously to challenge the deal, and regulators in Britain, Europe, and China stepped in. In February 2022, Nvidia walked away and took a $1.35 billion charge. Meanwhile, AMD, led by Jensen's own cousin Lisa Su, rolled out competing AI chips, while Google, Amazon, and Microsoft designed their own silicon.
+
+Then came November 2022. OpenAI released ChatGPT, and the AI boom exploded overnight.
+
+Suddenly, tech titans like Elon Musk and Larry Ellison were taking Jensen to dinner in Palo Alto just to lobby for more chips.
+
+Yet even at the summit, a sudden storm hit. On January 27th, 2025, a Chinese AI startup called DeepSeek stunned Silicon Valley with a reasoning model it claimed cost under $6 million in computing power to train. Wall Street panicked. In one trading day, Nvidia's stock plunged 17 percent, erasing about $589 billion in hours, the largest one-day loss in Wall Street history. The panic didn't last. DeepSeek had trained on Nvidia chips too, and cheaper AI pushed even more companies to adopt it. Demand for Nvidia's Blackwell chips roared ahead. On July 9th, 2025, Nvidia became the first company to reach $4 trillion. On October 29th, 2025, it crossed $5 trillion. That same October, Jensen went back on the road and hand-delivered Nvidia's compact DGX Spark supercomputer to SpaceX and OpenAI.
+
+In fiscal 2026, Nvidia brought in $215.9 billion in revenue and $120.1 billion in net income. Roughly 42,000 employees now work across 38 countries, with 31,000 in research and development. Jensen's personal fortune crossed $110 billion.
+
+But the story isn't all victory laps. Nvidia sits at the center of the tech rivalry between Washington and Beijing. U.S. export rules barred Nvidia from selling its top AI chips to China, yet lawmakers and investigators scrutinized how billions of dollars in hardware still reached Chinese firms through overseas networks.
+
+Then came the hardest personal crisis of Jensen's life. In November 2026, reports linked him to an extramarital affair with Alice Huang, chairwoman of a Singapore data center firm called Megaspeed that U.S. officials were investigating over chip diversions. Jensen sent an email to employees admitting he had been unfaithful and apologizing to his wife Lori and their children. On November 11th, 2026, he resigned as CEO and forfeited $189 million in unvested stock. Twelve days later, on November 23rd, 2026, Nvidia's board unanimously reinstated him after senior U.S. officials indicated his return posed no national security risk. Nvidia shares jumped more than 31 percent in one day. In December 2026, the company cut Jensen's annual salary to $1 through fiscal 2028 and expanded its compliance programs.
+
+So, think about who Jensen Huang really is. He started as a nine-year-old boy far from home in Kentucky. He learned grit behind a Denny's counter. He survived bankruptcy because one executive in Japan trusted his honesty. He built a company with no layers and bet years on software nobody wanted yet. And he reshaped the modern world when AI finally caught up. He never built just gaming chips. He built the engine behind modern artificial intelligence. And that is the entire history of Jensen Huang.
