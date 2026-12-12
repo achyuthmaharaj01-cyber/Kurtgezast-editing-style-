@@ -116,10 +116,15 @@ def main():
     hd = np.array(hists)
     n = len(d)
 
-    # 1. hard cuts: histogram jump that is >6x the local median and > 0.25 absolute, in ONE frame
+    # 1. hard cuts: histogram jump that is >6x the local median and > 0.25 absolute, in ONE frame,
+    # AND a real pixel jump (mean grey change > 2.5 and > 4x local median). Without the pixel test,
+    # dark flat scenes give false cuts: a 1/255 drift moves a big flat area across a histogram bin edge.
     cuts = []
     for i in range(2, n - 2):
         loc = np.median(np.r_[hd[max(0, i - 8):i - 1], hd[i + 2:i + 9]])
+        dloc = np.median(np.r_[d[max(0, i - 8):i - 1], d[i + 2:i + 9]])
+        if d[i] < 2.5 or d[i] < 4 * max(dloc, 0.3):
+            continue
         if hd[i] > 0.25 and hd[i] > 6 * max(loc, 0.01) and hd[i - 1] < hd[i] * 0.35 and hd[i + 1] < hd[i] * 0.35:
             cuts.append({"frame": i, "t": round(i / fps, 3), "jump": round(float(hd[i]), 3)})
 
@@ -169,7 +174,8 @@ def main():
             j = i
             while j < n and hd[j] > thr * 0.5:
                 j += 1
-            if hd[i:j].sum() > 0.6:
+            # a scene change also moves pixels (bin-edge flicker in flat dark areas does not)
+            if hd[i:j].sum() > 0.6 and d[i:j].mean() > 1.5:
                 trans.append({"start": round(i / fps, 2), "frames": j - i})
             i = j
         else:

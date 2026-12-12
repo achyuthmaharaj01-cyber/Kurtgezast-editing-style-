@@ -404,6 +404,8 @@ const Diner77: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const osuK = (T: T) =>
   moves([
     at(0, 960, 470, 1.0),
+    // a slow creep in on the nervous student while the narration sets the scene
+    at(40, 930, 505, 1.07, Math.max(60, T.s(50) - 70)),
     at(T.s(50) - 10, 960, 540, 1.12, 60),
     at(T.find(51, "Lori") - 30, 1060, 560, 1.55, 60),
     at(T.s(52) + 30, 1000, 560, 1.4, 60),
@@ -421,10 +423,10 @@ const OSU: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const jen: Act = {
     seed: 271,
     expr: [[0, "nervous"], [pair, "curious"], [T.s(52), "earnest"], [T.s(53), "joy"], [T.s(54), "proud"], [ceo, "joy"]],
-    gest: [[0, "type"], [pair + 10, "rest"], [T.s(52), "explain"], [T.s(53), "cheer"], [T.s(53) + 50, "rest"], [T.s(54), "chest"], [ceo - 10, "raise"], [ceo + 70, "explain"]],
+    gest: [[0, "type"], [110, "think"], [200, "type"], [pair + 10, "rest"], [T.s(52), "explain"], [T.s(53), "cheer"], [T.s(53) + 50, "rest"], [T.s(54), "chest"], [ceo - 10, "raise"], [ceo + 70, "explain"]],
     talk: [say(T, 52, -10), say(T, 54)],
-    look: [[0, -0.2, 0.6], [pair, 0.8, -0.1]],
-    turn: [[0, 0.2], [pair, 0.5]],
+    look: [[0, -0.2, 0.6], [110, 0.4, -0.5], [200, -0.2, 0.6], [pair, 0.8, -0.1]],
+    turn: [[0, 0.2], [110, 0.35], [200, 0.2], [pair, 0.5]],
     gesticulate: [[T.s(52), T.e(52)]],
     hop: [T.s(53) + 4],
   };

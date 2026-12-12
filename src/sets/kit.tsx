@@ -503,6 +503,24 @@ export const Lamppost: React.FC<{ id: string; x: number; y: number; s?: number; 
   </g>
 );
 
+/** Two skies crossfaded by t (0 = `from`, 1 = `to`), so a change of weather or time of day never pops. */
+export const SkyMix: React.FC<{ id: string; from: "day" | "dusk" | "night" | "storm"; to: "day" | "dusk" | "night" | "storm"; t: number; f: number; sun?: [number, number]; x0?: number; x1?: number; clouds?: number }> = ({ id, from, to, t, ...rest }) => {
+  const k = Math.max(0, Math.min(1, t));
+  const e = k * k * (3 - 2 * k);
+  return (
+    <g>
+      {e < 1 && <Sky id={`${id}-a`} mode={from} {...rest} />}
+      {e > 0 && <g opacity={e}><Sky id={`${id}-b`} mode={to} {...rest} /></g>}
+    </g>
+  );
+};
+
+/** A lightning flash level 0..1 that rises over 5 frames and decays over ~30, once every `every` frames. */
+export const flashAt = (f: number, every: number, offset = 0) => {
+  const p = (((f - offset) % every) + every) % every;
+  return p < 5 ? Math.sin((p / 5) * Math.PI / 2) : Math.exp(-(p - 5) / 9);
+};
+
 export const Skyline: React.FC<{ y: number; seed?: number; color: string; lit?: boolean; f: number; x0?: number; x1?: number; hmin?: number; hmax?: number; winColor?: string }> = ({
   y, seed = 1, color, lit = false, f, x0 = -1400, x1 = 3400, hmin = 200, hmax = 600, winColor,
 }) => {

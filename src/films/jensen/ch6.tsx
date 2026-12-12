@@ -8,7 +8,7 @@ import { Act, CharacterDesign } from "../../components/character/types";
 import { Pop } from "../../components/info";
 import { Coin, CoinStack } from "../../components/props/biz";
 import { Books } from "../../components/props/props";
-import { Frame, PendantLamp, Plant, Rain, Shelf, Sky, Skyline } from "../../sets/kit";
+import { Frame, PendantLamp, Plant, Rain, Shelf, Sky, SkyMix, Skyline, flashAt } from "../../sets/kit";
 import { C, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, rand, shade, tween } from "../../lib/anim";
 import { JShot, walker } from "./shot";
@@ -124,9 +124,10 @@ const Toronto: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="tor" dof={[[0, 1.2]]}>
         <Layer depth={0.3} name="winter">
-          <Sky id="to-sky" mode={night > 0.5 ? "night" : "day"} f={f} x0={-900} x1={3000} sun={[1700, 160]} clouds={4} />
+          <SkyMix id="to-sky" from="day" to="night" t={(night - 0.3) / 0.4} f={f} x0={-900} x1={3000} sun={[1700, 160]} clouds={4} />
           <rect x={-900} y={-600} width={3900} height={1400} fill={C.nightTop} opacity={night * 0.75} />
-          <Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} lit={night > 0.3} />
+          <Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} />
+          <g opacity={clamp((night - 0.15) / 0.3)}><Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} lit /></g>
           <rect x={-900} y={640} width={3900} height={300} fill={C.shirtWhiteShade} />
           <Snow f={f} n={90} x0={-900} x1={3000} y0={-300} y1={900} o={0.7} />
         </Layer>
@@ -751,10 +752,10 @@ const Storm: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="storm" dof={[[0, 1.2]]}>
         <Layer depth={0.3} name="sky">
-          <Sky id="sm-sky" mode={storm > 0.5 ? "storm" : "dusk"} f={f} x0={-900} x1={7000} sun={[300, 160]} />
+          <SkyMix id="sm-sky" from="dusk" to="storm" t={storm} f={f} x0={-900} x1={7000} sun={[300, 160]} />
           {storm > 0 && <g opacity={storm}><Rain f={f} n={180} x0={-900} x1={7000} opacity={0.5} /></g>}
-          {storm > 0 && (f % 110) < 5 && <rect x={-900} y={-600} width={7900} height={1600} fill={C.shirtWhite} opacity={0.4} />}
-          {storm > 0 && (f % 110) < 5 && <path d="M1500,-200 L1440,0 L1490,0 L1420,220" stroke={C.mustard} strokeWidth={14} fill="none" />}
+          {storm > 0 && <rect x={-900} y={-600} width={7900} height={1600} fill={C.shirtWhite} opacity={0.32 * storm * flashAt(f, 110)} />}
+          {storm > 0 && <path d="M1500,-200 L1440,0 L1490,0 L1420,220" stroke={C.mustard} strokeWidth={14} fill="none" strokeLinejoin="round" opacity={storm * flashAt(f, 110)} />}
         </Layer>
         <Layer depth={0.8} name="summit">
           {/* a mountain built from chips */}

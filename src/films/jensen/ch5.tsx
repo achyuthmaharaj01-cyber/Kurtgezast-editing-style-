@@ -8,7 +8,7 @@ import { Act, CharacterDesign } from "../../components/character/types";
 import { Pop } from "../../components/info";
 import { Coin, CoinStack } from "../../components/props/biz";
 import { Books } from "../../components/props/props";
-import { Door, Frame, PendantLamp, Plant, Rain, Shelf, Sky, Skyline, Tree } from "../../sets/kit";
+import { Door, Frame, PendantLamp, Plant, Rain, Shelf, Sky, SkyMix, Skyline, Tree, flashAt } from "../../sets/kit";
 import { C, SPR } from "../../style/tokens";
 import { E, clamp, mixHex, rand, shade, tween } from "../../lib/anim";
 import { JShot, say, walker } from "./shot";
@@ -203,10 +203,10 @@ const Cuda: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="cuda" dof={[[0, 1.3]]}>
         <Layer depth={0.3} name="out">
-          <Sky id="cu-sky" mode={f > T.find(113, "2008") ? "storm" : "dusk"} f={f} x0={-900} x1={4800} sun={[600, 160]} />
+          <SkyMix id="cu-sky" from="dusk" to="storm" t={storm} f={f} x0={-900} x1={4800} sun={[600, 160]} />
           <Skyline y={640} seed={71} color={mixHex(C.slateBlue, C.nightTop, 0.3 + 0.4 * storm)} f={f} x0={-900} x1={4800} hmin={80} hmax={320} lit />
           {storm > 0 && <g opacity={storm}><Rain f={f} n={160} x0={-900} x1={4800} opacity={0.5} /></g>}
-          {storm > 0 && (f - T.find(113, "2008")) % 90 < 6 && <rect x={-900} y={-600} width={5700} height={1400} fill={C.shirtWhite} opacity={0.35} />}
+          {storm > 0 && <rect x={-900} y={-600} width={5700} height={1400} fill={C.shirtWhite} opacity={0.3 * storm * flashAt(f, 90, T.find(113, "2008"))} />}
         </Layer>
         <Layer depth={0.85} name="hall">
           {/* the chip plant */}
