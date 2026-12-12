@@ -1,14 +1,22 @@
 ---
 name: soft-diorama-animator
-description: Makes new narrative cartoon videos in this repo's reverse-engineered "soft-diorama" style (big-eyed outline-free characters, layered diorama sets, warm/cool light, dust motes) with Remotion at 60 fps and zero hard cuts, then runs a strict taste critique (automated checks + visual rubric) and iterates until it passes. Use when the user wants a new video, scene, character or set in this style, wants to turn a script into an animation, or asks to critique/improve a render. Also use to analyze new reference clips into the design bible.
+description: Makes narrated cartoon explainer videos in this repo's "soft-diorama" style (big-eyed outline-free characters, layered diorama sets, warm/cool light, Poppins captions, curved name-label arrows) with Remotion at 60 fps and zero hard cuts, synced to a voiceover, then runs a strict taste critique (automated checks, overlap audit, visual rubric) and iterates until it passes. Use when the user gives a script and/or voiceover (mp3/wav) and wants a video, asks for a new scene, character or set in this style, asks to apply revision notes ("at 01:23 remove the text...") to a film, or asks to critique/improve/re-render a video. Also use to analyze new reference clips into the design bible.
 ---
 
 # Soft-Diorama Animator
 
 You are the director, animator and harsh critic. The style is defined by
 `docs/DESIGN_BIBLE.md` (read it fully before designing anything) and judged by
-`docs/CRITIC_RUBRIC.md` + `scripts/critic.py`. The engine is in `src/`. The demo film
-`src/films/clockmaker/` is the worked example of every technique: copy its patterns.
+`docs/CRITIC_RUBRIC.md` + `scripts/critic.py`. The engine is in `src/`. Two worked examples:
+- `src/films/clockmaker/`: a short film; every camera and transition technique.
+- `src/films/buffett/`: a 12-minute film narrated from a voiceover. It shows the full production
+  pipeline (alignment, chapters, captions, labels, charts, SFX, segment render, patches, client
+  revisions). **For any voiceover film, read `NARRATED_FILM.md` in this skill folder and follow
+  it step by step.**
+
+Before writing a single caption, read **`TASTE_NOTES.md`** in this skill folder. It lists the
+client's own corrections from the Buffett revision (about 80 notes). Breaking them is the most
+common reason a delivered film comes back.
 
 Hard rules (never break):
 1. **60 fps, 1920x1080.** Every animated value is a continuous function of the frame (springs,
@@ -19,7 +27,17 @@ Hard rules (never break):
 3. **Tokens only.** Colours come from `src/style/tokens.ts`. Add a token if needed; never a raw hex in a scene.
 4. **Original IP only.** The reference clips contain licensed characters. Design new characters,
    names, costumes and worlds in the style; never recreate the reference cast or sets.
-5. **Nothing ships until the critic passes** (all automated checks PASS, every rubric category >= 8).
+5. **Nothing ships until the critic passes** (all automated checks PASS, every rubric category >= 8)
+   **and the overlap audit is clean** (`scripts/audit.mjs`, see §7).
+6. **Text is Poppins, sentence case, inside its container.** Every word on screen goes through
+   `FitText`/`BigText`/`NameLabel`. They use the `FONT` token, shrink to fit a width, and apply
+   `caseText` (first letter capital, names capitalised). Never draw a raw `<text>` that can
+   spill out of its card, sign, calendar or board.
+7. **Nothing overlaps.** No text over text, no text or prop over a face, no label arrow through
+   its own word or into a head, no overlay text cut by the frame edge, and no two captions
+   crossfading in the same place.
+8. **Real facts only, no real logos.** Every name, date and number on screen must match the
+   narration or a verified source. Draw generic signage, never a real company's logo or trade dress.
 
 ## 0. Session setup (once per fresh container)
 
@@ -116,12 +134,32 @@ a story object. Register the film in `src/Root.tsx` with `durationInFrames = tim
 
 ## 7. The critique loop (do it every generation; aim for >= 3 generations)
 
-1. Stills: `node scripts/stills.mjs <Comp> out/gN <beat frames> <transition start/mid/end frames>`,
-   assemble a contact sheet, look at every frame.
+1. Stills: `node scripts/stills.mjs <Comp> out/gN/s <beat frames> <transition start/mid/end frames>`,
+   then `python3 -I scripts/sheet.py out/gN/sheet.jpg out/gN/s_*.png` and look at every frame.
+   To get a frame from a timestamp, use frame = seconds × 60. Render the frame with `stills.mjs`.
+   Never pull frames from an mp4 with ffmpeg `select=eq(n,..)`, which decodes from the start every time.
+   **Check every still against `TASTE_NOTES.md`**: overlaps, text in its container, sentence case,
+   label arrows, contrast.
 2. Score with `docs/CRITIC_RUBRIC.md` (A to H, specific numeric fixes). Be harsh: compare
    side-by-side with reference frames (`analysis/<clip>/keyframes/` after running
    `python3 -I scripts/analyze_refs.py`, which needs the reference mp4s in `references/`).
 3. Fix every item < 8. Re-render the affected stills only.
+3b. **Overlap audit** (required before any full render):
+   ```bash
+   node scripts/audit.mjs <Comp> out/audit.json 30
+   ```
+   It renders every 30th frame with `inputProps {audit: true}`. `src/components/OverlapAudit.tsx`
+   (mounted in the film overlay; heads carry `data-head`, the overlay svg carries `data-overlay`)
+   measures every text box and head in the browser and logs:
+   - text/text overlap;
+   - text over a head;
+   - overlay text ("[o]") cut by the frame edge.
+
+   `out/audit.json` keeps only the problem frames. Fix them all except:
+   - world text sliding past the edge during a camera move;
+   - motion that only passes behind something.
+
+   Then rerun with every 15th frame. A 12-minute film takes about 10 minutes on 4 workers.
 4. When the stills pass, full render:
    ```bash
    node scripts/render.mjs <Comp> out/<slug>.mp4 4 16
@@ -135,14 +173,26 @@ a story object. Register the film in `src/Root.tsx` with `durationInFrames = tim
    python3 -I scripts/critic.py out/<slug>.mp4 --out critique/<slug>_gN
    ```
    Fix every FAIL (hard cuts, duplicates, judder, frozen runs, pacing, palette dE, surface metrics).
+   `metrics.json` tells you where to look:
+   - `longest_calm_at_s` gives the start of the longest calm stretch. Fix it with a slow camera push
+     (a new `at(...)` framing) or a gesture.
+   - `soft_transitions` lists every scene change. A change under 10 frames is usually one of two things:
+     - A stamp slamming in from a big scale: keep `from` at most 1.6.
+     - A big object (chart, board) leaving through `Pop out`, which exits in 12 frames.
+       Give it its own 30-frame opacity crossfade instead.
+   For long films, render in segments and patch only the changed ranges (`NARRATED_FILM.md` §6).
 5. Append the generation to `critique/LOG.md`: scores, top 3 fixes, next ideas. Each generation
    must improve on the last; never regress a passing category.
 
-## 8. Audio (optional)
+## 8. Audio
 
-If narration audio is provided, put it in `public/`, add `<Audio src={staticFile(...)} />` to the
-film, and set `talk` ranges from the narration timestamps (one mouth per speaker). Place SFX on
-actions (pop for labels, whoosh on whips, sparkle on magic). Master around -14 LUFS.
+For narration, follow `NARRATED_FILM.md`:
+1. `scripts/align.py` gives sentence and word times.
+2. Shots key every event to words.
+3. `scripts/sfx_track.py` builds a quiet whoosh track on the transitions.
+4. ffmpeg mixes voice and SFX to -14 LUFS, true peak below -1 dBTP.
+
+With no voiceover, set `talk` ranges by hand (one mouth per speaker) and place SFX on actions.
 
 ## 9. New reference clips
 
@@ -157,7 +207,19 @@ details, and update `docs/DESIGN_BIBLE.md` (§1 fingerprint, §2 palette) and `t
 - `src/components/camera/Camera.tsx`: multiplane camera, DOF, motion blur
 - `src/components/transitions/Film.tsx`: shot compositor + transitions
 - `src/components/fx/fx.tsx`: Motes, Finish (grain+vignette), LightShaft, Glow, Flame
-- `src/components/NameLabel.tsx`: lowercase label + drawn arrow
+- `src/components/NameLabel.tsx`: name label with a round hook arrow that stops short of the head
+  (use it through `Tag` in `src/films/buffett/sets.tsx`, which tracks a world point through the camera)
+- `src/components/info.tsx`: `Pop`, `Drop`, `BigText` (captions, optional dark `plate`),
+  `FitText` (fit to width + `caseText`), `Counter`, `LineChart`, `Bars`, `DrawArrow`
+- `src/style/caseText.ts`: sentence case and proper-name capitalisation (add new names here)
+- `src/style/textMetrics.ts`: Poppins widths (`textWidth`, `fitSize`) for layout maths
+- `src/sets/kit.tsx`: detailed set kit (RoomWall with wallpaper, cornice and skirting; Window, Frame,
+  Shelf, Desk, Counter, Sky with birds, Hills, Tree, House, Street with kerbs and drains, Skyline,
+  ColumnBuilding, Factory, Smoke, Car, Rain, Sconce)
+- `src/components/OverlapAudit.tsx` + `scripts/audit.mjs`: the overlap audit
 - `src/sets/*`, `src/components/props/props.tsx`: sets and props
-- `scripts/stills.mjs`: bundle once, render many stills; `scripts/render.mjs`: glitch-free parallel render;
-  `scripts/critic.py`: automated critic
+- `scripts/stills.mjs`: bundle once, render many stills; `scripts/sheet.py`: contact sheet
+- `scripts/render.mjs`: short films; `scripts/render_range.mjs` + `scripts/finalize.mjs`: long films
+  in segments + patches; `scripts/critic.py`: automated critic
+- `scripts/align.py`, `scripts/trans_dump.tsx`, `scripts/sfx_track.py`: narration timing, transition
+  timeline, SFX track

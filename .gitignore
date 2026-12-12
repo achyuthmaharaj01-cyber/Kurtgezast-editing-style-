@@ -11,5 +11,5 @@ node_modules/.cache/
 __pycache__/
 
 # narration audio (user-supplied, large): keep local
-public/buffett/*.wav
-public/buffett/*.mp3
+public/*/*.wav
+public/*/*.mp3
