@@ -263,31 +263,72 @@ const jacketed = (d: CharacterDesign) => d.overlay === "suit" || d.overlay === "
 const sleeve = (d: CharacterDesign) => d.sleeve ?? (jacketed(d) ? d.overlayColor ?? d.shirt : d.shirt);
 const sleeveShade = (d: CharacterDesign) => d.sleeveShade ?? (jacketed(d) ? d.overlayShade ?? d.shirtShade : d.shirtShade);
 const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number; vol: string; prop?: React.ReactNode }> = ({ side, arm, d, g, tw, prop }) => {
+  // Two-segment arm (upper arm + forearm) with a real elbow joint. The shoulder rises a little
+  // when the arm lifts above horizontal, as a real shoulder girdle does.
   const sx = tw - 10;
-  const syy = g.sy + 14;
+  const lift = Math.max(0, arm.sh - 95) * 0.09;
+  const syy = g.sy + 14 - lift;
   const a = deg(arm.sh);
   const e = deg(arm.sh + arm.el);
   const ex = sx + g.up * Math.sin(a);
   const ey = syy + g.up * Math.cos(a);
   const wx = ex + g.fo * Math.sin(e);
   const wy = ey + g.fo * Math.cos(e);
-  // control point so the curve passes through the elbow
-  const cx = 2 * ex - (sx + wx) / 2;
-  const cy = 2 * ey - (syy + wy) / 2;
-  const k = 0.82;
-  const qx = (sx + wx) / 2 + (cx - (sx + wx) / 2) * k;
-  const qy = (syy + wy) / 2 + (cy - (syy + wy) / 2) * k;
+  const bend = Math.min(1, Math.abs(arm.el) / 110); // 0 straight .. 1 fully folded
   const handAngle = -(arm.sh + arm.el) + (arm.handRot ?? 0);
   const scaleH = d.kind === "adult" ? 1.15 : 1.02;
+  const W0 = g.armW + 1.5; // shoulder
+  const W1 = g.armW; // elbow
+  const W2 = g.armW - 2.5; // wrist
+  // tapered limb segment as a filled quad with round caps
+  const seg = (x0: number, y0: number, x1: number, y1: number, w0: number, w1: number) => {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L;
+    const ny = dx / L;
+    return `M${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} L${x1 + (nx * w1) / 2},${y1 + (ny * w1) / 2} A${w1 / 2},${w1 / 2} 0 0 1 ${x1 - (nx * w1) / 2},${y1 - (ny * w1) / 2} L${x0 - (nx * w0) / 2},${y0 - (ny * w0) / 2} A${w0 / 2},${w0 / 2} 0 0 1 ${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} Z`;
+  };
+  const upper = seg(sx, syy, ex, ey, W0, W1);
+  const fore = seg(ex, ey, wx, wy, W1, W2);
+  // inner side of the bend (where the sleeve creases) and the outer elbow point
+  const bis = (a + e) / 2;
+  const inSign = arm.el < 0 ? -1 : 1;
+  const crx = ex + Math.cos(bis) * inSign * W1 * 0.18;
+  const cry = ey - Math.sin(bis) * inSign * W1 * 0.18;
+  const ox = ex - Math.cos(bis) * inSign * W1 * 0.42;
+  const oy = ey + Math.sin(bis) * inSign * W1 * 0.42;
+  const sl = sleeve(d);
+  const sls = sleeveShade(d);
   return (
     <g transform={`scale(${side},1)`}>
-      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={sleeveShade(d)} strokeWidth={g.armW} strokeLinecap="round" fill="none" />
-      <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke={sleeve(d)} strokeWidth={g.armW - 3.5} strokeLinecap="round" fill="none" transform="translate(-1,-1)" />
+      {/* shading pass (1px larger, offset) then the lit sleeve */}
+      <path d={upper} fill={sls} />
+      <path d={fore} fill={sls} />
+      <circle cx={ex} cy={ey} r={W1 / 2} fill={sls} />
+      <g transform="translate(-1,-1)">
+        <path d={seg(sx, syy, ex, ey, W0 - 3.5, W1 - 3.5)} fill={sl} />
+        <path d={seg(ex, ey, wx, wy, W1 - 3.5, W2 - 3.5)} fill={sl} />
+        <circle cx={ex} cy={ey} r={(W1 - 3.5) / 2} fill={sl} />
+      </g>
+      {/* elbow: crease on the inside of the bend, a soft bony point on the outside */}
+      {bend > 0.15 && (
+        <g opacity={Math.min(1, (bend - 0.15) * 2.2)}>
+          <path d={`M${crx - Math.sin(bis) * W1 * 0.28},${cry - Math.cos(bis) * W1 * 0.28} Q${crx},${cry} ${crx + Math.sin(bis) * W1 * 0.28},${cry + Math.cos(bis) * W1 * 0.28}`}
+            stroke={shade(sls, -0.25)} strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.7} />
+          <circle cx={ox} cy={oy} r={W1 * 0.2} fill="#FFFFFF" opacity={0.12} />
+        </g>
+      )}
       {d.overlay === "leather" && (
-        <path d={`M${sx},${syy} Q${qx},${qy} ${wx},${wy}`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={3} strokeLinecap="round" fill="none" transform="translate(-4,-2)" />
+        <g>
+          <path d={`M${sx - 3},${syy} L${ex - 3},${ey}`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={3} strokeLinecap="round" />
+          <path d={`M${ex - 3},${ey} L${wx - 3},${wy}`} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={2.5} strokeLinecap="round" />
+          {/* zipper cuff */}
+          <circle cx={wx} cy={wy} r={W2 * 0.5} fill={shade(sl, -0.2)} />
+        </g>
       )}
       {(d.overlay === "suit" || d.overlay === "sweater") && (
-        <circle cx={wx - Math.sin(deg(handAngle)) * -1} cy={wy + Math.cos(deg(handAngle)) * -1} r={g.armW * 0.42} fill={d.overlay === "suit" ? d.shirt : sleeveShade(d)} />
+        <circle cx={wx - Math.sin(deg(handAngle)) * -1} cy={wy + Math.cos(deg(handAngle)) * -1} r={g.armW * 0.42} fill={d.overlay === "suit" ? d.shirt : sls} />
       )}
       {side === 1 && prop && (
         <g transform={`translate(${wx - Math.sin(deg(handAngle)) * 11 * scaleH},${wy + Math.cos(deg(handAngle)) * 11 * scaleH})`}>{prop}</g>

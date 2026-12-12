@@ -49,7 +49,7 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   // both hands forward and open, palms up: an engaged explainer
   explain: [R(30, -70, "open", 30), R(30, -70, "open", 30)],
   // hands up and out at chest height: the big point of a keynote
-  explainHi: [R(70, -40, "open", 10), R(70, -40, "open", 10)],
+  explainHi: [R(58, 74, "open", -30), R(58, 74, "open", -30)],
   // both forearms forward and level, hands under a box
   carry: [R(18, -88, "hold", 0), R(18, -88, "hold", 0)],
   // hands low and forward on a keyboard
@@ -183,8 +183,30 @@ export function resolvePose(f: number, d: CharacterDesign, act: Act): Pose {
   const antic = impulse((f - g.at) / 60, 14) * (g.at > -999 ? 1 : 0);
   const [pl, pr] = GEST[g.prev];
   const [cl, cr] = GEST[g.cur];
-  const armL = blendArm(pl, cl, tg, antic);
-  const armR = blendArm(pr, cr, tg, antic);
+  // Successive breaking of joints (like a real arm): the shoulder leads, the elbow follows ~5
+  // frames later on a looser spring (so it drags and overshoots), the wrist turns ~9 frames later.
+  const tm = d.personality.timing;
+  const elbowCfg = { damping: tm.damping * 0.82, stiffness: tm.stiffness * 0.85, mass: tm.mass };
+  const ge = track<GestName>(f - 5, act.gest, "rest", elbowCfg);
+  const gw = track<GestName>(f - 9, act.gest, "rest", SPR.settle);
+  const anticE = impulse((f - 5 - ge.at) / 60, 14) * (ge.at > -999 ? 1 : 0);
+  const [plE, prE] = GEST[ge.prev];
+  const [clE, crE] = GEST[ge.cur];
+  const [plW, prW] = GEST[gw.prev];
+  const [clW, crW] = GEST[gw.cur];
+  const joint = (sA: ArmPose, sB: ArmPose, eA: ArmPose, eB: ArmPose, wA: ArmPose, wB: ArmPose): ArmPose => {
+    const sh = blendArm(sA, sB, tg, antic);
+    const el = blendArm(eA, eB, ge.p, anticE);
+    const wr = blendArm(wA, wB, clamp(gw.p, 0, 1.1), 0);
+    return { sh: sh.sh, el: el.el, hand: el.hand, handRot: wr.handRot };
+  };
+  const armL = joint(pl, cl, plE, clE, plW, clW);
+  const armR = joint(pr, cr, prE, crE, prW, crW);
+  // a living arm is never perfectly still: tiny independent elbow and wrist drift
+  armL.el += d.personality.idleAmp * 3 * fbm(f / 95, seed + 41);
+  armR.el += d.personality.idleAmp * 3 * fbm(f / 101, seed + 43);
+  armL.handRot = (armL.handRot ?? 0) + d.personality.idleAmp * 5 * fbm(f / 70, seed + 47);
+  armR.handRot = (armR.handRot ?? 0) + d.personality.idleAmp * 5 * fbm(f / 74, seed + 49);
   // gesture "alive" drift
   const gd = d.personality.idleAmp;
   armL.sh += gd * 2.5 * fbm(f / 120, seed + 31);
@@ -207,13 +229,21 @@ export function resolvePose(f: number, d: CharacterDesign, act: Act): Pose {
     const n1 = fbm(f / 34, seed + 61);
     const n2 = fbm(f / 29, seed + 67);
     const beat = Math.max(0, Math.sin(f / 11 + seed)) ** 3;
+    const n1e = fbm((f - 6) / 34, seed + 61);
+    const n2e = fbm((f - 6) / 29, seed + 67);
+    const beatW = Math.max(0, Math.sin((f - 8) / 11 + seed)) ** 3;
     armL.sh += gest * (26 * n1 + 10);
-    armL.el += gest * (-48 * (0.5 + n2) - 8 * beat);
+    armL.el += gest * (-48 * (0.5 + n2e) - 8 * beat);
     armR.sh += gest * (28 * n2 + 12);
-    armR.el += gest * (-52 * (0.5 + n1) - 10 * beat);
+    armR.el += gest * (-52 * (0.5 + n1e) - 10 * beat);
+    armL.handRot = (armL.handRot ?? 0) + gest * 18 * beatW;
+    armR.handRot = (armR.handRot ?? 0) - gest * 18 * beatW;
     if (armL.hand === "relaxed") armL.hand = "open";
     if (armR.hand === "relaxed") armR.hand = "open";
   }
+
+  armL.el = Math.max(-165, Math.min(165, armL.el));
+  armR.el = Math.max(-165, Math.min(165, armR.el));
 
   // ---- turn
   const tr = act.turn && act.turn.length ? track<number>(f, act.turn, 0, SPR.settle) : { prev: 0, cur: 0, p: 1 };
