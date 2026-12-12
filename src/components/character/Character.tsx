@@ -123,7 +123,7 @@ export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, fac
       <g transform={`translate(${pose.hipX},0) rotate(${pose.bodyLean},0,${g.hy}) translate(0,${g.hy}) scale(1,${breath}) translate(0,${-g.hy})`}>
         {/* neck */}
         <rect x={-8} y={g.headCY + 36} width={16} height={g.sy - g.headCY - 30} fill={skS} />
-        <Torso d={d} g={g} tw={tw} bw={bw} waistY={waistY} vol={`url(#${uid}-volc)`} />
+        <Torso d={d} g={g} tw={tw} bw={bw} waistY={waistY} vol={`url(#${uid}-volc)`} uid={uid} />
 
         {/* head */}
         <g data-head="1" transform={`translate(${pose.headX},${g.headCY + pose.headY}) rotate(${pose.headTilt},0,48)`}>
@@ -148,7 +148,7 @@ export const Character: React.FC<Props> = ({ design: d, act, f, x, y, scale, fac
 };
 
 // ---------------------------------------------------------------- torso & costume
-const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number; bw: number; waistY: number; vol: string }> = ({ d, g, tw, bw, waistY, vol }) => {
+const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number; bw: number; waistY: number; vol: string; uid: string }> = ({ d, g, tw, bw, waistY, vol, uid }) => {
   const { sy, hy } = g;
   const body = `M${-tw},${sy + 12} Q${-tw},${sy} ${-tw + 13},${sy} L${tw - 13},${sy} Q${tw},${sy} ${tw},${sy + 12} L${bw},${hy - 5} Q${bw},${hy} ${bw - 6},${hy} L${-bw + 6},${hy} Q${-bw},${hy} ${-bw},${hy - 5} Z`;
   const oc = d.overlayColor ?? d.shirt;
@@ -163,29 +163,10 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
         <path d={`M${-bw},${waistY - 10} L${-bw - 8},${skirtBot} L${bw + 8},${skirtBot} L${bw},${waistY - 10} Z`} fill={os} />
       )}
       {d.overlay === "leather" && (
-        <path d={`M${-bw - 2},${waistY - 6} L${-bw - 4},${hy + 8} Q0,${hy + 13} ${bw + 4},${hy + 8} L${bw + 2},${waistY - 6} Z`} fill={os} />
+        <path d={`M${-bw - 1},${waistY - 6} L${-bw - 4},${hy + 9} L${bw + 4},${hy + 9} L${bw + 1},${waistY - 6} Z`} fill={oc} />
       )}
       <path d={body} fill={d.overlay === "dress" || d.overlay === "suit" || d.overlay === "sweater" || d.overlay === "leather" ? oc : d.shirt} />
-      {d.overlay === "leather" && (
-        <g>
-          {/* black tee in the open neck */}
-          <path d={`M-16,${sy} L16,${sy} L4,${sy + 40} L-9,${sy + 40} Z`} fill={d.shirt} />
-          <path d={`M-11,${sy - 1} Q0,${sy + 9} 11,${sy - 1}`} fill="none" stroke={d.shirtShade} strokeWidth={2.5} />
-          {/* wide collar and lapels of a moto jacket */}
-          <path d={`M-16,${sy - 2} L-30,${sy - 1} L-22,${sy + 20} L-27,${sy + 28} L-9,${sy + 40} Z`} fill={os} />
-          <path d={`M16,${sy - 2} L30,${sy - 1} L23,${sy + 18} L27,${sy + 26} L4,${sy + 40} Z`} fill={os} />
-          {/* asymmetric zip line + zipper pull */}
-          <path d={`M4,${sy + 40} L-${bw * 0.18},${hy}`} stroke={shade(oc, 0.35)} strokeWidth={1.6} />
-          <rect x={1} y={sy + 40} width={4} height={8} rx={1} fill={C.steel} />
-          {/* chest zip pocket */}
-          <path d={`M${bw * 0.25},${sy + 34} L${bw * 0.62},${sy + 30}`} stroke={shade(oc, 0.3)} strokeWidth={1.4} />
-          {/* leather sheen streaks */}
-          <path d={`M${-tw + 6},${sy + 16} Q${-tw + 2},${sy + 46} ${-bw + 8},${hy - 14}`} stroke="#FFFFFF" strokeOpacity={0.16} strokeWidth={4} fill="none" strokeLinecap="round" />
-          <path d={`M${tw - 9},${sy + 22} Q${tw - 6},${sy + 40} ${bw - 10},${hy - 22}`} stroke="#FFFFFF" strokeOpacity={0.09} strokeWidth={3} fill="none" strokeLinecap="round" />
-          {/* waistband */}
-          <rect x={-bw - 1} y={hy - 9} width={bw * 2 + 2} height={9} rx={3} fill={os} />
-        </g>
-      )}
+      {d.overlay === "leather" && <LeatherFront g={g} tw={tw} bw={bw} oc={oc} os={os} tee={d.shirt} teeS={d.shirtShade} uid={uid} />}
       {d.overlay === "suit" && (
         <g>
           {/* shirt V + tie */}
@@ -258,6 +239,114 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
   );
 };
 
+// ---------------------------------------------------------------- black leather moto jacket
+// Glossy black leather over a matte charcoal tee: notched moto lapels with silver snaps, an
+// asymmetric silver zip, zipped chest and hand pockets, princess seams with top-stitching,
+// a belted hem with a side buckle, and soft specular gloss from the key light (upper left).
+const LeatherFront: React.FC<{ g: (typeof GEO)["adult"]; tw: number; bw: number; oc: string; os: string; tee: string; teeS: string; uid: string }> = ({ g, tw, bw, oc, os, tee, teeS, uid }) => {
+  const { sy, hy } = g;
+  const hi = C.leatherHi;
+  const gl = C.leatherGloss;
+  const st = C.steel;
+  const sd = C.steelDark;
+  const bx = 3; // break point: where the lapels meet and the zip starts
+  const by = sy + 48;
+  const zx = -bw * 0.2; // zip lands left of centre at the hem (asymmetric cut)
+  const lapel = (k: 1 | -1) =>
+    k < 0
+      ? `M-11,${sy - 1} L-23,${sy + 1} L-18.5,${sy + 12} L-24,${sy + 25} L${bx - 2},${by} Z`
+      : `M11,${sy - 1} L23,${sy + 1} L18,${sy + 12} L23.5,${sy + 24} L${bx + 3},${by + 2} Z`;
+  const lapelEdge = (k: 1 | -1) => (k < 0 ? `M-21,${sy + 3} L-17,${sy + 12} L-21.5,${sy + 24} L${bx - 3},${by - 3}` : `M21,${sy + 3} L16.5,${sy + 12} L21,${sy + 23} L${bx + 3},${by - 1}`);
+  const zipD = `M${bx + 1},${by + 1} L${zx},${hy + 9}`;
+  const pocket = (x0: number, y0: number, x1: number, y1: number, pull: 0 | 1) => {
+    const px = pull ? x1 : x0;
+    const py = pull ? y1 : y0;
+    return (
+      <g>
+        <path d={`M${x0},${y0} L${x1},${y1}`} stroke={os} strokeWidth={3.6} strokeLinecap="round" />
+        <path d={`M${x0},${y0 + 1.4} L${x1},${y1 + 1.4}`} stroke={hi} strokeWidth={0.8} strokeLinecap="round" opacity={0.55} />
+        <path d={`M${x0},${y0} L${x1},${y1}`} stroke={st} strokeWidth={1.3} strokeDasharray="1.1 0.9" />
+        <rect x={px - 1.3} y={py} width={2.6} height={6.5} rx={1} fill={st} />
+        <rect x={px - 0.5} y={py + 1} width={0.9} height={3.5} fill="#FFFFFF" opacity={0.6} />
+      </g>
+    );
+  };
+  return (
+    <g>
+      <defs>
+        <filter id={`${uid}-gl`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="1.8" />
+        </filter>
+      </defs>
+      {/* princess seams with top-stitching */}
+      {[-1, 1].map((k) => (
+        <g key={k}>
+          <path d={`M${k * (tw - 9)},${sy + 6} Q${k * bw * 0.64},${sy + 52} ${k * bw * 0.6},${hy - 1}`} stroke={os} strokeWidth={1.6} fill="none" />
+          <path d={`M${k * (tw - 11)},${sy + 8} Q${k * (bw * 0.64 - 2.4)},${sy + 52} ${k * (bw * 0.6 - 2.4)},${hy - 1}`} stroke={hi} strokeWidth={0.7} strokeDasharray="1.6 1.6" fill="none" opacity={0.45} />
+        </g>
+      ))}
+      {/* zipped chest pockets and slanted hand pockets */}
+      {pocket(-bw * 0.8, sy + 57, -bw * 0.36, sy + 45, 1)}
+      {pocket(bw * 0.3, sy + 58, bw * 0.7, sy + 53, 0)}
+      {pocket(-bw * 0.6, hy - 36, -bw * 0.8, hy - 15, 0)}
+      {pocket(bw * 0.44, hy - 36, bw * 0.7, hy - 15, 0)}
+      {/* the overlapping front panel casts a soft shadow onto the under panel */}
+      <path d={`M${bx + 4},${by + 2} L${zx + 4},${hy + 9}`} stroke={os} strokeWidth={3} opacity={0.9} />
+      {/* asymmetric zip: tape, silver teeth, a glint */}
+      <path d={zipD} stroke={os} strokeWidth={4.6} />
+      <path d={zipD} stroke={st} strokeWidth={2.6} strokeDasharray="1.3 1.1" />
+      <path d={`M${bx},${by + 1} L${zx - 1},${hy + 9}`} stroke="#FFFFFF" strokeWidth={0.7} opacity={0.35} />
+      {/* matte charcoal tee in the open neck */}
+      <path d={`M-11,${sy - 1} L11,${sy - 1} L${bx + 3},${by + 2} L${bx - 2},${by} Z`} fill={tee} />
+      <path d={`M-11,${sy - 1} Q0,${sy + 9} 11,${sy - 1}`} fill="none" stroke={teeS} strokeWidth={2.6} />
+      <path d={`M-6,${sy + 14} Q0,${sy + 26} -2,${sy + 38}`} stroke={teeS} strokeWidth={1.2} fill="none" opacity={0.6} />
+      {/* notched moto lapels laid flat: drop shadow, lapel, lit fold edge, top-stitching, snaps */}
+      {([-1, 1] as const).map((k) => (
+        <g key={k}>
+          <path d={lapel(k)} transform="translate(1.6,2.6)" fill={os} />
+          <path d={lapel(k)} fill={shade(oc, 0.1)} />
+          <path d={lapelEdge(k)} stroke={hi} strokeWidth={0.7} strokeDasharray="1.6 1.5" fill="none" opacity={0.6} />
+          <path d={k < 0 ? `M-11,${sy - 1} L${bx - 2},${by}` : `M11,${sy - 1} L${bx + 3},${by + 2}`} stroke={k < 0 ? gl : hi} strokeWidth={k < 0 ? 1.3 : 1.1} opacity={k < 0 ? 0.55 : 0.5} strokeLinecap="round" />
+          <path d={k < 0 ? `M-23,${sy + 1} L-18.5,${sy + 12} L-24,${sy + 25}` : `M23,${sy + 1} L18,${sy + 12} L23.5,${sy + 24}`} stroke={hi} strokeWidth={1} fill="none" opacity={k < 0 ? 0.8 : 0.45} strokeLinejoin="round" />
+          {[[k * 19.5, sy + 21.5, 2.2]].map(([cx, cy, r], i) => (
+            <g key={i}>
+              <circle cx={cx} cy={cy + 0.8} r={r} fill={os} />
+              <circle cx={cx} cy={cy} r={r} fill={st} />
+              <circle cx={cx} cy={cy} r={r * 0.55} fill={sd} />
+              <circle cx={cx - r * 0.35} cy={cy - r * 0.35} r={r * 0.3} fill="#FFFFFF" opacity={0.85} />
+            </g>
+          ))}
+        </g>
+      ))}
+      {/* zip slider and hanging pull at the break */}
+      <g transform={`translate(${bx + 1},${by + 2}) rotate(${(Math.atan2(zx - bx, hy - by) * -180) / Math.PI})`}>
+        <rect x={-2.6} y={-1.5} width={5.2} height={6} rx={1.4} fill={st} />
+        <rect x={-1.5} y={4} width={3} height={9.5} rx={1.3} fill={sd} />
+        <rect x={-0.7} y={5} width={1.1} height={6.5} fill="#FFFFFF" opacity={0.5} />
+        <circle cx={0} cy={0.8} r={0.9} fill="#FFFFFF" opacity={0.8} />
+      </g>
+      {/* gloss: shoulder caps, chest panel band, rim light on the shadow side */}
+      <g filter={`url(#${uid}-gl)`}>
+        <path d={`M${-bw * 0.83},${sy + 30} Q${-bw * 0.9},${sy + 62} ${-bw * 0.8},${hy - 16}`} stroke={gl} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.22} />
+        <path d={`M${bw * 0.84},${sy + 34} Q${bw * 0.9},${sy + 60} ${bw * 0.84},${hy - 20}`} stroke={gl} strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.1} />
+        <path d={`M${-tw + 1},${sy + 15} Q${-tw + 2},${sy + 2} ${-tw + 16},${sy + 1}`} stroke={gl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.32} />
+      </g>
+      <path d={`M${-bw * 0.84},${sy + 38} Q${-bw * 0.89},${sy + 58} ${-bw * 0.83},${sy + 76}`} stroke={gl} strokeWidth={1.5} fill="none" strokeLinecap="round" opacity={0.5} />
+      <path d={`M${-tw + 2.5},${sy + 13} Q${-tw + 3},${sy + 3} ${-tw + 13},${sy + 2.5}`} stroke={gl} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.65} />
+      <path d={`M${tw - 12},${sy + 2.5} Q${tw - 3},${sy + 3} ${tw - 2.5},${sy + 13}`} stroke={gl} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.3} />
+      <path d={`M${tw - 0.8},${sy + 16} L${bw - 1},${hy - 8}`} stroke={hi} strokeWidth={1.2} fill="none" opacity={0.6} />
+      {/* belted hem: band, lit top edge, side buckle with prong, belt tip */}
+      <rect x={-bw - 4} y={hy - 1} width={bw * 2 + 8} height={10} rx={2.5} fill={os} />
+      <path d={`M${-bw - 2},${hy} L${bw + 2},${hy}`} stroke={hi} strokeWidth={0.9} opacity={0.6} />
+      <path d={`M${-bw - 2},${hy + 4} L${bw + 2},${hy + 4}`} stroke={hi} strokeWidth={0.6} strokeDasharray="1.6 1.6" opacity={0.3} />
+      <rect x={bw * 0.55 - 5} y={hy - 2.5} width={10} height={13} rx={1.8} fill="none" stroke={st} strokeWidth={2} />
+      <path d={`M${bw * 0.55},${hy + 4} L${bw * 0.55 + 6},${hy + 4}`} stroke={sd} strokeWidth={1.4} />
+      <path d={`M${bw * 0.55 - 4},${hy - 1.5} L${bw * 0.55 - 4},${hy + 2}`} stroke="#FFFFFF" strokeWidth={0.8} opacity={0.7} />
+      <rect x={bw * 0.55 + 6} y={hy + 0.5} width={9} height={7} rx={2} fill={shade(oc, 0.05)} />
+    </g>
+  );
+};
+
 // ---------------------------------------------------------------- arms & hands
 const jacketed = (d: CharacterDesign) => d.overlay === "suit" || d.overlay === "sweater" || d.overlay === "leather";
 const sleeve = (d: CharacterDesign) => d.sleeve ?? (jacketed(d) ? d.overlayColor ?? d.shirt : d.shirt);
@@ -319,14 +408,7 @@ const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: CharacterDesign; g: (typeof
           <circle cx={ox} cy={oy} r={W1 * 0.2} fill="#FFFFFF" opacity={0.12} />
         </g>
       )}
-      {d.overlay === "leather" && (
-        <g>
-          <path d={`M${sx - 3},${syy} L${ex - 3},${ey}`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={3} strokeLinecap="round" />
-          <path d={`M${ex - 3},${ey} L${wx - 3},${wy}`} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={2.5} strokeLinecap="round" />
-          {/* zipper cuff */}
-          <circle cx={wx} cy={wy} r={W2 * 0.5} fill={shade(sl, -0.2)} />
-        </g>
-      )}
+      {d.overlay === "leather" && <LeatherSleeve side={side} sx={sx} syy={syy} ex={ex} ey={ey} wx={wx} wy={wy} W0={W0} W1={W1} W2={W2} bend={bend} os={sls} sl={sl} seg={seg} />}
       {(d.overlay === "suit" || d.overlay === "sweater") && (
         <circle cx={wx - Math.sin(deg(handAngle)) * -1} cy={wy + Math.cos(deg(handAngle)) * -1} r={g.armW * 0.42} fill={d.overlay === "suit" ? d.shirt : sls} />
       )}
@@ -336,6 +418,64 @@ const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: CharacterDesign; g: (typeof
       <g transform={`translate(${wx},${wy}) rotate(${handAngle}) scale(${scaleH})`}>
         <Hand shape={arm.hand} skin={d.skin} />
       </g>
+    </g>
+  );
+};
+
+/** Gloss, elbow wrinkles and zipped cuffs for a black leather sleeve. */
+const LeatherSleeve: React.FC<{ side: 1 | -1; sx: number; syy: number; ex: number; ey: number; wx: number; wy: number; W0: number; W1: number; W2: number; bend: number; os: string; sl: string; seg: (x0: number, y0: number, x1: number, y1: number, w0: number, w1: number) => string }> = ({ side, sx, syy, ex, ey, wx, wy, W0, W1, W2, bend, os, sl, seg }) => {
+  const gl = C.leatherGloss;
+  const hi = C.leatherHi;
+  // unit normal of a segment, flipped toward the key light (world upper left)
+  const lit = (x0: number, y0: number, x1: number, y1: number) => {
+    const L = Math.hypot(x1 - x0, y1 - y0) || 1;
+    let nx = -(y1 - y0) / L;
+    let ny = (x1 - x0) / L;
+    if (nx * -side * 0.6 - ny * 0.8 < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    return { nx, ny, ux: (x1 - x0) / L, uy: (y1 - y0) / L, L };
+  };
+  const u = lit(sx, syy, ex, ey);
+  const fo = lit(ex, ey, wx, wy);
+  const line = (x0: number, y0: number, x1: number, y1: number, n: { nx: number; ny: number }, off: number, a: number, b: number) =>
+    `M${x0 + (x1 - x0) * a + n.nx * off},${y0 + (y1 - y0) * a + n.ny * off} L${x0 + (x1 - x0) * b + n.nx * off},${y0 + (y1 - y0) * b + n.ny * off}`;
+  // cuff band: last 6px of the forearm
+  const cx0 = wx - fo.ux * 6;
+  const cy0 = wy - fo.uy * 6;
+  return (
+    <g>
+      {/* broad soft gloss + crisp specular line along the lit side */}
+      <path d={line(sx, syy, ex, ey, u, W1 * 0.24, 0.1, 0.9)} stroke={gl} strokeWidth={4} strokeLinecap="round" opacity={0.12} />
+      <path d={line(sx, syy, ex, ey, u, W1 * 0.26, 0.16, 0.84)} stroke={gl} strokeWidth={1.4} strokeLinecap="round" opacity={0.5} />
+      <path d={line(ex, ey, wx, wy, fo, W2 * 0.24, 0.12, 0.72)} stroke={gl} strokeWidth={3.4} strokeLinecap="round" opacity={0.1} />
+      <path d={line(ex, ey, wx, wy, fo, W2 * 0.26, 0.18, 0.66)} stroke={gl} strokeWidth={1.2} strokeLinecap="round" opacity={0.42} />
+      {/* rim light on the shadow side */}
+      <path d={line(sx, syy, ex, ey, u, -W1 * 0.42, 0.2, 0.9)} stroke={hi} strokeWidth={0.9} strokeLinecap="round" opacity={0.5} />
+      {/* shoulder seam where the sleeve is set in */}
+      <path d={`M${sx + u.ux * 6 + u.nx * W0 * 0.42},${syy + u.uy * 6 + u.ny * W0 * 0.42} Q${sx + u.ux * 9},${syy + u.uy * 9} ${sx + u.ux * 6 - u.nx * W0 * 0.42},${syy + u.uy * 6 - u.ny * W0 * 0.42}`} stroke={os} strokeWidth={1.2} fill="none" opacity={0.9} />
+      {/* leather bunches at the bent elbow: two lit wrinkles on the forearm */}
+      {bend > 0.2 &&
+        [0.16, 0.3].map((t, i) => {
+          const px = ex + (wx - ex) * t;
+          const py = ey + (wy - ey) * t;
+          return (
+            <path key={i} d={`M${px + fo.nx * W1 * 0.36},${py + fo.ny * W1 * 0.36} Q${px - fo.ux * 2.5},${py - fo.uy * 2.5} ${px - fo.nx * W1 * 0.1},${py - fo.ny * W1 * 0.1}`}
+              stroke={gl} strokeWidth={0.9} fill="none" strokeLinecap="round" opacity={Math.min(0.4, (bend - 0.2) * 0.8)} />
+          );
+        })}
+      {/* epaulette strap across the shoulder, snapped at the collar end */}
+      <rect x={sx - 17} y={syy - 12} width={19} height={5.5} rx={2.6} transform="translate(0.8,1.6)" fill={os} />
+      <rect x={sx - 17} y={syy - 12} width={19} height={5.5} rx={2.6} fill={shade(sl, 0.1)} />
+      <path d={`M${sx - 15},${syy - 11.2} L${sx},${syy - 11.2}`} stroke={side < 0 ? gl : hi} strokeWidth={0.9} strokeLinecap="round" opacity={side < 0 ? 0.6 : 0.45} />
+      <circle cx={sx - 13.5} cy={syy - 9.2} r={1.9} fill={C.steel} />
+      <circle cx={sx - 14} cy={syy - 9.8} r={0.6} fill="#FFFFFF" opacity={0.85} />
+      {/* zipped cuff: darker band, silver zip running up the outer forearm */}
+      <path d={seg(cx0, cy0, wx, wy, W2 + 0.6, W2 + 0.6)} fill={os} />
+      <path d={`M${cx0 + fo.nx * W2 * 0.5},${cy0 + fo.ny * W2 * 0.5} L${cx0 - fo.nx * W2 * 0.5},${cy0 - fo.ny * W2 * 0.5}`} stroke={hi} strokeWidth={0.8} opacity={0.6} />
+      <path d={`M${wx - fo.nx * W2 * 0.3},${wy - fo.ny * W2 * 0.3} L${wx - fo.ux * 14 - fo.nx * W2 * 0.3},${wy - fo.uy * 14 - fo.ny * W2 * 0.3}`} stroke={C.steel} strokeWidth={1.3} strokeDasharray="1 0.8" />
+      <circle cx={wx - fo.ux * 14 - fo.nx * W2 * 0.3} cy={wy - fo.uy * 14 - fo.ny * W2 * 0.3} r={1.3} fill={C.steel} />
     </g>
   );
 };

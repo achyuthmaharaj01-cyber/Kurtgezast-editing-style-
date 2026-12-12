@@ -177,8 +177,15 @@ export const C = {
   hairBlackShade: "#0F0D0F",
   hairSalt: "#5E5D62",
   hairSaltShade: "#3E3D42",
-  leather: "#232226",
-  leatherShade: "#151417",
+  leather: "#1D1C21",
+  leatherShade: "#0F0E12",
+  /** edge light on folds and seams of black leather */
+  leatherHi: "#5A5965",
+  /** specular gloss of black leather (cool, from the key light) */
+  leatherGloss: "#C9CBD8",
+  /** Jensen's tee: matte charcoal so it reads against the glossy jacket */
+  teeCharcoal: "#3A3940",
+  teeCharcoalShade: "#2A2930",
   teeBlack: "#2A292D",
   teeBlackShade: "#1B1A1D",
   shoji: "#F1E8D6",
