@@ -195,7 +195,7 @@ const Taipei: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(12, "Jen")} hold={T.e(12) - T.find(12, "Jen") + 60} text="Jen-Hsun Huang" k={k} {...headAt(1080, GY + 48, KS, "child")} dx={330} dy={-265} r={90} />
+        <Tag f={f} at={T.find(12, "Jen")} hold={T.e(12) - T.find(12, "Jen") + 60} text="Jen-Hsun Huang" k={k} {...headAt(1080, GY + 48, KS, "child")} dx={-330} dy={-385} r={100} arrive="v" />
       </Overlay>
     </AbsoluteFill>
   );

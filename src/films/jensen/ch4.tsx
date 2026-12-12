@@ -151,8 +151,8 @@ const Naming: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             </Pop>
           ))}
           {/* the dropped first letter falls off the card */}
-          {f >= drop && f < drop + 90 && (
-            <g transform={`translate(${1180 - 120 - (f - drop) * 1.2},${430 + Math.pow((f - drop) / 10, 2) * 8}) rotate(${(f - drop) * 4})`} opacity={1 - clamp((f - drop - 60) / 30)}>
+          {f >= drop && f < drop + 44 && (
+            <g transform={`translate(${1180 - 130 - (f - drop) * 2.6},${430 - (f - drop) * 3.4 + Math.pow((f - drop) / 10, 2) * 8}) rotate(${-(f - drop) * 4})`} opacity={1 - clamp((f - drop - 20) / 22)}>
               <FitText text="I" x={0} y={0} w={60} size={60} fill={C.ink} noCase />
             </g>
           )}
