@@ -4,6 +4,7 @@ import { BuffettCastSheet } from "./films/buffett/CastSheet";
 import { BuffettFilm, BUFFETT_FRAMES } from "./films/buffett/BuffettFilm";
 import { FPS, H, W } from "./style/tokens";
 import { ensureFonts } from "./style/fonts";
+import { JensenCastSheet } from "./films/jensen/CastSheet";
 import { CharacterSheet } from "./films/CharacterSheet";
 import { ClockmakerFilm, CLOCKMAKER_FRAMES } from "./films/clockmaker/ClockmakerFilm";
 
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ClockmakerFilm" component={ClockmakerFilm} durationInFrames={CLOCKMAKER_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="BuffettFilm" component={BuffettFilm} durationInFrames={BUFFETT_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="BuffettCast" component={BuffettCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="JensenCast" component={JensenCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={480} fps={FPS} width={W} height={H} />
   </>
 );

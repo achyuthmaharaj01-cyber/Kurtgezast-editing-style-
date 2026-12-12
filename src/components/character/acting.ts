@@ -46,6 +46,28 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   show: [R(9, 6), R(60, -200, "fist", 0)],
   brolly: [R(9, 6), R(28, 132, "fist", 0)],
   brollyL: [R(62, 38, "open", -20), R(28, 132, "fist", 0)],
+  // both hands forward and open, palms up: an engaged explainer
+  explain: [R(30, -70, "open", 30), R(30, -70, "open", 30)],
+  // hands up and out at chest height: the big point of a keynote
+  explainHi: [R(70, -40, "open", 10), R(70, -40, "open", 10)],
+  // both forearms forward and level, hands under a box
+  carry: [R(18, -88, "hold", 0), R(18, -88, "hold", 0)],
+  // hands low and forward on a keyboard
+  type: [R(14, -62, "relaxed", 10), R(14, -62, "relaxed", 10)],
+  // arms folded across the chest
+  fold: [R(-6, -118, "fist", 0), R(-2, -112, "fist", 0)],
+  // table-tennis bat raised forward, other hand balancing
+  paddle: [R(40, 30, "open", -10), R(64, -86, "fist", 0)],
+  // hands low in front (sink, dishes)
+  wash: [R(10, -58, "open", 20), R(12, -54, "open", 20)],
+  // right hand to the ear
+  phone: [R(9, 6), R(-14, -150, "hold", 0)],
+  // right arm forward for a handshake
+  handshake: [R(9, 6), R(56, -30, "open", 60)],
+  // right hand straight up (a vote)
+  raise: [R(9, 6), R(168, 4, "open", 0)],
+  // arms hanging a little away from the body (bowing, standing to attention)
+  sides: [R(4, 2), R(4, 2)],
 };
 
 const blendFace = (a: Face, b: Face, t: number): Face => {
@@ -168,6 +190,30 @@ export function resolvePose(f: number, d: CharacterDesign, act: Act): Pose {
   armL.sh += gd * 2.5 * fbm(f / 120, seed + 31);
   armR.sh += gd * 2.5 * fbm(f / 125, seed + 37);
   if (g.cur === "wave") armR.el += 22 * Math.sin((f - g.at) / 7);
+  if (g.cur === "type") {
+    armL.el += 5 * Math.sin(f / 3.1 + seed);
+    armR.el += 5 * Math.sin(f / 2.7 + seed * 2);
+  }
+  if (g.cur === "wash") {
+    armL.sh += 6 * Math.sin(f / 9);
+    armR.sh += 6 * Math.sin(f / 9 + 2);
+  }
+  // an animated speaker: both arms keep making shapes (lifts, opens, chops) while gesticulating
+  let gest = 0;
+  for (const [a, b] of act.gesticulate ?? []) {
+    if (f >= a - 30 && f <= b + 30) gest = Math.max(gest, clamp((f - a + 30) / 30) * clamp((b + 30 - f) / 30));
+  }
+  if (gest > 0) {
+    const n1 = fbm(f / 34, seed + 61);
+    const n2 = fbm(f / 29, seed + 67);
+    const beat = Math.max(0, Math.sin(f / 11 + seed)) ** 3;
+    armL.sh += gest * (26 * n1 + 10);
+    armL.el += gest * (-48 * (0.5 + n2) - 8 * beat);
+    armR.sh += gest * (28 * n2 + 12);
+    armR.el += gest * (-52 * (0.5 + n1) - 10 * beat);
+    if (armL.hand === "relaxed") armL.hand = "open";
+    if (armR.hand === "relaxed") armR.hand = "open";
+  }
 
   // ---- turn
   const tr = act.turn && act.turn.length ? track<number>(f, act.turn, 0, SPR.settle) : { prev: 0, cur: 0, p: 1 };
@@ -183,6 +229,8 @@ export function resolvePose(f: number, d: CharacterDesign, act: Act): Pose {
     if (t > 0 && t < 0.7) bounce += Math.max(0, Math.sin((t / 0.42) * Math.PI)) * (t < 0.42 ? 1 : 0) * 18;
   }
   const talkNod = talk * 1.6;
+  const ln = act.lean && act.lean.length ? track<number>(f, act.lean, 0, SPR.settle) : { prev: 0, cur: 0, p: 1 };
+  const lean = lerp(ln.prev, ln.cur, clamp(ln.p, 0, 1.08));
 
   return {
     face,
@@ -191,11 +239,11 @@ export function resolvePose(f: number, d: CharacterDesign, act: Act): Pose {
     blink: blinkAt(f, seed, d.personality.blinkEvery),
     armL,
     armR,
-    headTilt: id.tilt + (g.cur === "shrug" ? 5 * clamp(tg) : 0),
+    headTilt: id.tilt + (g.cur === "shrug" ? 5 * clamp(tg) : 0) + lean * 0.6,
     headX: id.hx,
-    headY: id.hy + talkNod,
+    headY: id.hy + talkNod + Math.abs(lean) * 0.5,
     turn,
-    bodyLean: id.lean,
+    bodyLean: id.lean + lean,
     hipX: id.hip,
     breathe,
     bounce,

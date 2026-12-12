@@ -1,8 +1,8 @@
 import { SkinFamily } from "../../style/tokens";
 import { SpringCfg } from "../../lib/anim";
 
-export type HairStyle = "bald" | "short" | "spiky" | "braids" | "bun" | "scarf" | "swoop" | "ring" | "sidepart" | "silver" | "bob";
-export type Overlay = "none" | "vest" | "apron" | "dress" | "tabard" | "coat" | "suit" | "sweater";
+export type HairStyle = "bald" | "short" | "spiky" | "braids" | "bun" | "scarf" | "swoop" | "ring" | "sidepart" | "silver" | "bob" | "swept";
+export type Overlay = "none" | "vest" | "apron" | "dress" | "tabard" | "coat" | "suit" | "sweater" | "leather";
 export type GlassesStyle = { color: string; shape: "round" | "square"; size?: number; thick?: number };
 export type HatStyle = { style: "fedora" | "cap"; color: string; band?: string };
 export type HandShape = "relaxed" | "open" | "fist" | "point" | "hold";
@@ -119,7 +119,18 @@ export type GestName =
   | "cheer"
   | "show"
   | "brolly"
-  | "brollyL";
+  | "brollyL"
+  | "explain"
+  | "explainHi"
+  | "carry"
+  | "type"
+  | "fold"
+  | "paddle"
+  | "wash"
+  | "phone"
+  | "handshake"
+  | "raise"
+  | "sides";
 
 export type Act = {
   seed: number;
@@ -129,4 +140,8 @@ export type Act = {
   look?: [number, number, number][]; // frame, x, y in -1..1
   turn?: [number, number][]; // frame, turn
   hop?: number[]; // frames where a small excited hop starts
+  /** body lean in degrees (+ = forward/bow toward facing), keyed: [frame, deg] */
+  lean?: [number, number][];
+  /** ranges where the arms gesticulate on their own (an animated speaker), on top of the keyed gesture */
+  gesticulate?: [number, number][];
 };
