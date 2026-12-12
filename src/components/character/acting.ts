@@ -65,7 +65,7 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   // right arm forward for a handshake
   handshake: [R(9, 6), R(56, -30, "open", 60)],
   // right hand straight up (a vote)
-  raise: [R(9, 6), R(168, 4, "open", 0)],
+  raise: [R(9, 6), R(134, 22, "open", -10)],
   // arms hanging a little away from the body (bowing, standing to attention)
   sides: [R(4, 2), R(4, 2)],
 };
