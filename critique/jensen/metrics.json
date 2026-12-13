@@ -6,16 +6,16 @@
   "hard_cuts": 0,
   "cut_list": [],
   "duplicate_frame_share": 0.0,
-  "judder_score": 0.071,
+  "judder_score": 0.07,
   "share_frames_with_motion": 1.0,
   "max_static_run_s": 0.0,
-  "longest_calm_s": 4.6,
-  "longest_calm_at_s": 240.53,
+  "longest_calm_s": 2.37,
+  "longest_calm_at_s": 619.67,
   "edge_density": 0.0167,
   "outline_ratio": 0.0202,
-  "grain_std": 1.3895,
-  "soft_gradient_share": 0.3741,
-  "negative_space_ratio": 0.3615,
+  "grain_std": 1.389,
+  "soft_gradient_share": 0.3737,
+  "negative_space_ratio": 0.359,
   "palette_mean_dE": 6.98,
   "palette_worst_frames": [
     {
@@ -54,7 +54,7 @@
       "worst": "#79686F"
     }
   ],
-  "median_saturation": 0.269,
+  "median_saturation": 0.27,
   "max_accents_in_a_frame": 2,
   "soft_transitions": [
     {
@@ -86,8 +86,8 @@
       "frames": 11
     },
     {
-      "start": 82.47,
-      "frames": 19
+      "start": 82.45,
+      "frames": 20
     },
     {
       "start": 103.8,
@@ -182,10 +182,6 @@
       "frames": 36
     },
     {
-      "start": 504.0,
-      "frames": 13
-    },
-    {
       "start": 507.58,
       "frames": 31
     },
@@ -214,24 +210,24 @@
       "frames": 18
     },
     {
-      "start": 546.87,
-      "frames": 31
+      "start": 546.75,
+      "frames": 38
     },
     {
       "start": 548.42,
-      "frames": 31
+      "frames": 29
     },
     {
       "start": 552.77,
-      "frames": 41
+      "frames": 37
     },
     {
       "start": 556.43,
       "frames": 11
     },
     {
-      "start": 570.92,
-      "frames": 16
+      "start": 570.8,
+      "frames": 23
     },
     {
       "start": 583.63,
@@ -239,15 +235,15 @@
     },
     {
       "start": 591.1,
-      "frames": 10
+      "frames": 11
     },
     {
-      "start": 608.63,
+      "start": 608.62,
+      "frames": 18
+    },
+    {
+      "start": 628.03,
       "frames": 17
-    },
-    {
-      "start": 627.98,
-      "frames": 20
     },
     {
       "start": 643.58,
@@ -255,15 +251,11 @@
     },
     {
       "start": 644.58,
-      "frames": 12
-    },
-    {
-      "start": 645.07,
-      "frames": 12
+      "frames": 11
     },
     {
       "start": 645.58,
-      "frames": 11
+      "frames": 12
     },
     {
       "start": 646.58,
@@ -274,16 +266,16 @@
       "frames": 12
     },
     {
-      "start": 647.95,
-      "frames": 49
+      "start": 648.07,
+      "frames": 20
     },
     {
-      "start": 650.47,
-      "frames": 21
+      "start": 650.38,
+      "frames": 26
     },
     {
-      "start": 662.5,
-      "frames": 37
+      "start": 662.52,
+      "frames": 36
     },
     {
       "start": 670.23,
@@ -295,7 +287,7 @@
     },
     {
       "start": 690.67,
-      "frames": 10
+      "frames": 11
     },
     {
       "start": 693.95,
@@ -342,16 +334,12 @@
       "frames": 16
     },
     {
-      "start": 808.7,
+      "start": 815.3,
       "frames": 12
     },
     {
-      "start": 815.12,
-      "frames": 23
-    },
-    {
-      "start": 818.62,
-      "frames": 13
+      "start": 818.63,
+      "frames": 12
     },
     {
       "start": 838.7,

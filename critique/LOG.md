@@ -171,3 +171,20 @@ Fixes, and the critic now reports `longest_calm_at_s`:
 Eight patch ranges were re-rendered.
 
 **All automated checks PASS**: 0 hard cuts, 0 soft changes under 10 frames, calm 2.25 s, judder 0.09, palette dE 6.6.
+
+## Jensen documentary (15:28, 60 fps)
+Built from the client voiceover and script. The only on-screen text is names. It adds new detailed set layers, the elbow-joint arm rig, a redesigned leather jacket and personality-driven acting.
+
+Overlap audit fixes:
+- moved the Jen-Hsun Huang label off his head;
+- re-timed the falling "I" in the naming scene.
+
+Critic generations:
+1. 23 "hard cuts", a 5.22 s calm stretch and 2 short transitions.
+   - Two cuts were real: the Toronto sky and the storm sky both flipped modes in one frame. Fixed with the new `SkyMix` crossfade in `src/sets/kit.tsx`.
+   - The other cuts were false positives: a 1/255 drift in dark, flat scenes crossed a histogram bin edge. The critic now also requires a real local pixel jump before it counts a cut or a soft change.
+   - The 5-frame on/off lightning became the smooth `flashAt` pulse.
+2. 1 cut (a lightning attack), 9 short transitions (the Toronto time-lapse crossfade was too fast) and 4.9 s of calm in the boom shot. Fixed with a slower flash attack, a night crossfade held through training, and a paced boom opening (creep plus think-to-present gesture).
+3. Only calm failed (3.82 s). The scan found 11 stretches over 2.5 s, so I added slow pushes in 9 shots. Stills showed three of them aimed badly (an empty stage, a cropped face, a cropped walker), so I retargeted those three.
+4. Only calm failed again (4.6 s at 240.5 s). The calm threshold is relative, so motion added elsewhere raised it. I added narration-timed beats in 10 shots: pushes on key words, the scale piles building while each figure is spoken, and the gallery drifting between frames.
+5. **All automated checks PASS**: 0 hard cuts, 0 short transitions, calm 2.37 s, judder 0.07, palette dE 6.98.
