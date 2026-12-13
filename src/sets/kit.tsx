@@ -515,10 +515,11 @@ export const SkyMix: React.FC<{ id: string; from: "day" | "dusk" | "night" | "st
   );
 };
 
-/** A lightning flash level 0..1 that rises over 5 frames and decays over ~30, once every `every` frames. */
+/** A lightning flash level 0..1 that eases up over 10 frames and decays over ~40, once every `every` frames. */
 export const flashAt = (f: number, every: number, offset = 0) => {
   const p = (((f - offset) % every) + every) % every;
-  return p < 5 ? Math.sin((p / 5) * Math.PI / 2) : Math.exp(-(p - 5) / 9);
+  const u = p / 10;
+  return p < 10 ? u * u * (3 - 2 * u) : Math.exp(-(p - 10) / 13);
 };
 
 export const Skyline: React.FC<{ y: number; seed?: number; color: string; lit?: boolean; f: number; x0?: number; x1?: number; hmin?: number; hmax?: number; winColor?: string }> = ({

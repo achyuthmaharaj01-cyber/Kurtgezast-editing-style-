@@ -124,10 +124,10 @@ const Toronto: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="tor" dof={[[0, 1.2]]}>
         <Layer depth={0.3} name="winter">
-          <SkyMix id="to-sky" from="day" to="night" t={(night - 0.3) / 0.4} f={f} x0={-900} x1={3000} sun={[1700, 160]} clouds={4} />
+          <SkyMix id="to-sky" from="day" to="night" t={f > train && f < noServers + 60 ? night : clamp((night - 0.3) / 0.4)} f={f} x0={-900} x1={3000} sun={[1700, 160]} clouds={4} />
           <rect x={-900} y={-600} width={3900} height={1400} fill={C.nightTop} opacity={night * 0.75} />
           <Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} />
-          <g opacity={clamp((night - 0.15) / 0.3)}><Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} lit /></g>
+          <g opacity={night}><Skyline y={640} seed={81} color={mixHex(C.slateBlue, C.skyDayBottom, 0.4 * (1 - night))} f={f} x0={-900} x1={3000} hmin={80} hmax={360} lit /></g>
           <rect x={-900} y={640} width={3900} height={300} fill={C.shirtWhiteShade} />
           <Snow f={f} n={90} x0={-900} x1={3000} y0={-300} y1={900} o={0.7} />
         </Layer>
@@ -575,6 +575,8 @@ const Arm: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const bmK = (T: T) =>
   moves([
     at(0, 960, 470, 1.15),
+    // creep in on Jensen while the release is described
+    at(40, 940, 450, 1.26, Math.max(60, T.find(146, "boom") - 90)),
     at(T.find(146, "boom") - 20, 960, 420, 0.95, 60),
     at(T.s(147) - 10, 3400, 520, 1.15, 30),
     at(T.find(147, "dinner") - 10, 3400, 540, 1.3, 60),
@@ -592,9 +594,9 @@ const Boom: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const jenX = 3420;
   const jen: Act = {
     seed: 821,
-    expr: [[0, "curious"], [boom, "joy"], [dinner, "happy"], [T.find(147, "lobby"), "scheming"]],
-    gest: [[0, "rest"], [boom, "cheer"], [dinner, "clasp"], [T.find(147, "lobby") + 20, "explain"]],
-    look: [[0, 0, -0.3], [dinner, -0.6, 0], [T.find(147, "lobby"), 0.6, 0]],
+    expr: [[0, "curious"], [100, "earnest"], [rel, "proud"], [boom, "joy"], [dinner, "happy"], [T.find(147, "lobby"), "scheming"]],
+    gest: [[0, "rest"], [100, "think"], [Math.min(rel, boom - 60), "present"], [boom, "cheer"], [dinner, "clasp"], [T.find(147, "lobby") + 20, "explain"]],
+    look: [[0, 0, -0.3], [100, -0.5, -0.4], [Math.min(rel, boom - 60), 0.4, -0.2], [dinner, -0.6, 0], [T.find(147, "lobby"), 0.6, 0]],
     turn: [[0, 0]],
     hop: [boom + 4],
   };
