@@ -316,6 +316,7 @@ const studyK = (T: T) =>
     at(T.find(22, "dictionary") - 10, 900, 600, 1.6, 50),
     at(T.find(22, "drilled") - 10, 1060, 560, 1.4, 50),
     at(T.s(23) - 6, 1600, 470, 1.4, 50),
+    at(T.s(23) + 50, 1570, 485, 1.56, 220),
   ]);
 
 const Study: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -574,6 +575,7 @@ const Campus: React.FC<{ f: number; id: string; grey?: number }> = ({ f, id, gre
 const oneK = (T: T) =>
   moves([
     at(0, 960, 420, 1.0),
+    at(40, 960, 400, 1.09, Math.max(60, T.s(28) - 60)),
     at(T.s(28) - 10, 960, 360, 1.15, 60),
     at(T.s(29) - 6, 820, 560, 1.3, 60),
     at(T.s(30) - 6, 1300, 560, 1.45, 50),

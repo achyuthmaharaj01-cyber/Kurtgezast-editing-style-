@@ -242,6 +242,7 @@ const Spark: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const scK = (T: T) =>
   moves([
     at(0, 960, 470, 1.05),
+    at(30, 860, 500, 1.14, Math.max(60, T.find(158, "net") - 50)),
     at(T.find(158, "net") - 10, 1150, 470, 1.15, 50),
     at(T.s(159) - 10, 3300, 460, 1.0, 40),
     at(T.find(159, "research") - 20, 3500, 520, 1.2, 50),
@@ -695,7 +696,14 @@ const FRAMES = [
 const gaK = (T: T) =>
   moves([
     at(0, 960, 480, 0.8),
-    ...FRAMES.map((fr, i) => at(T.s(fr.when) - (i ? 30 : 10), fr.x, 420, 1.12, i ? 50 : 70)),
+    at(30, 960, 470, 0.9, Math.max(60, T.s(FRAMES[0].when) - 50)),
+    ...FRAMES.flatMap((fr, i) => {
+      const a = T.s(fr.when) - (i ? 30 : 10);
+      const land = a + (i ? 50 : 70);
+      const next = i + 1 < FRAMES.length ? T.s(FRAMES[i + 1].when) - 30 : T.find(176, "caught") - 10;
+      // after landing on a frame, keep creeping in on it until the walk to the next
+      return [at(a, fr.x, 420, 1.12, i ? 50 : 70), ...(next - land > 90 ? [at(land + 10, fr.x + 10, 440, 1.17, next - land - 20)] : [])];
+    }),
     at(T.find(176, "caught") - 10, 7360, 440, 0.95, 60),
   ]);
 
