@@ -105,6 +105,7 @@ const taipeiK = (T: T) =>
     at(T.s(14) - 6, 760, 560, 1.6, 50),
     at(T.find(14, "mother") - 12, 1300, 560, 1.6, 40),
     at(T.s(15) - 6, 1000, 520, 1.2, 60),
+    at(T.find(15, "oil") - 10, 1040, 530, 1.36, 130),
   ]);
 
 const Taipei: React.FC<{ f: number; T: T }> = ({ f, T }) => {

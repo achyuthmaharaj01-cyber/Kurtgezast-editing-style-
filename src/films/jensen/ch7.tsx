@@ -257,8 +257,9 @@ const Scale: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const emp = T.s(159);
   const rnd = T.find(159, "research");
   const fortune = T.s(160);
-  const revH = clamp((f - rev + 60) / 80);
-  const netH = clamp((f - net + 30) / 80);
+  // the piles build while each figure is spoken
+  const revH = clamp((f - Math.min(rev - 60, T.find(158, "brought") - 10)) / Math.max(80, rev + 20 - T.find(158, "brought")));
+  const netH = clamp((f - Math.min(net - 30, T.find(158, "120") - 10)) / Math.max(80, net + 50 - T.find(158, "120")));
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="scale" dof={[[0, 1.1]]}>
@@ -455,6 +456,7 @@ const Rivalry: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const crK = (T: T) =>
   moves([
     at(0, 960, 520, 1.0),
+    at(50, 900, 540, 1.18, Math.min(200, T.s(165) - 70)),
     at(T.s(165) - 6, 1200, 460, 1.1, 60),
     at(T.find(165, "investigating") - 20, 1500, 420, 1.0, 60),
     at(T.s(166) - 6, 760, 560, 1.45, 50),
@@ -597,6 +599,7 @@ const reK = (T: T) =>
     at(T.find(168, "officials") - 10, 1500, 480, 1.25, 50),
     at(T.s(169) - 6, 960, 420, 1.0, 50),
     at(T.s(170) - 6, 760, 560, 1.45, 50),
+    at(T.find(170, "cut") - 6, 740, 570, 1.6, Math.max(40, T.find(170, "compliance") - T.find(170, "cut") - 12)),
     at(T.find(170, "compliance") - 10, 960, 500, 1.1, 60),
   ]);
 

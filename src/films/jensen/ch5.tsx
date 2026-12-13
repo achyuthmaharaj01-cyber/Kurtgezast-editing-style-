@@ -331,6 +331,7 @@ const lkK = (T: T) =>
     at(T.find(115, "millions") - 20, 960, 380, 0.95, 60),
     at(T.s(116) - 6, 1300, 560, 1.45, 50),
     at(T.s(117) - 6, 960, 450, 1.25, 60),
+    at(T.find(117, "still") - 10, 940, 470, 1.4, 140),
   ]);
 
 const LockIn: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -728,6 +729,7 @@ const leK = (T: T) =>
     at(T.s(129) - 6, 960, 420, 1.15, 60),
     at(T.find(129, "thirty", 6) - 20, 960, 360, 1.35, 60),
     at(T.s(130) - 6, 960, 480, 1.05, 60),
+    at(T.find(130, "subscribe") - 10, 960, 470, 1.2, 120),
   ]);
 
 const Lecture: React.FC<{ f: number; T: T }> = ({ f, T }) => {

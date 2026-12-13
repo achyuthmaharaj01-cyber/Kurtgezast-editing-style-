@@ -441,6 +441,7 @@ const arK = (T: T) =>
     at(T.s(143) - 6, 860, 540, 1.3, 50),
     at(T.s(143) + 50, 830, 550, 1.45, Math.max(60, T.s(144) - T.s(143) - 66)),
     at(T.s(144) - 6, 3100, 580, 1.45, 30),
+    at(T.find(144, "rolled") - 6, 3080, 575, 1.58, Math.max(40, T.find(144, "Google") - T.find(144, "rolled") - 16)),
     at(T.find(144, "Google") - 10, 3420, 560, 1.25, 60),
     at(T.find(144, "Google") + 56, 3400, 565, 1.38, Math.max(60, T.e(144) - T.find(144, "Google") - 40)),
   ]);

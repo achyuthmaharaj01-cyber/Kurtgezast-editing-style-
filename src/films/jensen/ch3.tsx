@@ -407,6 +407,8 @@ const osuK = (T: T) =>
     // a slow creep in on the nervous student while the narration sets the scene
     at(40, 930, 505, 1.07, Math.max(60, T.s(50) - 70)),
     at(T.s(50) - 10, 960, 540, 1.12, 60),
+    // pull back on "almost every student in the room was male" to show the room
+    at(T.find(50, "almost") - 10, 1000, 520, 0.98, 110),
     at(T.find(51, "Lori") - 30, 1060, 560, 1.55, 60),
     at(T.s(52) + 30, 1000, 560, 1.4, 60),
     at(T.s(54) - 10, 900, 540, 1.7, 50),
