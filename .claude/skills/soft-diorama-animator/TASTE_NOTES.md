@@ -86,6 +86,17 @@ already shows, or labels for obvious objects. **When in doubt, leave it out.**
 - **Only name labels have arrows.** Delete decorative curved arrows beside captions.
 - The arrow is a **round, smooth curve** that points at the subject's **head** and stops short of
   it. It never crosses the face or its own word, and never points at the wrong person.
+- Jensen revision note: "the curved arrow below the names are not curved and also not pointing
+  towards the subject". The reference hook, which `NameLabel` + `Tag` now draw:
+  - the word sits **beside** the head, not above it;
+  - a thick, round-capped stroke drops **straight down from under the head-side part of the word**;
+  - it turns **one tight quarter circle** (radius about 5 strokes);
+  - it runs **level into the side of the face at cheek height**;
+  - it ends in a **solid filled triangle** a little short of the face;
+  - it is short and compact: never a long thin line with a small flick at the end.
+  The arrowhead must point *into* the face. If the word would leave the frame, the tag moves it to
+  the other side. With several names in one frame, stagger the words with `drop` (the vertical run)
+  and keep each on its side with `lock`.
 - Put the label beside or below the head, in clear space. Never put it over another character, a
   prop or a sign.
 

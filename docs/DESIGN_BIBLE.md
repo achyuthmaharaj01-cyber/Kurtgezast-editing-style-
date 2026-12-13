@@ -233,6 +233,9 @@ Never: straight crossfades without motion, slides without blur, or any 1-frame c
 
 * **Name labels**: lowercase rounded bold sans (Nunito / Baloo / Quicksand Bold), cream-white
   `#FBF6EC` with a soft dark shadow, plus a **hand-drawn curved arrow** pointing at the character.
+  The arrow is a compact hook: it drops straight down from under the head-side part of the word,
+  turns one tight quarter circle, runs level into the side of the face at cheek height and ends
+  in a solid triangle just short of it (`NameLabel`, placed by `Tag`).
   The label pops in with scale 0 to 108% to 100% (12 frames) and the arrow draws on (stroke-dashoffset,
   14 frames); it holds about 1.5 s and fades out.
 * Documents/props carry their own typography (typewriter for papers), never floating captions.

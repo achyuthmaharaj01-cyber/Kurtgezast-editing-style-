@@ -4,7 +4,7 @@ import { AbsoluteFill } from "remotion";
 import { C, FONT, W, H } from "../../style/tokens";
 import { noise1, rand, shade } from "../../lib/anim";
 import { CamKeys } from "../../components/camera/Camera";
-import { NameLabel } from "../../components/NameLabel";
+import { NameLabel, hookDims } from "../../components/NameLabel";
 import { textWidth } from "../../style/textMetrics";
 import { caseText } from "../../style/caseText";
 import { ContactShadow } from "../../components/props/biz";
@@ -18,22 +18,66 @@ export const Overlay: React.FC<{ children: React.ReactNode }> = ({ children }) =
   </AbsoluteFill>
 );
 
-/** Name label in screen space. (wx, wy) = the subject's head centre in world space (moves with
- *  the camera); the label sits at screen offset (dx, dy) from it and its round hook arrow stops
- *  `r` world px short of the head centre, arriving horizontally (never overlapping the face).
- *  arrow=false: a centred word only. */
-export const Tag: React.FC<{ f: number; at: number; hold?: number; text: string; k: CamKeys; wx: number; wy: number; dx: number; dy: number; size?: number; depth?: number; r?: number; arrow?: boolean; arrive?: "h" | "v" }> = ({
-  f, at, hold = 150, text, k, wx, wy, dx, dy, size = 64, depth = 1, r = 110, arrow = true, arrive = "h",
+/** Name label in screen space, laid out like the reference: the word sits beside the head and a
+ *  short hook arrow drops from under it and turns level into the side of the face.
+ *  (wx, wy) = the subject's head centre in world space (the label tracks it through the camera).
+ *  The sign of `dx` picks the side the word sits on (it flips if the word would leave the frame);
+ *  `dy` asks how high the word sits (clamped so the hook stays compact). `r` = world px from the
+ *  head centre to the arrow tip (head radius plus a small gap).
+ *  arrive="v": the word sits above and to the side, and the hook turns down onto the head top. */
+export const Tag: React.FC<{ f: number; at: number; hold?: number; text: string; k: CamKeys; wx: number; wy: number; dx: number; dy: number; size?: number; depth?: number; r?: number; arrow?: boolean; arrive?: "h" | "v";
+  /** vertical run of the hook in screen px (default: from dy, kept compact); raise a word above a prop */
+  drop?: number;
+  /** keep the word on the side `dx` asks for, even when it must be pushed in from the frame edge */
+  lock?: boolean }> = ({
+  f, at, hold = 150, text, k, wx, wy, dx, dy, size = 64, depth = 1, r = 110, arrow = true, arrive = "h", drop, lock = false,
 }) => {
   const p = scr(k, f, wx, wy, depth);
-  const gap = r * p.s;
-  // keep the whole word on screen; the arrow tip stays where it belongs
-  const hw = textWidth(caseText(text), size) / 2 + 40;
-  const lx = Math.min(1920 - hw, Math.max(hw, p.x + dx));
-  const ly = Math.min(1000, Math.max(size + 30, p.y + dy));
-  const tx = arrive === "v" ? p.x : p.x + Math.sign(dx) * gap;
-  const ty = arrive === "v" ? p.y - Math.sign(-dy || 1) * gap : p.y;
-  return <NameLabel f={f} at={at} hold={hold} text={text} x={lx} y={ly} ax={tx - lx} ay={ty - ly} size={size} arrow={arrow} arrive={arrive} />;
+  const gap = r * p.s + 24;
+  const tw = textWidth(caseText(text), size);
+  const D = hookDims(size);
+  const fits = (lx: number) => lx - tw / 2 >= 36 && lx + tw / 2 <= 1884;
+  if (!arrow) {
+    const lx = Math.min(1920 - tw / 2 - 40, Math.max(tw / 2 + 40, p.x + dx));
+    return <NameLabel f={f} at={at} hold={hold} text={text} x={lx} y={p.y + dy} ax={0} ay={0} size={size} arrow={false} />;
+  }
+  if (arrive === "v") {
+    // tip just above the head; word above and to the side, the hook runs level then turns down
+    const place = (side: number) => {
+      const hd = -side;
+      const tx = p.x, ty = p.y - gap;
+      const lx = tx - hd * (D.R + size * 0.45 + tw / 2 + size * 0.28);
+      const ly = ty - (D.R + D.L + size * 0.55) + size * 0.34;
+      return { lx, ly, tx, ty };
+    };
+    let side = Math.sign(dx) || -1;
+    let g = place(side);
+    if (!fits(g.lx)) { side = -side; g = place(side); }
+    const ly = Math.max(size + 30, g.ly);
+    return <NameLabel f={f} at={at} hold={hold} text={text} x={g.lx} y={ly} ax={g.tx - g.lx} ay={g.ty - ly} size={size} arrive="v" />;
+  }
+  // tip beside the face at cheek height, on the word's side
+  const headR = gap * 0.8;
+  const place = (side: number) => {
+    const tx = p.x + side * gap;
+    const ty = p.y + gap * 0.1;
+    // horizontal run: compact, but long enough that the word clears the head
+    const H = Math.min(D.Hmax, Math.max(D.Hmin, headR - gap + size * 0.3 + tw * D.inset));
+    const sx = tx + side * H;
+    const lx = sx + side * (tw / 2 - tw * D.inset);
+    return { tx, ty, lx };
+  };
+  let side = Math.sign(dx) || 1;
+  let g = place(side);
+  if (!fits(g.lx) && !lock) {
+    const o = place(-side);
+    if (fits(o.lx)) { side = -side; g = o; }
+  }
+  const lx = Math.min(1920 - tw / 2 - 36, Math.max(tw / 2 + 36, g.lx));
+  // vertical run from under the word to the tip
+  const V = drop !== undefined ? Math.max(D.Vmin, drop) : Math.min(D.Vmax, Math.max(D.Vmin, g.ty - (p.y + dy) - D.under));
+  const ly = Math.max(size + 30, g.ty - V - D.under);
+  return <NameLabel f={f} at={at} hold={hold} text={text} x={lx} y={ly} ax={g.tx - lx} ay={g.ty - ly} size={size} />;
 };
 
 /** Head centre (world) of a character placed at (x, y) with `scale`. */

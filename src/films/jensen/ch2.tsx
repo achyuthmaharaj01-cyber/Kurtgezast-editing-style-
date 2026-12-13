@@ -538,7 +538,7 @@ const Airport: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(25, "Jeff")} hold={130} text="Jeff" k={k} {...headAt(boys[0].w.x + boys[0].climb * 80, GY + 20 - boys[0].climb * 250, KS, "child")} dx={-260} dy={-170} r={90} />
+        <Tag f={f} at={T.find(25, "Jeff")} hold={130} text="Jeff" k={k} {...headAt(boys[0].w.x + boys[0].climb * 80, GY + 20 - boys[0].climb * 250, KS, "child")} dx={-260} dy={-170} r={115} />
       </Overlay>
     </AbsoluteFill>
   );

@@ -227,9 +227,9 @@ const Toronto: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(133, "Alex")} hold={T.find(133, "trained") - T.find(133, "Alex") + 50} text="Alex Krizhevsky" k={k} {...headAt(520, alexY, TS)} dx={-40} dy={-230} r={90} />
-        <Tag f={f} at={T.find(133, "Ilya")} hold={T.find(133, "trained") - T.find(133, "Ilya") + 50} text="Ilya Sutskever" k={k} {...headAt(1330, GY + 20, TS)} dx={-170} dy={-210} r={90} />
-        <Tag f={f} at={T.find(133, "Geoffrey")} hold={T.find(133, "trained") - T.find(133, "Geoffrey") + 50} text="Geoffrey Hinton" k={k} {...headAt(1680, GY + 20, TS)} dx={-20} dy={-330} r={90} />
+        <Tag f={f} at={T.find(133, "Alex")} hold={T.find(133, "trained") - T.find(133, "Alex") + 50} text="Alex Krizhevsky" k={k} {...headAt(520, alexY, TS)} dx={-40} dy={-230} r={90} size={56} drop={150} lock />
+        <Tag f={f} at={T.find(133, "Ilya")} hold={T.find(133, "trained") - T.find(133, "Ilya") + 50} text="Ilya Sutskever" k={k} {...headAt(1330, GY + 20, TS)} dx={-170} dy={-210} r={90} size={56} drop={215} />
+        <Tag f={f} at={T.find(133, "Geoffrey")} hold={T.find(133, "trained") - T.find(133, "Geoffrey") + 50} text="Geoffrey Hinton" k={k} {...headAt(1680, GY + 20, TS)} dx={-20} dy={-330} r={90} size={56} drop={110} lock />
       </Overlay>
     </AbsoluteFill>
   );

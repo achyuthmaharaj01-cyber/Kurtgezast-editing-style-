@@ -737,8 +737,8 @@ const Diner93: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(61, "Chris")} hold={T.find(61, "Curtis") - T.find(61, "Chris") - 30} text="Chris Malachowsky" k={k} {...headAt(1290, seatY(GY - 170, TS), TS)} dx={-40} dy={-250} r={100} />
-        <Tag f={f} at={T.find(61, "Curtis")} hold={140} text="Curtis Priem" k={k} {...headAt(640, seatY(GY - 170, TS), TS)} dx={60} dy={-250} r={100} />
+        <Tag f={f} at={T.find(61, "Chris")} hold={T.find(61, "Curtis") - T.find(61, "Chris") - 30} text="Chris Malachowsky" k={k} {...headAt(1290, seatY(GY - 170, TS), TS)} dx={40} dy={-250} r={100} />
+        <Tag f={f} at={T.find(61, "Curtis")} hold={140} text="Curtis Priem" k={k} {...headAt(640, seatY(GY - 170, TS), TS)} dx={-60} dy={-250} r={100} />
       </Overlay>
     </AbsoluteFill>
   );
