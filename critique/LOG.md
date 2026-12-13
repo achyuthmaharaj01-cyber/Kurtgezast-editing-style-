@@ -188,3 +188,17 @@ Critic generations:
 3. Only calm failed (3.82 s). The scan found 11 stretches over 2.5 s, so I added slow pushes in 9 shots. Stills showed three of them aimed badly (an empty stage, a cropped face, a cropped walker), so I retargeted those three.
 4. Only calm failed again (4.6 s at 240.5 s). The calm threshold is relative, so motion added elsewhere raised it. I added narration-timed beats in 10 shots: pushes on key words, the scale piles building while each figure is spoken, and the gallery drifting between frames.
 5. **All automated checks PASS**: 0 hard cuts, 0 short transitions, calm 2.37 s, judder 0.07, palette dE 6.98.
+
+### Jensen revision: name-label arrows
+Client note: the arrows under the names were neither curved nor pointing at the person. I measured the reference labels (1205_11) and rebuilt `NameLabel`/`Tag` to match them:
+- a thick round-capped stroke drops from under the word;
+- it turns one tight quarter circle;
+- it runs level into the side of the face at cheek height;
+- it ends in a solid triangle just short of the face.
+
+The tip now always points into the face. Crowded frames use `drop`/`lock`, and five names changed side or height (Chris, Curtis, Shoichiro, the AlexNet trio, Larry). The Curtis and Jensen holds are shorter so their labels clear the camera moves.
+
+Results:
+- Overlap audit of every label window (every 6th frame): 0 issues.
+- 11 label ranges were re-rendered.
+- Critic: **all automated checks PASS** (0 hard cuts, 0 short transitions, calm 2.37 s, judder 0.07, palette dE 6.98).
