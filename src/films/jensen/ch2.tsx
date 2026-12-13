@@ -770,7 +770,7 @@ const Dorm: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <Tag f={f} at={T.find(33, "Jen")} hold={T.find(33, "Jensen") - T.find(33, "Jen") - 20} text="Jen-Hsun" k={k} {...headAt(820, GY + 40, KS, "child")} dx={-300} dy={-160} r={90} />
-        <Tag f={f} at={T.find(33, "Jensen") + 4} hold={140} text="Jensen" k={k} {...headAt(820, GY + 40, KS, "child")} dx={-300} dy={-160} r={90} />
+        <Tag f={f} at={T.find(33, "Jensen") + 4} hold={62} text="Jensen" k={k} {...headAt(820, GY + 40, KS, "child")} dx={-300} dy={-160} r={90} />
       </Overlay>
     </AbsoluteFill>
   );

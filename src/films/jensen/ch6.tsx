@@ -719,7 +719,7 @@ const Boom: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <Tag f={f} at={T.find(147, "Elon")} hold={T.e(147) - T.find(147, "Elon") - 20} text="Elon Musk" k={k} {...headAt(elonX, jy, TS)} dx={-70} dy={-220} r={80} />
-        <Tag f={f} at={T.find(147, "Larry")} hold={T.e(147) - T.find(147, "Larry") - 20} text="Larry Ellison" k={k} {...headAt(larryX, jy, TS)} dx={70} dy={-220} r={80} />
+        <Tag f={f} at={T.find(147, "Larry")} hold={T.e(147) - T.find(147, "Larry") - 20} text="Larry Ellison" k={k} {...headAt(larryX, jy, TS)} dx={70} dy={-220} r={80} size={56} drop={135} lock />
       </Overlay>
     </AbsoluteFill>
   );

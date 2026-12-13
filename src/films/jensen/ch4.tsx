@@ -531,7 +531,7 @@ const Tokyo96b: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={T.find(88, "Shoichiro")} hold={T.e(88) - T.find(88, "Shoichiro")} text="Shoichiro Irimajiri" k={k} {...headAt(1360, jy, 1.32)} dx={60} dy={-250} r={100} />
+        <Tag f={f} at={T.find(88, "Shoichiro")} hold={T.e(88) - T.find(88, "Shoichiro")} text="Shoichiro Irimajiri" k={k} {...headAt(1360, jy, 1.32)} dx={-60} dy={-250} r={100} />
       </Overlay>
     </AbsoluteFill>
   );
