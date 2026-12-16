@@ -609,7 +609,7 @@ const Blastar: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const kid: Act = {
     seed: 241,
     expr: [[0, "curious"], [T.find(15, "taught"), "scheming"], [tBl, "joy"], [tBl + 90, "curious"], [tMag + 10, "shocked"], [tMag + 40, "joy"], [tPay + 10, "proud"]],
-    gest: [[0, "type"], [tBl + 4, "cheer"], [tBl + 70, "type"], [tMag + 30, "show"], [tPay + 10, "cheer"]],
+    gest: [[0, "type"], [tBl + 4, "cheer"], [tBl + 70, "type"], [tMag + 30, "present"], [tPay + 10, "cheer"]],
     look: [[0, 0.7, 0.2], [tMag, 0.3, 0.6], [tMag + 40, 0, 0], [tPay, 0.2, -0.6]],
     turn: [[0, 0.55], [tMag + 30, 0.1]],
     hop: [tBl + 4, tPay + 12],
@@ -650,7 +650,7 @@ const Blastar: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           </g>
         </Layer>
         <Layer depth={1} name="desk">
-          <Character design={ELON_KID_HOME} act={kid} f={f} x={720} y={sy} scale={1.35} legs={false} rightProp={mag > 0.6 ? <g transform="rotate(-8)"><Magazine s={0.5} /></g> : undefined} />
+          <Character design={ELON_KID_HOME} act={kid} f={f} x={720} y={sy} scale={1.35} legs={false} rightProp={mag > 0.6 ? <g transform="translate(60,20) rotate(-8)"><Magazine s={0.5} /></g> : undefined} />
           <Table3D x={960} y={960} w={900} d={140} h={240} color={C.woodDeep} top={C.wood}>
             <g transform="translate(-160,-40)"><BookPile n={3} seed={7} s={0.7} /></g>
             <g transform="translate(110,-30)">

@@ -4,6 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { Film, FilmSpec, Trans } from "../../components/transitions/Film";
+import { MoneyGlyphs } from "../../components/props/biz";
 import { OverlapAudit } from "../../components/OverlapAudit";
 import { Finish } from "../../components/fx/fx";
 import { InfoDefs } from "../../components/info";
@@ -71,7 +72,10 @@ export const ELON_TRANS = BUILT.spec.trans;
 
 export const ElonFilm: React.FC = () => (
   <AbsoluteFill>
-    <Film spec={BUILT.spec} />
+    {/* names-only rule: no currency letters on bills and coins */}
+    <MoneyGlyphs.Provider value={false}>
+      <Film spec={BUILT.spec} />
+    </MoneyGlyphs.Provider>
     <Audio src={staticFile("elon/voice.wav")} />
   </AbsoluteFill>
 );

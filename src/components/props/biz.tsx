@@ -10,14 +10,23 @@ export const ContactShadow: React.FC<{ rx: number; ry?: number; y?: number; o?: 
   <ellipse cx={0} cy={y} rx={rx} ry={ry} fill="#000" opacity={o} />
 );
 
+/** Films with a names-only text rule wrap themselves in <MoneyGlyphs.Provider value={false}>:
+ *  coins and bills then carry a drawn seal in place of the "¢" / "$" letter. */
+export const MoneyGlyphs = React.createContext(true);
+
 export const Coin: React.FC<{ r?: number; spin?: number; color?: string }> = ({ r = 30, spin = 0, color = C.brass }) => {
+  const glyphs = React.useContext(MoneyGlyphs);
   const sx = Math.max(0.12, Math.abs(Math.cos(spin)));
   return (
     <g transform={`scale(${sx},1)`}>
       <circle r={r} fill={shade(color, -0.25)} />
       <circle r={r * 0.9} cy={-r * 0.04} fill={color} />
       <circle r={r * 0.68} cy={-r * 0.04} fill="none" stroke={shade(color, -0.18)} strokeWidth={r * 0.06} />
-      <text y={r * 0.3} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 0.95} fill={shade(color, -0.3)}>¢</text>
+      {glyphs ? (
+        <text y={r * 0.3} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 0.95} fill={shade(color, -0.3)}>¢</text>
+      ) : (
+        <path d={`M0,${-r * 0.42} L${r * 0.12},${-r * 0.12} L${r * 0.42},${-r * 0.1} L${r * 0.18},${r * 0.1} L${r * 0.26},${r * 0.4} L0,${r * 0.22} L${-r * 0.26},${r * 0.4} L${-r * 0.18},${r * 0.1} L${-r * 0.42},${-r * 0.1} L${-r * 0.12},${-r * 0.12} Z`} fill={shade(color, -0.3)} />
+      )}
       <path d={`M${-r * 0.6},${-r * 0.42} Q${-r * 0.2},${-r * 0.8} ${r * 0.3},${-r * 0.7}`} stroke="#FFFFFF" strokeWidth={r * 0.08} opacity={0.4} fill="none" strokeLinecap="round" />
     </g>
   );
@@ -35,7 +44,9 @@ export const CoinStack: React.FC<{ n: number; r?: number; color?: string }> = ({
   </g>
 );
 
-export const Cash: React.FC<{ w?: number; h?: number; n?: number }> = ({ w = 130, h = 62, n = 6 }) => (
+export const Cash: React.FC<{ w?: number; h?: number; n?: number }> = ({ w = 130, h = 62, n = 6 }) => {
+  const glyphs = React.useContext(MoneyGlyphs);
+  return (
   <g>
     <ContactShadow rx={w * 0.62} />
     {Array.from({ length: n }, (_, i) => (
@@ -46,11 +57,16 @@ export const Cash: React.FC<{ w?: number; h?: number; n?: number }> = ({ w = 130
     ))}
     <g transform={`translate(0,${-(n - 1) * 7})`}>
       <circle r={h * 0.28} fill={C.money} />
-      <text y={h * 0.14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={h * 0.42} fill={C.moneyDark}>$</text>
+      {glyphs ? (
+        <text y={h * 0.14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={h * 0.42} fill={C.moneyDark}>$</text>
+      ) : (
+        <circle r={h * 0.16} fill="none" stroke={C.moneyDark} strokeWidth={h * 0.06} />
+      )}
       <rect x={-12} y={-h / 2} width={24} height={h} fill={C.cream} opacity={0.8} />
     </g>
   </g>
-);
+  );
+};
 
 export const MoneyBag: React.FC<{ s?: number; f?: number; label?: string }> = ({ s = 1, f = 0, label = "$" }) => (
   <g transform={`scale(${s})`}>
