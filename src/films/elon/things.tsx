@@ -764,14 +764,15 @@ export const Helmet: React.FC<{ s?: number }> = ({ s = 1 }) => (
 
 /** Ambulance-style flashing light bar. Origin = centre. */
 export const FlashBar: React.FC<{ f: number; s?: number }> = ({ f, s = 1 }) => {
-  const a = Math.sin(f / 5) > 0;
+  // smooth alternation (no stepped frames)
+  const a = 0.5 + 0.5 * Math.sin(f / 5);
   return (
     <g transform={`scale(${s})`}>
       <rect x={-70} y={-16} width={140} height={32} rx={14} fill={C.steelDark} />
-      <rect x={-64} y={-12} width={60} height={24} rx={10} fill={C.tickerRed} opacity={a ? 1 : 0.35} />
-      <rect x={4} y={-12} width={60} height={24} rx={10} fill={C.screenBlue} opacity={a ? 0.35 : 1} />
-      <circle cx={-34} cy={0} r={90} fill={C.tickerRed} opacity={a ? 0.18 : 0.04} />
-      <circle cx={34} cy={0} r={90} fill={C.screenGlow} opacity={a ? 0.04 : 0.18} />
+      <rect x={-64} y={-12} width={60} height={24} rx={10} fill={C.tickerRed} opacity={0.35 + 0.65 * a} />
+      <rect x={4} y={-12} width={60} height={24} rx={10} fill={C.screenBlue} opacity={1 - 0.65 * a} />
+      <circle cx={-34} cy={0} r={90} fill={C.tickerRed} opacity={0.04 + 0.14 * a} />
+      <circle cx={34} cy={0} r={90} fill={C.screenGlow} opacity={0.18 - 0.14 * a} />
     </g>
   );
 };

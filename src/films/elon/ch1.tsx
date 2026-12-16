@@ -408,7 +408,7 @@ const honK = (T: T) =>
     at(0, 960, 560, 1.12),
     at(T.find(4, "voted") - 20, 1040, 600, 1.3, 50),
     at(T.find(4, "honeymoon") - 30, 1400, 300, 1.55, 60),
-    at(T.s(5) - 10, 1370, 190, 3.4, 110),
+    at(T.s(5) - 10, 1260, 170, 1.9, 110),
   ]);
 
 const Honeymoon: React.FC<{ f: number; T: T }> = ({ f, T }) => {

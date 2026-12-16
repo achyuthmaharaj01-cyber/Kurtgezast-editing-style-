@@ -10,8 +10,9 @@ import { InfoDefs } from "../../components/info";
 import { AUDIO_SEC, SENT, fr, makeT } from "./tl";
 import { EShot } from "./shot";
 import { CH1 } from "./ch1";
+import { CH2 } from "./ch2";
 
-export const SHOTS: EShot[] = [...CH1];
+export const SHOTS: EShot[] = [...CH1, ...CH2];
 
 export const TAIL = 110;
 export const ELON_FRAMES = fr(AUDIO_SEC) + TAIL;

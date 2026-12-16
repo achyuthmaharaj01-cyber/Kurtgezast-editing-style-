@@ -286,6 +286,14 @@ export const C = {
   hairBrownMidShade: "#3D2A1C",
   hairBlondTrump: "#E8C77E",
   hairBlondTrumpShade: "#C7A15A",
+  limestone: "#D3C9B1",
+  limestoneShade: "#ADA28A",
+  maple: "#DC7A3C",
+  mapleDark: "#A9492B",
+  mapleGold: "#E8B04A",
+  hospitalMint: "#C3DCD0",
+  wallpaper70: "#D8A65A",
+  wallpaper70Dark: "#B5813E",
   vignette: "#0E0B10",
 } as const;
 
