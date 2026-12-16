@@ -4,6 +4,15 @@
 
 const PROPER: [RegExp, string][] = [
   // multi-word names first
+  ["elon reeve musk", "Elon Reeve Musk"],
+  ["elon musk", "Elon Musk"],
+  ["kimbal musk", "Kimbal Musk"],
+  ["ashlee vance", "Ashlee Vance"],
+  ["peter thiel", "Peter Thiel"],
+  ["max levchin", "Max Levchin"],
+  ["martin eberhard", "Martin Eberhard"],
+  ["marc tarpenning", "Marc Tarpenning"],
+  ["donald trump", "Donald Trump"],
   ["warren buffett", "Warren Buffett"],
   ["benjamin graham", "Benjamin Graham"],
   ["charlie munger", "Charlie Munger"],
