@@ -45,7 +45,7 @@ const AssemblyLine: React.FC<{ f: number; x0: number; x1: number; y: number; run
 };
 
 /** Coin tower. Origin = base centre. */
-const CoinTower: React.FC<{ n: number; r?: number; glow?: number }> = ({ n, r = 50, glow = 0 }) => (
+export const CoinTower: React.FC<{ n: number; r?: number; glow?: number }> = ({ n, r = 50, glow = 0 }) => (
   <g>
     {Array.from({ length: Math.max(0, Math.floor(n)) }, (_, i) => (
       <g key={i} transform={`translate(${2 * Math.sin(i * 1.3)},${-i * r * 0.32})`}>
