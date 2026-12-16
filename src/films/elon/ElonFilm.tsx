@@ -16,8 +16,9 @@ import { CH4 } from "./ch4";
 import { CH5 } from "./ch5";
 import { CH6 } from "./ch6";
 import { CH7 } from "./ch7";
+import { CH8 } from "./ch8";
 
-export const SHOTS: EShot[] = [...CH1, ...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7];
+export const SHOTS: EShot[] = [...CH1, ...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7, ...CH8];
 
 export const TAIL = 110;
 export const ELON_FRAMES = fr(AUDIO_SEC) + TAIL;
