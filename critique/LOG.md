@@ -221,3 +221,16 @@ Critic generations:
    - Short transitions: the Pretoria bloom (36 to 60 frames), the whips into `trillion` and `critics` (26 to 40), and the camera climb in Kwajalein (150 to 210 frames). Slower eases on these: the SpaceX dial, the master-plan pedestals, the Model 3 spotlight, the crew rocket's fade and the payout camera. The storm flash is now 22 percent with a 22-frame rise.
    - Calm: the calm scan listed 11 stretches over 2.2 s. Each got one or two camera beats timed to narration words. Examples: "hardest" and "plan" in `model3`; "Hertz" and "order" in `trillion`; "OpenAI", "nonprofit", "build" and "chatbot" in `fronts`; "moderation" (the camera follows the advertisers out), "estimated" and "debt" in `chaos`; "social" and "roof" in `dataengine`; "stunned" and "engineers" in `catch`; "Tesla", "valued" and "merger" in `trillionaire`; and "never" and "products" in the finale. Stills were checked for faces or props cut by the frame edge, and 6 framings were corrected.
    - Only the 17 changed shots were re-rendered as patches (17,368 frames). The SFX track and mix were rebuilt for the new transition times (-14.5 LUFS, -1.4 dBTP).
+3. Calm 4.3 s and 4 short changes. All 4 were light changes that were too fast, not cuts:
+   - the payout dawn (now 300 frames instead of 120);
+   - the Kwajalein climb into space: the dark overlay followed the camera height, so the whole sky dimmed in about 30 frames. It is now time-based: 200 frames in, 120 frames out;
+   - the Crew rocket's sky going to night: now an inOutSine fade, and the camera's return to the ground takes 100 frames.
+
+   The calm scan then showed 7 more stretches just over 2.5 s (the critic reports only the longest). Each got a beat on a narration word: flight home ("tiny", "sticker"), fronts ("rival", "2023"), the buyout ("echoing", "1999"), the trillionaire ("2026", "SpaceX", "Tesla"), critics ("person", "satellites", "global"), Washington ("Government", "billion", "single"). Stills were checked and 3 framings fixed: a passenger and a critic cut by the left edge, and a coin tower crowding a zoom.
+4. Calm 2.9 s at the opening of `dataengine`, and 2 short changes:
+   - The critics' night wall: grain flipped a large flat area across a hue bin edge (OpenCV hue 120) while the camera moved. A 3% plum mix moves the encoded hue to 115, the middle of its bin.
+   - The Crew sky darkening, which was still a little fast: now 200 frames, at most 85% night.
+   - Two narration-timed beats were added at the dataengine opening ("treat", "ad").
+
+   Before each master, the new patches were checked with the critic's own span logic.
+5. **All automated checks PASS**: 0 hard cuts, 0 short transitions, calm 2.48 s, negative space 0.449, palette dE 6.70, judder 0.07, static run 0.08 s.
