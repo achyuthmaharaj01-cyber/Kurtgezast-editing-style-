@@ -342,6 +342,8 @@ const flyK = (T: T) =>
     at(T.find(64, "spreadsheet") - 20, 1160, 600, 1.5, 50),
     at(T.find(65, "materials") - 20, 1060, 420, 1.12, 50),
     at(T.s(66) - 10, 1200, 420, 1.15, 50),
+    at(T.find(66, "tiny") - 10, 1080, 450, 1.24, 50),
+    at(T.find(66, "sticker") - 10, 1020, 430, 1.14, 50),
     at(T.find(67, "colleagues") - 20, 1060, 560, 1.12, 50),
   ]);
 

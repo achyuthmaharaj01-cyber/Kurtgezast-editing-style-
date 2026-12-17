@@ -662,7 +662,7 @@ const momK = (T: T) =>
     at(0, 960, 420, 1.0),
     at(T.find(137, "Crew") - 20, 1100, 380, 1.25, 50),
     at(T.find(137, "flew") - 10, 1150, -100, 1.0, 90),
-    at(T.find(137, "returning") - 10, 1100, 460, 1.0, 60),
+    at(T.find(137, "returning") - 10, 1100, 460, 1.0, 100),
     at(T.s(138) - 20, 3360, 500, 1.0, 30),
     at(T.find(138, "bestselling") - 20, 3600, 470, 1.15, 50),
   ]);
@@ -689,7 +689,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="mo" focus={1}>
         <Layer depth={0.06} name="sky">
-          <SkyMix id="mo-sky" from="day" to="night" t={clamp((-ry - 400) / 1200) * (1 - E.inOutCubic(clamp((f - tRe + 20) / 100)))} f={f} x0={-1400} x1={3400} />
+          <SkyMix id="mo-sky" from="day" to="night" t={E.inOutSine(clamp((f - tFl - 20) / 130)) * (1 - E.inOutSine(clamp((f - tRe + 20) / 160)))} f={f} x0={-1400} x1={3400} />
         </Layer>
         <Layer depth={0.3} name="far">
           <rect x={-1400} y={640} width={2600} height={600} fill={C.ocean} />

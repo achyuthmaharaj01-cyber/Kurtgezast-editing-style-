@@ -572,7 +572,7 @@ const Payout: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tB = T.find(50, "bought");
   const tL = T.find(50, "largest");
   const tW = T.find(51, "walked");
-  const dawn = clamp((f - tB + 30) / 120);
+  const dawn = clamp((f - tB + 30) / 300); // slow: a fast sky change reads as a cut
   const w = walker(f, tW, tW + 200, 900, 2100, 1.3);
   const elon: Act = {
     seed: 451,

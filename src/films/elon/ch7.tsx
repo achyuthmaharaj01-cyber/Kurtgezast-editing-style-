@@ -154,7 +154,11 @@ const Kwaj: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tSep = T.find(89, "stages") - 18;
   const tCol = T.find(89, "collided") + 4;
   const ky = keys(f, k.y!);
-  const alt = clamp(-ky / 1500);
+  // space darkening: the camera's height sets a little of it; the climb after l2 fades the rest in
+  // over 200 frames (and out over 120), so the whole sky never dims in a few frames.
+  const tCtl = T.find(88, "control") - 16;
+  const climb = E.inOutSine(clamp((f - l2 - 30) / 200)) * (1 - E.inOutSine(clamp((f - tCtl) / 120)));
+  const alt = Math.max(Math.min(clamp(-ky / 1500), 0.25), climb * clamp(-ky / 1500 + 0.4));
 
   // flight one: lift, fire, tip over, crash on the beach
   const up = (g: number) => 300 * E.inCubic(clamp((g - l1) / 100));
