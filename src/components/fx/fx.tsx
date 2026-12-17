@@ -28,14 +28,15 @@ export const Motes: React.FC<{
 };
 
 /** Screen-space finishing: animated film grain + vignette. Put above everything. */
-export const Finish: React.FC<{ f: number; grain?: number; vignette?: number }> = ({ f, grain = 0.05, vignette = 0.32 }) => {
+/** `inner`: where the vignette starts, as % of the ellipse radius (lower = wider falloff). */
+export const Finish: React.FC<{ f: number; grain?: number; vignette?: number; inner?: number }> = ({ f, grain = 0.05, vignette = 0.32, inner = 55 }) => {
   const ox = Math.floor(rand(f, 3) * 512);
   const oy = Math.floor(rand(f, 4) * 512);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 75% 70% at 50% 46%, rgba(0,0,0,0) 55%, rgba(14,11,16,${vignette}) 100%)`,
+          background: `radial-gradient(ellipse 75% 70% at 50% 46%, rgba(0,0,0,0) ${inner}%, rgba(14,11,16,${vignette}) 100%)`,
         }}
       />
       <AbsoluteFill style={{ opacity: grain, mixBlendMode: "overlay", overflow: "hidden" }}>

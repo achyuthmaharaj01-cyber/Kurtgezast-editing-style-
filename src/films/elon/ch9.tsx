@@ -424,7 +424,7 @@ const Model3: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Sky id="m3-sky" mode="day" f={f} x0={-1400} x1={3400} clouds={5} />
         </Layer>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="m3w" f={f} wall={C.stageDark} night={0} panels="none" lamps={0} x1={2050}>
+          <RoomBack id="m3w" f={f} wall={C.stageDark} night={0} panels="wainscot" lamps={5} lampColor={C.spot} x1={2050}>
             {[480, 960, 1440].map((x, i) => <Beam key={i} id={`m3b${i}`} x={x} y={-100} w0={40} w1={300} h={800} color={C.spot} o={i < 2 ? 0.12 : 0.3 * third} />)}
           </RoomBack>
           <rect x={2050} y={-500} width={1700} height={1200} fill={C.steelBlue} />
@@ -499,7 +499,7 @@ const Hell: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tSl = T.find(133, "slept");
   const run = 1 - clamp((f - tCh + 20) / 40);
   const jam = clamp((f - tJa + 30) / 20);
-  const beacon = clamp((f - tCh) / 10);
+  const beacon = clamp((f - tCh) / 30);
   const elon: Act = {
     seed: 941,
     expr: [[0, "angry"], [T.find(131, "bet"), "nervous"], [tJa, "angry"]],
@@ -527,7 +527,7 @@ const Hell: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="hl" focus={1}>
         <Layer depth={0.85} name="wall">
           <RoomBack id="hlw" f={f} wall={C.steelBlue} night={0.3} panels="slats" lamps={8} lampColor={C.spot} x1={2100} />
-          <rect x={-900} y={-500} width={3000} height={1200} fill={C.tickerRed} opacity={0.22 * beacon * (0.6 + 0.4 * Math.sin(f / 6))} />
+          <rect x={-900} y={-500} width={3000} height={1200} fill={C.tickerRed} opacity={0.16 * beacon * (0.85 + 0.15 * Math.sin(f / 16))} />
           <rect x={2100} y={-500} width={1700} height={1200} fill={C.stageDark} />
           <g transform={`translate(${960 + 2400 * 0.85},280)`}><TradeBoard w={700} h={360} f={f} trend={-1} t={clamp((f - T.s(132) + 30) / 90)} seed={13} /></g>
           <rect x={3800} y={-500} width={2400} height={1200} fill={mixHex(C.steelBlue, C.nightTop, 0.7)} />
@@ -674,7 +674,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tBs = T.find(138, "bestselling");
   const lift = clamp((f - tFl) / 160);
   const ry = -2200 * E.inCubic(lift);
-  const dock = clamp((f - tSt + 40) / 60);
+  const dock = E.inOutCubic(clamp((f - tSt + 40) / 100));
   const astro = (seed: number, d: number): Act => ({
     seed,
     expr: [[0, "happy"], [T.find(137, "astronauts") + d, "joy"]],
@@ -687,7 +687,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="mo" focus={1}>
         <Layer depth={0.06} name="sky">
-          <SkyMix id="mo-sky" from="day" to="night" t={clamp((-ry - 400) / 1200) * (1 - clamp((f - tRe) / 40))} f={f} x0={-1400} x1={3400} />
+          <SkyMix id="mo-sky" from="day" to="night" t={clamp((-ry - 400) / 1200) * (1 - E.inOutCubic(clamp((f - tRe + 20) / 100)))} f={f} x0={-1400} x1={3400} />
         </Layer>
         <Layer depth={0.3} name="far">
           <rect x={-1400} y={640} width={2600} height={600} fill={C.ocean} />
@@ -700,7 +700,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <g transform={`translate(${PZ + 300},760)`}>
             <g transform="translate(150,0)"><LaunchTower h={760} s={0.85} f={f} w={100} arms armY={660} armOpen={clamp((f - tFl + 60) / 40)} /></g>
             <Pad w={360} s={0.8} scorch={lift} />
-            <g transform={`translate(0,${-8 + ry})`}>
+            <g transform={`translate(0,${-8 + ry})`} opacity={1 - clamp((f - tSt + 40) / 30)}>
               <Plume f={f} s={0.5} p={clamp((f - tFl + 14) / 14)} len={1.8} />
               <Rocket kind="f9" id="mo-r" s={0.75} scorch={lift * 0.5} />
               <g transform="translate(0,-570)"><Capsule s={0.5} trunk={false} /></g>
@@ -710,7 +710,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           {/* the station, high above */}
           <g transform={`translate(${PZ + 300},-260)`} opacity={clamp((f - tFl - 60) / 30)}>
             <Station s={0.6} f={f} />
-            <g transform={`translate(${tween(dock, 0, 1, -500, -150)},0) rotate(90)`}><Capsule s={0.4} trunk={false} /></g>
+            <g transform={`translate(${tween(dock, 0, 1, -500, -150)},0) rotate(90)`} opacity={clamp((f - tSt + 50) / 30)}><Capsule s={0.4} trunk={false} /></g>
           </g>
           <Confetti f={f} t0={tRe} x0={0} x1={1900} y0={-100} y1={900} n={50} seed={5} />
         </Layer>

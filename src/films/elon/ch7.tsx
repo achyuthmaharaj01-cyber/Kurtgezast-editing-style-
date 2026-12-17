@@ -131,7 +131,7 @@ const kwajK = (T: T) => {
     at(T.s(87) - 50, 1100, 430, 1.1, 50),
     at(T.find(87, "because") - 16, 1400, 420, 1.3, 40),
     at(l2 - 24, 1250, 380, 1.02, 36),
-    at(l2 + 30, cw(KD, PADX), cw(KD, -900, 540), 1.0, 100),
+    at(l2 + 30, cw(KD, PADX), cw(KD, -900, 540), 1.0, 150),
     at(T.find(88, "control") - 16, 1200, 390, 1.0, 64),
     at(T.s(89) + 20, 1100, 250, 1.04, 90),
   ]);
@@ -277,7 +277,7 @@ const Kwaj: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             </g>
           ))}
           {/* flight one */}
-          {f < tCr && rocket("kw-r1", r1, clamp((f - l1 + 14) / 14) * (f < tTip + 10 ? 1 : 0.5), clamp((f - l1) / 80) * 0.6, f > tFire - 4 ? (
+          {f < tCr && rocket("kw-r1", r1, clamp((f - l1 + 30) / 30) * (1 - 0.5 * clamp((f - tTip - 10) / 20)), clamp((f - l1) / 80) * 0.6, f > tFire - 4 ? (
             <g transform={`translate(${RS * 34},${-RS * 120})`}><Flames f={f} s={0.5 * spr(f, tFire - 4)} seed={2} /></g>
           ) : null)}
           {f >= tCr && f < tCr + 120 && <g transform={`translate(${PADX + 360},${PADY - 20})`}><Fireball t={(f - tCr) / 100} s={0.7} f={f} /></g>}

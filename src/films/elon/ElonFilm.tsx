@@ -58,7 +58,7 @@ const build = (): { spec: FilmSpec; starts: number[] } => {
           <svg width={0} height={0} style={{ position: "absolute" }}>
             <InfoDefs />
           </svg>
-          <Finish f={F} />
+          <Finish f={F} vignette={0.34} inner={40} />
           <OverlapAudit />
         </>
       ),

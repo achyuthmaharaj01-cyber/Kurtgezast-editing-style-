@@ -210,7 +210,7 @@ const Fronts: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="fr" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="frw" f={f} wall={C.stageDark} night={0} panels="none" lamps={0} x0={-900} x1={8400}>
+          <RoomBack id="frw" f={f} wall={C.stageDark} night={0} panels="wainscot" lamps={5} lampColor={C.spot} x0={-900} x1={8400}>
             {[FZ[0] - 600, FZ[0], FZ[0] + 600].map((x, i) => <Beam key={i} id={`frb${i}`} x={x} y={-100} w0={40} w1={360} h={900} color={[C.tickerRed, C.screenGlow, C.mustard][i]} o={0.18 * clamp((f - tFi + 30 - i * 6) / 20)} />)}
           </RoomBack>
           {/* the lab with a glowing mind */}
@@ -441,7 +441,7 @@ const Walkaway: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="wk" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="wkw" f={f} wall={C.stageDark} night={0} panels="none" lamps={0} x0={-900} x1={2300} />
+          <RoomBack id="wkw" f={f} wall={C.stageDark} night={0} panels="wainscot" lamps={5} lampColor={C.spot} x0={-900} x1={2300} />
           <g transform="translate(960,300)"><TradeBoard w={900} h={420} f={f} trend={-1} t={clamp((f - tCr + 40) / 60)} seed={17} /></g>
           <rect x={2300} y={-500} width={1900} height={1200} fill={C.wallBlue} />
           <rect x={4200} y={-500} width={2100} height={1200} fill={C.courtWood} />
@@ -631,7 +631,7 @@ const WorstDeal: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="wd" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="wdw" f={f} wall={C.stageDark} night={0} panels="none" lamps={4} lampColor={C.spot}>
+          <RoomBack id="wdw" f={f} wall={C.stageDark} night={0} panels="wainscot" lamps={5} lampColor={C.spot}>
             <g transform="translate(700,280)"><TradeBoard w={820} h={380} f={f} trend={-1} t={1} seed={19} /></g>
           </RoomBack>
         </Layer>

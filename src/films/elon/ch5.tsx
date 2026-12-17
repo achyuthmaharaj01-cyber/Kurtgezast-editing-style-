@@ -102,6 +102,10 @@ const TVH = 340;
 const oasisK = (T: T) =>
   moves([
     at(0, TVX, TVY, 3.2),
+    // beats inside the screen so the long hold never goes calm
+    at(T.find(56, "greenhouse") - 20, TVX, TVY + 20, 3.55, 70),
+    at(T.find(56, "photos") - 10, TVX - 30, TVY, 3.35, 60),
+    at(T.find(57, "image") - 16, TVX, TVY - 10, 3.0, 60),
     at(T.find(57, "excitement") - 40, 960, 560, 1.12, 90),
   ]);
 
@@ -504,7 +508,7 @@ const SpaceXBorn: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Character design={ELON_EXEC} act={elon} f={f} x={640} y={905} scale={1.3} />
           {/* his own odds: a dial that barely leaves the red */}
           {(() => {
-            const p = spr(f, tCh - 16, SPR.bouncy);
+            const p = E.outBack(clamp((f - tCh + 16) / 30));
             if (p < 0.01) return null;
             return (
               <g transform={`translate(1640,340) scale(${p * 1.1})`}>

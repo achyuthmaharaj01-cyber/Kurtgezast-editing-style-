@@ -21,6 +21,14 @@ import { toLayer } from "./ch7";
 import { CoinTower } from "./ch9";
 import { NetTower, Orb } from "./ch10";
 
+/** One smooth flash: 10-frame rise, then an exponential fade (no single-frame on/off). */
+const pulse = (f: number, t0: number) => {
+  const p = f - t0;
+  if (p < 0) return 0;
+  const u = Math.min(1, p / 10);
+  return p < 10 ? u * u * (3 - 2 * u) : Math.exp(-(p - 10) / 13);
+};
+
 /** A small rocket glyph for counting launches. Origin = base. */
 const MiniRocket: React.FC<{ s?: number; color?: string }> = ({ s = 1, color = C.rocketWhite }) => (
   <g transform={`scale(${s})`}>
@@ -307,7 +315,7 @@ const Trillionaire: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="tn" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="tnw" f={f} wall={C.stageDark} night={0} panels="none" lamps={0} x0={-900} x1={4600}>
+          <RoomBack id="tnw" f={f} wall={C.stageDark} night={0} panels="wainscot" lamps={5} lampColor={C.spot} x0={-900} x1={4600}>
             <Beam id="tnb" x={960} y={-200} w0={60} w1={600} h={1200} color={C.spot} o={0.2 + 0.2 * clamp((f - tFi) / 20)} />
           </RoomBack>
         </Layer>
@@ -390,11 +398,11 @@ const Storms: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tJu = T.find(180, "jury");
   const tCl = T.find(180, "cleared");
   const dark = clamp((f - tSt) / 60);
-  const flash = (f > tSm && f < tSm + 14) || (f > tSh && f < tSh + 10) ? 0.5 : 0;
+  const flash = 0.35 * Math.max(pulse(f, tSm), pulse(f, tSh));
   const shake = f > tSh && f < tSh + 30 ? 8 * Math.sin(f) * (1 - (f - tSh) / 30) : 0;
   const fly = clamp((f - tTw) / 50);
   const spike = clamp((f - tPr + 10) / 30);
-  const bolt = f > tSe - 4 && f < tSe + 20;
+  const bolt = pulse(f, tSe - 4);
   const bags = clamp((f - tPa) / 40);
   const down = E.inOutCubic(clamp((f - tSd) / 40));
   const elon: Act = {
@@ -462,7 +470,7 @@ const Storms: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={60} y={-260} width={520} height={260} fill={C.evRed} />
             <rect x={60} y={-280} width={520} height={24} fill={shade(C.evRed, -0.25)} />
           </g>
-          {f > tSm && f < tSm + 16 && <path d="M1400,-200 L1300,120 L1380,120 L1260,420" stroke="#FFF" strokeWidth={10} fill="none" />}
+          <path d="M1400,-200 L1300,120 L1380,120 L1260,420" stroke="#FFF" strokeWidth={10} fill="none" opacity={pulse(f, tSm)} />
         </Layer>
         <Layer depth={1} name="action">
           <rect x={-1400} y={880} width={11000} height={900} fill={C.dirt} opacity={1} />
@@ -479,7 +487,7 @@ const Storms: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <g transform={`translate(${SZ[1] + 60},330)`}>
             <rect x={-260} y={-170} width={520} height={340} rx={20} fill={C.nightTop} />
             <path d={`M-220,100 L-120,80 L-20,90 L60,60 L${130},${60 - 160 * spike} L${220},${50 - 210 * spike}`} stroke={C.chartUp} strokeWidth={10} fill="none" strokeLinejoin="round" />
-            {bolt && <path d="M120,-400 L60,-120 L130,-120 L40,140" stroke={C.hazard} strokeWidth={16} fill="none" strokeLinejoin="round" />}
+            <path d="M120,-400 L60,-120 L130,-120 L40,140" stroke={C.hazard} strokeWidth={16} fill="none" strokeLinejoin="round" opacity={bolt} />
             {f > tSe && <path d={`M220,${50 - 210 * spike} L250,${120}`} stroke={C.tickerRed} strokeWidth={10} opacity={clamp((f - tSe) / 10)} />}
           </g>
           <Character design={EX.official} act={off} f={f} x={SZ[1] + 560} y={905} scale={1.2} facing={-1} />
@@ -567,7 +575,7 @@ const Critics: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="cr" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="crw" f={f} wall={C.steelBlue} night={0.3} panels="none" lamps={3} lampColor={C.spot} x0={-900} x1={2300} />
+          <RoomBack id="crw" f={f} wall={C.steelBlue} night={0.3} panels="wainscot" lamps={4} lampColor={C.spot} x0={-900} x1={2300} />
           <rect x={2300} y={-500} width={2100} height={1200} fill={C.wallCream} />
           {Array.from({ length: 6 }, (_, i) => <rect key={i} x={2500 + i * 320} y={80} width={200} height={140} fill={C.nightTop} />)}
           <rect x={4400} y={-500} width={3000} height={1200} fill={C.stageDark} />
@@ -756,7 +764,7 @@ const Washington: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Character design={TRUMP} act={trumpF} f={f} x={WZ[2] + 170 + apart} y={905} scale={1.2} facing={-1}
             rightProp={f > tTa - 10 && f < tCo ? <g transform="translate(-50,-20)"><rect x={0} y={0} width={100} height={130} fill={C.paper} /><rect x={6} y={0} width={100} height={130} fill={C.paperShade} opacity={0.6} /></g> : undefined} />
           {boom > 0 && boom < 1 && <g transform={`translate(${WZ[2]},420) scale(${0.5 + boom})`} opacity={1 - boom}><circle r={120} fill={C.hazard} /><circle r={70} fill="#FFF" /></g>}
-          {f > tBl && f < tCo + 40 && <path d={`M${WZ[2] - 30},160 L${WZ[2] + 30},300 L${WZ[2] - 20},320 L${WZ[2] + 40},500`} stroke={C.hazard} strokeWidth={14} fill="none" opacity={1 - cool} />}
+          {f > tBl && <path d={`M${WZ[2] - 30},160 L${WZ[2] + 30},300 L${WZ[2] - 20},320 L${WZ[2] + 40},500`} stroke={C.hazard} strokeWidth={14} fill="none" opacity={clamp((f - tBl) / 10) * (1 - cool)} />}
           <g transform={`translate(${WZ[2]},200)`} opacity={cool}>
             {[0, 1, 2].map((i) => <path key={i} d={`M${-60 + i * 60},-40 L${-60 + i * 60},40 M${-90 + i * 60},${-20} L${-30 + i * 60},${20} M${-90 + i * 60},${20} L${-30 + i * 60},${-20}`} stroke={C.snowBlue} strokeWidth={8} strokeLinecap="round" />)}
           </g>
