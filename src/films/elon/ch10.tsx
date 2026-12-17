@@ -663,6 +663,8 @@ const WorstDeal: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const dataK = (T: T) =>
   moves([
     at(0, 960, 460, 1.05),
+    at(T.find(165, "treat") - 10, 880, 480, 1.18, 60),
+    at(T.find(165, "ad") - 10, 1040, 450, 1.08, 50),
     at(T.s(166) - 20, 960, 420, 1.2, 50),
     at(T.s(167) - 20, 1200, 440, 1.0, 50),
     at(T.find(168, "putting") - 30, 960, 400, 1.0, 60),

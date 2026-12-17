@@ -689,7 +689,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="mo" focus={1}>
         <Layer depth={0.06} name="sky">
-          <SkyMix id="mo-sky" from="day" to="night" t={E.inOutSine(clamp((f - tFl - 20) / 130)) * (1 - E.inOutSine(clamp((f - tRe + 20) / 160)))} f={f} x0={-1400} x1={3400} />
+          <SkyMix id="mo-sky" from="day" to="night" t={0.85 * E.inOutSine(clamp((f - tFl) / 200)) * (1 - E.inOutSine(clamp((f - tRe + 20) / 160)))} f={f} x0={-1400} x1={3400} />
         </Layer>
         <Layer depth={0.3} name="far">
           <rect x={-1400} y={640} width={2600} height={600} fill={C.ocean} />

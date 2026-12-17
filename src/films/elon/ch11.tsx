@@ -589,7 +589,7 @@ const Critics: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <RoomBack id="crw" f={f} wall={C.steelBlue} night={0.3} panels="wainscot" lamps={4} lampColor={C.spot} x0={-900} x1={2300} />
           <rect x={2300} y={-500} width={2100} height={1200} fill={C.wallCream} />
           {Array.from({ length: 6 }, (_, i) => <rect key={i} x={2500 + i * 320} y={80} width={200} height={140} fill={C.nightTop} />)}
-          <rect x={4400} y={-500} width={3000} height={1200} fill={C.stageDark} />
+          <rect x={4400} y={-500} width={3000} height={1200} fill={mixHex(C.stageDark, C.plum, 0.03)} /> {/* hue kept off a histogram bin edge: grain on a big flat wall reads as a cut */}
         </Layer>
         <Layer depth={0.92} name="floor">
           <RoomFloor id="crf" color={C.slate} dark={C.slateDark} kind="tiles" night={0.3} />
