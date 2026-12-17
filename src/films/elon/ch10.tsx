@@ -153,9 +153,13 @@ const frontK = (T: T) =>
   moves([
     at(0, FZ[0], 520, 1.2),
     at(T.s(147) - 20, FZ[1], 500, 1.1, 30),
+    at(T.find(147, "OpenAI") - 10, FZ[1], 440, 1.3, 60),
+    at(T.find(147, "nonprofit") - 10, FZ[1] - 120, 470, 1.15, 60),
     at(T.find(147, "split") - 20, FZ[1], 480, 1.2, 50),
     at(T.s(148) - 20, FZ[2], 500, 1.1, 30),
     at(T.find(148, "launched") - 10, FZ[2] + 120, 480, 1.15, 50),
+    at(T.find(148, "build") - 10, FZ[2] + 300, 470, 1.2, 60),
+    at(T.find(148, "chatbot") - 10, FZ[2] + 100, 470, 1.1, 40),
     at(T.s(149) - 20, FZ[3], 500, 1.1, 30),
   ]);
 const Fronts: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -506,7 +510,10 @@ const chaosK = (T: T) =>
     at(T.find(160, "cut") - 20, 960, 470, 1.0, 50),
     at(T.find(160, "ditched") - 20, 3360, 380, 1.0, 30),
     at(T.s(161) - 20, 5760, 480, 1.05, 30),
+    at(T.find(161, "moderation") - 10, 7250, 480, 1.15, 60),
     at(T.s(162) - 20, 8160, 480, 1.1, 30),
+    at(T.find(162, "estimated") - 10, 8160 - 100, 520, 1.3, 60),
+    at(T.find(162, "debt") - 20, 8160 + 150, 480, 1.15, 50),
   ]);
 const Chaos: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = chaosK(T);
@@ -655,6 +662,8 @@ const dataK = (T: T) =>
     at(T.s(166) - 20, 960, 420, 1.2, 50),
     at(T.s(167) - 20, 1200, 440, 1.0, 50),
     at(T.find(168, "putting") - 30, 960, 400, 1.0, 60),
+    at(T.find(168, "social") - 10, 1100, 450, 1.15, 50),
+    at(T.find(168, "roof") - 10, 960, 380, 0.98, 60),
   ]);
 const DataEngine: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = dataK(T);

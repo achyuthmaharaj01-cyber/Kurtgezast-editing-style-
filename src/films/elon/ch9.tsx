@@ -397,6 +397,8 @@ const ModelS: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const m3K = (T: T) =>
   moves([
     at(0, 960, 500, 1.2),
+    at(T.find(127, "hardest") - 10, 1400, 600, 1.35, 60),
+    at(T.find(127, "plan") - 10, 1200, 560, 1.25, 50),
     at(T.find(127, "masses") - 30, 960, 470, 1.0, 50),
     at(T.s(128) - 20, 3360, 500, 1.1, 30),
     at(T.s(129) - 20, 5760, 470, 1.0, 30),
@@ -409,7 +411,7 @@ const Model3: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tBu = T.find(128, "building");
   const tPr = T.find(128, "$35000");
   const tDe = T.find(129, "deposits");
-  const third = spr(f, tMa - 10);
+  const third = E.inOutCubic(clamp((f - tMa + 20) / 50));
   const elon: Act = {
     seed: 931,
     expr: [[0, "earnest"], [tHa, "nervous"], [tMa, "proud"]],
@@ -700,7 +702,7 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <g transform={`translate(${PZ + 300},760)`}>
             <g transform="translate(150,0)"><LaunchTower h={760} s={0.85} f={f} w={100} arms armY={660} armOpen={clamp((f - tFl + 60) / 40)} /></g>
             <Pad w={360} s={0.8} scorch={lift} />
-            <g transform={`translate(0,${-8 + ry})`} opacity={1 - clamp((f - tSt + 40) / 30)}>
+            <g transform={`translate(0,${-8 + ry})`} opacity={1 - E.inOutCubic(clamp((f - tSt + 80) / 70))}>
               <Plume f={f} s={0.5} p={clamp((f - tFl + 14) / 14)} len={1.8} />
               <Rocket kind="f9" id="mo-r" s={0.75} scorch={lift * 0.5} />
               <g transform="translate(0,-570)"><Capsule s={0.5} trunk={false} /></g>
@@ -745,6 +747,8 @@ const Momentum: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const trK = (T: T) =>
   moves([
     at(0, 960, 500, 1.15),
+    at(T.find(139, "Hertz") - 20, 1200, 700, 1.25, 60),
+    at(T.find(139, "order") - 10, 960, 680, 1.15, 50),
     at(T.find(139, "market") - 20, 960, 300, 1.0, 60),
     at(T.find(139, "trillion") - 10, 960, -200, 1.0, 70),
     at(T.s(140) - 10, 2900, 420, 1.0, 40),
@@ -854,7 +858,7 @@ export const CH9: EShot[] = [
   { id: "hell", first: 130, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Hell f={f} T={T} /> },
   { id: "tent", first: 134, trans: () => ({ type: "whip", dur: 26, dir: -1, vertical: true }), render: (f, T) => <Tent f={f} T={T} /> },
   { id: "momentum", first: 136, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Momentum f={f} T={T} /> },
-  { id: "trillion", first: 139, trans: () => ({ type: "whip", dur: 26, dir: -1 }), render: (f, T) => <Trillion f={f} T={T} /> },
+  { id: "trillion", first: 139, trans: () => ({ type: "whip", dur: 40, dir: -1 }), render: (f, T) => <Trillion f={f} T={T} /> },
   { id: "subscribe", first: 141, trans: () => ({ type: "bloom", dur: 36, x: 960, y: 300, color: C.brassLight }), render: (f, T) => <Subscribe f={f} T={T} /> },
 ];
 

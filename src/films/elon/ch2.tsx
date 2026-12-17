@@ -980,7 +980,7 @@ const Campus: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 };
 
 export const CH2: EShot[] = [
-  { id: "pretoria", first: 6, trans: () => ({ type: "bloom", dur: 36, x: 960, y: 300, color: C.jacarandaLight }), render: (f, T) => <Pretoria f={f} T={T} /> },
+  { id: "pretoria", first: 6, trans: () => ({ type: "bloom", dur: 60, x: 960, y: 300, color: C.jacarandaLight }), render: (f, T) => <Pretoria f={f} T={T} /> },
   { id: "daydream", first: 8, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Daydream f={f} T={T} /> },
   { id: "vance", first: 11, trans: () => ({ type: "whip", dur: 26, dir: -1 }), render: (f, T) => <VanceBooks f={f} T={T} /> },
   { id: "school", first: 12, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <School f={f} T={T} /> },

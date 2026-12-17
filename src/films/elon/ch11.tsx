@@ -25,8 +25,8 @@ import { NetTower, Orb } from "./ch10";
 const pulse = (f: number, t0: number) => {
   const p = f - t0;
   if (p < 0) return 0;
-  const u = Math.min(1, p / 10);
-  return p < 10 ? u * u * (3 - 2 * u) : Math.exp(-(p - 10) / 13);
+  const u = Math.min(1, p / 22);
+  return p < 22 ? u * u * (3 - 2 * u) : Math.exp(-(p - 22) / 24);
 };
 
 /** A small rocket glyph for counting launches. Origin = base. */
@@ -213,6 +213,8 @@ const CTX = 1240; // tower x
 const catchK = (T: T) =>
   moves([
     at(0, 960, 300, 1.0),
+    at(T.find(173, "stunned") - 20, 1000, 350, 1.1, 60),
+    at(T.find(173, "engineers") - 10, 900, 380, 1.06, 60),
     at(T.find(173, "catching") - 70, 1040, 220, 1.15, 70),
     at(T.find(173, "giant") + 10, 960, 400, 0.95, 90),
   ]);
@@ -273,9 +275,12 @@ const Catch: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const triK = (T: T) =>
   moves([
     at(0, 960, 500, 1.05),
+    at(T.find(174, "Tesla") - 10, 800, 520, 1.2, 40),
+    at(T.find(174, "valued") - 10, 1120, 480, 1.2, 60),
     at(T.find(174, "pushed") - 20, 960, 300, 0.85, 60),
     at(T.s(175) - 10, 960, 220, 1.0, 50),
     at(T.s(176) - 20, 3360, 480, 1.05, 30),
+    at(T.find(176, "merger") - 10, 3360 - 200, 460, 1.2, 50),
     at(T.find(176, "ended") - 20, 3360, 500, 1.2, 50),
   ]);
 const Trillionaire: React.FC<{ f: number; T: T }> = ({ f, T }) => {
@@ -398,7 +403,7 @@ const Storms: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tJu = T.find(180, "jury");
   const tCl = T.find(180, "cleared");
   const dark = clamp((f - tSt) / 60);
-  const flash = 0.35 * Math.max(pulse(f, tSm), pulse(f, tSh));
+  const flash = 0.22 * Math.max(pulse(f, tSm), pulse(f, tSh));
   const shake = f > tSh && f < tSh + 30 ? 8 * Math.sin(f) * (1 - (f - tSh) / 30) : 0;
   const fly = clamp((f - tTw) / 50);
   const spike = clamp((f - tPr + 10) / 30);
@@ -923,6 +928,8 @@ const Recap: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const finK = (T: T) =>
   moves([
     at(0, 960, 520, 1.35),
+    at(T.find(193, "never") - 10, 900, 540, 1.3, 60),
+    at(T.find(193, "products") - 10, 960, 520, 1.22, 40),
     at(T.s(194) - 20, 960, 460, 1.0, 120),
     at(T.find(195, "nobody") - 30, 1220, 480, 1.2, 60),
     at(T.s(196) - 20, 960, 220, 0.62, 200),
@@ -1012,7 +1019,7 @@ export const CH11: EShot[] = [
   { id: "catch", first: 173, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Catch f={f} T={T} /> },
   { id: "trillionaire", first: 174, trans: () => ({ type: "whip", dur: 26, dir: -1, vertical: true }), render: (f, T) => <Trillionaire f={f} T={T} /> },
   { id: "storms", first: 177, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Storms f={f} T={T} /> },
-  { id: "critics", first: 181, trans: () => ({ type: "whip", dur: 26, dir: -1 }), render: (f, T) => <Critics f={f} T={T} /> },
+  { id: "critics", first: 181, trans: () => ({ type: "whip", dur: 40, dir: -1 }), render: (f, T) => <Critics f={f} T={T} /> },
   { id: "washington", first: 183, trans: () => ({ type: "whip", dur: 26, dir: 1, vertical: true }), render: (f, T) => <Washington f={f} T={T} /> },
   { id: "recap", first: 188, trans: () => ({ type: "bloom", dur: 36, x: 960, y: 420, color: C.spot }), render: (f, T) => <Recap f={f} T={T} /> },
   { id: "finale", first: 193, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Finale f={f} T={T} /> },

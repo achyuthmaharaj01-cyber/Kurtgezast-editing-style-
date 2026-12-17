@@ -202,3 +202,18 @@ Results:
 - Overlap audit of every label window (every 6th frame): 0 issues.
 - 11 label ranges were re-rendered.
 - Critic: **all automated checks PASS** (0 hard cuts, 0 short transitions, calm 2.37 s, judder 0.07, palette dE 6.98).
+
+## Elon Musk documentary (15:38, 60 fps)
+Built from the client voiceover (936 s) and the 197-sentence script: 73 shots in 11 chapters, all transitions narration-timed (whip, push, bloom, iris). The client's Jensen rule holds: the only on-screen text is names. Companies, numbers and dates are drawn (coin towers, launch boards, calendars, a crown), never written. No real logos: the social network, the rival carmaker and every company are generic.
+
+Overlap audit (every 15th frame):
+- the first pass found only currency letters: "$" on stacked bills and "¢" on coins overlapping each other or cut by the frame edge. Films with a names-only rule now wrap themselves in `MoneyGlyphs.Provider value={false}` (`src/components/props/biz.tsx`), which draws a seal in place of the letter;
+- a magazine the young Elon holds covered his face: lowered and moved out;
+- second pass: 0 issues.
+
+Critic generations:
+1. 4 hard cuts, 14 short transitions, 6.68 s of calm, negative space 0.477.
+   - The cuts were the storm flashes in `storms`: on/off sky flashes. Now one smooth `pulse` (10-frame rise, exponential fade).
+   - Short transitions: a dial and three pedestals that sprang in under 10 frames (now 30 to 40-frame eases), a rocket that changed opacity in one step, a camera climb in Kwajalein (now 150 frames), a red alarm tint pulsing over a whole factory wall, and a crew rocket that vanished at the station (now fades as the capsule glides in).
+   - Calm: the Mars Oasis screen hold got three narration-timed pushes.
+   - Negative space: dark stage rooms got wainscot and ceiling lamps, and this film's vignette starts at 40% instead of 55% (`Finish inner`). Simulated on the 1 fps samples first: 0.47 to 0.43 from the vignette alone.

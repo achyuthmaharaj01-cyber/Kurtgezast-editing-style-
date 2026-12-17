@@ -335,7 +335,7 @@ const planK = (T: T) =>
 
 const MasterPlan: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = planK(T);
-  const rise = [T.find(78, "Build"), T.find(79, "Use"), T.find(80, "Then")].map((t) => E.outBack(clamp((f - t + 10) / 40))); // slow rise: no sub-10-frame pop
+  const rise = [T.find(78, "Build"), T.find(79, "Use"), T.find(80, "Then")].map((t) => E.inOutCubic(clamp((f - t + 20) / 60))); // slow rise: no sub-10-frame pop
   const flow = [T.find(79, "money"), T.find(80, "money")];
   const curtain = clamp((f - T.find(77, "plain") + 10) / 40);
   const crowd = spr(f, T.find(80, "everyone") - 4, SPR.bouncy);
