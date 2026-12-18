@@ -15,7 +15,7 @@ import { Overlay, Tag, headAt } from "../buffett/sets";
 import { AX, GRAHAM, JACK, SAM_LOOPT, SAM_YC, THIEL } from "./cast";
 import { Beam, ChairBack, Haze, LightPool, Papers, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
-import { Dress, ForeLeaves, Countryside, GroundDetail, Flock } from "./dress";
+import { Bookcase, Countryside, Credenza, Dress, Flock, FloorPlant, ForeLeaves, GroundDetail, Pendants, StreetDress, WallLight } from "./dress";
 import { Balance, LoopIcon, MapPin, Tower, fadeIn, popIn } from "./props";
 
 /** Phone battery icon; `v` 0..1 charge. Origin = centre. */
@@ -68,6 +68,8 @@ const Struggle: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="street">
           <rect x={-1000} y={700} width={4000} height={260} fill={C.stone} />
+          {Array.from({ length: 34 }, (_, i) => <rect key={i} x={-1000 + i * 120} y={700} width={3} height={210} fill="#000" opacity={0.06} />)}
+          <StreetDress id="sg-sd" f={f} x0={-1000} x1={3000} y={716} seed={8} s={0.72} kinds={["lamp", "bench", "hydrant", "bin", "bike", "post", "bollards"]} />
           <Street y={910} x0={-1000} x1={3000} />
           {[0, 2400].map((x, i) => <Tree key={i} x={x - 300} y={910} s={1.3} f={f} seed={90 + i} />)}
           {people.map((d, i) => {
@@ -128,6 +130,12 @@ const Tension: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="wall">
           <RoomBack id="tew" f={f} wall={C.slateDark} panels="slats" lamps={3} night={0.3} lampColor={C.windowGlow} />
           {Array.from({ length: 3 }, (_, i) => <rect key={i} x={360 + i * 420} y={100} width={360} height={260} rx={8} fill={C.nightTop} opacity={0.6} />)}
+          <WallLight id="te-wl1" x={230} y={230} f={f} lit={0.7} />
+          <WallLight id="te-wl2" x={1690} y={230} f={f} lit={0.7} />
+          <Bookcase x={-80} seed={41} f={f} color={C.woodDeep} />
+          <FloorPlant x={1880} f={f} seed={41} kind="palm" pot={C.slateBlue} />
+          <Credenza x={2250} color={C.woodDeep} seed={41} f={f} />
+          <Pendants id="te-pd" xs={[540, 960, 1380]} y={-90} f={f} len={90} lit={0.8} />
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="tef" color={C.stageMid} dark={C.stageDark} kind="tiles" night={0.3} /></Layer>
         <Layer depth={1} name="action">
@@ -198,6 +206,7 @@ const Stall: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <polyline points={shown.join(" ")} fill="none" stroke={C.mustard} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" transform="translate(0,-60)" />
             {line > 0.9 && <circle cx={460} cy={-60 + 125} r={16} fill={C.tickerRed} opacity={0.5 + 0.5 * Math.sin(f / 6)} />}
           </g>
+          <Dress theme="office" f={f} id="sl-d" x0={-900} x1={5000} seed={4} clear={[[SZ[0] - 470, SZ[0] + 590], [960 + 0.85 * (SZ[1] - 960) - 420, 960 + 0.85 * (SZ[1] - 960) + 420]]} />
           {/* the buyer's plain card-company tower beyond the window */}
           <g transform={`translate(${960 + 0.85 * (SZ[1] - 960)},330)`}>
             <rect x={-390} y={-250} width={780} height={500} rx={10} fill={C.woodDark} />
@@ -405,6 +414,7 @@ const Hydrazine: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="hy" focus={1}>
         <Layer depth={0.85} name="wall">
           <RoomBack id="hyw" f={f} wall={C.slateBlue} panels="brick" lamps={4} />
+          <Dress theme="corporate" f={f} id="hy-d" x0={-900} x1={3000} seed={6} clear={[[820, 1500]]} />
           {/* a big round vault door */}
           <g transform="translate(1160,380)">
             <circle r={300} fill={C.steelDark} />
@@ -461,9 +471,15 @@ const Seeds: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="se" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="se-sky" mode="day" f={f} sun={[1600, 160]} clouds={5} /></Layer>
-        <Layer depth={0.4} name="far"><Hills y={700} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={31} amp={100} /></Layer>
+        <Layer depth={0.4} name="far"><Hills y={700} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={31} amp={100} /><Flock f={f} x0={-1400} x1={3600} y={150} n={5} seed={3} /></Layer>
+        <Layer depth={0.65} name="fields">
+          <rect x={-1400} y={790} width={5000} height={700} fill={C.grass} />
+          <Countryside f={f} y={800} x0={-1400} x1={3600} seed={31} />
+        </Layer>
         <Layer depth={1} name="garden">
           <rect x={-1000} y={880} width={4000} height={600} fill={C.dirt} />
+          {Array.from({ length: 14 }, (_, i) => <rect key={`fr${i}`} x={-1000} y={930 + i * 40} width={4000} height={6} fill="#000" opacity={0.05} />)}
+          <GroundDetail f={f} x0={-1000} x1={3000} y0={960} y1={1140} seed={32} n={90} flowers={false} />
           {Array.from({ length: 9 }, (_, i) => {
             const x = 700 + i * 150;
             const on = clamp(plant * 9 - i);

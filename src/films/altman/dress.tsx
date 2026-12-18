@@ -548,12 +548,12 @@ export const Dress: React.FC<{ theme: Theme; f: number; id: string; x0: number; 
 
 /** Street furniture along a pavement: lamps, trees in grates, benches, hydrants, bins, bollards,
  *  bike racks, a post box. Origin y = the pavement line where things stand. */
-export const StreetDress: React.FC<{ id: string; f: number; x0: number; x1: number; y: number; clear?: [number, number][]; seed?: number; night?: number; s?: number; lamps?: boolean }> = ({
-  id, f, x0, x1, y, clear = [], seed = 1, night = 0, s = 0.85, lamps = true,
+export const StreetDress: React.FC<{ id: string; f: number; x0: number; x1: number; y: number; clear?: [number, number][]; seed?: number; night?: number; s?: number; lamps?: boolean; kinds?: string[] }> = ({
+  id, f, x0, x1, y, clear = [], seed = 1, night = 0, s = 0.85, lamps = true, kinds,
 }) => {
   const free = (a: number, b: number) => clear.every(([c, d]) => b < c || a > d);
   const out: React.ReactNode[] = [];
-  const list = ["lamp", "tree", "bench", "hydrant", "tree", "bin", "bike", "lamp", "tree", "post", "bollards"];
+  const list = kinds ?? ["lamp", "tree", "bench", "hydrant", "tree", "bin", "bike", "lamp", "tree", "post", "bollards"];
   let x = x0 + 60;
   let i = 0;
   while (x < x1 && i < 80) {
@@ -699,8 +699,8 @@ export const CityFar: React.FC<{ id: string; f: number; y: number; x0: number; x
 
 /** Countryside for a far layer: field stripes, hedges, tree clumps, farmhouses, power poles and
  *  turning wind turbines. y = horizon line. */
-export const Countryside: React.FC<{ f: number; y: number; x0: number; x1: number; seed?: number; dusk?: number; turbines?: boolean }> = ({ f, y, x0, x1, seed = 1, dusk = 0, turbines = true }) => {
-  const tint = (c: string) => mixHex(c, C.duskBottom, 0.35 * dusk);
+export const Countryside: React.FC<{ f: number; y: number; x0: number; x1: number; seed?: number; dusk?: number; night?: number; turbines?: boolean }> = ({ f, y, x0, x1, seed = 1, dusk = 0, night = 0, turbines = true }) => {
+  const tint = (c: string) => mixHex(mixHex(c, C.duskBottom, 0.35 * dusk), C.nightTop, 0.6 * night);
   const out: React.ReactNode[] = [];
   // field stripes
   for (let i = 0; i < Math.ceil((x1 - x0) / 420); i++) {
@@ -732,7 +732,7 @@ export const Countryside: React.FC<{ f: number; y: number; x0: number; x1: numbe
         <rect x={-40} y={-50} width={80} height={50} fill={tint(barn ? C.brick : C.timberWhite)} />
         <path d="M-50,-50 L0,-86 L50,-50 Z" fill={tint(barn ? C.roofRedDark : C.roofSlate)} />
         <rect x={-10} y={-26} width={20} height={26} fill={tint(C.woodDark)} />
-        {!barn && [-28, 16].map((wx) => <rect key={wx} x={wx} y={-40} width={12} height={12} fill={dusk > 0.3 ? C.windowWarm : tint(C.skyDayBottom)} />)}
+        {!barn && [-28, 16].map((wx) => <rect key={wx} x={wx} y={-40} width={12} height={12} fill={dusk > 0.3 || night > 0.3 ? C.windowWarm : tint(C.skyDayBottom)} />)}
         <rect x={-50} y={-50} width={100} height={4} fill="#000" opacity={0.15} />
         {barn && <g><rect x={50} y={-90} width={30} height={90} rx={14} fill={tint(C.steel)} /><path d="M50,-90 Q65,-110 80,-90 Z" fill={tint(C.steelDark)} /></g>}
       </g>,
@@ -847,3 +847,50 @@ export const CeilingLights: React.FC<{ id: string; x0: number; x1: number; y?: n
 );
 
 export const clampN = clamp;
+
+/** Low lab counter with flasks, a microscope and a test-tube rack (origin = floor centre); fits
+ *  under a board: about 190 px tall. */
+export const LabBench: React.FC<{ id: string; x: number; y?: number; w?: number; f: number; seed?: number; color?: string }> = ({ id, x, y = 700, w = 460, f, seed = 1, color = C.steel }) => {
+  const liquid = [C.teal, C.chartUp, C.coralBlouse, C.mustard, C.skyDayBottom];
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <Contact rx={w * 0.58} />
+      <rect x={-w / 2} y={-110} width={w} height={110} rx={4} fill={shade(color, -0.12)} />
+      {[0, 1, 2].map((i) => <rect key={i} x={-w / 2 + 12 + (i * (w - 24)) / 3} y={-96} width={(w - 24) / 3 - 10} height={84} rx={4} fill={shade(color, -0.04)} />)}
+      {[0, 1, 2].map((i) => <rect key={`h${i}`} x={-w / 2 + 12 + ((i + 0.5) * (w - 24)) / 3 - 20} y={-86} width={30} height={6} rx={3} fill={C.chromeDark} />)}
+      <rect x={-w / 2 - 8} y={-122} width={w + 16} height={14} rx={3} fill={C.slateDark} />
+      {/* flasks */}
+      {[0, 1, 2].map((i) => {
+        const fx = -w * 0.4 + i * 54;
+        const col = pick(liquid, rand(i, seed));
+        const lv = 0.5 + 0.08 * Math.sin(f / 30 + i);
+        return (
+          <g key={`f${i}`} transform={`translate(${fx},-122)`}>
+            <path d="M-8,-70 L8,-70 L8,-46 L26,0 L-26,0 L-8,-46 Z" fill={C.bottleGlass} opacity={0.55} />
+            <path d={`M${-26 + 18 * (1 - lv)},${-46 * lv} L${26 - 18 * (1 - lv)},${-46 * lv} L26,0 L-26,0 Z`} fill={col} opacity={0.85} />
+            <rect x={-10} y={-76} width={20} height={8} rx={3} fill={C.chromeDark} />
+          </g>
+        );
+      })}
+      {/* microscope */}
+      <g transform={`translate(${w * 0.12},-122)`}>
+        <rect x={-30} y={-10} width={60} height={10} rx={3} fill={C.teeBlack} />
+        <path d="M14,-10 Q22,-60 -2,-86" stroke={C.teeBlack} strokeWidth={10} fill="none" strokeLinecap="round" />
+        <rect x={-18} y={-118} width={16} height={50} rx={5} fill={C.chrome} transform="rotate(-24,-10,-92)" />
+        <rect x={-26} y={-44} width={40} height={6} rx={2} fill={C.chromeDark} />
+      </g>
+      {/* test tube rack */}
+      <g transform={`translate(${w * 0.34},-122)`}>
+        <rect x={-46} y={-30} width={92} height={8} rx={2} fill={C.woodLight} />
+        <rect x={-46} y={-6} width={92} height={6} rx={2} fill={C.woodLight} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <rect x={-38 + i * 18} y={-56} width={10} height={54} rx={5} fill={C.bottleGlass} opacity={0.5} />
+            <rect x={-38 + i * 18} y={-26} width={10} height={24} rx={5} fill={pick(liquid, rand(i, seed + 3))} />
+          </g>
+        ))}
+      </g>
+      <Glow id={id} x={-w * 0.3} y={-150} r={90} color={C.screenGlow} opacity={0.12} />
+    </g>
+  );
+};

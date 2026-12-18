@@ -17,6 +17,7 @@ import { AX, GRAHAM, SAM, SAM_LOOPT } from "./cast";
 import { Beam, ChairBack, Crowd, Haze, LightPool, Palm, Papers, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
 import { FlashBar, Phone } from "../elon/things";
+import { Art, Bookcase, Cabinet, CityFar, CoatStand, Countryside, Dress, Flock, FloorPlant, GroundDetail, Pavement, Radiator, Socket, StreetDress } from "./dress";
 import { FlipPhone, LoopIcon, MapScreen, TearPad, Tower, fadeIn, popIn } from "./props";
 
 /** A small open laptop seen from the side-front. Origin = base centre. */
@@ -64,6 +65,8 @@ const YC: React.FC<{ f: number; T: T }> = ({ f, T }) => {
                 {[0, 120, 240].map((a) => <ellipse key={a} rx={70} ry={14} fill={C.steel} transform={`rotate(${a}) translate(40,0)`} />)}
               </g>
             </g>
+            <Dress theme="startup" f={f} id="yc-d" x0={-900} x1={3000} seed={2} clear={[[270, 890], [1000, 1200], [1370, 1810]]} />
+            <Radiator x={1590} />
           </RoomBack>
           {/* outside: the summer street, fading as we go in */}
           <g opacity={1 - inside}>
@@ -145,6 +148,11 @@ const Pitch: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <RoomBack id="piw" f={f} wall={C.wallBlue} panels="none" lamps={3} x0={-900} x1={2300}>
             <rect x={300} y={40} width={1320} height={560} rx={14} fill={C.teeBlack} />
             <g transform="translate(960,320)"><MapScreen w={1280} h={520} f={f} pins={clamp((f - tFr + 30) / 40) * 7} id="pi-map" /></g>
+            <Bookcase x={-260} seed={21} f={f} />
+            <FloorPlant x={160} f={f} seed={21} kind="fiddle" pot={C.cream} />
+            <FloorPlant x={1770} f={f} seed={22} kind="snake" pot={C.brick} />
+            <Cabinet x={2050} color={C.steel} n={4} />
+            <Socket x={400} y={640} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor">
@@ -215,11 +223,17 @@ const Problem: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.35} name="far">
           <Hills y={640} color={mixHex(C.mtnFarShade, C.duskBottom, 0.4)} seed={13} amp={150} x0={-1400} x1={6800} />
           <Haze id="pb-h" y0={500} y1={720} color={C.duskBottom} o={0.4} />
+          <Flock f={f} x0={-1400} x1={6800} y={160} n={6} seed={8} />
+        </Layer>
+        <Layer depth={0.6} name="fields">
+          <rect x={-1400} y={800} width={8600} height={700} fill={mixHex(C.grass, C.duskBottom, 0.35)} />
+          <Countryside f={f} y={810} x0={-1400} x1={7200} seed={13} dusk={1} turbines={false} />
         </Layer>
         <Layer depth={1} name="ground">
           <g transform={`translate(0,${shake})`}>
             <rect x={-1000} y={880} width={8000} height={600} fill={C.dirt} />
             <rect x={-1000} y={880} width={8000} height={20} fill={shade(C.dirt, 0.1)} />
+            <GroundDetail f={f} x0={-1000} x1={7000} y0={950} y1={1130} seed={14} n={150} night={0.2} />
             {/* the boulder */}
             <g transform={`translate(${QZ[0] + 330},${880 + by})`}>
               <ellipse cy={0} rx={260} ry={30} fill="#000" opacity={0.25 * drop} />
@@ -296,6 +310,7 @@ const Carriers: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.05} name="sky">
           <Sky id="ca-sky" mode="day" f={f} x0={-1400} x1={5200} clouds={6} />
         </Layer>
+        <Layer depth={0.22} name="cityfar"><CityFar id="ca-cf" f={f} y={730} x0={-1400} x1={5200} seed={3} color={mixHex(C.steelBlue, C.skyDayBottom, 0.45)} /></Layer>
         <Layer depth={0.4} name="towers">
           {/* two giant carrier headquarters, each crowned with a cell mast */}
           {[[-150, C.teal], [1500, C.mustard]].map(([x, col], i) => (
@@ -327,6 +342,8 @@ const Carriers: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={0.92} name="floor">
           <rect x={-1400} y={700} width={3700} height={800} fill={C.stone} />
+          <Pavement x0={-1400} x1={2300} y={760} h={60} />
+          <StreetDress id="ca-sd" f={f} x0={-1400} x1={2300} y={712} seed={6} s={0.7} lamps />
           <RoomFloor id="caf" color={C.rugRed} dark={shade(C.rugRed, -0.3)} kind="carpet" x0={2300} x1={5200} />
         </Layer>
         <Layer depth={1} name="action">
@@ -389,6 +406,7 @@ const Dream: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="action">
           <rect x={-1000} y={880} width={4000} height={600} fill={mixHex(C.grassDark, C.duskBottom, 0.2)} />
+          <GroundDetail f={f} x0={-1000} x1={3000} y0={940} y1={1120} seed={15} n={110} night={0.3} />
           {/* the paper plan he holds becomes a dream cloud */}
           <g transform={`translate(760,${560 - 140 * glowD})`} opacity={fadeIn(f, tPa - 10, 20)}>
             {[-90, 0, 90, -40, 50].map((x, i) => <circle key={i} cx={x} cy={i > 2 ? -60 : 0} r={80} fill={C.shirtWhite} opacity={0.85} />)}
@@ -505,6 +523,11 @@ const Brokers: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             {Array.from({ length: 10 }, (_, i) => <rect key={i} x={390 + i * 38} y={430 - 80 - (i % 3) * 14} width={30} height={80 + (i % 3) * 14} rx={3} fill={[C.royalRed, C.teal, C.mustard, C.navyCloth, C.sage][i % 5]} />)}
             <rect x={420} y={120} width={300} height={200} rx={8} fill={C.woodDark} />
             <g transform="translate(570,220) scale(0.7)"><MapScreen w={380} h={240} f={f} pins={3} id="bk-pm" /></g>
+            <Dress theme="home" f={f} id="bk-d" x0={-900} x1={2100} seed={7} clear={[[340, 840], [1270, 1750]]} />
+            <CoatStand x={150} />
+            <FloorPlant x={1040} f={f} seed={31} kind="monstera" pot={C.brick} />
+            <Art x={1040} y={170} w={200} h={150} kind="landscape" seed={4} />
+            <Radiator x={1510} />
           </RoomBack>
           <g transform={`translate(${BZ[1] - (BZ[1] - 960) * 0.15},0)`}>
             <path d="M-1400,-600 L1600,-600 L1600,720 L-1400,720 Z" fill={C.wainscotDark} />

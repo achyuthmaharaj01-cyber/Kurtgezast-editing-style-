@@ -15,6 +15,7 @@ import { AX, SAM, SAM_KID, SAM_LOOPT, SAM_STANFORD, SAM_TEEN, SAM_YC } from "./c
 import { Beam, ChairBack, Crowd, Haze, LightPool, Papers, Table3D } from "../jensen/world";
 import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { Orb } from "../elon/ch10";
+import { Bookcase, Cabinet, FloorPlant, LabBench, Vent } from "./dress";
 import { CallTile, FlipPhone, LoopIcon, PhoneSea, ShareTray, TearPad, Tower, fadeIn, popIn } from "./props";
 
 // ───────────────────────────────────────── S01 the crowd and the empty tray (0)
@@ -370,6 +371,12 @@ const Race: React.FC<{ f: number; T: T }> = ({ f, T }) => {
                 )}
               </g>
             ))}
+            <LabBench id="rc-lb1" x={560} f={f} w={520} seed={2} />
+            <LabBench id="rc-lb2" x={1300} f={f} w={520} seed={5} />
+            <Cabinet x={-60} n={4} />
+            <FloorPlant x={1830} f={f} seed={3} kind="snake" pot={C.slateBlue} />
+            <Bookcase x={2150} seed={4} f={f} color={C.woodDark} />
+            <Vent x={930} y={-40} />
           </RoomBack>
           {/* the stadium stands of zone B */}
           <g transform={`translate(${RZ[1] - (RZ[1] - 960) * 0.15},640)`}>

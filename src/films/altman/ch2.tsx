@@ -15,6 +15,7 @@ import { Overlay, Tag, headAt } from "../buffett/sets";
 import { AX, CONNIE, JERRY, SAM_KID, SAM_STANFORD, SAM_TEEN } from "./cast";
 import { Beam, CRT, Chip, Crowd, Haze, LightPool, Palm, Papers, ScreenArt, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
+import { Bookcase, Cabinet, Corkboard, Dress, FloorPlant, GroundDetail, Radiator, Socket, StreetDress, Vent, WallLight, WallShelf } from "./dress";
 import { Arch, TearPad, fadeIn, popIn } from "./props";
 
 /** A box van for the move. Origin = ground centre; faces right. */
@@ -157,6 +158,8 @@ const Born: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <rect x={-900} y={700} width={2800} height={700} fill={shade(C.hospitalMint, -0.2)} />
           <rect x={2200} y={760} width={3000} height={700} fill={C.grass} />
           <Street y={800} x0={2200} x1={5200} />
+          <StreetDress id="bo-sd" f={f} x0={2300} x1={5200} y={792} seed={3} s={0.62} />
+          <GroundDetail f={f} x0={2200} x1={5200} y0={770} y1={790} seed={4} n={40} />
         </Layer>
         <Layer depth={1} name="action">
           <g transform={`translate(${BZ[0]},905) scale(1.5)`}><Cradle f={f} /></g>
@@ -232,11 +235,17 @@ const Parents: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <circle cx={40} cy={110} r={34} fill={C.skinPeach[2]} />
               <circle cx={40} cy={110} r={46} fill="none" stroke={C.teal} strokeWidth={6} />
             </g>
+            <Cabinet x={-40} color={C.shirtWhite} n={4} />
+            <FloorPlant x={130} f={f} seed={8} kind="fiddle" pot={C.teal} s={0.9} />
+            <WallShelf x={880} y={170} w={260} seed={6} f={f} color={C.shirtWhiteShade} />
+            <Socket x={700} y={640} />
+            <FloorPlant x={1950} f={f} seed={9} kind="monstera" pot={C.cream} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor">
           <RoomFloor id="paf" color={C.paperShade} dark={shade(C.paperShade, -0.2)} kind="tiles" x0={-900} x1={2100} />
           <rect x={2100} y={700} width={3000} height={700} fill={C.grass} />
+          <GroundDetail f={f} x0={2150} x1={5000} y0={720} y1={880} seed={11} n={70} />
         </Layer>
         <Layer depth={1} name="action">
           {/* exam bed and magnifier lamp */}
@@ -325,6 +334,8 @@ const Mac: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <rect x={-126} y={-96} width={252} height={192} fill={C.skyDayTop} />
               <path d="M-126,60 L-40,-20 L30,40 L80,0 L126,40 L126,96 L-126,96 Z" fill={C.grass} />
             </g>
+            <Dress theme="home" f={f} id="ma-d" x0={-900} x1={4400} seed={5} clear={[[220, 580], [1300, 1790]]} clearLow={[[2300, 3500]]} />
+            <Radiator x={1540} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor">
@@ -576,6 +587,11 @@ const Stanford: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={1100} y={40} width={300} height={420} fill={C.skyDayTop} />
             <rect x={1100} y={40} width={300} height={420} fill="none" stroke={C.shirtWhite} strokeWidth={16} />
             <rect x={1244} y={40} width={12} height={420} fill={C.shirtWhite} />
+            <Bookcase x={-950} seed={12} f={f} color={C.woodLight} />
+            <Corkboard x={545} y={220} w={240} h={170} seed={4} />
+            <FloorPlant x={1520} f={f} seed={12} kind="palm" pot={C.brick} />
+            <Vent x={-300} y={-20} />
+            <WallLight id="st-wl" x={-380} y={250} f={f} lit={0.4} />
             {/* a calendar shedding two leaves */}
             <g transform="translate(-620,260) scale(0.55)"><TearPad torn={leaves} color={C.royalRed} pages={4} /></g>
             {/* the glowing door of opportunity */}

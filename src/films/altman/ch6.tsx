@@ -16,6 +16,7 @@ import { AX, BROCKMAN, ELON, ILYA, SAM } from "./cast";
 import { Haze, LightPool, Rack, Table3D } from "../jensen/world";
 import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { Orb } from "../elon/ch10";
+import { Countryside, Dress, Flock, GroundDetail, Pavement, Plane, WallLight } from "./dress";
 import { Balance, DataHall, Tower, fadeIn, popIn } from "./props";
 
 /** A storm cloud of worry. Origin = centre. */
@@ -204,6 +205,9 @@ const Founders: React.FC<{ f: number; T: T }> = ({ f, T }) => {
                 </g>
               ))}
             </g>
+            <Dress theme="hall" f={f} id="fo-d" x0={-900} x1={3000} seed={2} clear={[[640, 1360]]} />
+            <WallLight id="fo-w1" x={560} y={240} f={f} lit={0.8} />
+            <WallLight id="fo-w2" x={1440} y={240} f={f} lit={0.8} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="fof" color={C.stageMid} dark={C.stageDark} kind="boards" pool={C.windowGlow} poolO={0.2 * doors} /></Layer>
@@ -269,9 +273,14 @@ const Nonprofit: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="np" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="np-sky" mode="day" f={f} sun={[1500, 140]} x0={-1400} x1={6000} clouds={6} /></Layer>
-        <Layer depth={0.35} name="far"><Hills y={720} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={61} amp={120} x0={-1400} x1={6000} /></Layer>
+        <Layer depth={0.35} name="far"><Hills y={720} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={61} amp={120} x0={-1400} x1={6000} /><Flock f={f} x0={-1400} x1={6000} y={140} n={6} seed={6} /><Plane f={f} x0={-1400} x1={6000} y={90} speed={1.6} /></Layer>
+        <Layer depth={0.62} name="fields">
+          <rect x={-1400} y={800} width={8000} height={700} fill={C.grass} />
+          <Countryside f={f} y={810} x0={-1400} x1={6600} seed={61} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={7400} height={700} fill={C.grass} />
+          <GroundDetail f={f} x0={-1400} x1={6000} y0={950} y1={1140} seed={62} n={150} />
           {/* zone A: the small lab under a shield, a globe of people */}
           <g transform={`translate(${NZ[0] - 260},905)`}>
             <SmallLab f={f} s={1.1} id="np-lab" />
@@ -373,6 +382,8 @@ const Compute: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={6000} height={700} fill={mixHex(C.slate, C.duskBottom, 0.2)} />
+          <Pavement x0={-1400} x1={4600} y={900} h={20} color={mixHex(C.stone, C.duskBottom, 0.3)} />
+          <GroundDetail f={f} x0={-1400} x1={4600} y0={960} y1={1140} seed={64} n={60} flowers={false} />
           {/* the wall of racks the dream runs into */}
           {Array.from({ length: 7 }, (_, i) => <Rack key={i} x={1060 + i * 230} y={905} f={f} s={1.05} seed={i + 1} h={620} light={i % 2 ? C.gpuGreen : C.screenGlow} />)}
           {/* the ambition: a cart with the glowing mind */}

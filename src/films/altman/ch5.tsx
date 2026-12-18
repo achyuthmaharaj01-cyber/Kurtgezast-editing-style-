@@ -17,6 +17,7 @@ import { ChairBack, Hourglass, LightPool, Table3D } from "../jensen/world";
 import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { ChatBubble, ShareStack } from "../elon/things";
 import { Tower, TearPad, fadeIn, popIn } from "./props";
+import { CityFar, Countryside, Dress, GroundDetail, Pavement } from "./dress";
 import { Laptop } from "./ch3";
 
 /** A big brass key. Origin = centre of the bow. */
@@ -109,6 +110,7 @@ const Keys: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <rect x={-3} y={-56} width={6} height={56} rx={3} fill={C.inkSoft} transform={`rotate(${f * 0.8})`} />
               <rect x={-4} y={-38} width={8} height={38} rx={3} fill={C.ink} transform={`rotate(${f * 0.07})`} />
             </g>
+            <Dress theme="startup" f={f} id="ky-d" x0={-900} x1={3000} seed={9} clear={[[220, 820], [940, 1140], [1390, 1730]]} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="kyf" color={C.woodLight} dark={C.wood} kind="boards" /></Layer>
@@ -268,8 +270,13 @@ const Continuity: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.3} name="far">
           <Hills y={760} color={mixHex(C.mtnFarShade, C.nightTop, 0.4)} seed={41} amp={120} x0={-1400} x1={6000} />
         </Layer>
+        <Layer depth={0.6} name="fields">
+          <rect x={-1400} y={820} width={8000} height={700} fill={mixHex(C.grass, C.nightTop, 0.55)} />
+          <Countryside f={f} y={830} x0={-1400} x1={6600} seed={41} night={1} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1000} y={880} width={7000} height={600} fill={mixHex(C.grass, C.nightTop, 0.45)} />
+          <GroundDetail f={f} x0={-1000} x1={6000} y0={950} y1={1140} seed={42} n={140} night={0.8} />
           {/* zone A: the growth tank feeding grown-up alumni */}
           <g transform={`translate(${CZ[0] - 340},905)`}>
             <ellipse cx={0} cy={4} rx={200} ry={18} fill="#000" opacity={0.3} />
@@ -371,6 +378,7 @@ const Reddit: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             ))}
           </g>
           <g transform="translate(260,300)"><TearPad s={1.05} torn={torn} color={C.robotOrange} pages={9} /></g>
+          <Dress theme="startup" f={f} id="rd-d" x0={-900} x1={3000} seed={11} clear={[[90, 430], [740, 1620]]} />
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="rdf" color={C.woodLight} dark={C.wood} kind="boards" /></Layer>
         <Layer depth={1} name="action">
@@ -429,8 +437,10 @@ const Network: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.3} name="far">
           <Hills y={780} color={mixHex(C.mtnFarShade, C.nightTop, 0.55)} seed={52} amp={140} x0={-1400} x1={6000} />
         </Layer>
+        <Layer depth={0.5} name="town"><CityFar id="nw-cf" f={f} y={850} x0={-1400} x1={6600} seed={52} color={mixHex(C.slateBlue, C.nightTop, 0.5)} night={1} /></Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={7400} height={700} fill={mixHex(C.slate, C.nightTop, 0.4)} />
+          <Pavement x0={-1400} x1={6000} y={900} h={20} night={1} />
           {/* the web: founders' faces and check writers' checkbooks */}
           {nodes.map((n, i) => {
             const o = clamp((f - n.t) / 24);
