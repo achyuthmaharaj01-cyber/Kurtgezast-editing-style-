@@ -21,7 +21,7 @@ import { Laptop } from "./ch3";
 import { Hall } from "./ch7";
 
 /** A small boxy chatbot robot. Origin = feet. */
-const Bot: React.FC<{ f: number; s?: number; color?: string; seed?: number }> = ({ f, s = 1, color = C.chrome, seed = 0 }) => (
+export const Bot: React.FC<{ f: number; s?: number; color?: string; seed?: number }> = ({ f, s = 1, color = C.chrome, seed = 0 }) => (
   <g transform={`scale(${s}) translate(0,${-4 * Math.abs(Math.sin(f / 10 + seed))})`}>
     <rect x={-40} y={-70} width={80} height={60} rx={14} fill={color} />
     <rect x={-50} y={-150} width={100} height={80} rx={20} fill={color} />
