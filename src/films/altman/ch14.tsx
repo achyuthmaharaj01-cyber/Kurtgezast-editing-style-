@@ -166,7 +166,7 @@ const Departures: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <Tag f={f} at={tIl} hold={tSf - tIl + 30} text="Ilya Sutskever" k={k} {...headAt(wi.x, 905, 1.15)} dx={-1} dy={0} r={110} arrive="v" />
-        <Tag f={f} at={tJa} hold={tBa - tJa} text="Jan Leike" k={k} {...headAt(DZ[1] - 420, 905, 1.15)} dx={-1} dy={0} r={110} arrive="v" />
+        <Tag f={f} at={tJa} hold={tBa - tJa - 40} text="Jan Leike" k={k} {...headAt(DZ[1] - 420, 905, 1.15)} dx={-1} dy={0} r={110} arrive="v" />
         <Tag f={f} at={tMi} hold={tLf - tMi + 20} text="Mira Murati" k={k} {...headAt(wm.x, 905, 1.15)} dx={1} dy={0} r={110} arrive="v" />
       </Overlay>
     </AbsoluteFill>
