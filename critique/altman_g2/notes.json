@@ -1,0 +1,64 @@
+{
+ "approved": false,
+ "fails": [
+  "longest_calm_s"
+ ],
+ "notes": [
+  {
+   "severity": "Major",
+   "kind": "calm",
+   "frame": 51149,
+   "time": "14:12.48",
+   "shot": "lawsuits",
+   "local": 517,
+   "sentence": 174,
+   "text": "OpenAI argued that training on public web data is fair use and pointed to ongoing safety updates.",
+   "what": "2.68 s without a notable visual change",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"argued\" (s174), \"training\" (s174), \"public\" (s174), \"data\" (s174)",
+   "length_s": 2.68,
+   "end_frame": 51310
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 31458,
+   "time": "08:44.30",
+   "shot": "world",
+   "local": 360,
+   "sentence": 115,
+   "text": "So in 2019, he co-founded Tools for Humanity, the firm behind Worldcoin, now called World.",
+   "what": "2.32 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"firm\" (s115), \"behind\" (s115), \"Worldcoin\" (s115)",
+   "length_s": 2.32,
+   "end_frame": 31597
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 49279,
+   "time": "13:41.32",
+   "shot": "thanks",
+   "local": 151,
+   "sentence": 169,
+   "text": "Sam thanked them and acknowledged publicly that OpenAI had much more safety work to do.",
+   "what": "2.40 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"much\" (s169), \"more\" (s169), \"safety\" (s169), \"work\" (s169)",
+   "length_s": 2.4,
+   "end_frame": 49423
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 50473,
+   "time": "14:01.22",
+   "shot": "sky",
+   "local": 1038,
+   "sentence": 172,
+   "text": "OpenAI paused Sky, apologized for poor communication, and insisted a different actress was hired before Sam reached out.",
+   "what": "2.47 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"actress\" (s172), \"hired\" (s172), \"before\" (s172), \"reached\" (s172)",
+   "length_s": 2.47,
+   "end_frame": 50621
+  }
+ ]
+}
