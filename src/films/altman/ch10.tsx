@@ -528,3 +528,4 @@ export const CH10: EShot[] = [
   { id: "pitching", first: 131, trans: () => ({ type: "whip", dur: 26, dir: -1 }), render: (f, T) => <Pitching f={f} T={T} /> },
   { id: "plug", first: 133, trans: () => ({ type: "whip", dur: 26, dir: 1 }), render: (f, T) => <Plug f={f} T={T} /> },
 ];
+export { RoadSign, Shield, Crack };

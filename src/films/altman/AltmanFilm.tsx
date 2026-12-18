@@ -21,8 +21,9 @@ import { CH8 } from "./ch8";
 import { CH9 } from "./ch9";
 import { CH10 } from "./ch10";
 import { CH11 } from "./ch11";
+import { CH12 } from "./ch12";
 
-export const SHOTS: EShot[] = [...CH1, ...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7, ...CH8, ...CH9, ...CH10, ...CH11];
+export const SHOTS: EShot[] = [...CH1, ...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7, ...CH8, ...CH9, ...CH10, ...CH11, ...CH12];
 
 export const TAIL = 110;
 export const ALTMAN_FRAMES = fr(AUDIO_SEC) + TAIL;
