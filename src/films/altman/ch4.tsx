@@ -15,6 +15,7 @@ import { Overlay, Tag, headAt } from "../buffett/sets";
 import { AX, GRAHAM, JACK, SAM_LOOPT, SAM_YC, THIEL } from "./cast";
 import { Beam, ChairBack, Haze, LightPool, Papers, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
+import { Dress, ForeLeaves, Countryside, GroundDetail, Flock } from "./dress";
 import { Balance, LoopIcon, MapPin, Tower, fadeIn, popIn } from "./props";
 
 /** Phone battery icon; `v` 0..1 charge. Origin = centre. */
@@ -261,13 +262,7 @@ const Payday: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="py" focus={1}>
         <Layer depth={0.85} name="wall">
           <RoomBack id="pyw" f={f} wall={mixHex(C.wallGreen, C.nightTop, 0.25 * dim)} panels="wainscot" lamps={4} x0={-900} x1={3000} />
-          {[[180, 300, 260, 200], [920, 250, 200, 260]].map(([x, y, w, h], i) => (
-            <g key={i} transform={`translate(${x},${y})`}>
-              <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={6} fill={C.brass} />
-              <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={i ? C.skyDayBottom : C.duskBottom} />
-              <path d={i ? `M${-w / 2},${h / 2} L${-w / 4},${-h / 6} L0,${h / 6} L${w / 4},${-h / 3} L${w / 2},${h / 2} Z` : `M${-w / 2},${h / 2} Q0,${-h / 3} ${w / 2},${h / 2} Z`} fill={i ? C.pine : C.hill} />
-            </g>
-          ))}
+          <Dress theme="home" f={f} id="pyd" x0={-900} x1={3000} clear={[[1250, 1800]]} clearLow={[[820, 1250]]} seed={3} night={0.4 * dim} />
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="pyf" color={C.wood} dark={C.woodDark} kind="boards" /></Layer>
         <Layer depth={1} name="action">
@@ -325,10 +320,15 @@ const Launch: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="la" focus={1}>
         <Layer depth={0.05} name="sky">
           <Sky id="la-sky" mode="dusk" f={f} sun={[3000, 500]} x0={-1400} x1={5600} clouds={6} />
-          <rect x={-1400} y={-1200} width={2600} height={3000} fill={C.stormTop} opacity={0.35} />
+          <rect x={-1400} y={-1200} width={7000} height={3000} fill={C.stormTop} opacity={0.3} />
         </Layer>
         <Layer depth={0.3} name="far">
           <Hills y={700} color={mixHex(C.mtnFarShade, C.duskBottom, 0.3)} seed={21} amp={160} x0={-1400} x1={5600} />
+          <Flock f={f} x0={-1400} x1={5600} y={120} n={7} seed={5} />
+        </Layer>
+        <Layer depth={0.6} name="fields">
+          <rect x={-1400} y={760} width={7000} height={600} fill={mixHex(C.grass, C.duskBottom, 0.3)} />
+          <Countryside f={f} y={770} x0={-1400} x1={5600} seed={4} dusk={1} />
         </Layer>
         <Layer depth={1} name="ground">
           {/* zone A: the road ends at a cliff with a striped barrier */}
@@ -362,6 +362,7 @@ const Launch: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               </g>
             );
           })}
+          <GroundDetail f={f} x0={-1000} x1={LZ[1] + 900} y0={960} y1={1120} seed={7} n={120} night={0.3} />
           <Character design={AX.founder2} act={fund} f={f} x={LZ[0] + 100} y={905} scale={1.2} />
           <Character design={AX.founder4} act={{ ...fund, seed: 454 }} f={f} x={LZ[0] - 140} y={905} scale={1.2} />
           <Character design={SAM_LOOPT} act={sam} f={f} x={LZ[1] - 120} y={905} scale={1.2} rightProp={fadeIn(f, tMi - 10, 10) > 0 ? <g transform="translate(0,150) scale(0.55)"><Case /></g> : undefined} />

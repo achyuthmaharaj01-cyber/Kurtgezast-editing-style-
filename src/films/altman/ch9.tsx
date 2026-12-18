@@ -18,6 +18,7 @@ import { ShareStack } from "../elon/things";
 import { CoinTower } from "../elon/ch9";
 import { DataHall, EyeScan, IrisOrb, MapScreen, Reactor, ShareTray, Tower, fadeIn, popIn } from "./props";
 import { Laptop } from "./ch3";
+import { CityFar, Pavement, StreetDress } from "./dress";
 import { Hall } from "./ch7";
 import { Bot } from "./ch8";
 
@@ -229,9 +230,12 @@ const World: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="wd" focus={1}>
         <Layer depth={0.05} name="sky"><NightSky id="wd-sky" f={f} band={0.6} /></Layer>
+        <Layer depth={0.2} name="cityfar"><CityFar id="wd-cf" f={f} y={860} x0={-1400} x1={6000} seed={9} color={mixHex(C.steelBlue, C.nightTop, 0.6)} night={1} /></Layer>
         <Layer depth={0.4} name="city"><Skyline y={880} seed={66} color={mixHex(C.steelBlue, C.nightTop, 0.5)} lit f={f} x0={-1400} x1={6000} hmin={160} hmax={440} /></Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={7400} height={700} fill={mixHex(C.slate, C.nightTop, 0.4)} />
+          <Pavement x0={-1400} x1={6000} y={860} h={0} night={1} />
+          <g transform="translate(0,-20)"><StreetDress id="wd-st" f={f} x0={-1400} x1={6000} y={880} seed={4} night={1} s={0.7} clear={[[WZ[0] - 560, WZ[0] + 560], [WZ[1] - 760, WZ[1] - 280]]} /></g>
           {/* zone A: a giant screen of the internet spilling bots */}
           <g transform={`translate(${WZ[0]},380)`}>
             <rect x={-520} y={-300} width={1040} height={600} rx={20} fill={C.teeBlack} />
