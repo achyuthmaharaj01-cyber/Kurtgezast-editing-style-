@@ -29,10 +29,26 @@ export const Tag: React.FC<{ f: number; at: number; hold?: number; text: string;
   /** vertical run of the hook in screen px (default: from dy, kept compact); raise a word above a prop */
   drop?: number;
   /** keep the word on the side `dx` asks for, even when it must be pushed in from the frame edge */
-  lock?: boolean }> = ({
-  f, at, hold = 150, text, k, wx, wy, dx, dy, size = 64, depth = 1, r = 110, arrow = true, arrive = "h", drop, lock = false,
-}) => {
+  lock?: boolean;
+  /** "world" (default, client rule): the word and hook are laid out once, on the frame they appear,
+   *  then ride rigidly with the subject through every camera move (translate + zoom), never
+   *  re-shaping or flipping. "screen": re-laid out every frame (old behaviour). */
+  follow?: "world" | "screen" }> = (props) => {
+  const { f, at, k, wx, wy, depth = 1, follow = "world" } = props;
+  if (follow === "screen") return <TagLayout {...props} p={scr(k, f, wx, wy, depth)} />;
+  const p0 = scr(k, at, wx, wy, depth);
   const p = scr(k, f, wx, wy, depth);
+  const m = p.s / p0.s;
+  return (
+    <g transform={`translate(${p.x},${p.y}) scale(${m}) translate(${-p0.x},${-p0.y})`}>
+      <TagLayout {...props} p={p0} />
+    </g>
+  );
+};
+
+const TagLayout: React.FC<{ f: number; at: number; hold?: number; text: string; dx: number; dy: number; size?: number; r?: number; arrow?: boolean; arrive?: "h" | "v"; drop?: number; lock?: boolean; p: { x: number; y: number; s: number } }> = ({
+  f, at, hold = 150, text, dx, dy, size = 64, r = 110, arrow = true, arrive = "h", drop, lock = false, p,
+}) => {
   const gap = r * p.s + 24;
   const tw = textWidth(caseText(text), size);
   const D = hookDims(size);

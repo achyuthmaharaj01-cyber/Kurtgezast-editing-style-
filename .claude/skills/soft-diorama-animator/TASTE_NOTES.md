@@ -134,3 +134,13 @@ structures like the reference videos." Every set needs:
 - ambient life (birds, smoke, motes).
 
 Keep the space where captions will land quiet, so detail never competes with words.
+
+### Altman revision (client, verbatim): "the name and arrow below are changing when the camera moves, Make them lock in when camera moves. Also you are building vague world, make them more detailed, put in the real effort."
+- **Name tags are locked to the world.** `Tag` (buffett/sets) now defaults to `follow="world"`:
+  the word and hook are laid out once, on the frame the tag appears, then ride rigidly with the
+  subject (translate + zoom) through every camera move. They never re-shape, re-space or flip
+  sides mid-shot. Plan the camera so the tag stays in frame while it holds.
+- **No vague worlds.** A wall plus a floor is not a set. Every interior gets furniture, wall
+  dressing, ceiling fixtures, floor props and a foreground element; every exterior gets layered
+  skylines or countryside with street furniture, vegetation and life. Use the dressing kit in
+  `src/films/altman/dress.tsx`.
