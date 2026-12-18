@@ -12,8 +12,9 @@ import { AUDIO_SEC, SENT, fr, makeT } from "./tl";
 import { EShot } from "./shot";
 import { CH1 } from "./ch1";
 import { CH2 } from "./ch2";
+import { CH3 } from "./ch3";
 
-export const SHOTS: EShot[] = [...CH1, ...CH2];
+export const SHOTS: EShot[] = [...CH1, ...CH2, ...CH3];
 
 export const TAIL = 110;
 export const ALTMAN_FRAMES = fr(AUDIO_SEC) + TAIL;
