@@ -32,6 +32,8 @@ export type CharacterDesign = {
   overlayColor?: string;
   overlayShade?: string;
   collar?: string;
+  /** popped polo collars, inner then outer colour (drawn standing up around the neck) */
+  popped?: string[];
   accent?: string; // buttons, buckle, emblem
   pants: string;
   socks?: string;

@@ -225,6 +225,13 @@ const Torso: React.FC<{ d: CharacterDesign; g: (typeof GEO)["adult"]; tw: number
       <path d={body} fill={vol} />
       {/* collar */}
       {d.collar && <path d={`M-13,${sy - 1} L0,${sy + 13} L13,${sy - 1} L7,${sy - 2} L0,${sy + 6} L-7,${sy - 2} Z`} fill={d.collar} />}
+      {/* popped polo collars (two layered, standing up around the neck) */}
+      {d.popped &&
+        d.popped.map((col, j) =>
+          [-1, 1].map((s) => (
+            <path key={`${j}${s}`} transform={`scale(${s},1)`} d={`M${-10 - j * 4},${sy + 6} L${-22 - j * 6},${sy - 24 - j * 6} Q${-34 - j * 7},${sy - 20 - j * 5} ${-42 - j * 7},${sy + 2} L${-26 - j * 4},${sy + 12} Z`} fill={j === 0 ? col : shade(col, 0.04)} />
+          )),
+        ).reverse()}
       {/* belt */}
       {d.overlay !== "dress" && d.overlay !== "apron" && d.overlay !== "suit" && d.overlay !== "sweater" && d.overlay !== "leather" && (
         <g>

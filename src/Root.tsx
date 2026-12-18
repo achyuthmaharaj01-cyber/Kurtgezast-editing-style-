@@ -8,6 +8,8 @@ import { JensenFilm, JENSEN_FRAMES } from "./films/jensen/JensenFilm";
 import { JensenCastSheet } from "./films/jensen/CastSheet";
 import { ElonCastSheet, ElonPropSheet } from "./films/elon/CastSheet";
 import { ElonFilm, ELON_FRAMES } from "./films/elon/ElonFilm";
+import { AltmanCastSheet } from "./films/altman/CastSheet";
+import { AltmanFilm, ALTMAN_FRAMES } from "./films/altman/AltmanFilm";
 import { CharacterSheet } from "./films/CharacterSheet";
 import { ClockmakerFilm, CLOCKMAKER_FRAMES } from "./films/clockmaker/ClockmakerFilm";
 
@@ -21,6 +23,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JensenFilm" component={JensenFilm} durationInFrames={JENSEN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="ElonFilm" component={ElonFilm} durationInFrames={ELON_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="ElonProps" component={ElonPropSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="AltmanFilm" component={AltmanFilm} durationInFrames={ALTMAN_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="AltmanCast" component={AltmanCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="ElonCast" component={ElonCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="JensenCast" component={JensenCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={480} fps={FPS} width={W} height={H} />
