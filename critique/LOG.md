@@ -234,3 +234,15 @@ Critic generations:
 
    Before each master, the new patches were checked with the critic's own span logic.
 5. **All automated checks PASS**: 0 hard cuts, 0 short transitions, calm 2.48 s, negative space 0.449, palette dE 6.70, judder 0.07, static run 0.08 s.
+
+## Sam Altman film (`out/altman.mp4`, 15:39, 56,379 frames)
+
+Built from the client voiceover (937.8 s) and the 189-sentence script: 73 shots in 15 chapters, every transition narration-timed. Names-only text rule kept; no real logos.
+
+Before the master: every chapter passed the creative director's still review (gate 3). The full overlap audit found one tag ("Jerry") carried off-screen by a whip, now ended before the whip. A pass for black windows found seven daytime rooms with no sky behind the glass; each got a sky (night sky for the dorm). Mix: -14.5 LUFS, -1.2 dBTP (compressor, then gain and limiter, because the voice is peaky).
+
+Director generations:
+1. 10 major, 3 minor. Four short changes: the scramble runners wrapped round with a modulo (now pace back and forth) under a fast red alarm (slowed); payday's "It was not." dim (now 130 frames, inOutSine); the restructure whip to the pie (now 50 frames). Nine calm stretches got camera beats on narration words. Visual pass: the White House line-up tags were white on white (portico toned to grey-blue) and the Trump hook crossed its word (tag flipped).
+2. 1 major, 3 minor. Three of them were shots whose patch was never rendered: the patch list had no trailing newline, so `while read` dropped the last range. Rendered, plus a Worldcoin beat.
+3. 2 major: 2.75 s calm on the Sequoia line (beat added) and a one-frame flicker on the dark Sky stage wall (wall lifted 10% toward slate).
+4. **APPROVED**: all automated checks PASS (0 hard cuts, 0 short changes, calm 2.17 s, negative space 0.423, palette dE 6.68, judder 0.074), visual scorecard all >= 8.
