@@ -18,7 +18,7 @@ import { ShareStack } from "../elon/things";
 import { CoinTower } from "../elon/ch9";
 import { DataHall, EyeScan, IrisOrb, MapScreen, Reactor, ShareTray, Tower, fadeIn, popIn } from "./props";
 import { Laptop } from "./ch3";
-import { CityFar, Pavement, StreetDress } from "./dress";
+import { CityFar, Dress, LabBench, Pavement, StreetDress } from "./dress";
 import { Hall } from "./ch7";
 import { Bot } from "./ch8";
 
@@ -80,6 +80,7 @@ const Empire: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <rect x={-580} y={-310} width={1160} height={620} rx={14} fill={C.frameDark} />
               <MapScreen w={1120} h={580} f={f} pins={0} seed={7} id="em-map" />
             </g>
+            <Dress theme="corporate" f={f} id="em-d" x0={-900} x1={3000} seed={12} clear={[[580, 1780]]} night={0.25} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="emf" color={C.wood} dark={C.woodDark} kind="boards" night={0.2} /></Layer>
@@ -301,7 +302,10 @@ const Longevity: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="lo" focus={1}>
         <Layer depth={0.85} name="room">
-          <RoomBack id="low" f={f} wall={C.wallCream} panels="slats" lamps={4} x0={-900} x1={5000} />
+          <RoomBack id="low" f={f} wall={C.wallCream} panels="slats" lamps={4} x0={-900} x1={5000}>
+            <Dress theme="lab" f={f} id="lo-d" x0={-900} x1={5000} seed={13} clear={[[LZ[0] - 120, LZ[0] + 640], [LZ[1] - 500, LZ[1] + 500]]} />
+            <LabBench id="lo-lb" x={LZ[1] - 760} f={f} seed={4} />
+          </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="lof" color={C.stageMid} dark={C.stageDark} kind="tiles" x0={-900} x1={5000} /></Layer>
         <Layer depth={1} name="action">
@@ -419,7 +423,11 @@ const Subscribe: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="su" focus={1}>
-        <Layer depth={0.85} name="room"><RoomBack id="suw" f={f} wall={C.wallCream} panels="wainscot" lamps={4} /></Layer>
+        <Layer depth={0.85} name="room">
+          <RoomBack id="suw" f={f} wall={C.wallCream} panels="wainscot" lamps={4}>
+            <Dress theme="home" f={f} id="su-d" x0={-900} x1={3000} seed={14} clear={[[720, 1480]]} />
+          </RoomBack>
+        </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="suf" color={C.wood} dark={C.woodDark} kind="boards" /></Layer>
         <Layer depth={1} name="action">
           <g transform="translate(1100,430)">

@@ -653,13 +653,13 @@ export const Pavement: React.FC<{ x0: number; x1: number; y: number; h?: number;
 };
 
 /** Far city silhouettes with antennas, water towers, cranes and blinking aircraft lights. */
-export const CityFar: React.FC<{ id: string; f: number; y: number; x0: number; x1: number; seed?: number; color?: string; night?: number }> = ({ id, f, y, x0, x1, seed = 1, color = C.steelBlue, night = 0 }) => {
+export const CityFar: React.FC<{ id: string; f: number; y: number; x0: number; x1: number; seed?: number; color?: string; night?: number; cranes?: boolean; hs?: number }> = ({ id, f, y, x0, x1, seed = 1, color = C.steelBlue, night = 0, cranes = true, hs = 1 }) => {
   const out: React.ReactNode[] = [];
   let x = x0;
   let i = 0;
   while (x < x1 && i < 120) {
     const w = 90 + rand(i, seed) * 150;
-    const h = 160 + rand(i, seed + 1) * 380;
+    const h = (160 + rand(i, seed + 1) * 380) * hs;
     const c = mixHex(color, C.nightTop, 0.15 + rand(i, seed + 2) * 0.2 + 0.3 * night);
     out.push(<rect key={i} x={x} y={y - h} width={w} height={h} fill={c} />);
     const r = rand(i, seed + 3);
@@ -681,7 +681,7 @@ export const CityFar: React.FC<{ id: string; f: number; y: number; x0: number; x
     i++;
   }
   // two construction cranes
-  for (let k = 0; k < 2; k++) {
+  for (let k = 0; k < (cranes ? 2 : 0); k++) {
     const cx = x0 + (x1 - x0) * (0.3 + k * 0.4);
     const c = mixHex(color, C.nightTop, 0.3 + 0.3 * night);
     out.push(

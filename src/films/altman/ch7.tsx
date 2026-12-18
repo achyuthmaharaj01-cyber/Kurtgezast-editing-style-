@@ -16,6 +16,7 @@ import { AX, BROCKMAN, ELON, GRAHAM, ILYA, NADELLA, SAM } from "./cast";
 import { ChairBack, Haze, LightPool, Papers, Rack, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
 import { Orb } from "../elon/ch10";
+import { Cabinet, CityFar, Countryside, Credenza, Flock, FloorPlant, GroundDetail, Pendants, Plane, StreetDress, WallLight } from "./dress";
 import { Box, Tower, fadeIn, popIn } from "./props";
 
 /** An envelope. Origin = centre. */
@@ -83,6 +84,12 @@ const MuskLeaves: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.4} name="far"><Hills y={740} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={71} amp={110} x0={-1400} x1={6200} /></Layer>
         <Layer depth={0.85} name="room">
           <RoomBack id="mlw" f={f} wall={C.slateBlue} panels="wainscot" lamps={4} x0={-900} x1={2200} wins={[{ x: 240, y: 60, w: 420, h: 330, cols: 3, rows: 2 }, { x: 1260, y: 60, w: 420, h: 330, cols: 3, rows: 2 }]} />
+          <WallLight id="ml-w1" x={960} y={230} f={f} lit={0.6} />
+          <FloorPlant x={100} f={f} seed={71} kind="snake" pot={C.slateBlue} />
+          <FloorPlant x={1820} f={f} seed={72} kind="fiddle" pot={C.cream} />
+          <Credenza x={-300} color={C.woodDeep} seed={71} f={f} />
+          <Cabinet x={2080} color={C.steel} n={4} />
+          <Pendants id="ml-pd" xs={[620, 1300]} y={-90} f={f} len={80} lit={0.7} />
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="mlf" color={C.stageMid} dark={C.stageDark} kind="tiles" x0={-900} x1={2200} /></Layer>
         <Layer depth={1} name="action">
@@ -157,8 +164,12 @@ const Ceo: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="ce" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="ce-sky" mode="day" f={f} sun={[1600, 160]} x0={-1400} x1={7600} clouds={7} /></Layer>
-        <Layer depth={0.4} name="far"><Hills y={740} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={81} amp={110} x0={-1400} x1={7600} /></Layer>
+        <Layer depth={0.4} name="far"><Hills y={740} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={81} amp={110} x0={-1400} x1={7600} /><Flock f={f} x0={-1400} x1={7600} y={150} n={6} seed={81} /></Layer>
+        <Layer depth={0.55} name="town"><CityFar id="ce-cf" f={f} y={860} x0={-1400} x1={8000} seed={81} color={mixHex(C.steelBlue, C.skyDayBottom, 0.5)} hs={0.75} /></Layer>
         <Layer depth={1} name="ground">
+          <rect x={-1200} y={780} width={8600} height={130} fill={C.stone} />
+          {Array.from({ length: 72 }, (_, i) => <rect key={i} x={-1200 + i * 120} y={780} width={3} height={125} fill="#000" opacity={0.06} />)}
+          <StreetDress id="ce-sd" f={f} x0={-1200} x1={7400} y={800} seed={9} s={0.7} kinds={["bench", "tree", "hydrant", "bin", "bike", "post", "bollards"]} />
           <Street y={905} x0={-1200} x1={7400} />
           {/* zone A: from the brick office to the white hall */}
           <House x={CZ[0] - 640} y={880} w={620} h={460} f={f} wall={C.brick} roof={C.roofSlate} door={C.teal} chimney={false} />
@@ -226,9 +237,14 @@ const Capped: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="cap" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="cap-sky" mode="day" f={f} sun={[300, 160]} clouds={6} /></Layer>
-        <Layer depth={0.4} name="far"><Hills y={720} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={91} amp={100} /></Layer>
+        <Layer depth={0.4} name="far"><Hills y={720} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={91} amp={100} /><Flock f={f} x0={-1400} x1={3600} y={140} n={5} seed={91} /></Layer>
+        <Layer depth={0.62} name="fields">
+          <rect x={-1400} y={790} width={5000} height={700} fill={C.grass} />
+          <Countryside f={f} y={800} x0={-1400} x1={3600} seed={91} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1200} y={880} width={4400} height={600} fill={C.grass} />
+          <GroundDetail f={f} x0={-1200} x1={3200} y0={950} y1={1140} seed={92} n={110} />
           {/* the nonprofit hall, and the new subsidiary beside it */}
           <g transform="translate(520,880)"><Hall f={f} s={0.9} id="cap-h" board={board} /></g>
           <g transform={`translate(980,880) scale(${sub})`}>
@@ -305,9 +321,14 @@ const Microsoft: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="ms" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="ms-sky" mode="day" f={f} sun={[1700, 140]} x0={-1400} x1={6000} clouds={4} /></Layer>
-        <Layer depth={0.4} name="far"><Hills y={740} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={95} amp={100} x0={-1400} x1={6000} /></Layer>
+        <Layer depth={0.4} name="far"><Hills y={740} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={95} amp={100} x0={-1400} x1={6000} /><Plane f={f} x0={-1400} x1={6000} y={110} speed={1.8} /></Layer>
+        <Layer depth={0.6} name="town">
+          <CityFar id="ms-cf" f={f} y={850} x0={-1400} x1={6600} seed={95} color={mixHex(C.steelBlue, C.skyDayBottom, 0.45)} cranes={false} hs={0.6} />
+          <rect x={-1400} y={840} width={8000} height={700} fill={C.grass} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={7400} height={600} fill={C.grass} />
+          <GroundDetail f={f} x0={-1400} x1={6000} y0={950} y1={1140} seed={96} n={150} />
           <g transform={`translate(${MZ2[0] - 820},880)`}><Hall f={f} s={0.6} id="ms-h0" /></g>
           <g transform={`translate(${MZ2[0] + 820},880)`}><Tower w={300} h={520} color={C.steelBlue} lit={0.5} seed={9} /></g>
           {/* a big cloud raining server racks into a hall */}

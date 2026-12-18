@@ -18,6 +18,7 @@ import { CalendarGrid, FlashBar, Phone } from "../elon/things";
 import { Orb } from "../elon/ch10";
 import { ChatWindow, PhoneSea, Tower, fadeIn, popIn } from "./props";
 import { Laptop } from "./ch3";
+import { Countryside, Dress, FloorLamp } from "./dress";
 import { Hall } from "./ch7";
 
 /** A small boxy chatbot robot. Origin = feet. */
@@ -69,6 +70,10 @@ const Scaling: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       <Camera f={f} k={k} id="sc" focus={1}>
         <Layer depth={0.05} name="sky"><NightSky id="sc-sky" f={f} band={0.6} /></Layer>
         <Layer depth={0.4} name="far"><Hills y={760} color={mixHex(C.mtnFarShade, C.nightTop, 0.45)} seed={101} amp={120} x0={-1400} x1={6200} /></Layer>
+        <Layer depth={0.6} name="fields">
+          <rect x={-1400} y={830} width={8400} height={700} fill={mixHex(C.grass, C.nightTop, 0.6)} />
+          <Countryside f={f} y={840} x0={-1400} x1={7000} seed={101} night={1} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={7400} height={700} fill={mixHex(C.slate, C.nightTop, 0.35)} />
           {/* zone A: server racks pouring light into a growing model */}
@@ -169,6 +174,8 @@ const Chatbox: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             </g>
             {/* a calendar page for the late autumn night */}
             <g transform="translate(1660,240)" opacity={0.9}><CalendarGrid w={170} h={190} crossed={26} ring={27} color={C.tickerRed} /></g>
+            <Dress theme="startup" f={f} id="cb-d" x0={-900} x1={3000} seed={15} clear={[[120, 640], [700, 1520], [1550, 1770]]} night={0.85} />
+            <FloorLamp id="cb-fl" x={1650} f={f} lit={1} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="cbf" color={C.wood} dark={C.woodDark} kind="boards" night={0.8} /></Layer>
