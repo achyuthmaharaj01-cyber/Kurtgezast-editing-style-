@@ -243,6 +243,7 @@ const contK = (T: T) =>
     at(T.find(67, "alumni") - 20, CZ[0] + 160, 440, 0.98, 60),
     at(T.s(68) - 10, CZ[1], 480, 1.0, 34),
     at(T.find(68, "long-term") - 20, CZ[1] + 80, 460, 1.18, 70),
+    at(T.find(68, "startup") - 15, CZ[1] + 20, 490, 1.06, 60),
   ]);
 const Continuity: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = contK(T);
@@ -395,6 +396,7 @@ const NZ = [960, 3400];
 const netK = (T: T) =>
   moves([
     at(0, NZ[0], 560, 1.4),
+    at(T.find(71, "thirties") - 6, NZ[0] + 40, 540, 1.3, 50),
     at(T.find(71, "founder") - 20, NZ[0], 480, 1.0, 90),
     at(T.find(71, "writer") - 20, NZ[0], 440, 0.85, 80),
     at(T.s(72) + 10, NZ[1] - 300, 520, 1.0, 90),

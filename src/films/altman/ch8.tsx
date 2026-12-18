@@ -316,7 +316,7 @@ const Scramble: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tIn = T.find(107, "insider");
   const tGl = T.find(107, "global");
   const tFa = T.find(107, "face");
-  const alarm = 0.5 + 0.5 * Math.sin(f / 4);
+  const alarm = 0.5 + 0.5 * Math.sin(f / 14);
   const wave = clamp((f - tPo + 10) / 120);
   const spot = fadeIn(f, tGl - 20, 40);
   const flashes = fadeIn(f, tFa - 20, 20);
@@ -342,9 +342,11 @@ const Scramble: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={-280} y={-700} width={560} height={700} fill={C.tickerRed} opacity={0.22 * alarm} />
           </g>
           {[AX.exec1, AX.exec2, AX.board3, AX.scientist2, AX.user2].map((d, i) => {
-            const dir = i % 2 ? 1 : -1;
-            const x = RZ[0] - 500 + i * 250 + dir * ((f * 3 + i * 90) % 240);
-            return <Character key={d.id} design={d} act={run(830 + i, i)} f={f} x={x} y={905} scale={1.05} facing={dir as 1 | -1} walk={{ phase: (f * 3 + i * 40) / 126, amt: 1 }} />;
+            // pace back and forth (no wrap-around jumps)
+            const ph = f * 0.035 + i * 1.3;
+            const x = RZ[0] - 500 + i * 250 + 120 * Math.sin(ph);
+            const dir = Math.cos(ph) >= 0 ? 1 : -1;
+            return <Character key={d.id} design={d} act={run(830 + i, i)} f={f} x={x} y={905} scale={1.05} facing={dir as 1 | -1} walk={{ phase: (f * 3 + i * 40) / 126, amt: 0.3 + 0.7 * Math.abs(Math.cos(ph)) }} />;
           })}
           {/* zone B: a wave of coins rolls into the hall */}
           <g transform={`translate(${RZ[1] + 420},880)`}><Hall f={f} s={0.9} id="sr-h" /></g>

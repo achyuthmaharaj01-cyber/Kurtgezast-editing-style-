@@ -251,7 +251,8 @@ const Payday: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const tBa = T.find(51, "barely");
   const tSh = T.find(52, "shut");
   const rain = clamp((f - T.s(49) + 20) / 160);
-  const cut = E.inOutCubic(clamp((f - tNo + 6) / 20));
+  const cut = E.inOutCubic(clamp((f - tNo + 10) / 36));
+  const dim = E.inOutSine(clamp((f - tNo + 10) / 130));
   const tip = tween(clamp((f - tBa) / 60), 0, 1, 0.9, 0.06, E.outBack);
   const off = fadeIn(f, tSh, 20);
   const sam: Act = { seed: 441, expr: [[0, "joy"], [tNo, "shocked"], [tBa, "tired"], [tSh, "sad"]], gest: [[0, "cheer"], [tNo, "sides"], [tSe, "think"], [tSh, "rest"]], look: [[0, 0, -0.6], [tNo, 0.3, 0], [tBa, 0.6, -0.3], [tSh, 0.8, -0.2]], turn: [[0, 0], [tBa, 0.3]], hop: [T.s(49) + 20] };
@@ -259,7 +260,7 @@ const Payday: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="py" focus={1}>
         <Layer depth={0.85} name="wall">
-          <RoomBack id="pyw" f={f} wall={mixHex(C.wallGreen, C.nightTop, 0.25 * cut)} panels="wainscot" lamps={4} x0={-900} x1={3000} />
+          <RoomBack id="pyw" f={f} wall={mixHex(C.wallGreen, C.nightTop, 0.25 * dim)} panels="wainscot" lamps={4} x0={-900} x1={3000} />
           {[[180, 300, 260, 200], [920, 250, 200, 260]].map(([x, y, w, h], i) => (
             <g key={i} transform={`translate(${x},${y})`}>
               <rect x={-w / 2 - 14} y={-h / 2 - 14} width={w + 28} height={h + 28} rx={6} fill={C.brass} />

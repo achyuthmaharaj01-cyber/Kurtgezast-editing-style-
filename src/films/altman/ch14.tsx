@@ -177,6 +177,7 @@ const thK = (T: T) =>
   moves([
     at(0, 900, 500, 1.1),
     at(T.find(169, "acknowledged") - 20, 1060, 450, 1.0, 60),
+    at(T.find(169, "safety") - 10, 1000, 470, 1.15, 60),
   ]);
 const Thanks: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = thK(T);
@@ -238,6 +239,7 @@ const skyK = (T: T) =>
     at(T.find(171, "twice") - 20, SZ[0] - 40, 500, 1.05, 40),
     at(T.find(172, "paused") - 20, SZ[0] + 200, 460, 1.15, 40),
     at(T.find(172, "insisted") - 10, SZ[1], 500, 1.0, 34),
+    at(T.find(172, "actress") - 10, SZ[1] + 100, 480, 1.1, 60),
   ]);
 const Sky: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = skyK(T);
@@ -358,6 +360,7 @@ const lawK = (T: T) =>
     at(T.find(173, "sued") - 20, LZ[0] + 200, 470, 0.95, 60),
     at(T.find(173, "families") - 20, LZ[0] + 400, 500, 1.05, 50),
     at(T.s(174) - 6, LZ[1], 470, 1.0, 32),
+    at(T.find(174, "training") - 10, LZ[1] + 120, 480, 1.06, 60),
     at(T.find(174, "safety") - 20, LZ[1] + 260, 460, 1.1, 50),
   ]);
 const Lawsuits: React.FC<{ f: number; T: T }> = ({ f, T }) => {

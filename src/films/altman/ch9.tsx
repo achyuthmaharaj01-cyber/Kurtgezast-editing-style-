@@ -201,6 +201,8 @@ const worldK = (T: T) =>
     at(0, WZ[0], 520, 1.05),
     at(T.find(114, "bots") - 20, WZ[0], 480, 0.92, 70),
     at(T.s(115) - 10, WZ[1] - 200, 480, 1.0, 34),
+    at(T.find(115, "Tools") - 10, WZ[1] - 120, 470, 1.1, 60),
+    at(T.find(115, "called") - 10, WZ[1] - 40, 500, 1.02, 60),
     at(T.find(116, "orbs") - 20, WZ[1] + 200, 520, 1.15, 60),
     at(T.find(116, "irises") - 20, WZ[1] + 420, 470, 1.6, 50),
     at(T.find(116, "real") - 20, WZ[1] + 260, 520, 1.15, 50),
@@ -350,6 +352,7 @@ const parK = (T: T) =>
     at(T.find(119, "salary") - 20, 900, 580, 1.5, 60),
     at(T.s(120) - 10, 1120, 420, 0.9, 90),
     at(T.find(120, "billion") - 20, 1200, 380, 0.85, 70),
+    at(T.find(120, "2026") - 10, 1260, 420, 0.95, 60),
   ]);
 const Paradox: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = parK(T);
