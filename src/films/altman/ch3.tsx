@@ -357,6 +357,7 @@ const dreamK = (T: T) =>
     at(T.find(36, "dream") - 20, 960, 480, 1.0, 80),
     at(T.find(37, "raised") - 10, 1260, 460, 1.12, 60),
     at(T.find(37, "elite") - 10, 1500, 400, 1.06, 70),
+    at(T.find(37, "Sequoia") - 10, 1420, 430, 1.14, 60),
   ]);
 const Dream: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   const k = dreamK(T);

@@ -282,7 +282,7 @@ const Sky: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="room">
           <RoomBack id="skw" f={f} wall={C.wallRose} panels="wainscot" lamps={4} x0={-900} x1={2800} />
           <g transform={`translate(${SZ[1]},0)`}>
-            <rect x={-1300} y={-400} width={2600} height={1100} fill={C.stageDark} />
+            <rect x={-1300} y={-400} width={2600} height={1100} fill={mixHex(C.stageDark, C.slateBlue, 0.1)} />
             {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${-1200 + i * 240},-200 l100,0 l-50,80 Z`} fill={C.teeCharcoal} />)}
           </g>
         </Layer>
