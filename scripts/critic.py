@@ -91,6 +91,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--dump", action="store_true", help="also save per-frame measurements (frames.npz) for scripts/director.py")
     a = ap.parse_args()
     vid = Path(a.video)
     out = Path(a.out or f"critique/{vid.stem}")
@@ -98,7 +99,7 @@ def main():
     pr = probe(vid)
     fps = pr["fps"]
 
-    diffs, hists, samples = [], [], []
+    diffs, hists, samples, greys = [], [], [], []
     prev = None
     prev_h = None
     sample_every = int(round(fps * 1.0))
@@ -108,6 +109,7 @@ def main():
         h = cv2.calcHist([hsv], [0, 1, 2], None, [12, 6, 6], [0, 180, 0, 256, 0, 256]).flatten()
         h /= h.sum() + 1e-9
         diffs.append(0.0 if prev is None else float(np.abs(g - prev).mean()))
+        greys.append(float(g.mean()))
         hists.append(0.0 if prev_h is None else float(0.5 * np.abs(h - prev_h).sum()))
         prev, prev_h = g, h
         if i % sample_every == sample_every // 2:
@@ -196,6 +198,8 @@ def main():
         "soft_transitions": trans, "transitions_shorter_than_10f": short_trans,
     }
     (out / "metrics.json").write_text(json.dumps(m, indent=2))
+    if a.dump:
+        np.savez_compressed(out / "frames.npz", d=d, hd=hd, grey=np.array(greys), fps=fps)
 
     # contact sheets
     tiles = [Image.fromarray(cv2.cvtColor(cv2.resize(f, (384, 216)), cv2.COLOR_BGR2RGB)) for _, f in samples]
@@ -267,7 +271,7 @@ def main():
         fb.append("- Frames are sparse: add set dressing at frame edges and a foreground framing element.")
     if short_trans:
         fb.append(f"- {len(short_trans)} scene change(s) shorter than 10 frames: lengthen to 14 to 36 frames.")
-    lines += fb or ["- All automated checks pass. Proceed to the visual rubric (docs/CRITIC_RUBRIC.md)."]
+    lines += fb or ["- All automated checks pass. The creative director does the visual half (docs/DIRECTOR_RUBRIC.md)."]
     lines += ["", "Visual review material: `sheet_overview.jpg`, `sheet_transition_*.jpg`.", ""]
     (out / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))

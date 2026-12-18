@@ -12,11 +12,14 @@ Everything here is at 60 fps; frame = seconds × 60.
    ```
    `public/<slug>/*.wav` is git-ignored, so keep the user's original file safe.
 2. Save the exact narration as `src/films/<slug>/script.txt`. Separate paragraphs with a blank line.
-3. Align:
+3. Align with speech-recognition anchors (`pip install pocketsphinx`; its model ships in the wheel):
    ```bash
-   python3 -I scripts/align.py src/films/<slug>/script.txt public/<slug>/voice.wav src/films/<slug>/timing.json
+   python3 -I scripts/align_asr.py src/films/<slug>/script.txt public/<slug>/voice.wav src/films/<slug>/timing.json
    ```
-   It gives sentence and word times (±0.15 s on TTS narration) without speech recognition.
+   It matches the script to recognised words, so it doesn't drift when numbers are read
+   differently or the read is fast. It warns when the voice ends before the script: that means
+   the voiceover is incomplete, so ask the client for the full file (creative director gate 0).
+   `scripts/align.py` (pause-based, no recognition) is the fallback; it can drift on fast reads.
    Spot-check a few sentences by ear against the stills.
 4. `tl.ts` (copy it) exposes `SENT` and a per-shot helper `T`:
    - `T.s(k)` and `T.e(k)` give the shot-local start and end frame of sentence k.
@@ -136,9 +139,9 @@ captions you plan.
    ```bash
    node scripts/finalize.mjs out/segs - public/<slug>/mix.wav out/<slug>.mp4 <totalFrames> 18 medium
    ```
-6. Critic:
+6. Creative director (gate 6, see `CREATIVE_DIRECTOR.md`):
    ```bash
-   python3 -I scripts/critic.py out/<slug>.mp4 --out critique/<slug>
+   python3 -I scripts/director.py out/<slug>.mp4 --trans out/trans_<slug>.json --timing src/films/<slug>/timing.json --audit out/audit.json --mix public/<slug>/mix.wav --out critique/<slug>_gN
    ```
 7. **Patches:** after a fix, re-render only the changed ranges into `out/patch/` with `render_range.mjs`.
    - Map a frame to its shot with `out/trans.json`.

@@ -11,8 +11,9 @@ characters, layered diorama sets, Poppins captions, 60 fps and zero hard cuts. I
 
 Key facts:
 - Worked examples: `src/films/buffett/` (a 12-minute narrated film) and `src/films/clockmaker/` (a short).
-- Style: `docs/DESIGN_BIBLE.md`. Judging: `docs/CRITIC_RUBRIC.md`, `scripts/critic.py`,
-  and `scripts/audit.mjs` (overlap audit).
+- Style: `docs/DESIGN_BIBLE.md`. Review: a strict creative director signs off every stage
+  (`.claude/skills/soft-diorama-animator/CREATIVE_DIRECTOR.md`, `docs/DIRECTOR_RUBRIC.md`,
+  `scripts/director.py`, `scripts/audit.mjs` for overlaps).
 - Fresh container:
   ```bash
   npm ci

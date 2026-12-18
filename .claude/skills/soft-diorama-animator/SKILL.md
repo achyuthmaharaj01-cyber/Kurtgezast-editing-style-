@@ -1,13 +1,14 @@
 ---
 name: soft-diorama-animator
-description: Makes narrated cartoon explainer videos in this repo's "soft-diorama" style (big-eyed outline-free characters, layered diorama sets, warm/cool light, Poppins captions, curved name-label arrows) with Remotion at 60 fps and zero hard cuts, synced to a voiceover, then runs a strict taste critique (automated checks, overlap audit, visual rubric) and iterates until it passes. Use when the user gives a script and/or voiceover (mp3/wav) and wants a video, asks for a new scene, character or set in this style, asks to apply revision notes ("at 01:23 remove the text...") to a film, or asks to critique/improve/re-render a video. Also use to analyze new reference clips into the design bible.
+description: Makes narrated cartoon explainer videos in this repo's "soft-diorama" style (big-eyed outline-free characters, layered diorama sets, warm/cool light, Poppins captions, curved name-label arrows) with Remotion at 60 fps and zero hard cuts, synced to a voiceover, with a strict creative director who reviews every stage (script, plan, cast, each chapter, audit, the cut, delivery), gives located notes with exact fixes, and signs off only when everything is right. Use when the user gives a script and/or voiceover (mp3/wav) and wants a video, asks for a new scene, character or set in this style, asks to apply revision notes ("at 01:23 remove the text...") to a film, or asks to review/critique/improve/re-render a video. Also use to analyze new reference clips into the design bible.
 ---
 
 # Soft-Diorama Animator
 
-You are the director, animator and harsh critic. The style is defined by
-`docs/DESIGN_BIBLE.md` (read it fully before designing anything) and judged by
-`docs/CRITIC_RUBRIC.md` + `scripts/critic.py`. The engine is in `src/`. Two worked examples:
+You are the crew (animator) and the **creative director**, two roles kept apart. The style is
+defined by `docs/DESIGN_BIBLE.md` (read it fully before designing anything). The director follows
+**`CREATIVE_DIRECTOR.md`** in this folder: gates at every stage, located notes, sign-offs, judged
+with `docs/DIRECTOR_RUBRIC.md` + `scripts/director.py`. The engine is in `src/`. Two worked examples:
 - `src/films/clockmaker/`: a short film; every camera and transition technique.
 - `src/films/buffett/`: a 12-minute film narrated from a voiceover. It shows the full production
   pipeline (alignment, chapters, captions, labels, charts, SFX, segment render, patches, client
@@ -27,7 +28,7 @@ Hard rules (never break):
 3. **Tokens only.** Colours come from `src/style/tokens.ts`. Add a token if needed; never a raw hex in a scene.
 4. **Original IP only.** The reference clips contain licensed characters. Design new characters,
    names, costumes and worlds in the style; never recreate the reference cast or sets.
-5. **Nothing ships until the critic passes** (all automated checks PASS, every rubric category >= 8)
+5. **Nothing ships until the creative director approves** (`director.py` APPROVED, every scorecard category >= 8)
    **and the overlap audit is clean** (`scripts/audit.mjs`, see §7).
 6. **Text is Poppins, sentence case, inside its container.** Every word on screen goes through
    `FitText`/`BigText`/`NameLabel`. They use the `FONT` token, shrink to fit a width, and apply
@@ -68,7 +69,7 @@ Define `CharacterDesign`s in `src/films/<slug>/cast.ts` (see `src/films/clockmak
 and `personality` (spring timing, idleAmp, blinkEvery, talkRate). Give each a signature silhouette
 shape and casting contrast (kids bouncy, elders heavy, villains deliberate).
 Check them on the sheet: add them to `src/films/CharacterSheet.tsx`, render
-`node scripts/stills.mjs CharacterSheet out/sheet 30`, critique with rubric section A.
+`node scripts/stills.mjs CharacterSheet out/sheet 30`, the director reviews it (gate 2, rubric section A).
 
 ## 3. Acting (the `Act` API)
 
@@ -132,7 +133,11 @@ to B's opening pose about 40 frames before the transition), or limbs ghost. Veri
 shapes centred at the same size. `push`: into an object that fills the frame. `bloom`: light from
 a story object. Register the film in `src/Root.tsx` with `durationInFrames = timeline(spec).total`.
 
-## 7. The critique loop (do it every generation; aim for >= 3 generations)
+## 7. The creative director's loop (every stage; read `CREATIVE_DIRECTOR.md` first)
+
+The director signs off each gate before the next stage starts: 0 brief and script, 1 plan,
+2 cast, 3 each chapter's stills, 4 overlap audit, 5 test ranges, 6 the cut, 7 delivery. The
+steps below are the tools the director uses at gates 3 to 6.
 
 1. Stills: `node scripts/stills.mjs <Comp> out/gN/s <beat frames> <transition start/mid/end frames>`,
    then `python3 -I scripts/sheet.py out/gN/sheet.jpg out/gN/s_*.png` and look at every frame.
@@ -140,7 +145,7 @@ a story object. Register the film in `src/Root.tsx` with `durationInFrames = tim
    Never pull frames from an mp4 with ffmpeg `select=eq(n,..)`, which decodes from the start every time.
    **Check every still against `TASTE_NOTES.md`**: overlaps, text in its container, sentence case,
    label arrows, contrast.
-2. Score with `docs/CRITIC_RUBRIC.md` (A to H, specific numeric fixes). Be harsh: compare
+2. The director scores with `docs/DIRECTOR_RUBRIC.md` (A to I, located notes with numeric fixes). Be harsh: compare
    side-by-side with reference frames (`analysis/<clip>/keyframes/` after running
    `python3 -I scripts/analyze_refs.py`, which needs the reference mp4s in `references/`).
 3. Fix every item < 8. Re-render the affected stills only.
@@ -170,18 +175,28 @@ a story object. Register the film in `src/Root.tsx` with `durationInFrames = tim
    (single-frame "pops" the critic reports as hard cuts). `--concurrency=1` for short test ranges
    (`--frames=a-b`) is fine. Then
    ```bash
-   python3 -I scripts/critic.py out/<slug>.mp4 --out critique/<slug>_gN
+   python3 -I scripts/director.py out/<slug>.mp4 --trans out/trans_<slug>.json \
+     --timing src/films/<slug>/timing.json --audit out/audit.json --mix public/<slug>/mix.wav \
+     --out critique/<slug>_gN
    ```
-   Fix every FAIL (hard cuts, duplicates, judder, frozen runs, pacing, palette dE, surface metrics).
-   `metrics.json` tells you where to look:
+   It runs `critic.py` and writes `director_notes.md`: every problem as a located note (time, shot,
+   local frame, sentence) with a diagnosis and fix, plus `shots_sheet.jpg` for the visual half.
+   Fix every Blocker and Major (hard cuts, duplicates, judder, frozen runs, pacing, palette dE,
+   surface metrics). Background:
    - `longest_calm_at_s` gives the start of the longest calm stretch. Fix it with a slow camera push
      (a new `at(...)` framing) or a gesture.
-   - `soft_transitions` lists every scene change. A change under 10 frames is usually one of two things:
+   - The critic reports only the longest calm stretch; the director lists all of them.
+   - `soft_transitions` lists every scene change. A change under 10 frames is usually one of these
+     (the director names which):
+     - A whole-frame light change (sky to night, an overlay tied to camera height) in under
+       10 frames: drive it by time over 120+ frames.
+     - A big flat colour on a histogram bin edge: grain flips it while the camera moves. Nudge the
+       colour a few units (`mixHex` 3-8% with a neighbour) and measure the *encoded* frame.
      - A stamp slamming in from a big scale: keep `from` at most 1.6.
      - A big object (chart, board) leaving through `Pop out`, which exits in 12 frames.
        Give it its own 30-frame opacity crossfade instead.
    For long films, render in segments and patch only the changed ranges (`NARRATED_FILM.md` §6).
-5. Append the generation to `critique/LOG.md`: scores, top 3 fixes, next ideas. Each generation
+5. Append the generation to `critique/LOG.md`: the verdict, the scorecard, the top 3 notes, next ideas. Each generation
    must improve on the last; never regress a passing category.
 
 ## 8. Audio
@@ -201,7 +216,7 @@ Drop mp4s in `references/` (git-ignored), run `python3 -I scripts/analyze_refs.p
 details, and update `docs/DESIGN_BIBLE.md` (§1 fingerprint, §2 palette) and `tokens.ts`.
 
 ## File map
-- `docs/DESIGN_BIBLE.md`: the style; `docs/CRITIC_RUBRIC.md`: the taste rubric
+- `docs/DESIGN_BIBLE.md`: the style; `docs/DIRECTOR_RUBRIC.md`: the director's scorecard
 - `src/style/tokens.ts`: palette, springs, fps; `src/lib/anim.ts`: spr, tween, keys, noise, easing
 - `src/components/character/`: rig (`Character.tsx`), acting engine (`acting.ts`), types
 - `src/components/camera/Camera.tsx`: multiplane camera, DOF, motion blur
@@ -220,6 +235,7 @@ details, and update `docs/DESIGN_BIBLE.md` (§1 fingerprint, §2 palette) and `t
 - `src/sets/*`, `src/components/props/props.tsx`: sets and props
 - `scripts/stills.mjs`: bundle once, render many stills; `scripts/sheet.py`: contact sheet
 - `scripts/render.mjs`: short films; `scripts/render_range.mjs` + `scripts/finalize.mjs`: long films
-  in segments + patches; `scripts/critic.py`: automated critic
+  in segments + patches; `scripts/director.py`: the creative director's measurements and notes
+  (runs `scripts/critic.py`); `CREATIVE_DIRECTOR.md`: the gates; `docs/DIRECTOR_RUBRIC.md`: the scorecard
 - `scripts/align.py`, `scripts/trans_dump.tsx`, `scripts/sfx_track.py`: narration timing, transition
   timeline, SFX track

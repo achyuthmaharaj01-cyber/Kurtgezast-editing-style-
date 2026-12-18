@@ -1,15 +1,16 @@
-# Taste Critic Rubric (visual half)
+# Creative director's scorecard (visual half)
 
-The automated half is `scripts/critic.py` (hard cuts, judder, duplicate frames, motion life,
-pacing, outline/gradient/grain metrics, palette distance). This rubric is the **human-taste half**,
-applied by the director (Claude) to stills, contact sheets and transition strips after every
-render. Be strict: the bar is "best-looking animation on the platform", not "acceptable".
+The creative director (`.claude/skills/soft-diorama-animator/CREATIVE_DIRECTOR.md`) scores every
+chapter's stills (gate 3) and every cut (gate 6) with this sheet. The automated half is
+`scripts/director.py` (which runs `scripts/critic.py`). Be strict: the bar is "best-looking
+animation on the platform", not "acceptable". Every score under 8 comes with a located note
+(time, shot, sentence) and a specific fix.
 
 ## Procedure (every generation)
 
 1. Render keyframe stills (`node scripts/stills.mjs <Comp> out/gN <frames...>`): one per beat,
    plus 3 per transition (start, middle, end), plus a character sheet if any character changed.
-2. Run the automated critic on the full render: `python3 -I scripts/critic.py out/<film>.mp4`.
+2. Run the director's measurements on the full render: `python3 -I scripts/director.py out/<film>.mp4 --trans ... --timing ... --out critique/<film>_gN`.
 3. Open every still and score each category below 1 to 10. Write the scores and **specific,
    actionable** notes ("Lena's clasped hands sit at the neck: lower to belly, sh -5 el -80"), never
    vague ones ("make it better").
@@ -76,6 +77,13 @@ render. Be strict: the bar is "best-looking animation on the platform", not "acc
 - [ ] Transition length 14 to 44 frames; energy of the transition matches the beat.
 - [ ] Pacing: a meaningful visual change at least every 2 to 2.5 s.
 
+### I. Story & clarity (weight 2)
+- [ ] Every sentence has a picture that explains it (muted, the stills still tell the story).
+- [ ] Beats land on their words (a reveal more than 0.3 s late reads as a mistake).
+- [ ] Facts on screen match the narration: counts, order of events, who is in the room.
+- [ ] Motifs set up early pay off later (the hook's image returns in the ending).
+- [ ] Names only as on-screen text unless the client says otherwise; numbers and dates are drawn.
+
 ### H. Typography & graphics (weight 0.5)
 - [ ] Lowercase rounded heavy sans, cream with soft shadow; arrow draws on and points at the head.
 - [ ] Label never covers a face; pops with overshoot, exits softly.
@@ -97,6 +105,7 @@ E Colour & light     x/10  notes
 F Motion & camera    x/10  notes
 G Transitions        x/10  notes
 H Typography         x/10  notes
+I Story & clarity    x/10  notes
 Weighted average: x.x   Automated: PASS/FAIL (list)
 Top 3 fixes for N+1:
 1. ...
