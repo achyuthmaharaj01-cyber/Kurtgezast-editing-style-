@@ -80,12 +80,12 @@ const Stargate: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.6} name="house">
           {/* a white columned portico, seen from the lawn */}
           <g transform={`translate(${GZ[0]},760)`}>
-            <rect x={-900} y={-420} width={1800} height={420} fill={C.shirtWhite} />
+            <rect x={-900} y={-420} width={1800} height={420} fill={mixHex(C.shirtWhite, C.steelBlue, 0.5)} />
             <rect x={-900} y={-430} width={1800} height={24} fill={C.chrome} />
             {Array.from({ length: 12 }, (_, i) => <rect key={i} x={-860 + i * 150} y={-360} width={80} height={110} rx={6} fill={C.screenBlue} opacity={0.5} />)}
-            <path d="M-380,-430 L380,-430 L380,-60 L-380,-60 Z" fill={C.shirtWhiteShade} opacity={0.4} />
-            <path d="M-380,-430 Q0,-560 380,-430 Z" fill={C.shirtWhite} />
-            {[-300, -180, -60, 60, 180, 300].map((x) => <rect key={x} x={x - 22} y={-420} width={44} height={420} rx={10} fill={C.shirtWhite} />)}
+            <path d="M-380,-430 L380,-430 L380,-60 L-380,-60 Z" fill={mixHex(C.shirtWhite, C.steelBlue, 0.75)} opacity={0.55} />
+            <path d="M-380,-430 Q0,-560 380,-430 Z" fill={mixHex(C.shirtWhite, C.steelBlue, 0.4)} />
+            {[-300, -180, -60, 60, 180, 300].map((x) => <rect key={x} x={x - 22} y={-420} width={44} height={420} rx={10} fill={mixHex(C.shirtWhite, C.steelBlue, 0.3)} />)}
             {[-300, -180, -60, 60, 180, 300].map((x) => <rect key={x} x={x + 8} y={-420} width={10} height={420} fill="#000" opacity={0.06} />)}
             <rect x={-420} y={-30} width={840} height={30} fill={C.chrome} />
           </g>
@@ -129,7 +129,7 @@ const Stargate: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         </Layer>
       </Camera>
       <Overlay>
-        <Tag f={f} at={tDo} hold={tLa - tDo - 8} text="Donald Trump" k={k} {...headAt(xs[0], 905, 1.12)} dx={-1} dy={0} r={110} arrive="v" />
+        <Tag f={f} at={tDo} hold={tLa - tDo - 8} text="Donald Trump" k={k} {...headAt(xs[0], 905, 1.12)} dx={1} dy={0} r={110} arrive="v" />
         <Tag f={f} at={tLa} hold={tMa - tLa - 8} text="Larry Ellison" k={k} {...headAt(xs[2], 905, 1.12)} dx={1} dy={0} r={110} arrive="v" />
         <Tag f={f} at={tMa} hold={T.e(153) - tMa + 10} text="Masayoshi Son" k={k} {...headAt(xs[3], 905, 1.12)} dx={1} dy={0} r={110} arrive="v" />
       </Overlay>
