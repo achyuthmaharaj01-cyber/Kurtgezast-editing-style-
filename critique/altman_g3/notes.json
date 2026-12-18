@@ -1,0 +1,36 @@
+{
+ "approved": false,
+ "fails": [
+  "longest_calm_s",
+  "soft transitions < 10 frames"
+ ],
+ "notes": [
+  {
+   "severity": "Major",
+   "kind": "calm",
+   "frame": 9008,
+   "time": "02:30.13",
+   "shot": "dream",
+   "local": 447,
+   "sentence": 37,
+   "text": "Sam raised roughly $30 million to $39 million from elite venture firms, including Sequoia Capital and New Enterprise Associates.",
+   "what": "2.75 s without a notable visual change",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"Sequoia\" (s37), \"Capital\" (s37), \"Enterprise\" (s37)",
+   "length_s": 2.75,
+   "end_frame": 9173
+  },
+  {
+   "severity": "Major",
+   "kind": "short change (flicker)",
+   "frame": 50529,
+   "time": "14:02.15",
+   "shot": "sky",
+   "local": 1094,
+   "sentence": 172,
+   "text": "OpenAI paused Sky, apologized for poor communication, and insisted a different actress was hired before Sam reached out.",
+   "what": "scene change of 1 frames (< 10)",
+   "fix": "grain flips a big flat area between histogram bins while the camera moves; the largest flat colour (HSV 113,108,28, 32% of the frame): shift that colour a few units (e.g. mixHex with a neighbour token at 3-8%) and re-measure the encoded frame",
+   "frames": 1
+  }
+ ]
+}
