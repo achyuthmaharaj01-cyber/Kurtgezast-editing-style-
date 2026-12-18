@@ -6,7 +6,7 @@ import { Character } from "../../components/character/Character";
 import { Act } from "../../components/character/types";
 import { Glow, Motes } from "../../components/fx/fx";
 import { ClockFace } from "../../components/props/props";
-import { Skyline } from "../../sets/kit";
+import { Skyline, Sky, Hills } from "../../sets/kit";
 import { C } from "../../style/tokens";
 import { E, clamp, mixHex, rand, shade, tween } from "../../lib/anim";
 import { EShot, walker } from "./shot";
@@ -57,6 +57,12 @@ const Call: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="vc" focus={1}>
+        <Layer depth={0.05} name="sky">
+          <Sky id="vc-sky" mode="day" f={f} x0={-1800} x1={5200} clouds={4} />
+        </Layer>
+        <Layer depth={0.4} name="far">
+          <Hills y={600} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={22} amp={70} x0={-1800} x1={5200} />
+        </Layer>
         <Layer depth={0.85} name="room">
           <RoomBack id="vcw" f={f} wall={C.wallBlue} panels="wainscot" lamps={3} x0={-900} x1={2400} wins={[{ x: 200, y: 90, w: 460, h: 400, cols: 2, rows: 2 }]}>
             {/* noon on the wall clock */}

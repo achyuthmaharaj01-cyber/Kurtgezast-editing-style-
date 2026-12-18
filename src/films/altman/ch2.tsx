@@ -272,7 +272,7 @@ const Parents: React.FC<{ f: number; T: T }> = ({ f, T }) => {
       </Camera>
       <Overlay>
         <Tag f={f} at={tCo} hold={T.e(11) - tCo + 40} text="Connie" k={k} {...headAt(760, 905, 1.2)} dx={-280} dy={-60} r={110} />
-        <Tag f={f} at={tJe} hold={T.e(12) - tJe + 40} text="Jerry" k={k} {...headAt(PZ[1] - 120, 905, 1.2)} dx={-280} dy={-60} r={110} />
+        <Tag f={f} at={tJe} hold={T.e(12) - tJe - 12} text="Jerry" k={k} {...headAt(PZ[1] - 120, 905, 1.2)} dx={-280} dy={-60} r={110} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -311,6 +311,13 @@ const Mac: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="ma" focus={1}>
+        <Layer depth={0.05} name="sky">
+          <Sky id="ma-sky" mode="day" f={f} x0={-1400} x1={5000} clouds={4} />
+        </Layer>
+        <Layer depth={0.4} name="far">
+          <Hills y={560} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={14} amp={70} x0={-1400} x1={5000} />
+          {Array.from({ length: 10 }, (_, i) => <Tree key={i} x={600 + i * 300} y={600} s={0.55} f={f} seed={i + 90} />)}
+        </Layer>
         <Layer depth={0.85} name="wall">
           <RoomBack id="maw" f={f} wall={C.wallpaper70} panels="wainscot" lamps={4} x0={-900} x1={4400} wins={[{ x: 1350, y: 80, w: 380, h: 360, cols: 2, rows: 2 }]}>
             <g transform="translate(400,240)">

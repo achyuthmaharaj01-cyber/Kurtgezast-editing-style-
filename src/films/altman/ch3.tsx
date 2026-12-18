@@ -492,6 +492,12 @@ const Brokers: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="bk" focus={1}>
+        <Layer depth={0.05} name="sky">
+          <Sky id="bk-sky" mode="day" f={f} x0={-1800} x1={5200} clouds={4} />
+        </Layer>
+        <Layer depth={0.4} name="far">
+          <Hills y={600} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={11} amp={70} x0={-1800} x1={5200} />
+        </Layer>
         <Layer depth={0.85} name="wall">
           <RoomBack id="bkw" f={f} wall={C.wallBlue} panels="wainscot" lamps={2} x0={-900} x1={2100} wins={[{ x: 1300, y: 80, w: 420, h: 380, cols: 2, rows: 2 }]}>
             <rect x={380} y={430} width={420} height={16} fill={C.woodDark} />

@@ -239,6 +239,12 @@ const Tribes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="tb" focus={1}>
+        <Layer depth={0.05} name="sky">
+          <Sky id="tb-sky" mode="day" f={f} x0={-1800} x1={5200} clouds={4} />
+        </Layer>
+        <Layer depth={0.4} name="far">
+          <Hills y={600} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={78} amp={70} x0={-1800} x1={5200} />
+        </Layer>
         <Layer depth={0.85} name="room">
           <RoomBack id="tbw" f={f} wall={C.wallCream} panels="glass" lamps={5} x0={-900} x1={3000} wins={[{ x: 120, y: 90, w: 520, h: 380, cols: 3, rows: 2 }, { x: 1280, y: 90, w: 520, h: 380, cols: 3, rows: 2 }]}>
             {/* the two halves of the wall take on their tribe's colour */}
@@ -467,6 +473,13 @@ const Plug: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="pg" focus={1}>
+        <Layer depth={0.05} name="sky">
+          <Sky id="pg-sky" mode="day" f={f} x0={-1800} x1={5200} clouds={4} />
+          <rect x={-1800} y={-600} width={7000} height={2400} fill={C.nightTop} opacity={0.3 + 0.6 * dark} />
+        </Layer>
+        <Layer depth={0.4} name="far">
+          <Hills y={600} color={mixHex(C.hill, C.skyDayBottom, 0.3)} seed={49} amp={70} x0={-1800} x1={5200} />
+        </Layer>
         <Layer depth={0.85} name="room">
           <RoomBack id="pgw" f={f} wall={C.wallGreen} panels="wainscot" lamps={4} night={0.3 + 0.6 * dark} x0={-900} x1={3000} wins={[{ x: 140, y: 90, w: 440, h: 380, cols: 2, rows: 2 }]}>
             {/* the calendar: a Friday in November ringed */}

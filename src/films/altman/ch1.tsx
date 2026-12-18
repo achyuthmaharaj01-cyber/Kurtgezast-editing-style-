@@ -143,6 +143,7 @@ const FlipApp: React.FC<{ f: number; T: T }> = ({ f, T }) => {
   return (
     <AbsoluteFill>
       <Camera f={f} k={k} id="fl" focus={1}>
+        <Layer depth={0.05} name="sky"><NightSky id="fl-sky" f={f} /></Layer>
         <Layer depth={0.85} name="wall">
           <RoomBack id="flw" f={f} wall={C.wallBlue} night={0.75} panels="slats" lamps={0} wins={[{ x: 1240, y: 80, w: 420, h: 380, cols: 2, rows: 2 }]} x0={-900} x1={3000}>
             {/* college pennant (no words) and a tear-off pad flying back in time */}
