@@ -18,6 +18,7 @@ import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { CoinMound } from "../elon/things";
 import { CoinTower } from "../elon/ch9";
 import { DataHall, Furnace, TearPad, Tower, fadeIn, popIn } from "./props";
+import { Art, Countryside, Dress, FloorLamp, FloorPlant, GroundDetail, Pendants, Plane } from "./dress";
 import { Hall, Mail } from "./ch7";
 
 /** A cartoon outline of the contiguous United States, about 1000 x 560. Origin = top left. */
@@ -173,6 +174,11 @@ const Io: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="walls">
           <rect x={-1200} y={-400} width={3600} height={1160} fill={C.shirtWhite} />
           {[-700, -300, 300, 700, 1100].map((x) => <rect key={x} x={IZ[0] + x - 8} y={-400} width={16} height={1100} fill={C.chrome} opacity={0.35} />)}
+          <Dress theme="studio" f={f} id="io-d" x0={-1200} x1={2400} seed={19} floorY={690} clear={[[IZ[0] - 420, IZ[0] + 480]]} />
+          <FloorPlant x={IZ[0] - 660} y={690} f={f} seed={19} kind="monstera" pot={C.shirtWhite} />
+          <FloorLamp id="io-fl" x={IZ[0] + 720} y={690} f={f} lit={0.5} />
+          <Art x={IZ[0] - 330} y={250} w={200} h={260} kind="stripes" seed={19} frame={C.chrome} />
+          <Pendants id="io-pd" xs={[IZ[0] - 760, IZ[0] + 820]} y={-90} f={f} len={140} color={C.chrome} lit={0.6} />
           <g transform={`translate(${IZ[1]},0)`}>
             <rect x={-1300} y={-400} width={2600} height={1100} fill={C.stageDark} />
           </g>
@@ -251,9 +257,14 @@ const Restructure: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="rs" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="rs-sky" mode="day" f={f} sun={[300, 160]} x0={-1600} x1={6000} clouds={6} /></Layer>
-        <Layer depth={0.4} name="hills"><Hills y={760} color={mixHex(C.hill, C.skyDayBottom, 0.35)} seed={181} amp={80} x0={-1600} x1={6000} /></Layer>
+        <Layer depth={0.4} name="hills"><Hills y={760} color={mixHex(C.hill, C.skyDayBottom, 0.35)} seed={181} amp={80} x0={-1600} x1={6000} /><Plane f={f} x0={-1600} x1={6000} y={110} speed={1.7} /></Layer>
+        <Layer depth={0.6} name="fields">
+          <rect x={-1600} y={800} width={8400} height={700} fill={C.grass} />
+          <Countryside f={f} y={810} x0={-1600} x1={6800} seed={181} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1600} y={880} width={7600} height={800} fill={C.grass} />
+          <GroundDetail f={f} x0={-1600} x1={6000} y0={950} y1={1140} seed={182} n={150} />
           {/* Sam with his plan; the building behind him changes shape */}
           <g transform={`translate(${OZ[0] - 120},885)`}>
             <g opacity={1 - morph}><Hall f={f} s={0.9} id="rs-h" /></g>

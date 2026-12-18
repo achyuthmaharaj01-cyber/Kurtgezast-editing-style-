@@ -19,6 +19,7 @@ import { Phone } from "../elon/things";
 import { Balance, Box, fadeIn, popIn } from "./props";
 import { Hall, Mail } from "./ch7";
 import { Bot } from "./ch8";
+import { Dress } from "./dress";
 import { Shield } from "./ch10";
 
 type D = Parameters<typeof Character>[0]["design"];
@@ -280,7 +281,9 @@ const Sky: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="sk" focus={1}>
         <Layer depth={0.85} name="room">
-          <RoomBack id="skw" f={f} wall={C.wallRose} panels="wainscot" lamps={4} x0={-900} x1={2800} />
+          <RoomBack id="skw" f={f} wall={C.wallRose} panels="wainscot" lamps={4} x0={-900} x1={2800}>
+            <Dress theme="home" f={f} id="sk-d" x0={-900} x1={2400} seed={20} clear={[[560, 1460]]} />
+          </RoomBack>
           <g transform={`translate(${SZ[1]},0)`}>
             <rect x={-1300} y={-400} width={2600} height={1100} fill={mixHex(C.stageDark, C.slateBlue, 0.1)} />
             {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${-1200 + i * 240},-200 l100,0 l-50,80 Z`} fill={C.teeCharcoal} />)}
@@ -538,7 +541,9 @@ const Dossier: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="ds" focus={1}>
         <Layer depth={0.85} name="room">
-          <RoomBack id="dsw" f={f} wall={C.wallGreen} panels="wainscot" lamps={3} night={0.35 + 0.3 * clouds} x0={-900} x1={3000} />
+          <RoomBack id="dsw" f={f} wall={C.wallGreen} panels="wainscot" lamps={3} night={0.35 + 0.3 * clouds} x0={-900} x1={3000}>
+            <Dress theme="home" f={f} id="ds-d" x0={-900} x1={3000} seed={21} clear={[[420, 1480]]} night={0.35 + 0.3 * clouds} />
+          </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="dsf" color={C.wood} dark={C.woodDark} kind="boards" night={0.2 + 0.3 * clouds} /></Layer>
         <Layer depth={1} name="action">

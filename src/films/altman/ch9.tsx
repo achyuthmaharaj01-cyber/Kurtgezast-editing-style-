@@ -384,6 +384,8 @@ const Paradox: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.4} name="city"><Skyline y={880} seed={77} color={mixHex(C.steelBlue, C.duskBottom, 0.35)} f={f} hmin={200} hmax={520} /></Layer>
         <Layer depth={1} name="ground">
           <rect x={-1400} y={880} width={4800} height={700} fill={C.stone} />
+          <Pavement x0={-1400} x1={3400} y={900} h={20} color={mixHex(C.stone, C.duskBottom, 0.2)} />
+          <StreetDress id="pa-sd" f={f} x0={-1400} x1={3400} y={892} seed={13} s={0.6} night={0.3} kinds={["lamp", "bench", "bin", "hydrant", "post", "bollards"]} />
           {/* the empty share tray from the start, with one small coin of salary */}
           <g transform="translate(700,905)">
             <rect x={-120} y={-200} width={240} height={200} rx={8} fill={C.woodDeep} />

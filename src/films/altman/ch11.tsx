@@ -18,6 +18,7 @@ import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { Phone } from "../elon/things";
 import { Box, CallTile, Tower, fadeIn, popIn } from "./props";
 import { Laptop } from "./ch3";
+import { Bookcase, Dress, FloorLamp, FloorPlant, Radiator, Socket, StreetDress } from "./dress";
 import { Hall } from "./ch7";
 
 /** A head-and-shoulders portrait for a call tile. */
@@ -70,6 +71,9 @@ const Call: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             <rect x={1500} y={160} width={180} height={230} rx={6} fill={C.frameDark} />
             <rect x={1514} y={174} width={152} height={202} fill={C.skyDayBottom} />
             <path d="M1514,376 L1570,290 L1610,330 L1666,260 L1666,376 Z" fill={C.hill} />
+            <Dress theme="office" f={f} id="vc-d" x0={-900} x1={2400} seed={18} clear={[[180, 680], [1120, 1700]]} />
+            <FloorPlant x={900} f={f} seed={18} kind="monstera" pot={C.cream} />
+            <Radiator x={430} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="vcf" color={C.wood} dark={C.woodDark} kind="boards" /></Layer>
@@ -164,6 +168,11 @@ const Blog: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.85} name="walls">
           {/* zone A: the post on a huge screen in a dim room */}
           <rect x={-1200} y={-400} width={3000} height={1100} fill={mixHex(C.wallBlue, C.nightTop, 0.45)} />
+          <Bookcase x={250} seed={51} f={f} color={C.woodDark} />
+          <Bookcase x={-60} seed={52} f={f} color={C.woodDark} />
+          <FloorLamp id="bg-fl" x={1780} f={f} lit={1} />
+          <FloorPlant x={2000} f={f} seed={51} kind="fiddle" pot={C.slateBlue} />
+          <Socket x={1700} y={640} />
           <g transform={`translate(${BZ[0] + 120},330)`}>
             <rect x={-560} y={-300} width={1120} height={600} rx={18} fill={C.frameDark} />
             <rect x={-540} y={-280} width={1080} height={560} rx={10} fill={C.paper} />
@@ -298,6 +307,7 @@ const Weekend: React.FC<{ f: number; T: T }> = ({ f, T }) => {
         <Layer depth={0.92} name="floor">
           <rect x={-1400} y={880} width={3200} height={800} fill={C.stone} />
           <rect x={-1400} y={880} width={3200} height={12} fill="#000" opacity={0.1} />
+          <StreetDress id="wk-sd" f={f} x0={-1400} x1={1800} y={880} seed={11} s={0.72} night={f > tCh ? 1 - day : 0} kinds={["lamp", "bench", "bin", "bike", "post", "hydrant"]} />
           <g transform={`translate(${WZ[1]},0)`}><RoomFloor id="wkf" color={C.wood} dark={C.woodDark} kind="boards" /></g>
         </Layer>
         <Layer depth={1} name="action">

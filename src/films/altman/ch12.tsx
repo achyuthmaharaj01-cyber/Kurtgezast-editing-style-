@@ -16,6 +16,7 @@ import { ChairBack, LightPool, Table3D } from "../jensen/world";
 import { NightSky, RoomBack, RoomFloor } from "../elon/sets";
 import { Box, TearPad, fadeIn, popIn } from "./props";
 import { Hall } from "./ch7";
+import { CityFar, Dress, Flock, GroundDetail } from "./dress";
 import { RoadSign } from "./ch10";
 
 type D = Parameters<typeof Character>[0]["design"];
@@ -79,10 +80,15 @@ const Revolt: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="rv" focus={1}>
         <Layer depth={0.05} name="sky"><Sky id="rv-sky" mode="day" f={f} sun={[300, 200]} x0={-1600} x1={5600} clouds={6} /></Layer>
-        <Layer depth={0.4} name="hills"><Hills y={760} color={mixHex(C.hill, C.skyDayBottom, 0.35)} seed={161} amp={80} x0={-1600} x1={5600} /></Layer>
+        <Layer depth={0.4} name="hills"><Hills y={760} color={mixHex(C.hill, C.skyDayBottom, 0.35)} seed={161} amp={80} x0={-1600} x1={5600} /><Flock f={f} x0={-1600} x1={5600} y={150} n={6} seed={161} /></Layer>
+        <Layer depth={0.58} name="town">
+          <CityFar id="rv-cf" f={f} y={850} x0={-1600} x1={6400} seed={161} color={mixHex(C.steelBlue, C.skyDayBottom, 0.5)} hs={0.55} cranes={false} />
+          <rect x={-1600} y={840} width={8000} height={700} fill={C.grass} />
+        </Layer>
         <Layer depth={1} name="ground">
           <rect x={-1600} y={880} width={7400} height={800} fill={C.grass} />
           <rect x={-1600} y={880} width={7400} height={14} fill={C.grassDark} opacity={0.6} />
+          <GroundDetail f={f} x0={-1600} x1={5800} y0={950} y1={1140} seed={162} n={150} />
           {/* the hall: shaken by the letter, hollow when the staff walk */}
           <g transform={`translate(${RZ.hall + shake},885)`}>
             <Hall f={f} s={1.0} id="rv-h" board={1} />
@@ -243,7 +249,9 @@ const Charter: React.FC<{ f: number; T: T }> = ({ f, T }) => {
     <AbsoluteFill>
       <Camera f={f} k={k} id="ch" focus={1}>
         <Layer depth={0.85} name="walls">
-          <RoomBack id="chw" f={f} wall={C.wallOchre} panels="wainscot" lamps={6} x0={-900} x1={2600} />
+          <RoomBack id="chw" f={f} wall={C.wallOchre} panels="wainscot" lamps={6} x0={-900} x1={2600}>
+            <Dress theme="corporate" f={f} id="ch-d" x0={-900} x1={2300} seed={22} clear={[[560, 1400]]} />
+          </RoomBack>
           <g transform={`translate(${HZ[1]},0)`}>
             <rect x={-1300} y={-400} width={2600} height={1100} fill={C.wallBlue} />
             <rect x={-1300} y={560} width={2600} height={140} fill={mixHex(C.wallBlue, C.nightTop, 0.25)} />

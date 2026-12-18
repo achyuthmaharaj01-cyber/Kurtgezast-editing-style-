@@ -17,6 +17,7 @@ import { Chip, LightPool, Palm, Table3D } from "../jensen/world";
 import { RoomBack, RoomFloor } from "../elon/sets";
 import { CalendarGrid, ChatBubble } from "../elon/things";
 import { Tower, fadeIn, popIn } from "./props";
+import { Countryside, Dress, Flock, FloorPlant, GroundDetail, Radiator } from "./dress";
 import { Hall, Mail } from "./ch7";
 
 /** A jagged crack drawn from its start outward. Origin = start. `p` 0..1 = how far it has run. */
@@ -123,7 +124,11 @@ const Cracks: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             </g>
           ))}
         </Layer>
-        <Layer depth={0.42} name="hills"><Hills y={800} color={mixHex(C.hillShade, C.duskBottom, 0.35)} seed={121} amp={90} x0={-1600} x1={7600} /></Layer>
+        <Layer depth={0.42} name="hills"><Hills y={800} color={mixHex(C.hillShade, C.duskBottom, 0.35)} seed={121} amp={90} x0={-1600} x1={7600} /><Flock f={f} x0={-1600} x1={7600} y={170} n={6} seed={121} /></Layer>
+        <Layer depth={0.65} name="fields">
+          <rect x={-1600} y={840} width={10000} height={700} fill={mixHex(C.grass, C.duskBottom, 0.35)} />
+          <Countryside f={f} y={850} x0={-1600} x1={8400} seed={122} dusk={1} turbines={false} />
+        </Layer>
         <Layer depth={1} name="ground">
           {/* the lab rising behind the researchers: drawn before the ground so it grows out of it */}
           <g transform={`translate(${CZ.lab},880) scale(1,${lab})`}>
@@ -250,6 +255,9 @@ const Tribes: React.FC<{ f: number; T: T }> = ({ f, T }) => {
             {/* the two halves of the wall take on their tribe's colour */}
             <rect x={-900} y={0} width={1860 - gap * 0.5} height={700} fill={C.teal} opacity={0.18 * split} />
             <rect x={960 + gap * 0.5} y={0} width={2040} height={700} fill={C.coralBlouse} opacity={0.18 * split} />
+            <Dress theme="startup" f={f} id="tb-d" x0={-900} x1={3000} seed={16} clear={[[100, 1820]]} />
+            <Radiator x={380} />
+            <Radiator x={1540} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="tbf" color={C.wood} dark={C.woodDark} kind="boards" /></Layer>
@@ -380,6 +388,8 @@ const Pitching: React.FC<{ f: number; T: T }> = ({ f, T }) => {
           <Palm x={PZ[0] + 820} y={890} s={0.95} f={f} seed={5} lean={-0.1} />
           <rect x={-1600} y={880} width={3800} height={800} fill={C.sandstone} />
           <path d="M-1600,880 Q-400,860 800,890 T2200,880 L2200,900 L-1600,900 Z" fill={C.sandstoneDark} opacity={0.4} />
+          {Array.from({ length: 40 }, (_, i) => <ellipse key={`dn${i}`} cx={-1600 + rand(i, 7) * 3800} cy={950 + rand(i, 8) * 200} rx={30 + rand(i, 9) * 60} ry={4} fill={C.sandstoneDark} opacity={0.35} />)}
+          <GroundDetail f={f} x0={-1600} x1={2200} y0={960} y1={1140} seed={133} n={40} flowers={false} />
           <g transform={`translate(${PZ[0] + 40},905)`}>
             <path d="M-180,-60 L180,-60 L200,0 L-200,0 Z" fill={C.chrome} opacity={0.15} />
           </g>
@@ -492,6 +502,8 @@ const Plug: React.FC<{ f: number; T: T }> = ({ f, T }) => {
               <rect x={-14} y={-50} width={10} height={34} rx={4} fill={C.ink} />
               <rect x={6} y={-50} width={10} height={34} rx={4} fill={C.ink} />
             </g>
+            <Dress theme="home" f={f} id="pg-d" x0={-900} x1={3000} seed={17} clear={[[120, 600], [630, 890], [1090, 1280]]} night={0.3 + 0.6 * dark} />
+            <FloorPlant x={980} f={f} seed={17} kind="snake" pot={C.brick} s={0.85} />
           </RoomBack>
         </Layer>
         <Layer depth={0.92} name="floor"><RoomFloor id="pgf" color={C.wood} dark={C.woodDark} kind="boards" night={0.2 + 0.5 * dark} /></Layer>
