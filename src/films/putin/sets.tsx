@@ -193,8 +193,8 @@ export const PortraitRow: React.FC<{ f: number; xs: number[]; y?: number; w?: nu
 );
 
 // ------------------------------------------------------------------ map table (top-down insert)
-export const mapTable = (f: number, id: string, opt: { center?: LL; scale?: number; style?: MapStyle; hl?: Record<string, string>; extra?: (pr: MapProj) => React.ReactNode; paper?: [number, number, number, number]; lamp?: number } = {}): Planes => {
-  const { center = [95, 62], scale = 900, style = MAP_PAPER, hl, extra, paper = [-700, -420, 3300, 1920], lamp = 1 } = opt;
+export const mapTable = (f: number, id: string, opt: { center?: LL; scale?: number; style?: MapStyle; hl?: Record<string, string>; extra?: (pr: MapProj) => React.ReactNode; paper?: [number, number, number, number]; lamp?: number; fine?: boolean } = {}): Planes => {
+  const { center = [95, 62], scale = 900, style = MAP_PAPER, hl, extra, paper = [-700, -420, 3300, 1920], lamp = 1, fine = false } = opt;
   return {
     bg: "#2A1E16",
     far: (
@@ -215,7 +215,7 @@ export const mapTable = (f: number, id: string, opt: { center?: LL; scale?: numb
     mid: (
       <g>
         <rect x={paper[0] + 16} y={paper[1] + 22} width={paper[2]} height={paper[3]} rx={10} fill={P.contact} opacity={0.35} />
-        <FlatMap id={`${id}-map`} cx={960} cy={540} scale={scale} center={center} style={style} hl={hl} clip={paper} extra={extra} />
+        <FlatMap id={`${id}-map`} cx={960} cy={540} scale={scale} center={center} style={style} hl={hl} clip={paper} extra={extra} fine={fine} />
         <rect x={paper[0]} y={paper[1]} width={paper[2]} height={paper[3]} rx={6} fill="none" stroke={shade(style.land, -0.2)} strokeWidth={10} />
         {/* paper fold lines */}
         <rect x={paper[0]} y={paper[1] + paper[3] / 2} width={paper[2]} height={3} fill="#000" opacity={0.06} />
