@@ -89,13 +89,14 @@ export const pillHead = (d: PillDesign, x: number, y: number, scale: number, sit
   return { wx: x, wy: y + (g.headCY + g.legH * 0.55 * sit) * scale, r: (g.headW / 2) * scale };
 };
 
+/** A tapered limb segment with round, outward-bulging caps at both ends (so the shoulder edge is curved). */
 const seg = (x0: number, y0: number, x1: number, y1: number, w0: number, w1: number) => {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy) || 1;
   const nx = -dy / L;
   const ny = dx / L;
-  return `M${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} L${x1 + (nx * w1) / 2},${y1 + (ny * w1) / 2} A${w1 / 2},${w1 / 2} 0 0 1 ${x1 - (nx * w1) / 2},${y1 - (ny * w1) / 2} L${x0 - (nx * w0) / 2},${y0 - (ny * w0) / 2} A${w0 / 2},${w0 / 2} 0 0 1 ${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} Z`;
+  return `M${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} L${x1 + (nx * w1) / 2},${y1 + (ny * w1) / 2} A${w1 / 2},${w1 / 2} 0 0 0 ${x1 - (nx * w1) / 2},${y1 - (ny * w1) / 2} L${x0 - (nx * w0) / 2},${y0 - (ny * w0) / 2} A${w0 / 2},${w0 / 2} 0 0 0 ${x0 + (nx * w0) / 2},${y0 + (ny * w0) / 2} Z`;
 };
 
 const sleeveOf = (d: PillDesign) => (d.outfit === "tshirt" ? d.skin[0] : d.cloth);
@@ -130,40 +131,6 @@ const Mitten: React.FC<{ shape: ArmPose["hand"]; color: string; shadow: string; 
   );
 };
 
-/** A tapered tube along a quadratic curve s -> c -> e, widths w0 to w1, round ends. */
-const tube = (s: [number, number], c: [number, number], e: [number, number], w0: number, w1: number, n = 20) => {
-  const pt = (t: number) => [(1 - t) * (1 - t) * s[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) * (1 - t) * s[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]];
-  const tg = (t: number) => {
-    const x = 2 * (1 - t) * (c[0] - s[0]) + 2 * t * (e[0] - c[0]);
-    const y = 2 * (1 - t) * (c[1] - s[1]) + 2 * t * (e[1] - c[1]);
-    const L = Math.hypot(x, y) || 1;
-    return [x / L, y / L];
-  };
-  const left: string[] = [];
-  const right: string[] = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const [x, y] = pt(t);
-    const [dx, dy] = tg(t);
-    const w = (w0 + (w1 - w0) * t) / 2;
-    left.push(`${(x - dy * w).toFixed(2)},${(y + dx * w).toFixed(2)}`);
-    right.push(`${(x + dy * w).toFixed(2)},${(y - dx * w).toFixed(2)}`);
-  }
-  right.reverse();
-  return `M${left[0]} L${left.slice(1).join(" L")} A${w1 / 2},${w1 / 2} 0 0 0 ${right[0]} L${right.slice(1).join(" L")} A${w0 / 2},${w0 / 2} 0 0 0 ${left[0]} Z`;
-};
-
-/** Where the upper arm leaves the torso and the curve it takes there: the sleeve starts on the
- * shoulder slope heading outward and bends round into the elbow, so every arm has a rounded
- * shoulder instead of a straight stick. The elbow and hand stay where the pose puts them. */
-const shoulderCurve = (g: Geo, ex: number, ey: number) => {
-  const s: [number, number] = [g.bodyW / 2 - 20, g.shoulderY - 5];
-  const L = Math.hypot(ex - s[0], ey - s[1]);
-  const out = deg(68);
-  const c: [number, number] = [s[0] + Math.sin(out) * L * 0.48, s[1] + Math.cos(out) * L * 0.48];
-  return { s, c };
-};
-
 const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: PillDesign; g: Geo; prop?: React.ReactNode }> = ({ side, arm, d, g, prop }) => {
   const sx = g.bodyW / 2 - 10;
   const sy = g.shoulderY;
@@ -178,14 +145,13 @@ const Arm: React.FC<{ side: 1 | -1; arm: ArmPose; d: PillDesign; g: Geo; prop?: 
   const W = g.armW;
   const handAngle = -(arm.sh + arm.el) + (arm.handRot ?? 0);
   const cuff = d.outfit === "suit" || d.outfit === "coat" ? d.shirt ?? "#F1EEE8" : null;
-  const sc = shoulderCurve(g, ex, ey);
   return (
     <g transform={`scale(${side},1)`}>
-      <path d={tube(sc.s, sc.c, [ex, ey], W + 4, W)} fill={sls} />
+      <path d={seg(sx, sy, ex, ey, W + 2, W)} fill={sls} />
       <path d={seg(ex, ey, wx, wy, W, W - 3)} fill={sls} />
       <circle cx={ex} cy={ey} r={W / 2} fill={sls} />
       <g transform="translate(-1.5,-1)">
-        <path d={tube(sc.s, sc.c, [ex, ey], W - 1, W - 5)} fill={sl} />
+        <path d={seg(sx, sy, ex, ey, W - 3, W - 5)} fill={sl} />
         <path d={seg(ex, ey, wx, wy, W - 5, W - 7)} fill={sl} />
         <circle cx={ex} cy={ey} r={(W - 5) / 2} fill={sl} />
       </g>
