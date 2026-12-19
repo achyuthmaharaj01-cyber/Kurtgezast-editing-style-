@@ -295,3 +295,85 @@ export const deskTop = (f: number, id: string, opt: { wood?: string; leather?: s
 };
 
 export const clampO = clamp;
+
+// ------------------------------------------------------------------ the wall map (motif B)
+export const USSR = ["643", "804", "112", "398", "860", "795", "417", "762", "268", "051", "031", "498", "440", "428", "233"];
+export const ussrFill = (color: string) => Object.fromEntries(USSR.map((id) => [id, color]));
+
+/** Jagged crack polyline from (x, y): a main run toward `ang` plus branches. Returns paths with
+ *  their lengths for draw-on. Deterministic by seed. */
+export const crackPaths = (x: number, y: number, ang: number, len: number, seed = 1, branches = 4) => {
+  const out: { d: string; len: number; at: number }[] = [];
+  const run = (x0: number, y0: number, a: number, L: number, at: number, depth: number, sd: number) => {
+    const n = Math.max(4, Math.round(L / 26));
+    let px = x0, py = y0;
+    let d = `M${px.toFixed(1)},${py.toFixed(1)}`;
+    for (let i = 1; i <= n; i++) {
+      const aa = a + (rand(i, sd) - 0.5) * 0.9;
+      px += Math.cos(aa) * (L / n);
+      py += Math.sin(aa) * (L / n);
+      d += ` L${px.toFixed(1)},${py.toFixed(1)}`;
+      if (depth < 2 && i % Math.max(2, Math.round(n / branches)) === 0 && rand(i, sd + 7) > 0.35) run(px, py, a + (rand(i, sd + 3) > 0.5 ? 0.9 : -0.9), L * 0.38, at + i / n, depth + 1, sd * 3 + i);
+    }
+    out.push({ d, len: L * 1.15, at });
+  };
+  run(x, y, ang, len, 0, 0, seed);
+  return out;
+};
+
+/** Draw cracks progressively: prog 0..1 over the whole crack network. */
+export const Crack: React.FC<{ paths: { d: string; len: number; at: number }[]; prog: number; color?: string; w?: number; glow?: string }> = ({ paths, prog, color = "#1E1A22", w = 5, glow }) => (
+  <g>
+    {paths.map((p, i) => {
+      const t = clamp((prog - p.at * 0.6) / 0.4);
+      if (t <= 0) return null;
+      return (
+        <g key={i}>
+          {glow && <path d={p.d} stroke={glow} strokeWidth={w * 3.2} fill="none" opacity={0.35} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${p.len} ${p.len}`} strokeDashoffset={p.len * (1 - t)} />}
+          <path d={p.d} stroke={color} strokeWidth={w * (i === paths.length - 1 ? 1 : 0.6)} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${p.len} ${p.len}`} strokeDashoffset={p.len * (1 - t)} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** A wall map on wood panelling in a dark room, lit by a desk lamp. The map occupies
+ *  `rect` (world coords); `extra` draws on it with the projection. */
+export const mapWall = (f: number, id: string, opt: { center?: LL; scale?: number; style?: MapStyle; hl?: Record<string, string>; extra?: (pr: MapProj) => React.ReactNode; rect?: [number, number, number, number]; lamp?: number; dark?: number } = {}): Planes => {
+  const { center = [80, 58], scale = 820, style = MAP_PAPER, hl, extra, rect = [160, 60, 1600, 900], lamp = 1, dark = 0 } = opt;
+  const [rx, ry, rw, rh] = rect;
+  return {
+    bg: "#1E1612",
+    far: <rect x={-1600} y={-1200} width={5200} height={3600} fill="#1E1612" />,
+    back: (
+      <g>
+        <rect x={-1400} y={-900} width={4800} height={3000} fill="#4E3A30" />
+        {Array.from({ length: 26 }, (_, i) => <rect key={i} x={-1400 + i * 190} y={-900} width={6} height={3000} fill="#3E2E26" />)}
+        <rect x={-1400} y={980} width={4800} height={30} fill="#3E2E26" />
+      </g>
+    ),
+    mid: (
+      <g>
+        <rect x={rx + 18} y={ry + 24} width={rw} height={rh} fill={P.contact} opacity={0.4} />
+        <rect x={rx - 24} y={ry - 24} width={rw + 48} height={rh + 48} fill="#7A5A3A" />
+        <FlatMap id={`${id}-map`} cx={rx + rw / 2} cy={ry + rh / 2} scale={scale} center={center} style={style} hl={hl} clip={[rx, ry, rw, rh]} extra={extra} />
+        {/* brass pins at the corners */}
+        {[[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={10} fill={P.brass} />)}
+        {/* lamp light and room dark */}
+        <rect x={-1400} y={-900} width={4800} height={3000} fill="#0E0A08" opacity={0.25 + 0.4 * dark} />
+        <Bloom id={`${id}-lp`} x={rx + rw * 0.35} y={ry + rh * 0.55} r={rw * 0.8} color="#FFE2B0" o={0.3 * lamp} />
+      </g>
+    ),
+    fg: (
+      <g>
+        {/* desk lamp silhouette */}
+        <g transform="translate(1900,1260)">
+          <rect x={-120} y={-30} width={240} height={30} rx={10} fill="#1A1412" />
+          <rect x={-8} y={-300} width={16} height={280} fill="#1A1412" transform="rotate(-20)" />
+          <path d="M-160,-360 L60,-420 L80,-330 Z" fill="#2A2018" />
+          <Bloom id={`${id}-lb`} x={-40} y={-340} r={160} color="#FFE2B0" o={0.5 * lamp} />
+        </g>
+      </g>
+    ),
+  };
+};
