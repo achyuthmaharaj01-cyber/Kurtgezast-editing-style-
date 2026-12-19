@@ -1,4 +1,5 @@
 // Every chapter's beat renderers, keyed by beat id (beats.json).
 import { Beats } from "./beat";
+import { CH01 } from "./ch01";
 
-export const CHAPTER_BEATS: Beats = {};
+export const CHAPTER_BEATS: Beats = { ...CH01 };

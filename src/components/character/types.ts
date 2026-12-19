@@ -132,7 +132,10 @@ export type GestName =
   | "phone"
   | "handshake"
   | "raise"
-  | "sides";
+  | "sides"
+  | "stampUp"
+  | "stampDn"
+  | "behind";
 
 export type Act = {
   seed: number;

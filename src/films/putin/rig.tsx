@@ -495,7 +495,9 @@ export const PillCharacter: React.FC<{
   /** extra colour wash over the whole figure (rim/key light), e.g. ["#ff7a3a", 0.18] */
   tint?: [string, number];
   opacity?: number;
-}> = ({ d, act, f, x, y, scale, facing = 1, back = false, rightProp, walk, shadow = true, gunslinger = false, tint, opacity = 1 }) => {
+  /** draw both arms behind the torso (hands behind the back) */
+  armsBack?: boolean;
+}> = ({ d, act, f, x, y, scale, facing = 1, back = false, rightProp, walk, shadow = true, gunslinger = false, tint, opacity = 1, armsBack = false }) => {
   const g = geo(d);
   const pose0 = resolvePose(f, asDesign(d), act);
   const wa = walk?.amt ?? 0;
@@ -544,8 +546,8 @@ export const PillCharacter: React.FC<{
         {leg(-1)}
         {leg(1)}
         <g transform={`translate(${pose.hipX},0) rotate(${pose.bodyLean},0,${g.hipY}) translate(0,${g.hipY}) scale(1,${breath}) translate(0,${-g.hipY})`}>
-          {back && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
-          {back && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
+          {(back || armsBack) && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
+          {(back || armsBack) && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
           <Torso d={d} g={g} back={back} />
           {/* neck */}
           <rect x={-15} y={g.neckY - 12} width={30} height={22} rx={8} fill={d.skin[2]} />
@@ -558,8 +560,8 @@ export const PillCharacter: React.FC<{
             <Hairdo d={d} W={W} H={H} front={!back} turn={pose.turn} swing={pose.hairSwing} />
             {back && <rect x={-W / 2 + 6} y={-H / 2 + 10} width={W - 12} height={H * 0.6} rx={W * 0.36} fill={d.hairShade ?? d.hairColor} opacity={d.hair === "bald" ? 0 : 0.85} />}
           </g>
-          {!back && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
-          {!back && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
+          {!back && !armsBack && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
+          {!back && !armsBack && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
         </g>
       </g>
     </g>

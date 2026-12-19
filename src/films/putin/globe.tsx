@@ -7,7 +7,7 @@
 // borders, so the Crimea polygon is moved back into Ukraine here; the annexation beat draws its
 // own hatch over it.
 import React from "react";
-import { geoOrthographic, geoPath, geoContains, geoDistance, geoInterpolate, geoCentroid } from "d3-geo";
+import { geoOrthographic, geoPath, geoContains, geoDistance, geoInterpolate, geoCentroid, geoAzimuthalEqualArea, geoGraticule10 } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import type { Topology, GeometryCollection, MultiPolygon, Polygon } from "topojson-specification";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
@@ -19,7 +19,7 @@ import { E, clamp, noise1, rand, spr, tween } from "../../lib/anim";
 import { SPR } from "../../style/tokens";
 import { FlagCloth, FlagDefs, FlagId } from "./flags";
 
-type LL = [number, number]; // lon, lat
+export type LL = [number, number]; // lon, lat
 
 // ------------------------------------------------------------------ data
 type World = { countries: Feature<Geometry, { name: string }>[]; borders: Geometry; byId: Record<string, Feature<Geometry, { name: string }>> };
@@ -441,4 +441,73 @@ export const gview = (f: number, list: GView[], ease = E.inOutCubic) => {
   // keep drifting after the last view
   const dt = f - l[0];
   return { lon: l[1] + dt * 0.006, lat: l[2], R: l[3] * (1 + dt * 0.00015) };
+};
+
+// ------------------------------------------------------------------ flat maps (map table, wall map)
+
+export type MapStyle = { sea: string; land: string; russia: string; border: string; grid: string; coast?: string };
+export const MAP_PAPER: MapStyle = { sea: "#B9C7C4", land: "#EFE3C8", russia: "#D9A28F", border: "#8C6E55", grid: "#9AAFAC", coast: "#7C9A98" };
+export const MAP_NIGHT: MapStyle = { sea: "#1E2A3F", land: "#3A4A63", russia: "#7E3A3A", border: "#5C6E8A", grid: "#2C3A52", coast: "#46597A" };
+export const MAP_WAR: MapStyle = { sea: "#3A3E44", land: "#6E6A60", russia: "#7A3A30", border: "#3A3530", grid: "#4A4E54", coast: "#555A60" };
+
+export type MapProj = (p: LL) => [number, number];
+
+/** A flat map of the Russia region (azimuthal equal-area), drawn at (cx, cy) with `scale`.
+ *  `extra` draws overlays with the projection. */
+export const FlatMap: React.FC<{
+  cx?: number;
+  cy?: number;
+  scale?: number;
+  center?: LL;
+  style?: MapStyle;
+  hl?: Record<string, string>;
+  fine?: boolean;
+  grid?: boolean;
+  /** clip to a rectangle (world coords) */
+  clip?: [number, number, number, number];
+  extra?: (pr: MapProj) => React.ReactNode;
+  id: string;
+}> = ({ cx = 960, cy = 540, scale = 900, center = [95, 62], style = MAP_PAPER, hl = {}, fine = false, grid = true, clip, extra, id }) => {
+  const Wd = world(fine);
+  const proj = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(scale).translate([cx, cy]).clipAngle(100).precision(0.5);
+  const gp = geoPath(proj);
+  const pr: MapProj = (p) => (proj(p) as [number, number]) ?? [0, 0];
+  const centre: LL = center;
+  return (
+    <g>
+      {clip && (
+        <defs>
+          <clipPath id={`${id}-clip`}>
+            <rect x={clip[0]} y={clip[1]} width={clip[2]} height={clip[3]} />
+          </clipPath>
+        </defs>
+      )}
+      <g clipPath={clip ? `url(#${id}-clip)` : undefined}>
+        <rect x={clip ? clip[0] : cx - 3000} y={clip ? clip[1] : cy - 2000} width={clip ? clip[2] : 6000} height={clip ? clip[3] : 4000} fill={style.sea} />
+        {grid && <path d={gp(geoGraticule10()) ?? ""} fill="none" stroke={style.grid} strokeWidth={1.2} opacity={0.6} />}
+        {Wd.countries.map((c) => {
+          const cc = (c.properties as { c?: LL }).c;
+          if (cc && geoDistance(cc, centre) > 1.9) return null;
+          const idc = String(c.id);
+          const d = gp(c);
+          return d ? <path key={idc + c.properties.name} d={d} fill={idc === "643" ? hl["643"] ?? style.russia : hl[idc] ?? style.land} stroke={style.coast ?? style.border} strokeWidth={0.6} /> : null;
+        })}
+        <path d={gp(Wd.borders) ?? ""} fill="none" stroke={style.border} strokeWidth={1.6} strokeDasharray="6 4" strokeLinejoin="round" />
+        {extra?.(pr)}
+      </g>
+    </g>
+  );
+};
+
+/** Outline path of one country on a flat map (for cracks, glows and clips). */
+export const countryPath = (idc: string, center: LL, scale: number, cx: number, cy: number, fine = false) => {
+  const Wd = world(fine);
+  const proj = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(scale).translate([cx, cy]).clipAngle(100);
+  return geoPath(proj)(Wd.byId[idc]) ?? "";
+};
+
+/** The flat-map projection by itself (for camera framing). */
+export const mapProjector = (center: LL, scale: number, cx = 960, cy = 540): MapProj => {
+  const proj = geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).scale(scale).translate([cx, cy]);
+  return (p) => (proj(p) as [number, number]) ?? [0, 0];
 };
