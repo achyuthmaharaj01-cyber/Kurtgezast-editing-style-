@@ -21,7 +21,7 @@ const SKINS = [P.skinFair[1], P.skinPale[1], P.skinRuddy[1]];
 
 // ------------------------------------------------------------------ kit
 /** A seated deputy / delegate from the waist up. Origin = desk line (the body sinks behind it). */
-const Deputy: React.FC<{ f: number; seed: number; s?: number; raise?: number; back?: boolean; look?: number; color?: string; tired?: number }> = ({ f, seed, s = 1, raise = 0, back = false, look = 0, color, tired = 0 }) => {
+export const Deputy: React.FC<{ f: number; seed: number; s?: number; raise?: number; back?: boolean; look?: number; color?: string; tired?: number; card?: string }> = ({ f, seed, s = 1, raise = 0, back = false, look = 0, color, tired = 0, card }) => {
   const c = color ?? [G.navy, "#3A3E46", "#5A6070", "#2E3A4A", "#4A4E58", "#6A6E78"][seed % 6];
   const hair = HAIRS[(seed * 5) % HAIRS.length];
   const skin = SKINS[seed % 3];
@@ -34,6 +34,7 @@ const Deputy: React.FC<{ f: number; seed: number; s?: number; raise?: number; ba
       {r > 0 && (
         <g>
           <path d={`M18,-56 Q${34 + 6 * r},${-80 - 30 * r} ${26},${-96 - 74 * r}`} stroke={shade(c, -0.12)} strokeWidth={13} fill="none" strokeLinecap="round" />
+          {card && <rect x={6} y={-150 - 74 * r} width={44} height={34} rx={4} fill={card} transform={`rotate(${8 * Math.sin(f / 9 + seed)},26,${-130 - 74 * r})`} />}
           <ellipse cx={26} cy={-106 - 74 * r} rx={11} ry={13} fill={skin} />
         </g>
       )}
@@ -63,7 +64,7 @@ const Deputy: React.FC<{ f: number; seed: number; s?: number; raise?: number; ba
 
 /** A curved row of deputies behind a desk. Rows curve up at the ends (bend < 0 seen from behind,
  *  > 0 seen from the tribune). */
-const DeputyRow: React.FC<{ f: number; y: number; s: number; bend: number; x0?: number; x1?: number; back?: boolean; seed: number; raise?: (x: number) => number; desk?: string; gap?: number }> = ({ f, y, s, bend, x0 = -500, x1 = 2420, back = false, seed, raise, desk = "#6A4A32", gap = 0 }) => {
+export const DeputyRow: React.FC<{ f: number; y: number; s: number; bend: number; x0?: number; x1?: number; back?: boolean; seed: number; raise?: (x: number) => number; desk?: string; gap?: number; card?: string }> = ({ f, y, s, bend, x0 = -500, x1 = 2420, back = false, seed, raise, desk = "#6A4A32", gap = 0, card }) => {
   const yy = (x: number) => y + bend * (x - 960) * (x - 960);
   const step = 118 * s;
   const n = Math.floor((x1 - x0) / step);
@@ -77,7 +78,7 @@ const DeputyRow: React.FC<{ f: number; y: number; s: number; bend: number; x0?: 
         if (rand(i, seed) < 0.08) return null;
         return (
           <g key={i} transform={`translate(${x},${yy(x)})`}>
-            <Deputy f={f} seed={seed * 31 + i} s={s} back={back} raise={raise?.(x)} look={back ? 0 : clamp((960 - x) / 900, -1, 1) * 0.6} />
+            <Deputy f={f} seed={seed * 31 + i} s={s} back={back} raise={raise?.(x)} card={card} look={back ? 0 : clamp((960 - x) / 900, -1, 1) * 0.6} />
           </g>
         );
       })}
@@ -108,7 +109,7 @@ const Seal: React.FC<{ r?: number }> = ({ r = 80 }) => (
   </g>
 );
 
-const Podium: React.FC<{ s?: number; color?: string; top?: string; mic?: boolean }> = ({ s = 1, color = "#5A3A24", top = "#7A5434", mic = true }) => (
+export const Podium: React.FC<{ s?: number; color?: string; top?: string; mic?: boolean }> = ({ s = 1, color = "#5A3A24", top = "#7A5434", mic = true }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={6} rx={150} ry={16} fill={P.contact} opacity={0.4} />
     <path d="M-110,0 L-90,-210 L90,-210 L110,0 Z" fill={color} />
@@ -123,9 +124,9 @@ const Podium: React.FC<{ s?: number; color?: string; top?: string; mic?: boolean
 
 /** The Duma-style hemicycle. mode "back": from behind the deputies toward the tribune;
  *  "front": from the tribune toward the rows (for the vote). */
-const parliament = (f: number, id: string, opt: { mode?: "back" | "front"; speaker?: React.ReactNode; raise?: (j: number, x: number) => number } = {}): Planes => {
-  const { mode = "back", speaker, raise } = opt;
-  const wall = "#2E3E5E";
+export const parliament = (f: number, id: string, opt: { mode?: "back" | "front"; speaker?: React.ReactNode; raise?: (j: number, x: number) => number; card?: string; wall?: string } = {}): Planes => {
+  const { mode = "back", speaker, raise, card } = opt;
+  const wall = opt.wall ?? "#2E3E5E";
   if (mode === "front") {
     return {
       bg: G.navy,
@@ -142,12 +143,12 @@ const parliament = (f: number, id: string, opt: { mode?: "back" | "front"; speak
       ),
       back: (
         <g>
-          {[0, 1].map((j) => <DeputyRow key={j} f={f} y={420 + j * 110} s={0.5 + j * 0.08} bend={0.00005} seed={j + 1} raise={raise ? (x) => raise(j, x) : undefined} />)}
+          {[0, 1].map((j) => <DeputyRow key={j} f={f} y={420 + j * 110} s={0.5 + j * 0.08} bend={0.00005} seed={j + 1} raise={raise ? (x) => raise(j, x) : undefined} card={card} />)}
         </g>
       ),
       mid: (
         <g>
-          {[2, 3, 4].map((j) => <DeputyRow key={j} f={f} y={420 + j * 125} s={0.5 + j * 0.13} bend={0.00006} seed={j + 1} raise={raise ? (x) => raise(j, x) : undefined} />)}
+          {[2, 3, 4].map((j) => <DeputyRow key={j} f={f} y={420 + j * 125} s={0.5 + j * 0.13} bend={0.00006} seed={j + 1} raise={raise ? (x) => raise(j, x) : undefined} card={card} />)}
         </g>
       ),
     };
@@ -189,7 +190,7 @@ const parliament = (f: number, id: string, opt: { mode?: "back" | "front"; speak
 };
 
 /** Munich-style conference hall: blue backdrop, a stage riser and a glass lectern. */
-const conference = (f: number, id: string, opt: { speaker?: React.ReactNode } = {}): Planes => ({
+export const conference = (f: number, id: string, opt: { speaker?: React.ReactNode } = {}): Planes => ({
   bg: "#101A30",
   far: (
     <g>
@@ -236,20 +237,20 @@ const conference = (f: number, id: string, opt: { speaker?: React.ReactNode } = 
   ),
 });
 
-const GlassLectern: React.FC<{ s?: number }> = ({ s = 1 }) => (
+export const GlassLectern: React.FC<{ s?: number; mic?: boolean }> = ({ s = 1, mic = true }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={6} rx={140} ry={14} fill={P.contact} opacity={0.4} />
     <path d="M-80,0 L-60,-220 L60,-220 L80,0 Z" fill="#9EC5F0" opacity={0.35} />
     <path d="M-60,-220 L60,-220 L80,0 L40,0 Z" fill="#FFFFFF" opacity={0.12} />
     <rect x={-120} y={-244} width={240} height={28} rx={6} fill="#C9D6E8" />
     <rect x={-40} y={-150} width={80} height={50} rx={6} fill="#2F5DA8" opacity={0.9} />
-    <rect x={-6} y={-320} width={6} height={80} fill="#2A2A30" transform="rotate(-12,0,-244)" />
-    <ellipse cx={-14} cy={-320} rx={9} ry={12} fill="#2A2A30" />
+    {mic && <rect x={-6} y={-320} width={6} height={80} fill="#2A2A30" transform="rotate(-12,0,-244)" />}
+    {mic && <ellipse cx={-14} cy={-320} rx={9} ry={12} fill="#2A2A30" />}
   </g>
 );
 
 /** A wooden globe on a stand, spinning. Origin = the floor under the stand. */
-const StandGlobe: React.FC<{ f: number; r?: number; spin?: number; id: string; sea?: string; land?: string }> = ({ f, r = 120, spin = 0.01, id, sea = "#5A86A8", land = "#D9C08A" }) => {
+export const StandGlobe: React.FC<{ f: number; r?: number; spin?: number; id: string; sea?: string; land?: string }> = ({ f, r = 120, spin = 0.01, id, sea = "#5A86A8", land = "#D9C08A" }) => {
   const cy = -r - 150;
   const rot = f * spin;
   const blobs: [number, number, number, number][] = [[0, -0.35, 0.55, 0.3], [0.9, -0.1, 0.4, 0.5], [1.7, 0.3, 0.3, 0.35], [2.6, -0.4, 0.7, 0.28], [3.7, 0.2, 0.35, 0.45], [4.6, -0.2, 0.45, 0.3], [5.4, 0.45, 0.25, 0.2]];
@@ -278,7 +279,7 @@ const StandGlobe: React.FC<{ f: number; r?: number; spin?: number; id: string; s
 };
 
 /** A warm library of history (midroll and the historians beat). */
-const library = (f: number, id: string): Planes => ({
+export const library = (f: number, id: string): Planes => ({
   bg: MR.brown,
   far: (
     <g>
@@ -359,7 +360,7 @@ const NATO_1999 = ["616", "203", "348"];
 const NATO_2004 = ["100", "233", "428", "440", "642", "703", "705"];
 
 /** a country road with hills scrolling past (for the tandem). scroll = world px travelled. */
-const road = (f: number, id: string, scroll: number): Planes => ({
+export const road = (f: number, id: string, scroll: number): Planes => ({
   bg: "#9CC8E0",
   far: (
     <g>
@@ -394,7 +395,7 @@ const road = (f: number, id: string, scroll: number): Planes => ({
   ),
 });
 
-const Wheel: React.FC<{ r: number; a: number }> = ({ r, a }) => (
+export const Wheel: React.FC<{ r: number; a: number }> = ({ r, a }) => (
   <g>
     <circle r={r} fill="none" stroke="#2A2A30" strokeWidth={14} />
     {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M0,0 L${Math.cos(a + (i * Math.PI) / 3) * r},${Math.sin(a + (i * Math.PI) / 3) * r}`} stroke="#9AA0AA" strokeWidth={3} />)}

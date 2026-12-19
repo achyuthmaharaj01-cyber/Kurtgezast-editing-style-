@@ -112,7 +112,7 @@ const TVSet: React.FC<{ f: number; s?: number; children?: React.ReactNode; id: s
   </g>
 );
 
-const Chessboard: React.FC<{ n?: number; size?: number; persp?: number }> = ({ n = 8, size = 100, persp = 0.45 }) => (
+export const Chessboard: React.FC<{ n?: number; size?: number; persp?: number }> = ({ n = 8, size = 100, persp = 0.45 }) => (
   <g transform={`scale(1,${persp})`}>
     <rect x={-n * size / 2 - 30} y={-n * size / 2 - 30} width={n * size + 60} height={n * size + 60} rx={14} fill="#4A2E1C" />
     {Array.from({ length: n * n }, (_, i) => {
@@ -122,7 +122,7 @@ const Chessboard: React.FC<{ n?: number; size?: number; persp?: number }> = ({ n
   </g>
 );
 
-const Piece: React.FC<{ kind: "pawn" | "king" | "fat"; color: string; s?: number }> = ({ kind, color, s = 1 }) => (
+export const Piece: React.FC<{ kind: "pawn" | "king" | "fat"; color: string; s?: number }> = ({ kind, color, s = 1 }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={6} rx={60} ry={16} fill={P.contact} opacity={0.4} />
     <path d="M-56,0 L56,0 L46,-30 L-46,-30 Z" fill={shade(color, -0.2)} />

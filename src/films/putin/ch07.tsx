@@ -75,7 +75,7 @@ const BanquetTable: React.FC<{ f: number; w?: number; cold?: number; candles?: n
   </g>
 );
 
-const oilfield = (f: number, id: string, opt: { tailwind?: number; dusk?: number } = {}): Planes => {
+export const oilfield = (f: number, id: string, opt: { tailwind?: number; dusk?: number } = {}): Planes => {
   const { tailwind = 0, dusk = 0 } = opt;
   return {
     bg: "#5A4430",
@@ -105,7 +105,7 @@ const oilfield = (f: number, id: string, opt: { tailwind?: number; dusk?: number
   };
 };
 
-const PumpJack: React.FC<{ f: number }> = ({ f }) => {
+export const PumpJack: React.FC<{ f: number }> = ({ f }) => {
   const a = 18 * Math.sin(f / 18);
   return (
     <g>
