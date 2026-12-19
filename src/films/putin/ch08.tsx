@@ -22,7 +22,7 @@ const Static: React.FC<{ f: number; w: number; h: number; seed?: number; o?: num
 );
 
 /** one monitor. Origin = screen centre. */
-const Monitor: React.FC<{ f: number; w?: number; h?: number; id: string; children?: React.ReactNode; on?: number; noise?: number }> = ({ f, w = 300, h = 220, id, children, on = 1, noise = 0 }) => (
+export const Monitor: React.FC<{ f: number; w?: number; h?: number; id: string; children?: React.ReactNode; on?: number; noise?: number }> = ({ f, w = 300, h = 220, id, children, on = 1, noise = 0 }) => (
   <g>
     <rect x={-w / 2 - 24} y={-h / 2 - 24} width={w + 48} height={h + 60} rx={20} fill="#2A2A30" />
     <clipPath id={`${id}-c`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} /></clipPath>
