@@ -246,3 +246,13 @@ Director generations:
 2. 1 major, 3 minor. Three of them were shots whose patch was never rendered: the patch list had no trailing newline, so `while read` dropped the last range. Rendered, plus a Worldcoin beat.
 3. 2 major: 2.75 s calm on the Sequoia line (beat added) and a one-frame flicker on the dark Sky stage wall (wall lifted 10% toward slate).
 4. **APPROVED**: all automated checks PASS (0 hard cuts, 0 short changes, calm 2.17 s, negative space 0.423, palette dE 6.68, judder 0.074), visual scorecard all >= 8.
+
+### Revision 2 (client notes: tags must stay locked through camera moves; worlds were too vague)
+
+- Tags: `Tag` now follows the world point by default, so the name and hook arrow move and scale with the set during pushes and whips.
+- Detail: new dressing kit `src/films/altman/dress.tsx` (interior auto-layout by theme, street furniture, pavement, far city with parallax, countryside, birds, planes, ground detail). All 73 shots were redressed and reviewed chapter by chapter with before and after sheets.
+- Full overlap audit (every 30th frame) clean after shortening the Jan Leike tag, which a push carried off-frame.
+
+5. Not approved: 0 blockers, 2 major, 1 minor, all calm stretches (carriers 4.07 s, restructure 3.98 s, factory 2.40 s). A camera beat was added on a narration word in each ("persuading", "restructured", "biggest") and the three shots were patched.
+6. **APPROVED**: all automated checks PASS (0 blockers, 0 major, 0 minor), visual scorecard all >= 8 (background detail 9, staging 9, labels 9).
+
