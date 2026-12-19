@@ -285,7 +285,8 @@ export const CH13: Beats = {
 
   // an empty platform: a small suitcase and a toy bear on a bench
   "s161.alleged": (lf, { dur }) => {
-    const k = drift(dur, [960, 600, 1.05], [960, 620, 1.14]);
+    // a slow push toward the bear as the narration reaches "children"
+    const k = path([[0, 960, 600, 1.05], [60, 965, 606, 1.07, E.inOutSine], [112, 1060, 690, 1.24, E.inOutCubic], [dur, 1066, 694, 1.26, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="pf161" bg="#3A4A5E"
         far={

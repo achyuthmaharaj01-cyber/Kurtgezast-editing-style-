@@ -13,7 +13,7 @@ import { Callout } from "./callout";
 import { BigDesk, kremlinOffice } from "./ch05";
 import { Tank } from "./ch04";
 import { CITIZEN_COLORS, HAIRS, InsertHand } from "./things";
-import { Bloom, Floor, Motes2, Plate, Sheet, Shot, StampMark, VGrad, Word, YearCard, drift, shaken, zAt } from "./shot";
+import { Bloom, Floor, Motes2, Plate, Sheet, Shot, StampMark, VGrad, Word, YearCard, drift, path, shaken, zAt } from "./shot";
 
 const G = CH.global;
 const MR = CH.midroll;
@@ -581,7 +581,8 @@ export const CH09: Beats = {
   // close: his finger taps the lectern
   s114: (lf, { dur }) => {
     const tap = Math.max(0, Math.sin((lf / 22) * Math.PI)) * (lf > 20 ? 1 : 0);
-    const k = drift(dur, [960, 560, 1.0], [960, 560, 1.06]);
+    // a push onto the tapping finger as he rejects the "U.S.-dominated world"
+    const k = path([[0, 960, 560, 1.0], [50, 965, 562, 1.03, E.inOutSine], [96, 1060, 640, 1.2, E.inOutCubic], [dur, 1066, 644, 1.22, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="cf114" bg="#101A30"
         far={<g><VGrad id="cf114-w" y={-700} h={1600} top="#0C1428" bottom="#1E3A6A" /><Bloom id="cf114-g" x={960} y={300} r={1100} color="#7FB0F0" o={0.35} /></g>}
