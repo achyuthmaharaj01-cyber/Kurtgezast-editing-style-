@@ -21,7 +21,7 @@ const C = CH.today;
 
 // ------------------------------------------------------------------ kit
 /** A glass ballot box on a stand (origin = floor centre). */
-const GlassBox: React.FC<{ f: number; fill?: number; seed?: number }> = ({ f, fill = 0.4, seed = 1 }) => (
+export const GlassBox: React.FC<{ f: number; fill?: number; seed?: number }> = ({ f, fill = 0.4, seed = 1 }) => (
   <g>
     <ellipse cx={0} cy={6} rx={170} ry={16} fill={P.contact} opacity={0.35} />
     <rect x={-150} y={-90} width={300} height={90} fill={C.steel} />
