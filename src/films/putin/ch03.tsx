@@ -672,8 +672,8 @@ export const CH03: Beats = {
           const t = clamp((lf - throwT(i)) / 30);
           if (t <= 0 || t >= 1) return null;
           return (
-            <g key={i} transform={`translate(${620 + t * 340},${700 - Math.sin(t * Math.PI) * 120}) rotate(${t * 200}) scale(${1 - t * 0.5})`}>
-              <Dossier w={120} h={150} stamp="classified" />
+            <g key={i} transform={`translate(${700 + t * 260},${800 - Math.sin(t * Math.PI) * 90}) rotate(${t * 200}) scale(${1 - t * 0.5})`}>
+              <Dossier w={120} h={150} />
             </g>
           );
         })}

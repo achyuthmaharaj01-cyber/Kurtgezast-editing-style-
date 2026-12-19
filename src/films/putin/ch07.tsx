@@ -614,7 +614,7 @@ export const CH07: Beats = {
   // Mikhail Khodorkovsky, head of Yukos
   s93: (lf, { dur, T }) => {
     const S = oilfield(lf, "of93", { dusk: 1 });
-    const k = drift(dur, [900, 600, 1.2], [900, 590, 1.32]);
+    const k = drift(dur, [900, 540, 1.14], [900, 530, 1.24]);
     const tM = T.find(93, "Mikhail");
     const hd = pillHead(KHODORKOVSKY, 760, 1000, 1.4);
     return (

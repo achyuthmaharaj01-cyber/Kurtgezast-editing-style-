@@ -325,8 +325,8 @@ export const CH06: Beats = {
     const hy = lf < tS ? 300 + (lf / tS) * 260 : 560;
     return (
       <Shot f={lf} k={k} id="dt70" bg={S.bg} far={S.far} back={S.back}>
-        <g transform={`translate(${700 + push * 900},${300 - push * 60}) rotate(${-4 + push * 20})`}><Dossier w={520} h={620} label="inquiry" /></g>
-        <InsertHand x={960 + push * 900} y={hy} rot={180} sleeve={P.navy} cuff={P.shirt} shape="flat" s={1.4} />
+        <g transform={`translate(${700 + push * 1700},${300 - push * 60}) rotate(${-4 + push * 20})`}><Dossier w={520} h={620} label="inquiry" /></g>
+        <InsertHand x={960 + push * 1700} y={hy} rot={180} sleeve={P.navy} cuff={P.shirt} shape="flat" s={1.4} />
         <g transform="translate(470,700) rotate(-8)"><StampMark text="denied" w={360} size={64} /></g>
       </Shot>
     );

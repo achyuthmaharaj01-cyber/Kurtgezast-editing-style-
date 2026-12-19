@@ -558,16 +558,11 @@ export const CH05: Beats = {
     const p = tween(lf, 20, dur - 30, 0, 1, E.inOutSine);
     return (
       <Shot f={lf} k={k} id="ko60" bg={S.bg} far={S.far} back={S.back} mid={S.mid}>
-        <g transform="translate(960,330)">
-          <path d="M-150,-170 L150,-170 L150,30 Q150,150 0,200 Q-150,150 -150,30 Z" fill="#2F5D8A" />
-          <path d="M-130,-150 L130,-150 L130,30 Q130,130 0,175 Q-130,130 -130,30 Z" fill="#3D6E9E" />
-          <g clipPath="url(#ko60-c1)"><Word x={0} y={30} text="kgb" size={110} color="#D9B45A" /></g>
-          <rect x={-130} y={-60} width={260 * p} height={150} fill="#3D6E9E" />
-          <g clipPath="url(#ko60-c2)"><Word x={0} y={30} text="fsb" size={110} color="#D9B45A" /></g>
-          <defs>
-            <clipPath id="ko60-c1"><rect x={-130 + 260 * p} y={-80} width={300} height={170} /></clipPath>
-            <clipPath id="ko60-c2"><rect x={-130} y={-80} width={260 * Math.max(0, p - 0.05)} height={170} /></clipPath>
-          </defs>
+        {/* the plaque turns on its post: kgb on the front, fsb on the back */}
+        <g transform={`translate(960,330) scale(${Math.max(0.02, Math.abs(Math.cos(Math.PI * p)))},1)`}>
+          <path d="M-150,-170 L150,-170 L150,30 Q150,150 0,200 Q-150,150 -150,30 Z" fill={p < 0.5 ? "#2F5D8A" : "#2A527A"} />
+          <path d="M-130,-150 L130,-150 L130,30 Q130,130 0,175 Q-130,130 -130,30 Z" fill={p < 0.5 ? "#3D6E9E" : "#36628E"} />
+          <Word x={0} y={30} text={p < 0.5 ? "kgb" : "fsb"} size={110} color="#D9B45A" />
         </g>
         <PillCharacter d={P6} f={lf} x={960} y={1020} scale={1.35} act={{ seed: 601, expr: [[0, "neutral"]], gest: [[0, "type"], [60, "hold"], [100, "type"]], look: [[0, 0, 0.7]] }} />
         <g transform="translate(960,900)"><BigDesk w={900} /></g>
@@ -591,7 +586,7 @@ export const CH05: Beats = {
           <rect x={-150} y={-510} width={300} height={510} fill="#1E1210" />
           <g transform={`translate(-150,0) scale(${1 - door * 0.7},1)`}><rect y={-510} width={300} height={510} fill="#5A3A28" /><circle cx={270} cy={-260} r={10} fill={P.brass} /></g>
           <g transform="translate(0,-580)"><Plate text="security council" w={420} h={80} size={38} /></g>
-          <g transform="translate(-420,-420)"><YearCard year="1999" sub="march" w={220} h={180} color={SB.red} /></g>
+          <g transform="translate(-480,-660)"><YearCard year="1999" sub="march" w={220} h={180} color={SB.red} /></g>
         </g>
         <PillCharacter d={P6} f={lf} x={u < 1 ? p.x : p.x + (lf - dur * 0.7) * 2.2} y={u < 1 ? p.y : pl.y} scale={1.0} facing={p.facing} walk={{ phase: lf / 9, amt: 1 }} gunslinger opacity={1 - clamp((lf - dur * 0.85) / 20)}
           act={{ seed: 611, expr: [[0, "neutral"]], gest: [[0, "rest"]], look: [[0, p.facing * 0.6, -0.3]] }} />
