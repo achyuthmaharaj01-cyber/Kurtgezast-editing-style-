@@ -513,7 +513,8 @@ def main():
     beats = []
     for b in B:
         t, k = start_of(b[0])
-        beats.append(dict(t=t, k=k, scale=b[1], set=b[2], stage=b[3], act=b[4], cam=b[5], trans=b[6], fx=b[7]))
+        bid = f"s{k}" if isinstance(b[0], int) else f"s{k}." + re.sub(r"[^a-z0-9]", "", b[0][1].lower().replace("#", "_"))
+        beats.append(dict(id=bid, t=t, k=k, scale=b[1], set=b[2], stage=b[3], act=b[4], cam=b[5], trans=b[6], fx=b[7]))
     beats.sort(key=lambda x: x["t"])
     # beats start on the clause, shots run until the next beat; the first beat starts at 0
     beats[0]["t"] = 0.0
@@ -600,6 +601,14 @@ def main():
         L.append(f"| `{m}` | {fmt(b['t'])} | {kind} |")
     L.append("")
     open(OUT, "w").write("\n".join(L) + "\n")
+    ids = [b["id"] for b in beats]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        problems.append(f"duplicate beat ids {sorted(dup)}")
+    # beats.json for the film compositor (frames at 60 fps)
+    J = [dict(id=b["id"], k=b["k"], t0=round(b["t"] * 60), t1=round(b["end"] * 60), scale=b["scale"], set=b["set"],
+              trans=b["trans"] or "CUT", vo=b["vo"]) for b in beats]
+    json.dump(J, open(os.path.join(ROOT, "src/films/putin/beats.json"), "w"), indent=0)
     print(f"{n} beats, avg {sum(durs)/len(durs):.2f}s; transitions {count}")
     for p in problems:
         print("PROBLEM", p)
