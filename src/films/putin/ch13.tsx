@@ -160,7 +160,7 @@ export const CH13: Beats = {
   // left half, cold blue: critics, rights workers and diplomats
   s160: (lf, { dur }) => {
     const S = stage(lf, "st160", { ...CRITIC, skyline: "none", spot: [520, 420], spotColor: L.courtLight });
-    const k = drift(dur, [900, 600, 1.06], [860, 600, 1.12]);
+    const k = path([[0, 900, 600, 1.06], [100, 885, 600, 1.08, E.inOutSine], [150, 860, 575, 1.2, E.inOutCubic], [dur, 855, 570, 1.22, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="st160" bg={S.bg} far={S.far} back={<g>{S.back}<rect x={960} y={-900} width={3000} height={3000} fill="#0A0E18" opacity={0.55} /></g>} mid={S.mid}>
         {group(lf, [180, 380, 560, 740, 900], CRITICS, { facing: 1, expr: "angry", gest: (i) => (i % 2 ? "fold" : "raise"), props: (i) => (i % 2 ? undefined : <g transform="rotate(180)"><Placard color={[L.courtLight, "#E4ECF2", "#B8C8D8"][i % 3]} /></g>), seed: 1601 })}

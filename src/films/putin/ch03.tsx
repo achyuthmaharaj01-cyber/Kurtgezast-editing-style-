@@ -436,11 +436,11 @@ export const CH03: Beats = {
   // then history intervened: the lamp flickers
   s28: (lf, { dur }) => {
     // the flicker is a smooth dip-and-recover (never a one-frame step)
-    const env = clamp((lf - 16) / 10) * (1 - clamp((lf - 70) / 16));
-    const dip = env * (1 - pulse(lf, 26, 8, 8, 9));
-    const S = dresdenOffice(lf, "do28", { light: 1 - 0.45 * dip });
+    const env = E.inOutSine(clamp((lf - 12) / 30)) * (1 - E.inOutSine(clamp((lf - 60) / 70)));
+    const dip = env * (0.5 + 0.5 * Math.sin(lf / 5));
+    const S = dresdenOffice(lf, "do28", { light: 1 - 0.3 * dip });
     const k = drift(dur, [960, 500, 2.1], [960, 490, 2.2]);
-    const fl = 0.22 * dip;
+    const fl = 0.12 * dip;
     return (
       <Shot f={lf} k={k} id="do28" bg={S.bg} far={S.far} back={S.back} mid={S.mid} air={<rect width={1920} height={1080} fill="#000" opacity={fl} />}>
         <PillCharacter d={P4} f={lf} x={900} y={1010} scale={1.6} act={{ seed: 281, expr: [[0, "neutral"], [40, "shocked"], [90, "nervous"]], look: [[0, 0, 0.5], [44, 0.9, -0.3]], turn: [[44, 0.4]] }} />
@@ -724,12 +724,12 @@ export const CH03: Beats = {
     const S = basement(lf, "bm35b", { heat: 1 });
     const tB = 20;
     const k = shaken(drift(dur, [760, 500, 1.6], [760, 500, 1.66]), lf, tB, 22, 30);
-    const b = clamp((lf - tB) / 8);
+    const b = E.inOutSine(clamp((lf - tB) / 20));
     return (
       <Shot f={lf} k={k} id="bm35b" bg={S.bg} far={S.far} back={S.back} mid={S.mid}
         air={
           <g>
-            {lf > tB && <rect width={1920} height={1080} fill="#FFB25A" opacity={0.3 * clamp((lf - tB) / 12) * (1 - clamp((lf - tB - 12) / 30))} />}
+            {lf > tB && <rect width={1920} height={1080} fill="#FFB25A" opacity={0.2 * E.inOutSine(clamp((lf - tB) / 24)) * (1 - E.inOutSine(clamp((lf - tB - 24) / 50)))} />}
             {lf > tB && Array.from({ length: 60 }, (_, i) => {
               const t = (lf - tB) / 40;
               const a = rand(i, 2) * Math.PI * 2;

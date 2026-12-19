@@ -79,15 +79,16 @@ const covered = (el: Element, bx: Box): number => {
   return n ? hit / n : 0;
 };
 
-/** Whether two texts' drawn areas really meet: some point of the box overlap hits both
- * (hit testing honours clip-paths, so the two halves of a torn word do not meet). */
+/** Whether two texts' drawn areas really meet: some point of the box overlap hits both and
+ * neither is hidden there under an opaque shape (hit testing honours clip-paths, so the two
+ * halves of a torn word do not meet, nor does a header half-covered by the page torn off it). */
 const meet = (ea: Element, eb: Element, a: Box, b: Box): boolean => {
   const l = Math.max(a.l, b.l), r = Math.min(a.r, b.r), t = Math.max(a.t, b.t), btm = Math.min(a.b, b.b);
   for (let i = 0; i < 8; i++)
     for (let j = 0; j < 4; j++) {
       const x = l + ((i + 0.5) / 8) * (r - l), y = t + ((j + 0.5) / 4) * (btm - t);
       const st = document.elementsFromPoint(x, y);
-      if (st.some((e) => e === ea || ea.contains(e)) && st.some((e) => e === eb || eb.contains(e))) return true;
+      if (st.some((e) => e === ea || ea.contains(e)) && st.some((e) => e === eb || eb.contains(e)) && !hidden(ea, x, y) && !hidden(eb, x, y)) return true;
     }
   return false;
 };

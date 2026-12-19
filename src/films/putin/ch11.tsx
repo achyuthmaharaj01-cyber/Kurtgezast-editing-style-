@@ -238,7 +238,7 @@ export const CH11: Beats = {
     const t78 = Math.max(30, T.find(136, "78") - 6);
     const v = tween(lf, 10, t78 + 10, 0, 78, E.inOutCubic);
     const S = pressRoom(lf, "pr136");
-    const k = drift(dur, [960, 560, 1.05], [960, 540, 1.12]);
+    const k = path([[0, 960, 560, 1.05], [70, 960, 558, 1.07, E.inOutSine], [120, 960, 535, 1.2, E.inOutCubic], [dur, 960, 530, 1.23, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="pr136" bg={S.bg} far={S.far} back={S.back}>
         <g transform="translate(960,420)">
@@ -659,7 +659,7 @@ export const CH11: Beats = {
   // 23 August 2023
   s150: (lf, { dur }) => {
     const S = deskTop(lf, "dt150", { wood: "#5A3A24", leather: "#2E3A4A" });
-    const k = drift(dur, [960, 540, 1.1], [960, 540, 1.18]);
+    const k = path([[0, 960, 540, 1.1], [60, 960, 540, 1.12, E.inOutSine], [110, 960, 525, 1.24, E.inOutCubic], [dur, 960, 520, 1.27, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="dt150" bg={S.bg} far={S.far} back={S.back}>
         <g transform="translate(960,560) rotate(3)"><Calendar day="23" month="august" year="2023" w={460} /></g>

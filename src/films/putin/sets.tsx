@@ -288,6 +288,18 @@ export const deskTop = (f: number, id: string, opt: { wood?: string; leather?: s
         ))}
         <rect x={-200} y={-120} width={2320} height={1320} rx={18} fill={leather} />
         <rect x={-170} y={-90} width={2260} height={1260} rx={12} fill="none" stroke={P.brass} strokeWidth={4} opacity={0.6} />
+        {/* the blotter is sewn from panels: two seams, each a crease and a row of stitches */}
+        {[300, 1620].map((x) => (
+          <g key={x}>
+            <path d={`M${x},-120 C${x + 6},300 ${x - 6},700 ${x},1200`} stroke={shade(leather, -0.3)} strokeWidth={5} fill="none" />
+            <path d={`M${x + 16},-110 C${x + 22},300 ${x + 10},700 ${x + 16},1190`} stroke={shade(leather, 0.3)} strokeWidth={3} strokeDasharray="14 10" fill="none" opacity={0.8} />
+            <path d={`M${x - 16},-110 C${x - 10},300 ${x - 22},700 ${x - 16},1190`} stroke={shade(leather, 0.3)} strokeWidth={3} strokeDasharray="14 10" fill="none" opacity={0.8} />
+          </g>
+        ))}
+        {/* worn creases in the leather */}
+        {[[520, 180, 760, 260], [1180, 860, 1460, 820], [380, 900, 560, 1010], [1500, 140, 1700, 230]].map(([x1, y1, x2, y2], i) => (
+          <path key={i} d={`M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 - 30} ${x2},${y2}`} stroke={shade(leather, -0.2)} strokeWidth={3} fill="none" opacity={0.7} />
+        ))}
         <Bloom id={`${id}-l`} x={1300} y={300} r={1400} color={light} o={0.25 * lamp} />
       </g>
     ),
