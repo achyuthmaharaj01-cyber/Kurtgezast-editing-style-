@@ -73,3 +73,6 @@ export const VOTER = (i: number) => gen(`voter${i}`, {
   height: 0.92 + (i % 5) * 0.05,
   build: 0.9 + (i % 3) * 0.1,
 });
+export const COACH = gen("coach", { outfit: "polo", cloth: "#2F5D8A", pants: "#2F5D8A", hair: "crop", hairColor: P.hairDark, build: 1.1, moustache: P.hairDark });
+export const TEEN_OPP = gen("opp", { outfit: "gi", cloth: P.giWhite, pants: P.giWhite, shoes: P.skinFair[2], belt: "#C2392F", hair: "short", hairColor: P.hairDark, height: 1.12, build: 1.25 });
+export const OFFICER_GREY = gen("officerGrey", { outfit: "suit", cloth: "#6E747C", pants: "#6E747C", tie: "#4A4E55", hair: "side", hairColor: "#5A4A3E" });

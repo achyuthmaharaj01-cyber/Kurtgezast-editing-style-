@@ -84,9 +84,9 @@ const geo = (d: PillDesign) => {
 };
 
 /** Head centre of a pill character standing at (x, y) with `scale` (for callouts and anchors). */
-export const pillHead = (d: PillDesign, x: number, y: number, scale: number) => {
+export const pillHead = (d: PillDesign, x: number, y: number, scale: number, sit = 0) => {
   const g = geo(d);
-  return { wx: x, wy: y + g.headCY * scale, r: (g.headW / 2) * scale };
+  return { wx: x, wy: y + (g.headCY + g.legH * 0.55 * sit) * scale, r: (g.headW / 2) * scale };
 };
 
 const seg = (x0: number, y0: number, x1: number, y1: number, w0: number, w1: number) => {
@@ -497,7 +497,11 @@ export const PillCharacter: React.FC<{
   opacity?: number;
   /** draw both arms behind the torso (hands behind the back) */
   armsBack?: boolean;
-}> = ({ d, act, f, x, y, scale, facing = 1, back = false, rightProp, walk, shadow = true, gunslinger = false, tint, opacity = 1, armsBack = false }) => {
+  /** seated 0..1: thighs come toward the camera, shins hang; (x, y) stays the feet */
+  sit?: number;
+  /** knee bounce while seated (0..1) */
+  fidget?: number;
+}> = ({ d, act, f, x, y, scale, facing = 1, back = false, rightProp, walk, shadow = true, gunslinger = false, tint, opacity = 1, armsBack = false, sit = 0, fidget = 0 }) => {
   const g = geo(d);
   const pose0 = resolvePose(f, asDesign(d), act);
   const wa = walk?.amt ?? 0;
@@ -543,9 +547,28 @@ export const PillCharacter: React.FC<{
       {shadow && <ellipse cx={0} cy={0} rx={g.bodyW * 0.62} ry={12} fill={P.contact} opacity={0.32} />}
       <g filter={tint ? `url(#${tintId})` : undefined} transform={`translate(0,${-bob - pose.bounce}) rotate(${limp})`}>
         {d.cane && <rect x={g.bodyW * 0.55} y={g.hipY - 70} width={8} height={70 + g.legH - 6} rx={4} fill={P.woodDark} />}
-        {leg(-1)}
-        {leg(1)}
-        <g transform={`translate(${pose.hipX},0) rotate(${pose.bodyLean},0,${g.hipY}) translate(0,${g.hipY}) scale(1,${breath}) translate(0,${-g.hipY})`}>
+        {sit > 0 ? (
+          <g>
+            {[-1, 1].map((sd) => {
+              const lx = sd * g.bodyW * 0.22;
+              const kb = fidget * 6 * Math.max(0, Math.sin(f / 4 + (sd > 0 ? 0 : 1.6)));
+              const top = g.hipY + g.legH * 0.55 * sit;
+              return (
+                <g key={sd}>
+                  <rect x={lx - 15} y={top - kb} width={30} height={-top + kb} rx={13} fill={sd < 0 ? shade(pants, -0.18) : pants} />
+                  <ellipse cx={lx + 7} cy={-8 - kb * 0.3} rx={23} ry={11} fill={d.shoes} />
+                  <ellipse cx={lx} cy={top - 6 - kb} rx={27} ry={22} fill={shade(pants, 0.06)} />
+                </g>
+              );
+            })}
+          </g>
+        ) : (
+          <>
+            {leg(-1)}
+            {leg(1)}
+          </>
+        )}
+        <g transform={`translate(0,${g.legH * 0.55 * sit}) translate(${pose.hipX},0) rotate(${pose.bodyLean},0,${g.hipY}) translate(0,${g.hipY}) scale(1,${breath}) translate(0,${-g.hipY})`}>
           {(back || armsBack) && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
           {(back || armsBack) && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
           <Torso d={d} g={g} back={back} />
