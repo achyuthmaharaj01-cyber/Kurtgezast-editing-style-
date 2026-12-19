@@ -150,6 +150,7 @@ const Keys: React.FC<{ f: number; T: T }> = ({ f, T }) => {
 const facK = (T: T) =>
   moves([
     at(0, 1440, 640, 1.5),
+    at(T.find(63, "missed") - 10, 1400, 600, 1.42, 50),
     at(T.find(64, "biggest") - 20, 1460, 620, 1.36, 70),
     at(T.find(65, "factory") - 30, 1000, 470, 0.94, 90),
     at(T.find(66, "rapidly") - 10, 1200, 500, 1.05, 80),

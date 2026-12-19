@@ -224,6 +224,7 @@ const OZ = [960, 3600];
 const reK = (T: T) =>
   moves([
     at(0, OZ[0] - 60, 480, 1.0),
+    at(T.find(157, "chased") - 10, OZ[0] + 40, 470, 1.07, 50),
     at(T.find(158, "restructured") - 20, OZ[0] + 160, 460, 1.08, 50),
     at(T.find(158, "lifting") - 20, OZ[0] + 300, 400, 1.15, 50),
     at(T.s(159) - 24, OZ[1], 480, 1.0, 50),
