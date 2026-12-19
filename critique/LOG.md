@@ -256,3 +256,14 @@ Director generations:
 5. Not approved: 0 blockers, 2 major, 1 minor, all calm stretches (carriers 4.07 s, restructure 3.98 s, factory 2.40 s). A camera beat was added on a narration word in each ("persuading", "restructured", "biggest") and the three shots were patched.
 6. **APPROVED**: all automated checks PASS (0 blockers, 0 major, 0 minor), visual scorecard all >= 8 (background detail 9, staging 9, labels 9).
 
+
+## Putin film (`out/putin_delivery.mp4`, 13:49, 49,723 frames)
+
+Built from the client voiceover (826.9 s) and the script with its claim ledger: 294 beats in 14 chapters on the pill rig, about 80% planned hard cuts, lowercase callouts and diegetic years, no subtitles. Underscore and sound design are synthesized in code (`scripts/putin_sound.py`), ducked under the voice.
+
+Director generations:
+1. 86 blockers: one-frame flashes (lamp flicker, furnace, press cameras, the "named" beat, the stage lights) and seven calm stretches. Flashes became smooth pulses (`pulse()` in sets.tsx); calm stretches got camera beats; negative space was 0.459.
+2. 0 blockers, 3 major, 3 minor: two light changes still 8 frames (now 30 to 70), the "august 1999" overlap, three near-limit calms, edge density 0.0097. Fixed with a film-wide additive key light, desk seams and creases, and new beats. The overlap auditor was also tightened (clip paths, SVG-only occluders, hidden-point checks) with an 8-frame self-test (`AuditSelfTest`).
+   - Client note between passes: arms should be curved at the shoulder edge. The limb segment's end caps curved inward and left two spikes at the shoulder; both caps now bulge outward. A first attempt bowed the whole upper arm and was undone.
+3. APPROVED (automated): 0 blocker, 0 major, 2 minor (calms of 2.33 s and 2.48 s at s114 and s161.alleged). Overlap audit: 0 frames with issues.
+4. **APPROVED**: camera pushes on both shots, patched. All automated checks PASS (planned cuts excluded): calm 2.05 s, negative space 0.439, edge density 0.0103, palette dE 7.05. Visual scorecard all >= 8.
