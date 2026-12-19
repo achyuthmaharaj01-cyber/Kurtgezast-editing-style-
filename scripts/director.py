@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--mix", default=None, help="final mix wav, for loudness")
     ap.add_argument("--reuse", action="store_true", help="reuse metrics.json + frames.npz in --out")
     ap.add_argument("--first-shot", default="intro", help="id of the first shot (it has no incoming transition)")
+    ap.add_argument("--planned", default=None, help="json list of frames where the edit cuts on purpose (films cut like the "
+                    "reference, e.g. PLANNED_CUTS of the Putin film); a jump within 2 frames of one is not a fault")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -116,8 +118,19 @@ def main():
     rep = (out / "report.md").read_text()
     fails = [ln.split("|")[1].strip() for ln in rep.splitlines() if ln.startswith("|") and ln.rstrip().endswith("FAIL |")]
 
-    # hard cuts
-    for c in m.get("cut_list", []):
+    planned = sorted(json.loads(Path(a.planned).read_text())) if a.planned else []
+
+    def is_planned(fr, before=2, after=2):
+        k = bisect.bisect_left(planned, fr - after)
+        return k < len(planned) and planned[k] <= fr + before
+
+    # hard cuts (planned ones are the edit, not a fault)
+    cuts = m.get("cut_list", [])
+    unplanned = [c for c in cuts if not is_planned(c["frame"])]
+    if planned:
+        if not unplanned:
+            fails = [x for x in fails if x != "hard_cuts"]
+    for c in unplanned:
         note("Blocker", "hard cut", c["frame"], f"one-frame jump (histogram {c['jump']})",
              "replace with a transition or ease the change over 14+ frames")
 
@@ -143,7 +156,7 @@ def main():
             j = i
             while j < n and hd[j] > thr_h * 0.5:
                 j += 1
-            if hd[i:j].sum() > 0.6 and d[i:j].mean() > 1.5 and j - i < 10:
+            if hd[i:j].sum() > 0.6 and d[i:j].mean() > 1.5 and j - i < 10 and not is_planned(i, 3, 10):
                 g0, g1 = float(grey[max(0, i - 3)]), float(grey[min(n - 1, j + 2)])
                 spikes = sum(1 for q in range(i, j) if hd[q] > 0.3 and hd[max(0, q - 1)] < 0.15 and hd[min(n - 1, q + 1)] < 0.15)
                 if abs(g1 - g0) > 6:
@@ -179,6 +192,9 @@ def main():
             i = j
         else:
             i += 1
+
+    if planned and not any(x["kind"].startswith("short change") for x in notes):
+        fails = [x for x in fails if not x.startswith("soft transitions")]
 
     # overlap audit
     if a.audit and Path(a.audit).exists():
