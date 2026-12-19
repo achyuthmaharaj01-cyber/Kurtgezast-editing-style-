@@ -1,0 +1,211 @@
+Every week, more than 900 million people open an AI tool run by a man who owns zero direct shares in the company that built it.
+
+Twenty years ago, that same man dropped out of college to build a phone app almost nobody used.
+
+A few years ago, his own board fired him in a video call. Five days later, he walked back in more powerful than before.
+
+He is not the scientist who invented modern AI. Yet he sits at the center of the biggest technological race of our lifetime.
+
+This is the entire history of Sam Altman.
+
+Our story begins in Clayton, Missouri, a quiet suburb of St. Louis, with a boy named Samuel Harris Altman.
+
+Sam was born in Chicago on April 22nd, 1985, the oldest of four children. When he was four, his family moved to Clayton. His mother, Connie, was a dermatologist. His father, Jerry, was a real estate broker.
+
+At eight years old, Sam got an Apple Macintosh. Most kids played games. Sam took the machine apart to see how it worked, then taught himself to code.
+
+He attended John Burroughs School, a private prep school near St. Louis. Even as a teenager, he stepped straight into tense rooms.
+
+When he was 17, some students protested a National Coming Out Day speaker at the school. Sam stood in front of his classmates and publicly came out as gay, urging the school to stay open and welcoming.
+
+In 2003, he left Missouri to study computer science at Stanford University. He stayed two years. Then an opportunity pulled him out for good.
+
+In the summer of 2005, a tiny startup incubator called Y Combinator launched its very first class.
+
+Sam was just 19 years old. He and his co-founders pitched an app that let you see where your friends were on a map in real time.
+
+Y Combinator said yes. Sam dropped out of Stanford without a degree and went all in.
+
+But there was a massive problem. It was 2005. The first iPhone was still two years away. There was no App Store, and most cell phones were clunky flip phones with tiny screens.
+
+To make location tracking work, Sam had to strike deals directly with giant wireless carriers like Sprint and Verizon.
+
+A 19-year-old college dropout was suddenly sitting across from telecom executives, persuading them to put his software on millions of phones.
+
+The app was called Loopt.
+
+On paper, Loopt looked like a Silicon Valley dream. Sam raised roughly $30 million to $39 million from elite venture firms, including Sequoia Capital and New Enterprise Associates.
+
+In 2008, he even stood on stage at Apple's developer conference to show off Loopt on the brand-new iPhone.
+
+Look closely at what actually happened during those years. Sam was not winning because his software was unbeatable. He was winning because he could walk into a room of older, wealthier power brokers and make them believe in his vision.
+
+That exact skill is still the engine of his career today.
+
+Because in the real world, Loopt struggled to catch on.
+
+People simply did not want to broadcast their live location all day, especially when it drained their phone batteries.
+
+Behind the scenes, tensions grew. Reporting later noted that Loopt's board even discussed removing Sam as CEO twice, though his supporters insisted those talks were never serious.
+
+By 2012, the app had stalled. In March of that year, a fintech company called Green Dot bought Loopt for $43.4 million.
+
+That sounds like a huge payday. It was not. After seven years and tens of millions in investor cash, the sale barely cleared what backers had put in. Green Dot soon shut the app down.
+
+For most founders, a flat exit is the end of the road.
+
+For Sam Altman, it was the launchpad. He walked away with a few million dollars, a network of top investors, and the respect of Y Combinator co-founder Paul Graham.
+
+One month after selling Loopt, in April 2012, Sam made his next move.
+
+He and his brother Jack launched a venture fund called Hydrazine Capital. They raised $21 million, with billionaire Peter Thiel providing most of the money.
+
+Sam invested roughly three-quarters of that fund into Y Combinator startups, grabbing early stakes in future giants like Stripe and Reddit.
+
+He had already joined Y Combinator as a part-time partner in 2011. Then, in February 2014, Paul Graham stepped down as president and handed the keys to Sam Altman.
+
+Sam was just 28 years old.
+
+At Y Combinator, he saw what most founders missed. One startup wasn't the biggest prize. Owning the factory that builds startups was.
+
+He expanded Y Combinator rapidly, pushing it to fund far more companies every year, including hard science and energy startups.
+
+In October 2015, he launched YC Continuity, a $700 million growth fund to keep backing alumni as they grew. He also created YC Research for long-term projects that did not fit a normal startup timeline.
+
+In 2014, he even served as interim CEO of Reddit for eight days during a leadership shakeup. He later invested across multiple rounds, becoming one of Reddit's largest individual shareholders.
+
+By his early thirties, Sam knew nearly every ambitious founder and check writer in Silicon Valley. He was about to use that network on the biggest bet of his life.
+
+In December 2015, a group of tech leaders gathered around a shared fear.
+
+Google had recently bought DeepMind. Many worried one giant corporation could monopolize artificial general intelligence, meaning AI that matches or beats humans at most work.
+
+So Sam Altman, Elon Musk, Greg Brockman, Ilya Sutskever, and top researchers launched a counterweight. They called it OpenAI.
+
+They built it as a nonprofit lab. Its goal was simple: build safe AI for all of humanity, free from the pressure of profits.
+
+Backers pledged $1 billion at launch. In reality, OpenAI later said it received only about $130 million in nonprofit donations, including less than $45 million from Musk.
+
+Then reality collided with ambition.
+
+Training frontier AI required massive supercomputers and oceans of power. Donations could not compete with Google.
+
+In February 2018, Elon Musk left OpenAI's board. Later emails showed Musk had pushed to take control or fold OpenAI into Tesla, which the other founders rejected.
+
+One year later, in March 2019, Sam left Y Combinator to run OpenAI full time as CEO.
+
+That exit remains disputed. Reporting in The Washington Post claimed YC partners pushed him out over trust concerns. In May 2024, Paul Graham publicly denied that YC fired Sam, saying partners simply asked him to choose between YC and OpenAI.
+
+Three days after leaving YC, on March 11th, 2019, Sam unveiled a radical business-model turn.
+
+OpenAI created a capped-profit subsidiary. Investors could now buy in, with early returns capped at 100 times their money. Anything above that belonged to the nonprofit, which kept control of the board.
+
+In July 2019, Sam closed a $1 billion deal with Microsoft, locking in the cloud supercomputers OpenAI needed.
+
+That tension between nonprofit mission and commercial scale still defines OpenAI today.
+
+For the next three years, OpenAI poured Microsoft's computing power into scaling up its language models.
+
+While rivals like Google kept their strongest chatbots inside research labs, Sam pushed to put tools directly into the public's hands.
+
+On November 30th, 2022, OpenAI quietly posted a simple web chat box online as a research preview. Its name was ChatGPT.
+
+Nobody inside OpenAI expected what happened next.
+
+In five days, ChatGPT crossed one million users. In two months, it reached an estimated 100 million monthly users. Analysts at UBS said they could not recall a faster growth ramp for any consumer internet app.
+
+Google scrambled. Microsoft poured in another $10 billion in January 2023.
+
+Overnight, Sam Altman went from Silicon Valley insider to the global face of artificial intelligence.
+
+As OpenAI surged, Sam wasn't just running one company. He was building an investment empire around every bottleneck an AI future would create.
+
+Over his career, he backed more than 400 companies.
+
+AI data centers need vast amounts of clean power. So Sam invested more than $375 million into nuclear fusion startup Helion Energy. He also chaired nuclear fission firm Oklo until stepping down in April 2025 to avoid conflicts of interest.
+
+AI could flood the internet with bots. So in 2019, he co-founded Tools for Humanity, the firm behind Worldcoin, now called World. Its silver orbs scan human irises to verify real people online.
+
+He also backed longevity startup Retro Biosciences and held a major early stake in Reddit, which went public in 2024.
+
+Here is the paradox that stunned Wall Street. For years, Sam held no direct equity in OpenAI and took a modest salary of around $76,000 a year. Yet his outside bets made him a multi-billionaire, with Forbes estimating his net worth at over $3 billion by 2026.
+
+If you enjoy deep-dive business stories like this, subscribe to [CHANNEL NAME] so you never miss the next full history.
+
+At the exact moment Sam looked untouchable, the ground beneath him began to crack.
+
+Outside OpenAI, competition turned fierce. Former OpenAI researchers worried about safety had left to form Anthropic. Google poured billions into Gemini. Elon Musk launched xAI.
+
+Inside OpenAI, a sharper divide opened.
+
+In a 2019 staff email later reported by The Atlantic, Sam described the company as having competing tribes. One side wanted to slow down for safety research. The other pushed to ship faster and raise bigger capital.
+
+By late 2023, Sam was pitching Middle Eastern funds on AI chips and courting former Apple design chief Jony Ive on new hardware.
+
+To several nonprofit board members, Sam was moving too fast and telling different people different things. On a quiet Friday in November, they pulled the plug.
+
+On November 17th, 2023, just after noon Pacific time, Sam Altman joined a video call with OpenAI's nonprofit board.
+
+They fired him on the spot.
+
+In a blunt blog post, the board said Sam had not been consistently candid in his communications, hindering their ability to oversee the company.
+
+The tech world froze. Microsoft reportedly learned of the firing just one minute before the public announcement. OpenAI president Greg Brockman quit hours later in protest.
+
+Over the chaotic weekend, OpenAI cycled through two interim CEOs while investors scrambled to bring Sam back.
+
+Late Sunday night, Microsoft CEO Satya Nadella pulled off a stunning countermove. He hired Sam Altman and Greg Brockman to lead a new Microsoft AI team, with room for any OpenAI employee who followed.
+
+On Monday morning, the staff revolted.
+
+Roughly 95 percent of OpenAI's 770 employees signed an open letter threatening to quit unless the board resigned and reinstated Sam. Even chief scientist Ilya Sutskever, who had voted Sam out days earlier, signed the letter and apologized.
+
+Without its researchers, OpenAI was an empty shell.
+
+Late on November 21st, 2023, just five days after being ousted, Sam returned as CEO with a new board. Just five days.
+
+The old board thought it controlled OpenAI because it held the legal charter. In reality, the company belonged to the people who believed in Sam.
+
+In March 2024, an outside investigation found that while the prior board acted within its authority, Sam's conduct did not mandate removal. He rejoined the board, and the era of restraint ended.
+
+In January 2025, Sam stood at the White House beside President Donald Trump, Oracle's Larry Ellison, and SoftBank's Masayoshi Son. Together they unveiled Stargate, a planned $500 billion project to build AI data centers across America.
+
+In May 2025, OpenAI agreed to buy Jony Ive's hardware startup io in a $6.5 billion deal. Their goal was a new generation of AI devices, though the first launch was later delayed to 2027.
+
+Then came the corporate overhaul Sam had chased for years. In October 2025, OpenAI restructured into a public benefit corporation, lifting the old profit cap. Microsoft took a 27 percent stake, while the nonprofit OpenAI Foundation kept governance control and a 26 percent stake worth roughly $130 billion.
+
+By early 2026, ChatGPT had passed 900 million weekly users. In March 2026, OpenAI closed a $122 billion funding round at an $852 billion valuation. It filed confidential IPO paperwork that June before signaling a listing could wait until 2027.
+
+Yet the math stayed breathtakingly risky. Even with revenue surging into the tens of billions in 2026, reporting in December 2026 projected OpenAI's annual cash burn would hit $45 billion.
+
+But the story isn't all record valuations and global hype.
+
+In May 2024, co-founder Ilya Sutskever left to start a safety-focused lab. Days later, alignment co-lead Jan Leike resigned, writing that OpenAI's safety culture and processes had taken a backseat to shiny products. Chief Technology Officer Mira Murati left that September.
+
+Sam thanked them and acknowledged publicly that OpenAI had much more safety work to do.
+
+That same May, actress Scarlett Johansson accused OpenAI of creating a ChatGPT voice called Sky that sounded eerily similar to hers. She said she had twice declined Sam's offers to license her voice. OpenAI paused Sky, apologized for poor communication, and insisted a different actress was hired before Sam reached out.
+
+Meanwhile, publishers like The New York Times sued over copyrighted training data, and families filed wrongful-death lawsuits over chatbot safety. OpenAI argued that training on public web data is fair use and pointed to ongoing safety updates.
+
+Then came the courtroom clash with his former co-founder. Elon Musk had sued Sam and OpenAI in 2024, accusing them of betraying their nonprofit mission.
+
+In April 2026, Musk and Altman faced off in a California federal trial. On May 18th, 2026, the jury ruled for Sam Altman and OpenAI, finding Musk had waited too long to sue.
+
+Even after that win, an April 2026 report in The New Yorker revived old doubts. It described a roughly 70-page internal dossier compiled before his 2023 ouster alleging a pattern of candor issues.
+
+So, think about what Sam Altman really is.
+
+He started with a college dropout's phone app that almost nobody used.
+
+He rose by turning a startup school into Silicon Valley's greatest dealmaking factory.
+
+He transformed a small nonprofit lab into a platform used by over 900 million people every week.
+
+He survived a boardroom coup in five days flat.
+
+And he built a multi-billion-dollar fortune while owning zero direct shares in the company that made him famous.
+
+Sam Altman never built his empire on code alone. He built it on conviction, persuading the world to bet hundreds of billions of dollars on the future he sees.
+
+And that is the entire history of Sam Altman.

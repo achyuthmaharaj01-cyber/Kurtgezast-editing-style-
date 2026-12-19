@@ -1,0 +1,309 @@
+{
+  "cut_threshold": 0.3,
+  "soft_threshold": 0.06,
+  "num_shots": 23,
+  "num_cuts": 22,
+  "cuts_per_minute": 17.55,
+  "avg_shot_sec": 3.27,
+  "median_shot_sec": 2.133,
+  "shortest_shot_sec": 0.833,
+  "longest_shot_sec": 12.7,
+  "hard_cut_ratio": 1.0,
+  "median_soft_transition_frames_at_60fps": 0,
+  "cuts": [
+    {
+      "time": 2.467,
+      "score": 0.331,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 12.2,
+      "score": 0.304,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 18.067,
+      "score": 0.315,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 21.267,
+      "score": 0.335,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 33.967,
+      "score": 0.335,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 43.3,
+      "score": 0.506,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 45.533,
+      "score": 0.303,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 48.533,
+      "score": 0.738,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 50.9,
+      "score": 0.331,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 54.9,
+      "score": 0.346,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 56.2,
+      "score": 0.332,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 57.967,
+      "score": 0.414,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 59.3,
+      "score": 0.311,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 60.133,
+      "score": 0.301,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 60.967,
+      "score": 0.454,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 62.233,
+      "score": 0.384,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 63.933,
+      "score": 0.35,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 67.9,
+      "score": 0.454,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 69.3,
+      "score": 0.434,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 70.6,
+      "score": 0.37,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 72.733,
+      "score": 0.407,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    },
+    {
+      "time": 74.1,
+      "score": 0.494,
+      "transition_frames_src": 1,
+      "transition_frames_at_60fps": 2,
+      "kind_guess": "hard_cut"
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 2.467,
+      "duration": 2.467
+    },
+    {
+      "index": 1,
+      "start": 2.467,
+      "end": 12.2,
+      "duration": 9.733
+    },
+    {
+      "index": 2,
+      "start": 12.2,
+      "end": 18.067,
+      "duration": 5.867
+    },
+    {
+      "index": 3,
+      "start": 18.067,
+      "end": 21.267,
+      "duration": 3.2
+    },
+    {
+      "index": 4,
+      "start": 21.267,
+      "end": 33.967,
+      "duration": 12.7
+    },
+    {
+      "index": 5,
+      "start": 33.967,
+      "end": 43.3,
+      "duration": 9.333
+    },
+    {
+      "index": 6,
+      "start": 43.3,
+      "end": 45.533,
+      "duration": 2.233
+    },
+    {
+      "index": 7,
+      "start": 45.533,
+      "end": 48.533,
+      "duration": 3.0
+    },
+    {
+      "index": 8,
+      "start": 48.533,
+      "end": 50.9,
+      "duration": 2.367
+    },
+    {
+      "index": 9,
+      "start": 50.9,
+      "end": 54.9,
+      "duration": 4.0
+    },
+    {
+      "index": 10,
+      "start": 54.9,
+      "end": 56.2,
+      "duration": 1.3
+    },
+    {
+      "index": 11,
+      "start": 56.2,
+      "end": 57.967,
+      "duration": 1.767
+    },
+    {
+      "index": 12,
+      "start": 57.967,
+      "end": 59.3,
+      "duration": 1.333
+    },
+    {
+      "index": 13,
+      "start": 59.3,
+      "end": 60.133,
+      "duration": 0.833
+    },
+    {
+      "index": 14,
+      "start": 60.133,
+      "end": 60.967,
+      "duration": 0.834
+    },
+    {
+      "index": 15,
+      "start": 60.967,
+      "end": 62.233,
+      "duration": 1.266
+    },
+    {
+      "index": 16,
+      "start": 62.233,
+      "end": 63.933,
+      "duration": 1.7
+    },
+    {
+      "index": 17,
+      "start": 63.933,
+      "end": 67.9,
+      "duration": 3.967
+    },
+    {
+      "index": 18,
+      "start": 67.9,
+      "end": 69.3,
+      "duration": 1.4
+    },
+    {
+      "index": 19,
+      "start": 69.3,
+      "end": 70.6,
+      "duration": 1.3
+    },
+    {
+      "index": 20,
+      "start": 70.6,
+      "end": 72.733,
+      "duration": 2.133
+    },
+    {
+      "index": 21,
+      "start": 72.733,
+      "end": 74.1,
+      "duration": 1.367
+    },
+    {
+      "index": 22,
+      "start": 74.1,
+      "end": 75.209,
+      "duration": 1.109
+    }
+  ]
+}

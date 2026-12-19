@@ -1,0 +1,50 @@
+{
+ "approved": false,
+ "fails": [
+  "longest_calm_s"
+ ],
+ "notes": [
+  {
+   "severity": "Major",
+   "kind": "calm",
+   "frame": 7982,
+   "time": "02:13.03",
+   "shot": "carriers",
+   "local": 481,
+   "sentence": 34,
+   "text": "A 19-year-old college dropout was suddenly sitting across from telecom executives, persuading them to put his software on millions of phones.",
+   "what": "4.07 s without a notable visual change",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"college\" (s34), \"dropout\" (s34), \"suddenly\" (s34), \"sitting\" (s34)",
+   "length_s": 4.07,
+   "end_frame": 8226
+  },
+  {
+   "severity": "Major",
+   "kind": "calm",
+   "frame": 44602,
+   "time": "12:23.37",
+   "shot": "restructure",
+   "local": 122,
+   "sentence": 157,
+   "text": "Then came the corporate overhaul Sam had chased for years.",
+   "what": "3.98 s without a notable visual change",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"chased\" (s157), \"years\" (s157), \"October\" (s158), \"2025\" (s158)",
+   "length_s": 3.98,
+   "end_frame": 44841
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 16033,
+   "time": "04:27.22",
+   "shot": "factory",
+   "local": 148,
+   "sentence": 63,
+   "text": "At Y Combinator, he saw what most founders missed.",
+   "what": "2.40 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"missed\" (s63), \"startup\" (s64)",
+   "length_s": 2.4,
+   "end_frame": 16177
+  }
+ ]
+}
