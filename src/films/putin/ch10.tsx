@@ -37,7 +37,7 @@ const Magnifier: React.FC<{ r?: number; id: string; children?: React.ReactNode; 
 );
 
 /** a ballot paper (no real party names): three boxes, one ticked. Origin = top-left. */
-const Ballot: React.FC<{ smudge?: boolean }> = ({ smudge = false }) => (
+export const Ballot: React.FC<{ smudge?: boolean }> = ({ smudge = false }) => (
   <g>
     <rect x={10} y={14} width={520} height={680} rx={6} fill={P.contact} opacity={0.25} />
     <rect width={520} height={680} rx={6} fill="#F6F2E8" />
@@ -55,7 +55,7 @@ const Ballot: React.FC<{ smudge?: boolean }> = ({ smudge = false }) => (
 );
 
 /** Moscow square in winter: facades, a cathedral, the crowd with white ribbons. */
-const snowSquare = (f: number, id: string): Planes => ({
+export const snowSquare = (f: number, id: string): Planes => ({
   bg: "#5A6A86",
   far: (
     <g>
@@ -265,7 +265,7 @@ const warshipsBay = (f: number, id: string): Planes => ({
 });
 
 /** Donbas-style steppe: slag-heap cones, smoke plumes; no people. */
-const steppe = (f: number, id: string): Planes => ({
+export const steppe = (f: number, id: string): Planes => ({
   bg: "#4A3A3A",
   far: (
     <g>
@@ -288,7 +288,7 @@ const steppe = (f: number, id: string): Planes => ({
   mid: <path d="M-1400,900 Q960,860 3800,920 L3800,1600 L-1400,1600 Z" fill="#7A6A3A" />,
 });
 
-const Crate: React.FC<{ s?: number; color?: string; seed?: number }> = ({ s = 1, color = "#A8743A", seed = 1 }) => (
+export const Crate: React.FC<{ s?: number; color?: string; seed?: number }> = ({ s = 1, color = "#A8743A", seed = 1 }) => (
   <g transform={`scale(${s})`}>
     <rect x={-160} y={-220} width={320} height={220} rx={8} fill={color} />
     {[0, 1, 2].map((i) => <rect key={i} x={-160} y={-210 + i * 72} width={320} height={10} fill={shade(color, -0.2)} />)}

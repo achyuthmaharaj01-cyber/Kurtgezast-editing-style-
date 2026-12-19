@@ -137,7 +137,7 @@ const flashback = (f: number, id: string, opt: { night?: number; sun?: number } 
   };
 };
 
-const factory = (f: number, id: string): Planes => ({
+export const factory = (f: number, id: string): Planes => ({
   bg: "#3A2E26",
   far: (
     <g>

@@ -108,7 +108,7 @@ const theatre = (f: number, id: string, police: number): Planes => ({
   ),
 });
 
-const Candle: React.FC<{ x: number; y: number; f: number; h?: number; seed?: number }> = ({ x, y, f, h = 60, seed = 1 }) => (
+export const Candle: React.FC<{ x: number; y: number; f: number; h?: number; seed?: number }> = ({ x, y, f, h = 60, seed = 1 }) => (
   <g transform={`translate(${x},${y})`}>
     <rect x={-12} y={-h} width={24} height={h} rx={4} fill="#F2E3C6" />
     <ellipse cx={0} cy={-h - 16 + Math.sin(f / 4 + seed)} rx={7} ry={15} fill="#FFB25A" />
@@ -117,7 +117,7 @@ const Candle: React.FC<{ x: number; y: number; f: number; h?: number; seed?: num
   </g>
 );
 
-const Flowers: React.FC<{ x: number; y: number; seed?: number; s?: number; rot?: number }> = ({ x, y, seed = 1, s = 1, rot }) => (
+export const Flowers: React.FC<{ x: number; y: number; seed?: number; s?: number; rot?: number }> = ({ x, y, seed = 1, s = 1, rot }) => (
   <g transform={`translate(${x},${y}) rotate(${rot ?? (rand(seed, 2) - 0.5) * 40}) scale(${s})`}>
     <path d="M0,0 L-30,-110 L30,-110 Z" fill="#E8E2D6" />
     {Array.from({ length: 5 }, (_, i) => <circle key={i} cx={-24 + i * 12} cy={-120 - (i % 2) * 14} r={14} fill={["#C0392B", "#E8E2D6", "#E0A458", "#C0392B", "#F2D98C"][(i + seed) % 5]} />)}

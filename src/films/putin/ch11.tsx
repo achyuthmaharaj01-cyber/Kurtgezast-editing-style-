@@ -25,7 +25,7 @@ const UA_RED = "#C1440E";
 
 // ------------------------------------------------------------------ kit
 /** A wall calendar page (origin = centre). */
-const Calendar: React.FC<{ day: string; month: string; year: string; w?: number; color?: string }> = ({ day, month, year, w = 420, color = C.red }) => {
+export const Calendar: React.FC<{ day: string; month: string; year: string; w?: number; color?: string }> = ({ day, month, year, w = 420, color = C.red }) => {
   const h = w * 1.15;
   return (
     <g>
