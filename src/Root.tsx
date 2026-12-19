@@ -13,6 +13,7 @@ import { PutinCastSheet } from "./films/putin/CastSheet";
 import { PutinFilm, PUTIN_FRAMES } from "./films/putin/PutinFilm";
 import { AltmanFilm, ALTMAN_FRAMES } from "./films/altman/AltmanFilm";
 import { CharacterSheet } from "./films/CharacterSheet";
+import { AuditSelfTest } from "./films/AuditSelfTest";
 import { ClockmakerFilm, CLOCKMAKER_FRAMES } from "./films/clockmaker/ClockmakerFilm";
 
 ensureFonts();
@@ -31,6 +32,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AltmanCast" component={AltmanCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="ElonCast" component={ElonCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="JensenCast" component={JensenCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="AuditSelfTest" component={AuditSelfTest} durationInFrames={8} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={480} fps={FPS} width={W} height={H} />
   </>
 );

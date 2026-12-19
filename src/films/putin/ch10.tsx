@@ -28,7 +28,8 @@ const Magnifier: React.FC<{ r?: number; id: string; children?: React.ReactNode; 
     <clipPath id={`${id}-l`}><circle r={r} /></clipPath>
     <g clipPath={`url(#${id}-l)`}>
       <circle r={r} fill="#F6EEDC" />
-      <g transform={`scale(${zoom}) translate(${-cx},${-cy})`}>{children}</g>
+      {/* the lens shows a picture of what lies under it, not new layout */}
+      <g data-audit-picture="1" transform={`scale(${zoom}) translate(${-cx},${-cy})`}>{children}</g>
       <circle r={r} fill="#BFE0F0" opacity={0.18} />
       <ellipse cx={-r * 0.35} cy={-r * 0.4} rx={r * 0.35} ry={r * 0.18} fill="#FFFFFF" opacity={0.35} transform={`rotate(-30,${-r * 0.35},${-r * 0.4})`} />
     </g>

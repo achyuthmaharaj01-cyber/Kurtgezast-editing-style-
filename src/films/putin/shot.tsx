@@ -27,7 +27,7 @@ export const Shot: React.FC<{
   depths?: [number, number, number, number];
   children?: React.ReactNode;
 }> = ({ f, k, id, bg = "#000", far, back, mid, fg, near, air, dof = 0, focus = 1, float = 1, depths = [0.25, 0.7, 0.9, 1.35], children }) => (
-  <AbsoluteFill style={{ background: bg }}>
+  <AbsoluteFill style={{ background: bg }} data-cam-moving={camSpeed(k, f) > 0.25 ? "1" : "0"}>
     <Camera f={f} k={k} id={id} dof={dof} focus={focus} float={float}>
       {far && <Layer depth={depths[0]} name="far">{far}</Layer>}
       {back && <Layer depth={depths[1]} name="back">{back}</Layer>}
@@ -43,6 +43,13 @@ export const Shot: React.FC<{
     )}
   </AbsoluteFill>
 );
+
+/** On-screen camera speed in px per frame (pan scaled by zoom, plus zoom change across the frame). */
+const camSpeed = (k: CamKeys, f: number) => {
+  const at = (g: number) => [k.x ? keys(g, k.x) : 0, k.y ? keys(g, k.y) : 0, k.z ? keys(g, k.z) : 1];
+  const [x0, y0, z0] = at(f), [x1, y1, z1] = at(f + 1);
+  return Math.hypot((x1 - x0) * z1, (y1 - y0) * z1) + Math.abs(z1 - z0) * 1100;
+};
 
 export type V3 = [number, number, number];
 /** Slow camera from framing a to framing b over the beat (world point x, y at zoom z). */

@@ -164,6 +164,16 @@ steps below are the tools the director uses at gates 3 to 6.
    - world text sliding past the edge during a camera move;
    - motion that only passes behind something.
 
+   The audit measures text as drawn. It counts only the part its clip-paths let through (rolling
+   digits, wipes, torn halves) and skips text hidden under an opaque shape painted later (a peeling
+   calendar page). Two words only overlap if some point hits both. A shot that marks its root
+   `data-cam-moving="1"` (the Putin `Shot` does this from its camera keys) may let world text cross
+   the edge. Wrap images of whole scenes (a recalled page, a magnifier's lens) in `data-audit-picture`.
+   After changing `OverlapAudit.tsx`, run its regression test; it must flag exactly frames 0, 3, 4, 6, 7:
+   ```bash
+   node scripts/audit.mjs AuditSelfTest out/audit_selftest.json 1 0 7 1
+   ```
+
    Then rerun with every 15th frame. A 12-minute film takes about 10 minutes on 4 workers.
 4. When the stills pass, full render:
    ```bash

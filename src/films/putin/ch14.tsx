@@ -120,7 +120,7 @@ export const CH14: Beats = {
             const t = E.outBack(clamp((lf - 6 - i * 12) / 26));
             const sc = 0.34;
             return (
-              <div key={id} style={{ position: "absolute", left: 960 - 960 * sc + x, top: 540 - 540 * sc + y + (1 - t) * 900, width: 1920, height: 1080, transform: `rotate(${rot}deg) scale(${sc})`, transformOrigin: "0 0", opacity: clamp(t * 2) }}>
+              <div key={id} data-audit-picture="1" style={{ position: "absolute", left: 960 - 960 * sc + x, top: 540 - 540 * sc + y + (1 - t) * 900, width: 1920, height: 1080, transform: `rotate(${rot}deg) scale(${sc})`, transformOrigin: "0 0", opacity: clamp(t * 2) }}>
                 <div style={{ position: "absolute", inset: -36, background: "#FFF8EE", borderRadius: 30, boxShadow: "0 30px 60px rgba(80,40,50,0.35)" }} />
                 <AbsoluteFill style={{ overflow: "hidden", borderRadius: 12 }}>
                   <AbsoluteFill style={{ filter: PASTEL }}>{replay(id, of + lf * 0.3)}</AbsoluteFill>

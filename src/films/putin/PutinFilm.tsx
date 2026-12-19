@@ -81,8 +81,8 @@ export const PutinFilm: React.FC<{ audit?: boolean }> = () => {
         </svg>
         {/* film-wide key light: a soft pool from the upper left falling into shade at the lower right,
             so flat backgrounds read as lit space rather than empty colour */}
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 75% at 30% 20%, rgba(255,246,232,0.08) 0%, rgba(255,246,232,0.052) 25%, rgba(255,246,232,0.028) 50%, rgba(255,246,232,0.01) 75%, rgba(255,246,232,0) 100%)" }} />
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 95% 95% at 30% 20%, rgba(14,11,16,0) 37%, rgba(14,11,16,0.15) 100%)" }} />
+        <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse 75% 75% at 30% 20%, rgba(255,246,232,0.08) 0%, rgba(255,246,232,0.052) 25%, rgba(255,246,232,0.028) 50%, rgba(255,246,232,0.01) 75%, rgba(255,246,232,0) 100%)" }} />
+        <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse 95% 95% at 30% 20%, rgba(14,11,16,0) 37%, rgba(14,11,16,0.15) 100%)" }} />
         <Finish f={F} vignette={0.3} inner={45} grain={0.045} />
         <OverlapAudit />
       </AbsoluteFill>

@@ -508,7 +508,7 @@ export const CH02: Beats = {
         <g transform="translate(560,320)">
           <YearCard year={String(years[Math.min(years.length - 1, idx + 1)])} w={320} h={360} color={O.red} />
           {idx < years.length - 1 && (
-            <g transform={`translate(0,${-peel * 40}) rotate(${-peel * 70},0,0)`} opacity={1 - peel}>
+            <g transform={`translate(0,${-peel * 40}) rotate(${-peel * 70},0,0)`} opacity={1 - clamp((peel - 0.55) / 0.45)}>
               <YearCard year={String(years[idx])} w={320} h={360} color={O.red} />
             </g>
           )}
