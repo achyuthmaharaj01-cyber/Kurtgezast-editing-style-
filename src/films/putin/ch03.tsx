@@ -76,7 +76,7 @@ const berlinSplit = (f: number, id: string): Planes => ({
   ),
 });
 
-const monument = (f: number, id: string, opt: { frost?: number; year?: string; strings?: number } = {}): Planes => {
+export const monument = (f: number, id: string, opt: { frost?: number; year?: string; strings?: number } = {}): Planes => {
   const { frost = 0, year, strings = 0 } = opt;
   const stone = frost ? "#7E8C9E" : "#4E5868";
   return {
@@ -185,7 +185,7 @@ const villa = (f: number, id: string, opt: { crowd?: number; torch?: number } = 
 });
 
 /** a crowd of glyph citizens with candles and torches. */
-const CandleCrowd: React.FC<{ f: number; x0: number; x1: number; y: number; rows?: number; s?: number; advance?: number; seed?: number; o?: number }> = ({ f, x0, x1, y, rows = 3, s = 1, advance = 0, seed = 1, o = 1 }) => (
+export const CandleCrowd: React.FC<{ f: number; x0: number; x1: number; y: number; rows?: number; s?: number; advance?: number; seed?: number; o?: number }> = ({ f, x0, x1, y, rows = 3, s = 1, advance = 0, seed = 1, o = 1 }) => (
   <g opacity={o}>
     {Array.from({ length: rows }, (_, j) => {
       const n = Math.round((x1 - x0) / (60 * s));

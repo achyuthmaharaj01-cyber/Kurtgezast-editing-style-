@@ -16,7 +16,7 @@ const U = CH.understood;
 const SB = CH.setback;
 
 // ------------------------------------------------------------------ sets
-const kremlinOffice = (f: number, id: string, opt: { tv?: number; dim?: number } = {}): Planes => {
+export const kremlinOffice = (f: number, id: string, opt: { tv?: number; dim?: number } = {}): Planes => {
   const { tv = 0, dim = 0 } = opt;
   return {
     bg: "#2A1A14",
@@ -68,7 +68,7 @@ const Cityline: React.FC = () => (
   </g>
 );
 
-const BigDesk: React.FC<{ w?: number; pills?: boolean }> = ({ w = 1100, pills = false }) => (
+export const BigDesk: React.FC<{ w?: number; pills?: boolean }> = ({ w = 1100, pills = false }) => (
   <g>
     <ellipse cx={0} cy={250} rx={w * 0.55} ry={30} fill={P.contact} opacity={0.35} />
     <rect x={-w / 2} y={0} width={w} height={36} rx={8} fill="#5A3A24" />
@@ -140,7 +140,7 @@ const street90s = (f: number, id: string, opt: { dusk?: number } = {}): Planes =
   };
 };
 
-const Car: React.FC<{ color?: string; dent?: boolean; s?: number }> = ({ color = "#7A8A9A", dent = true, s = 1 }) => (
+export const Car: React.FC<{ color?: string; dent?: boolean; s?: number }> = ({ color = "#7A8A9A", dent = true, s = 1 }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={8} rx={320} ry={20} fill={P.contact} opacity={0.4} />
     <path d="M-300,-30 L-290,-110 L-170,-120 L-100,-210 L130,-210 L200,-120 L300,-100 L310,-30 Z" fill={color} />
@@ -207,7 +207,7 @@ const stairPos = (i: number, u: number) => {
   return { x: x0 + dir * (s * 84 + 20), y: 940 - i * 620 - Math.ceil(s) * 52, facing: dir as 1 | -1 };
 };
 
-const pressRoom = (f: number, id: string): Planes => ({
+export const pressRoom = (f: number, id: string): Planes => ({
   bg: "#2E3440",
   far: <g><rect x={-1200} y={-800} width={4600} height={2400} fill="#4A5260" /><Bloom id={`${id}-l`} x={960} y={200} r={1000} color="#E8F0FF" o={0.3} /></g>,
   back: (

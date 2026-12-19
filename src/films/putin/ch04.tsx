@@ -15,7 +15,7 @@ import { Citizen, CITIZEN_COLORS, HAIRS, InsertHand } from "./things";
 const S4 = CH.setback;
 
 // ------------------------------------------------------------------ kit
-const RainAir: React.FC<{ f: number; n?: number; o?: number; seed?: number }> = ({ f, n = 120, o = 0.35, seed = 4 }) => (
+export const RainAir: React.FC<{ f: number; n?: number; o?: number; seed?: number }> = ({ f, n = 120, o = 0.35, seed = 4 }) => (
   <g opacity={o}>
     {Array.from({ length: n }, (_, i) => {
       const sp = 26 + rand(i, seed) * 14;
@@ -26,7 +26,7 @@ const RainAir: React.FC<{ f: number; n?: number; o?: number; seed?: number }> = 
   </g>
 );
 
-const Tank: React.FC<{ f: number; s?: number; color?: string; seed?: number; crowd?: number }> = ({ f, s = 1, color = "#5A6447", seed = 1, crowd = 0 }) => (
+export const Tank: React.FC<{ f: number; s?: number; color?: string; seed?: number; crowd?: number }> = ({ f, s = 1, color = "#5A6447", seed = 1, crowd = 0 }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={6} rx={330} ry={26} fill={P.contact} opacity={0.4} />
     <rect x={-320} y={-90} width={640} height={90} rx={44} fill={shade(color, -0.25)} />
@@ -148,7 +148,7 @@ const smolny = (f: number, id: string, opt: { night?: number; window?: React.Rea
   };
 };
 
-const hall = (f: number, id: string, opt: { port?: boolean } = {}): Planes => ({
+export const hall = (f: number, id: string, opt: { port?: boolean } = {}): Planes => ({
   bg: "#2E3440",
   far: (
     <g>
@@ -200,7 +200,7 @@ const DeskFlag: React.FC<{ id: FlagId; x: number; y: number; f: number; s?: numb
   </g>
 );
 
-const LongTable: React.FC<{ x0: number; x1: number; y: number; cloth?: string }> = ({ x0, x1, y, cloth = "#3E5A4A" }) => (
+export const LongTable: React.FC<{ x0: number; x1: number; y: number; cloth?: string }> = ({ x0, x1, y, cloth = "#3E5A4A" }) => (
   <g>
     <rect x={x0} y={y} width={x1 - x0} height={30} rx={8} fill={shade(cloth, 0.15)} />
     <rect x={x0} y={y + 30} width={x1 - x0} height={240} fill={cloth} />
