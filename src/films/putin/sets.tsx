@@ -296,6 +296,14 @@ export const deskTop = (f: number, id: string, opt: { wood?: string; leather?: s
 
 export const clampO = clamp;
 
+/** A camera flash or flicker as a smooth envelope (0..1): eased rise over `rise` frames, then an
+ * exponential fall. Repeats every `period` frames. Never a one-frame step. */
+export const pulse = (f: number, period: number, offset = 0, rise = 6, decay = 12) => {
+  const t = (((f + offset) % period) + period) % period;
+  if (t < rise) { const u = t / rise; return u * u * (3 - 2 * u); }
+  return Math.exp(-(t - rise) / decay);
+};
+
 // ------------------------------------------------------------------ the wall map (motif B)
 export const USSR = ["643", "804", "112", "398", "860", "795", "417", "762", "268", "051", "031", "498", "440", "428", "233"];
 export const ussrFill = (color: string) => Object.fromEntries(USSR.map((id) => [id, color]));

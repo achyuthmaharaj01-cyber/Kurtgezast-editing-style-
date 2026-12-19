@@ -8,7 +8,7 @@ import { COMMANDER, COLLEAGUE, P4, P4coat, STASI, VOTER } from "./cast";
 import { Globe, PLACE, gview, mapProjector } from "./globe";
 import { CH, P } from "./palette";
 import { PillCharacter, pillHead } from "./rig";
-import { Crack, Planes, crackPaths, deskTop, mapWall, ussrFill } from "./sets";
+import { Crack, Planes, crackPaths, deskTop, mapWall, pulse, ussrFill } from "./sets";
 import { OfficeDesk, dresdenOffice } from "./ch01";
 import { Bloom, Dossier, Embers, Floor, Motes2, Plate, RotaryPhone, Shot, SnowFall, StampMark, TallWindow, VGrad, Wall, Word, YearCard, drift, path, shaken } from "./shot";
 import { Citizen, CITIZEN_COLORS, HAIRS, InsertHand } from "./things";
@@ -435,9 +435,12 @@ export const CH03: Beats = {
 
   // then history intervened: the lamp flickers
   s28: (lf, { dur }) => {
-    const S = dresdenOffice(lf, "do28", { light: 0.6 + 0.4 * (Math.sin(lf * 1.3) > 0.3 ? 1 : 0.2) });
+    // the flicker is a smooth dip-and-recover (never a one-frame step)
+    const env = clamp((lf - 16) / 10) * (1 - clamp((lf - 70) / 16));
+    const dip = env * (1 - pulse(lf, 26, 8, 8, 9));
+    const S = dresdenOffice(lf, "do28", { light: 1 - 0.45 * dip });
     const k = drift(dur, [960, 500, 2.1], [960, 490, 2.2]);
-    const fl = lf > 20 && lf < 70 && Math.sin(lf * 1.7) > 0.2 ? 0.35 : 0;
+    const fl = 0.22 * dip;
     return (
       <Shot f={lf} k={k} id="do28" bg={S.bg} far={S.far} back={S.back} mid={S.mid} air={<rect width={1920} height={1080} fill="#000" opacity={fl} />}>
         <PillCharacter d={P4} f={lf} x={900} y={1010} scale={1.6} act={{ seed: 281, expr: [[0, "neutral"], [40, "shocked"], [90, "nervous"]], look: [[0, 0, 0.5], [44, 0.9, -0.3]], turn: [[44, 0.4]] }} />
@@ -726,7 +729,7 @@ export const CH03: Beats = {
       <Shot f={lf} k={k} id="bm35b" bg={S.bg} far={S.far} back={S.back} mid={S.mid}
         air={
           <g>
-            {lf > tB && <rect width={1920} height={1080} fill="#FFB25A" opacity={0.35 * (1 - clamp((lf - tB) / 20))} />}
+            {lf > tB && <rect width={1920} height={1080} fill="#FFB25A" opacity={0.3 * clamp((lf - tB) / 12) * (1 - clamp((lf - tB - 12) / 30))} />}
             {lf > tB && Array.from({ length: 60 }, (_, i) => {
               const t = (lf - tB) / 40;
               const a = rand(i, 2) * Math.PI * 2;

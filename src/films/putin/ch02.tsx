@@ -261,7 +261,7 @@ const dojo = (f: number, id: string): Planes => ({
 
 const cinema = (f: number, id: string, opt: { screen?: number } = {}): Planes => {
   const { screen = 1 } = opt;
-  const flick = 0.9 + 0.1 * noise1(f / 3, 4);
+  const flick = 0.93 + 0.07 * noise1(f / 10, 4);
   return {
     bg: "#121018",
     far: (

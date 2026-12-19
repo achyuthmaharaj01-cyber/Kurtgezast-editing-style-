@@ -7,7 +7,7 @@ import { FlagCloth, FlagDefs } from "./flags";
 import { Globe, PLACE, gview } from "./globe";
 import { CH, P } from "./palette";
 import { PillCharacter, pillHead, stroll } from "./rig";
-import { Planes, corridor, deskTop, kremlinExt, stage } from "./sets";
+import { Planes, corridor, deskTop, kremlinExt, pulse, stage } from "./sets";
 import { Callout } from "./callout";
 import { Bloom, Box, Dossier, Floor, Motes2, Plate, Portrait, Shot, VGrad, Wall, Word, YearCard, drift, path, shaken, zAt } from "./shot";
 import { Citizen, CITIZEN_COLORS, GenericBust, HAIRS, InsertHand } from "./things";
@@ -519,7 +519,7 @@ export const CH05: Beats = {
 
   // director of the FSB, July 1998
   s60: (lf, { dur }) => {
-    const k = drift(dur, [960, 540, 1.0], [960, 540, 1.08]);
+    const k = path([[0, 960, 540, 1.0], [110, 960, 540, 1.03, E.inOutSine], [165, 960, 520, 1.15, E.inOutCubic], [dur, 960, 515, 1.18, E.inOutSine]]);
     const pop = tween(lf, 40, 56, 0, 1, E.outBack);
     const turn = lf * 9;
     return (
@@ -652,9 +652,9 @@ export const CH05: Beats = {
   "s62.named": (lf, { dur }) => {
     const S = kremlinOffice(lf, "ko62n", { tv: 1 });
     const k = drift(dur, [960, 560, 1.3], [960, 560, 1.38]);
-    const fl = Math.sin(lf / 4 + 1) > 0.9 ? 1 : 0;
+    const fl = pulse(lf, 44, 20, 6, 10);
     return (
-      <Shot f={lf} k={k} id="ko62n" bg={S.bg} far={S.far} back={S.back} mid={S.mid} air={fl ? <rect width={1920} height={1080} fill="#FFFFFF" opacity={0.2} /> : undefined}>
+      <Shot f={lf} k={k} id="ko62n" bg={S.bg} far={S.far} back={S.back} mid={S.mid} air={<rect width={1920} height={1080} fill="#FFFFFF" opacity={0.08 * fl} />}>
         <PillCharacter d={P6} f={lf} x={1060} y={1020} scale={1.4} act={{ seed: 623, expr: [[0, "neutral"]], gest: [[0, "rest"]], look: [[0, 0, 0]], hop: [] }} />
         <PillCharacter d={YELTSIN} f={lf} x={760} y={1020} scale={1.5} act={{ seed: 624, expr: [[0, "joy"]], gest: [[0, "presentL"], [20, "handshake"]], look: [[0, 0.6, 0]], talk: [[0, 70]] }} />
       </Shot>

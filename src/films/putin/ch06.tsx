@@ -8,7 +8,7 @@ import { JOURNALIST, OFFICIAL, OLIG1, OLIG2, OLIG3, P6, VOTER, YELTSIN, YELTSIN_
 import { Globe, LL, PLACE, gview } from "./globe";
 import { CH, P } from "./palette";
 import { PillCharacter } from "./rig";
-import { Crack, Planes, crackPaths, deskTop, mapTable, mapWall, stage, ussrFill } from "./sets";
+import { Crack, Planes, crackPaths, deskTop, mapTable, mapWall, pulse, stage, ussrFill } from "./sets";
 import { BigDesk, kremlinOffice, pressRoom } from "./ch05";
 import { Tank } from "./ch04";
 import { Bloom, Dossier, Embers, Floor, MiniClock, Motes2, Sheet, Shot, StampMark, VGrad, Wall, Word, YearCard, drift, path, shaken } from "./shot";
@@ -267,7 +267,7 @@ export const CH06: Beats = {
   // journalists question the inquiry: corkboard, red string, a question mark
   s69: (lf, { dur }) => {
     const S = stage(lf, "st69", { top: "#2A2430", bottom: "#4A3E46", floor: "#2A2026", cards: ["#3A3040", "#2E2834"], spot: [700, 400], skyline: "none" });
-    const k = drift(dur, [960, 560, 1.12], [960, 560, 1.22]);
+    const k = path([[0, 960, 560, 1.12], [80, 960, 560, 1.15, E.inOutSine], [130, 960, 545, 1.28, E.inOutCubic], [dur, 960, 540, 1.31, E.inOutSine]]);
     const pins = [[1180, 220], [1460, 200], [1300, 420], [1560, 440], [1180, 560]];
     const draw = tween(lf, 20, 150, 0, 1, E.inOutSine);
     return (
@@ -352,11 +352,11 @@ export const CH06: Beats = {
     const S = pressRoom(lf, "pr72");
     const k = drift(dur, [960, 600, 1.15], [960, 560, 1.32]);
     const w = Math.min(1, lf / 50);
-    const fl = (s: number) => Math.sin(lf / 5 + s * 2.1) > 0.95;
+    const fl = (s: number) => pulse(lf, 58, s * 29, 6, 10);
     return (
       <Shot f={lf} k={k} id="pr72" bg={S.bg} far={S.far} back={S.back}
-        air={<g>{[0, 1].map((i) => fl(i) && <rect key={i} width={1920} height={1080} fill="#FFFFFF" opacity={0.16} />)}</g>}
-        fg={<g>{Array.from({ length: 6 }, (_, i) => <g key={i} transform={`translate(${-100 + i * 420},1240)`}><ellipse cx={0} cy={-120} rx={80} ry={90} fill="#14161C" /><path d="M-130,140 Q-130,-20 0,-20 Q130,-20 130,140 Z" fill="#14161C" /><rect x={-60} y={-220} width={120} height={80} rx={10} fill="#22242C" />{fl(i % 2) && <Bloom id={`pr72-f${i}`} x={0} y={-190} r={240} color="#FFFFFF" o={0.9} />}</g>)}</g>}>
+        air={<rect width={1920} height={1080} fill="#FFFFFF" opacity={0.06 * Math.max(fl(0), fl(1))} />}
+        fg={<g>{Array.from({ length: 6 }, (_, i) => <g key={i} transform={`translate(${-100 + i * 420},1240)`}><ellipse cx={0} cy={-120} rx={80} ry={90} fill="#14161C" /><path d="M-130,140 Q-130,-20 0,-20 Q130,-20 130,140 Z" fill="#14161C" /><rect x={-60} y={-220} width={120} height={80} rx={10} fill="#22242C" />{fl(i % 2) > 0.02 && <Bloom id={`pr72-f${i}`} x={0} y={-190} r={220} color="#FFFFFF" o={0.7 * fl(i % 2)} />}</g>)}</g>}>
         <g transform="translate(960,870)">
           {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`rotate(${(i - 4) * 9})`}><rect x={-4} y={-150} width={8} height={140} fill="#1E1E24" /><ellipse cx={0} cy={-156} rx={14} ry={20} fill={["#1E1E24", "#C0392B", "#2F5D8A", "#1E1E24"][i % 4]} /></g>)}
           <rect x={-100} y={0} width={200} height={220} fill="#3A4250" />
@@ -379,7 +379,8 @@ export const CH06: Beats = {
 
   // frail vs decisive: the split diorama
   s73: (lf, { dur }) => {
-    const k = drift(dur, [960, 580, 1.1], [960, 580, 1.18]);
+    // frail (left), then decisive (right): the camera visits each half
+    const k = path([[0, 960, 580, 1.1], [40, 960, 580, 1.12, E.inOutSine], [85, 540, 610, 1.3, E.inOutCubic], [130, 550, 610, 1.32, E.inOutSine], [180, 1380, 610, 1.3, E.inOutCubic], [dur, 1390, 600, 1.33, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="sp73" bg="#141018"
         far={

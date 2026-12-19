@@ -11,7 +11,7 @@ import { Planes, deskTop, mapTable, stage } from "./sets";
 import { BigDesk, kremlinOffice } from "./ch05";
 import { hall } from "./ch04";
 import { Callout } from "./callout";
-import { Bloom, Chandelier, Floor, Motes2, Sheet, Shot, SnowFall, VGrad, Wall, Word, YearCard, drift, shaken, zAt } from "./shot";
+import { Bloom, Chandelier, Floor, Motes2, Sheet, Shot, SnowFall, VGrad, Wall, Word, YearCard, drift, path, shaken, zAt } from "./shot";
 import { Citizen, CITIZEN_COLORS, HAIRS, InsertHand } from "./things";
 
 const B = CH.business;
@@ -274,7 +274,8 @@ export const CH07: Beats = {
 
   // a tiny Kremlin dwarfed by towers and palaces
   s83: (lf, { dur }) => {
-    const k = drift(dur, [960, 600, 1.0], [960, 600, 1.1]);
+    // power drifts out of the Kremlin: the camera drifts out to the governors' halls
+    const k = path([[0, 960, 600, 1.0], [70, 960, 600, 1.03, E.inOutSine], [125, 600, 620, 1.12, E.inOutCubic], [dur, 1480, 620, 1.12, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="kr83" bg="#3A4A6A"
         far={
@@ -375,7 +376,7 @@ export const CH07: Beats = {
   // $12 a barrel in 1998
   s85: (lf, { dur }) => {
     const S = deskTop(lf, "dt85", { wood: "#4A3E34", leather: "#3A2E24" });
-    const k = drift(dur, [960, 540, 1.0], [960, 560, 1.12]);
+    const k = path([[0, 960, 540, 1.0], [80, 960, 545, 1.03, E.inOutSine], [135, 900, 560, 1.22, E.inOutCubic], [dur, 900, 565, 1.26, E.inOutSine]]);
     const sw = 6 * Math.sin(lf / 30);
     return (
       <Shot f={lf} k={k} id="dt85" bg={S.bg} far={S.far} back={S.back}>

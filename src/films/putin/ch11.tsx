@@ -362,7 +362,7 @@ export const CH11: Beats = {
   // a spokesman at a podium, his screen behind
   s140: (lf, { dur }) => {
     const S = pressRoom(lf, "pr140");
-    const k = drift(dur, [960, 600, 1.15], [960, 590, 1.25]);
+    const k = path([[0, 960, 600, 1.15], [90, 960, 598, 1.18, E.inOutSine], [145, 960, 560, 1.36, E.inOutCubic], [dur, 960, 555, 1.4, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="pr140" bg={S.bg} far={S.far} back={S.back}>
         <PillCharacter d={{ ...OFFICIAL, id: "spokes", moustache: "#5A4A3E", hairColor: "#5A4A3E" }} f={lf} x={960} y={920} scale={1.1} act={{ seed: 1401, expr: [[0, "neutral"], [60, "angry"]], gest: [[0, "rest"], [40, "explain"], [120, "rest"], [170, "explainHi"], [230, "rest"]], look: [[0, 0, 0.1]] }} />
@@ -670,7 +670,7 @@ export const CH11: Beats = {
   // a summer field; a smoke trail falls into a distant tree line (no people)
   "s150.prigozhin": (lf, { dur }) => {
     const t = tween(lf, 10, dur - 40, 0, 1, E.inCubic);
-    const k = drift(dur, [960, 540, 1.0], [960, 560, 1.06]);
+    const k = path([[0, 960, 540, 1.0], [70, 960, 545, 1.02, E.inOutSine], [130, 1020, 600, 1.16, E.inOutCubic], [dur, 1060, 620, 1.2, E.inOutSine]]);
     const px = 600 + 700 * t, py = 160 + 600 * t * t;
     return (
       <Shot f={lf} k={k} id="fd150" bg="#9AC0DA"
@@ -692,7 +692,7 @@ export const CH11: Beats = {
   // analysts at a desk with satellite photos and a magnifier
   s151: (lf, { dur }) => {
     const S = stage(lf, "st151", { top: "#22283A", bottom: "#4C566A", floor: "#2E3440", skyline: "none", cards: ["#2A3040", "#252A38"], spotColor: "#DDE6F0" });
-    const k = drift(dur, [960, 600, 1.15], [960, 600, 1.22]);
+    const k = path([[0, 960, 600, 1.15], [70, 960, 600, 1.17, E.inOutSine], [120, 960, 580, 1.3, E.inOutCubic], [dur, 960, 575, 1.33, E.inOutSine]]);
     return (
       <Shot f={lf} k={k} id="st151" bg={S.bg} far={S.far} back={S.back} mid={S.mid}>
         <PillCharacter d={VOTER(180)} f={lf} x={620} y={960} scale={1.0} act={{ seed: 1511, expr: [[0, "curious"], [80, "nervous"]], gest: [[0, "point"]], look: [[0, 0.6, 0.6]], turn: [[0, 0.4]] }} />

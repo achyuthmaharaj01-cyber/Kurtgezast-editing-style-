@@ -7,7 +7,7 @@ import { FlagCloth, FlagDefs, FlagId } from "./flags";
 import { Globe, PLACE, countryPath, gview } from "./globe";
 import { CH, P } from "./palette";
 import { PillCharacter, pillHead } from "./rig";
-import { Planes, USSR, corridor, deskTop, mapTable, stage } from "./sets";
+import { Planes, USSR, corridor, deskTop, mapTable, pulse, stage } from "./sets";
 import { Callout } from "./callout";
 import { Bloom, Chandelier, Dossier, Floor, Motes2, Plate, Portrait, Sheet, Shot, SnowFall, VGrad, Wall, Word, YearCard, drift, path, zAt } from "./shot";
 import { Citizen, CITIZEN_COLORS, HAIRS, InsertHand } from "./things";
@@ -502,10 +502,10 @@ export const CH04: Beats = {
   s45: (lf, { dur }) => {
     const S = smolny(lf, "sm45", { night: 1 });
     const k = drift(dur, [1000, 600, 1.2], [880, 600, 1.3]);
-    const flash = (s: number) => (Math.sin(lf / 6 + s * 2.3) > 0.97 ? 1 : 0);
+    const flash = (s: number) => pulse(lf, 96, s * 37, 6, 10);
     return (
       <Shot f={lf} k={k} id="sm45" bg={S.bg} far={S.far} back={S.back} mid={S.mid}
-        air={<g>{[0, 1, 2].map((i) => flash(i) > 0 && <rect key={i} width={1920} height={1080} fill="#FFFFFF" opacity={0.18} />)}</g>}
+        air={<rect width={1920} height={1080} fill="#FFFFFF" opacity={0.06 * Math.max(flash(0), flash(1), flash(2))} />}
         fg={
           <g>
             {Array.from({ length: 7 }, (_, i) => (
@@ -514,7 +514,7 @@ export const CH04: Beats = {
                 <path d="M-130,140 Q-130,-20 0,-20 Q130,-20 130,140 Z" fill="#1A1C22" />
                 <rect x={-60} y={-210} width={120} height={80} rx={10} fill="#2A2C34" />
                 <circle cx={0} cy={-170} r={28} fill="#3A3E46" />
-                {flash(i % 3) > 0 && <Bloom id={`sm45-fl${i}`} x={0} y={-200} r={220} color="#FFFFFF" o={0.9} />}
+                {flash(i % 3) > 0.02 && <Bloom id={`sm45-fl${i}`} x={0} y={-200} r={200} color="#FFFFFF" o={0.7 * flash(i % 3)} />}
               </g>
             ))}
           </g>
