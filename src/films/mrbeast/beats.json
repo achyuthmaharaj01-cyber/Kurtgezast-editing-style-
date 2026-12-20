@@ -1,0 +1,2402 @@
+[
+{
+"id": "s0",
+"k": 0,
+"t0": 0,
+"t1": 179,
+"scale": "GLB",
+"set": "globe",
+"trans": "FADE",
+"vo": "Every quarter, more than one billion unique viewers"
+},
+{
+"id": "s0.watch",
+"k": 0,
+"t0": 179,
+"t1": 358,
+"scale": "EWS",
+"set": "stage",
+"trans": "CUT",
+"vo": "watch videos from a single YouTube channel."
+},
+{
+"id": "s1",
+"k": 1,
+"t0": 358,
+"t1": 587,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "More than 525 million people subscribe to it."
+},
+{
+"id": "s2",
+"k": 2,
+"t0": 587,
+"t1": 807,
+"scale": "MS",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "It started on a secondhand laptop in a North Carolina bedroom,"
+},
+{
+"id": "s2.run",
+"k": 2,
+"t0": 807,
+"t1": 950,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "run by a 13-year-old boy nobody watched."
+},
+{
+"id": "s3",
+"k": 3,
+"t0": 950,
+"t1": 1164,
+"scale": "INS",
+"set": "counter",
+"trans": "DISSOLVE",
+"vo": "For his first four years, almost no one clicked."
+},
+{
+"id": "s4",
+"k": 4,
+"t0": 1164,
+"t1": 1426,
+"scale": "EWS",
+"set": "warehouse",
+"trans": "CUT",
+"vo": "And even today, with a company valued at roughly $5 billion, the"
+},
+{
+"id": "s4.videos",
+"k": 4,
+"t0": 1426,
+"t1": 1532,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "videos that made him famous reportedly"
+},
+{
+"id": "s4.lose",
+"k": 4,
+"t0": 1532,
+"t1": 1696,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "lose tens of millions of dollars a year."
+},
+{
+"id": "s5",
+"k": 5,
+"t0": 1696,
+"t1": 1921,
+"scale": "MS",
+"set": "warehouse",
+"trans": "CUT",
+"vo": "This is the entire history of MrBeast."
+},
+{
+"id": "s6",
+"k": 6,
+"t0": 1921,
+"t1": 2127,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "Our story begins in Greenville, North Carolina, with a quiet teenager"
+},
+{
+"id": "s6.named",
+"k": 6,
+"t0": 2127,
+"t1": 2231,
+"scale": "MS",
+"set": "greenville",
+"trans": "CUT",
+"vo": "named Jimmy Donaldson."
+},
+{
+"id": "s7",
+"k": 7,
+"t0": 2231,
+"t1": 2408,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "He was born in Wichita, Kansas, on May 7th, 1998,"
+},
+{
+"id": "s7.and",
+"k": 7,
+"t0": 2408,
+"t1": 2555,
+"scale": "EWS",
+"set": "greenville",
+"trans": "CUT",
+"vo": "and raised mostly in Greenville by his mother,"
+},
+{
+"id": "s7.susan",
+"k": 7,
+"t0": 2555,
+"t1": 2784,
+"scale": "2S",
+"set": "kitchen",
+"trans": "CUT",
+"vo": "Susan Parisher, after his parents divorced in 2007."
+},
+{
+"id": "s8",
+"k": 8,
+"t0": 2784,
+"t1": 2897,
+"scale": "WS",
+"set": "ballfield",
+"trans": "CUT",
+"vo": "Growing up, Jimmy was obsessed with baseball."
+},
+{
+"id": "s9",
+"k": 9,
+"t0": 2897,
+"t1": 3011,
+"scale": "CU",
+"set": "ballfield",
+"trans": "CUT",
+"vo": "He wanted to play in college."
+},
+{
+"id": "s10",
+"k": 10,
+"t0": 3011,
+"t1": 3178,
+"scale": "INS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Then, around age 15, his body turned against him."
+},
+{
+"id": "s11",
+"k": 11,
+"t0": 3178,
+"t1": 3341,
+"scale": "MS",
+"set": "hospital",
+"trans": "DISSOLVE",
+"vo": "He was diagnosed with Crohn's disease, a"
+},
+{
+"id": "s11.chronic",
+"k": 11,
+"t0": 3341,
+"t1": 3521,
+"scale": "CU",
+"set": "hospital",
+"trans": "CUT",
+"vo": "chronic condition that inflames the digestive tract."
+},
+{
+"id": "s12",
+"k": 12,
+"t0": 3521,
+"t1": 3779,
+"scale": "WS",
+"set": "ballfield",
+"trans": "CUT",
+"vo": "He lost dozens of pounds, struggled to keep up on the field, and gave up on college ball. All"
+},
+{
+"id": "s13",
+"k": 13,
+"t0": 3779,
+"t1": 4010,
+"scale": "INS",
+"set": "stage",
+"trans": "CUT",
+"vo": "that competitive energy needed somewhere else to go."
+},
+{
+"id": "s14",
+"k": 14,
+"t0": 4010,
+"t1": 4116,
+"scale": "CU",
+"set": "bedroom",
+"trans": "SNAP",
+"vo": "It went straight into YouTube."
+},
+{
+"id": "s15",
+"k": 15,
+"t0": 4116,
+"t1": 4426,
+"scale": "WS",
+"set": "bedroom",
+"trans": "DISSOLVE",
+"vo": "Jimmy had started uploading in February 2012, when he was 13 years old."
+},
+{
+"id": "s16",
+"k": 16,
+"t0": 4426,
+"t1": 4624,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "He needed a channel name, so he used the random gamertag his"
+},
+{
+"id": "s16.xbox",
+"k": 16,
+"t0": 4624,
+"t1": 4825,
+"scale": "ECU",
+"set": "screen",
+"trans": "CUT",
+"vo": "Xbox had assigned him: MrBeast6000."
+},
+{
+"id": "s17",
+"k": 17,
+"t0": 4825,
+"t1": 4984,
+"scale": "MS",
+"set": "bedroom",
+"trans": "MATCH",
+"vo": "Years later, he dropped the numbers and kept the rest."
+},
+{
+"id": "s18",
+"k": 18,
+"t0": 4984,
+"t1": 5294,
+"scale": "WS",
+"set": "store",
+"trans": "CUT",
+"vo": "That same name now sits on chocolate bars in tens of thousands of stores."
+},
+{
+"id": "s19",
+"k": 19,
+"t0": 5294,
+"t1": 5408,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "His early uploads were forgettable."
+},
+{
+"id": "s20",
+"k": 20,
+"t0": 5408,
+"t1": 5558,
+"scale": "MS",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "He played Minecraft and Call of Duty."
+},
+{
+"id": "s21",
+"k": 21,
+"t0": 5558,
+"t1": 5704,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "He guessed how much bigger YouTubers earned."
+},
+{
+"id": "s22",
+"k": 22,
+"t0": 5704,
+"t1": 5829,
+"scale": "ECU",
+"set": "screen",
+"trans": "CUT",
+"vo": "Almost nobody cared."
+},
+{
+"id": "s23",
+"k": 23,
+"t0": 5829,
+"t1": 6026,
+"scale": "GT",
+"set": "school",
+"trans": "CUT",
+"vo": "After graduating from Greenville Christian Academy in 2016, he"
+},
+{
+"id": "s23.enrolled",
+"k": 23,
+"t0": 6026,
+"t1": 6191,
+"scale": "MS",
+"set": "campus",
+"trans": "CUT",
+"vo": "enrolled at East Carolina University."
+},
+{
+"id": "s24",
+"k": 24,
+"t0": 6191,
+"t1": 6339,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Two weeks later, he dropped out."
+},
+{
+"id": "s25",
+"k": 25,
+"t0": 6339,
+"t1": 6442,
+"scale": "ECU",
+"set": "desk",
+"trans": "SNAP",
+"vo": "Just two weeks."
+},
+{
+"id": "s26",
+"k": 26,
+"t0": 6442,
+"t1": 6718,
+"scale": "WS",
+"set": "porch",
+"trans": "CUT",
+"vo": "According to Donaldson, his mother was so frustrated that she kicked him out of the house."
+},
+{
+"id": "s27",
+"k": 27,
+"t0": 6718,
+"t1": 6943,
+"scale": "MS",
+"set": "lab",
+"trans": "CUT",
+"vo": "With no backup plan, he treated YouTube like a science lab."
+},
+{
+"id": "s28",
+"k": 28,
+"t0": 6943,
+"t1": 7131,
+"scale": "GT",
+"set": "callgrid",
+"trans": "CUT",
+"vo": "He spent hours every day on calls with a small circle of friends"
+},
+{
+"id": "s28.studying",
+"k": 28,
+"t0": 7131,
+"t1": 7264,
+"scale": "INS",
+"set": "lab",
+"trans": "CUT",
+"vo": "studying thumbnails, titles, and"
+},
+{
+"id": "s28.why",
+"k": 28,
+"t0": 7264,
+"t1": 7454,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "why viewers click away in the first ten seconds."
+},
+{
+"id": "s29",
+"k": 29,
+"t0": 7454,
+"t1": 7629,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Most creators treated virality like luck."
+},
+{
+"id": "s30",
+"k": 30,
+"t0": 7629,
+"t1": 7830,
+"scale": "INS",
+"set": "lab",
+"trans": "CUT",
+"vo": "Jimmy treated it like math."
+},
+{
+"id": "s31",
+"k": 31,
+"t0": 7830,
+"t1": 7968,
+"scale": "MS",
+"set": "bedroom",
+"trans": "DISSOLVE",
+"vo": "For years, the grind looked like failure."
+},
+{
+"id": "s32",
+"k": 32,
+"t0": 7968,
+"t1": 8158,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "It took more than four years just to reach 100,000 subscribers,"
+},
+{
+"id": "s32.which",
+"k": 32,
+"t0": 8158,
+"t1": 8326,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "which finally happened in July 2016."
+},
+{
+"id": "s33",
+"k": 33,
+"t0": 8326,
+"t1": 8513,
+"scale": "WS",
+"set": "kitchen",
+"trans": "CUT",
+"vo": "He was making barely enough to get by."
+},
+{
+"id": "s34",
+"k": 34,
+"t0": 8513,
+"t1": 8697,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Then came January 9th, 2017."
+},
+{
+"id": "s35",
+"k": 35,
+"t0": 8697,
+"t1": 8946,
+"scale": "MS",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "Jimmy sat down in front of a camera and counted from one to 100,000."
+},
+{
+"id": "s36",
+"k": 36,
+"t0": 8946,
+"t1": 9097,
+"scale": "CU",
+"set": "bedroom",
+"trans": "DISSOLVE",
+"vo": "The stunt took about 40 hours."
+},
+{
+"id": "s37",
+"k": 37,
+"t0": 9097,
+"t1": 9208,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "He had to speed up parts of the footage"
+},
+{
+"id": "s37.just",
+"k": 37,
+"t0": 9208,
+"t1": 9413,
+"scale": "ECU",
+"set": "screen",
+"trans": "CUT",
+"vo": "just to fit under YouTube's 24-hour upload limit."
+},
+{
+"id": "s38",
+"k": 38,
+"t0": 9413,
+"t1": 9619,
+"scale": "MS",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "Within days, the video drew tens of thousands of views,"
+},
+{
+"id": "s38.and",
+"k": 38,
+"t0": 9619,
+"t1": 9779,
+"scale": "EWS",
+"set": "counter",
+"trans": "CUT",
+"vo": "and over time it climbed past 30 million."
+},
+{
+"id": "s39",
+"k": 39,
+"t0": 9779,
+"t1": 9983,
+"scale": "INS",
+"set": "stage",
+"trans": "CUT",
+"vo": "He had not stumbled on a lucky gimmick."
+},
+{
+"id": "s40",
+"k": 40,
+"t0": 9983,
+"t1": 10289,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "He had discovered that extreme, visible effort was a magnet for human attention."
+},
+{
+"id": "s41",
+"k": 41,
+"t0": 10289,
+"t1": 10459,
+"scale": "EWS",
+"set": "greenville",
+"trans": "DISSOLVE",
+"vo": "Five months later, in June 2017,"
+},
+{
+"id": "s41.came",
+"k": 41,
+"t0": 10459,
+"t1": 10604,
+"scale": "MS",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "came the moment that built the entire empire."
+},
+{
+"id": "s42",
+"k": 42,
+"t0": 10604,
+"t1": 10772,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "A digital collectibles app called Quidd"
+},
+{
+"id": "s42.offered",
+"k": 42,
+"t0": 10772,
+"t1": 10942,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "offered him a $10,000 sponsorship."
+},
+{
+"id": "s43",
+"k": 43,
+"t0": 10942,
+"t1": 11233,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "For a 19-year-old college dropout, $10,000 was life-changing money."
+},
+{
+"id": "s44",
+"k": 44,
+"t0": 11233,
+"t1": 11506,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Most creators would have paid rent, bought a car, and pocketed the rest."
+},
+{
+"id": "s45",
+"k": 45,
+"t0": 11506,
+"t1": 11624,
+"scale": "CU",
+"set": "street",
+"trans": "CUT",
+"vo": "Donaldson did the opposite."
+},
+{
+"id": "s46",
+"k": 46,
+"t0": 11624,
+"t1": 11908,
+"scale": "2S",
+"set": "street",
+"trans": "CUT",
+"vo": "He handed all $10,000 to a homeless man on camera and filmed the reaction."
+},
+{
+"id": "s47",
+"k": 47,
+"t0": 11908,
+"t1": 12053,
+"scale": "INS",
+"set": "phone",
+"trans": "CUT",
+"vo": "The video went viral."
+},
+{
+"id": "s48",
+"k": 48,
+"t0": 12053,
+"t1": 12216,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "That single decision revealed what other creators had missed."
+},
+{
+"id": "s49",
+"k": 49,
+"t0": 12216,
+"t1": 12371,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "The sponsorship was not the paycheck."
+},
+{
+"id": "s50",
+"k": 50,
+"t0": 12371,
+"t1": 12479,
+"scale": "ECU",
+"set": "desk",
+"trans": "CUT",
+"vo": "The sponsorship was the budget."
+},
+{
+"id": "s51",
+"k": 51,
+"t0": 12479,
+"t1": 12689,
+"scale": "WS",
+"set": "flywheel",
+"trans": "CUT",
+"vo": "From that day on, Donaldson ran a simple loop."
+},
+{
+"id": "s52",
+"k": 52,
+"t0": 12689,
+"t1": 12893,
+"scale": "INS",
+"set": "flywheel",
+"trans": "CUT",
+"vo": "Take a brand deal, spend every dollar of it on a wilder stunt,"
+},
+{
+"id": "s52.pull",
+"k": 52,
+"t0": 12893,
+"t1": 13014,
+"scale": "CU",
+"set": "flywheel",
+"trans": "CUT",
+"vo": "pull in millions of views, and"
+},
+{
+"id": "s52.charge",
+"k": 52,
+"t0": 13014,
+"t1": 13133,
+"scale": "MS",
+"set": "flywheel",
+"trans": "CUT",
+"vo": "charge the next sponsor twice as much."
+},
+{
+"id": "s53",
+"k": 53,
+"t0": 13133,
+"t1": 13222,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Give away $10,000."
+},
+{
+"id": "s54",
+"k": 54,
+"t0": 13222,
+"t1": 13331,
+"scale": "ECU",
+"set": "desk",
+"trans": "SNAP",
+"vo": "Then $100,000."
+},
+{
+"id": "s55",
+"k": 55,
+"t0": 13331,
+"t1": 13495,
+"scale": "EWS",
+"set": "island",
+"trans": "CUT",
+"vo": "Then a private island."
+},
+{
+"id": "s56",
+"k": 56,
+"t0": 13495,
+"t1": 13645,
+"scale": "2S",
+"set": "office",
+"trans": "CUT",
+"vo": "He hired childhood friends, including Chandler Hallow"
+},
+{
+"id": "s56.and",
+"k": 56,
+"t0": 13645,
+"t1": 13823,
+"scale": "CU",
+"set": "office",
+"trans": "CUT",
+"vo": "and Ava Kris Tyson, to film beside him."
+},
+{
+"id": "s57",
+"k": 57,
+"t0": 13823,
+"t1": 13962,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In early 2018, he teamed up with talent manager"
+},
+{
+"id": "s57.reed",
+"k": 57,
+"t0": 13962,
+"t1": 14158,
+"scale": "2S",
+"set": "office",
+"trans": "CUT",
+"vo": "Reed Duchscher at Night Media to handle the growing business side"
+},
+{
+"id": "s57.while",
+"k": 57,
+"t0": 14158,
+"t1": 14293,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "while Jimmy obsessed over viewer retention."
+},
+{
+"id": "s58",
+"k": 58,
+"t0": 14293,
+"t1": 14534,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Reinvesting almost every dollar looked reckless to outsiders."
+},
+{
+"id": "s59",
+"k": 59,
+"t0": 14534,
+"t1": 14756,
+"scale": "MS",
+"set": "flywheel",
+"trans": "MATCH",
+"vo": "Yet that exact flywheel is still how MrBeast works today."
+},
+{
+"id": "s60",
+"k": 60,
+"t0": 14756,
+"t1": 14861,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "The only difference is the price tag,"
+},
+{
+"id": "s60.which",
+"k": 60,
+"t0": 14861,
+"t1": 15098,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "which has climbed from $10,000 to roughly $3 million or $4 million"
+},
+{
+"id": "s60.for",
+"k": 60,
+"t0": 15098,
+"t1": 15202,
+"scale": "WS",
+"set": "warehouse",
+"trans": "CUT",
+"vo": "for a single main-channel video."
+},
+{
+"id": "s61",
+"k": 61,
+"t0": 15202,
+"t1": 15376,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Success quickly brought imitators."
+},
+{
+"id": "s62",
+"k": 62,
+"t0": 15376,
+"t1": 15525,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "Hundreds of channels copied his bright thumbnails,"
+},
+{
+"id": "s62.frantic",
+"k": 62,
+"t0": 15525,
+"t1": 15705,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "frantic pacing, and cash giveaways."
+},
+{
+"id": "s63",
+"k": 63,
+"t0": 15705,
+"t1": 16002,
+"scale": "WS",
+"set": "warehouse",
+"trans": "CUT",
+"vo": "To stay untouchable, Donaldson pushed his scale past what any solo creator could afford."
+},
+{
+"id": "s64",
+"k": 64,
+"t0": 16002,
+"t1": 16234,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In October 2019, he partnered with engineer and YouTuber"
+},
+{
+"id": "s64.mark",
+"k": 64,
+"t0": 16234,
+"t1": 16387,
+"scale": "2S",
+"set": "forest",
+"trans": "CUT",
+"vo": "Mark Rober to launch Team Trees,"
+},
+{
+"id": "s64.raising",
+"k": 64,
+"t0": 16387,
+"t1": 16570,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "raising more than $20 million for the Arbor Day Foundation to"
+},
+{
+"id": "s64.plant",
+"k": 64,
+"t0": 16570,
+"t1": 16706,
+"scale": "EWS",
+"set": "forest",
+"trans": "CUT",
+"vo": "plant trees worldwide."
+},
+{
+"id": "s65",
+"k": 65,
+"t0": 16706,
+"t1": 16906,
+"scale": "MS",
+"set": "ocean",
+"trans": "DISSOLVE",
+"vo": "Two years later, in October 2021, they launched Team Seas and"
+},
+{
+"id": "s65.raised",
+"k": 65,
+"t0": 16906,
+"t1": 17135,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "raised over $30 million to remove marine trash."
+},
+{
+"id": "s66",
+"k": 66,
+"t0": 17135,
+"t1": 17319,
+"scale": "MS",
+"set": "foodbank",
+"trans": "CUT",
+"vo": "In September 2020, he opened Beast Philanthropy, a"
+},
+{
+"id": "s66.dedicated",
+"k": 66,
+"t0": 17319,
+"t1": 17487,
+"scale": "WS",
+"set": "foodbank",
+"trans": "CUT",
+"vo": "dedicated charity channel and food bank."
+},
+{
+"id": "s67",
+"k": 67,
+"t0": 17487,
+"t1": 17602,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Then, in November 2021, he"
+},
+{
+"id": "s67.recreated",
+"k": 67,
+"t0": 17602,
+"t1": 17828,
+"scale": "EWS",
+"set": "arena",
+"trans": "CUT",
+"vo": "recreated the hit Netflix show Squid Game in real life."
+},
+{
+"id": "s68",
+"k": 68,
+"t0": 17828,
+"t1": 18025,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "The video cost more than $3.5 million,"
+},
+{
+"id": "s68.backed",
+"k": 68,
+"t0": 18025,
+"t1": 18148,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "backed by the mobile game Brawl Stars,"
+},
+{
+"id": "s68.with",
+"k": 68,
+"t0": 18148,
+"t1": 18361,
+"scale": "MS",
+"set": "arena",
+"trans": "CUT",
+"vo": "with a $456,000 grand prize."
+},
+{
+"id": "s69",
+"k": 69,
+"t0": 18361,
+"t1": 18515,
+"scale": "EWS",
+"set": "counter",
+"trans": "CUT",
+"vo": "It racked up more than 700 million views."
+},
+{
+"id": "s70",
+"k": 70,
+"t0": 18515,
+"t1": 18824,
+"scale": "CU",
+"set": "booth",
+"trans": "CUT",
+"vo": "Around the same time, he cracked an even bigger moat: language."
+},
+{
+"id": "s71",
+"k": 71,
+"t0": 18824,
+"t1": 18986,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Starting in July 2021, he dubbed his videos into"
+},
+{
+"id": "s71.spanish",
+"k": 71,
+"t0": 18986,
+"t1": 19198,
+"scale": "GT",
+"set": "booth",
+"trans": "CUT",
+"vo": "Spanish, Hindi, Arabic, Japanese, and more,"
+},
+{
+"id": "s71.using",
+"k": 71,
+"t0": 19198,
+"t1": 19282,
+"scale": "CU",
+"set": "booth",
+"trans": "CUT",
+"vo": "using local voice actors."
+},
+{
+"id": "s72",
+"k": 72,
+"t0": 19282,
+"t1": 19534,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "When YouTube rolled out multi-language audio tracks in February 2023,"
+},
+{
+"id": "s72.mrbeast",
+"k": 72,
+"t0": 19534,
+"t1": 19648,
+"scale": "MS",
+"set": "livestream",
+"trans": "CUT",
+"vo": "MrBeast was the showcase."
+},
+{
+"id": "s73",
+"k": 73,
+"t0": 19648,
+"t1": 19772,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "Today, his company says roughly"
+},
+{
+"id": "s73.80",
+"k": 73,
+"t0": 19772,
+"t1": 20013,
+"scale": "INS",
+"set": "globe",
+"trans": "CUT",
+"vo": "80 percent of his viewers live outside the United States."
+},
+{
+"id": "s74",
+"k": 74,
+"t0": 20013,
+"t1": 20291,
+"scale": "MS",
+"set": "bedroom",
+"trans": "DISSOLVE",
+"vo": "If you enjoy stories like this, subscribe to the channel so you never miss the next company's full history."
+},
+{
+"id": "s75",
+"k": 75,
+"t0": 20291,
+"t1": 20461,
+"scale": "EWS",
+"set": "summit",
+"trans": "CUT",
+"vo": "Now, here is the part of the story"
+},
+{
+"id": "s75.where",
+"k": 75,
+"t0": 20461,
+"t1": 20624,
+"scale": "CU",
+"set": "summit",
+"trans": "CUT",
+"vo": "where YouTube got a new king."
+},
+{
+"id": "s76",
+"k": 76,
+"t0": 20624,
+"t1": 20836,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Back in 2018, the biggest rivalry on the internet was between"
+},
+{
+"id": "s76.swedish",
+"k": 76,
+"t0": 20836,
+"t1": 20963,
+"scale": "MS",
+"set": "summit",
+"trans": "CUT",
+"vo": "Swedish creator PewDiePie and"
+},
+{
+"id": "s76.indian",
+"k": 76,
+"t0": 20963,
+"t1": 21067,
+"scale": "WS",
+"set": "tower",
+"trans": "CUT",
+"vo": "Indian music label T-Series"
+},
+{
+"id": "s76.for",
+"k": 76,
+"t0": 21067,
+"t1": 21217,
+"scale": "MS",
+"set": "summit",
+"trans": "CUT",
+"vo": "for the number one spot on YouTube."
+},
+{
+"id": "s77",
+"k": 77,
+"t0": 21217,
+"t1": 21350,
+"scale": "CU",
+"set": "billboard",
+"trans": "CUT",
+"vo": "Donaldson jumped in to defend his hero."
+},
+{
+"id": "s78",
+"k": 78,
+"t0": 21350,
+"t1": 21623,
+"scale": "WS",
+"set": "billboard",
+"trans": "CUT",
+"vo": "He bought billboards and ads urging people to subscribe to PewDiePie."
+},
+{
+"id": "s79",
+"k": 79,
+"t0": 21623,
+"t1": 21799,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "T-Series still won in April 2019,"
+},
+{
+"id": "s79.becoming",
+"k": 79,
+"t0": 21799,
+"t1": 22038,
+"scale": "EWS",
+"set": "tower",
+"trans": "CUT",
+"vo": "becoming the first channel to hit 100 million subscribers."
+},
+{
+"id": "s80",
+"k": 80,
+"t0": 22038,
+"t1": 22262,
+"scale": "MS",
+"set": "summit",
+"trans": "DISSOLVE",
+"vo": "For five years, a giant corporation held YouTube's crown."
+},
+{
+"id": "s81",
+"k": 81,
+"t0": 22262,
+"t1": 22414,
+"scale": "WS",
+"set": "summit",
+"trans": "CUT",
+"vo": "Donaldson just kept climbing."
+},
+{
+"id": "s82",
+"k": 82,
+"t0": 22414,
+"t1": 22511,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In November 2022, he"
+},
+{
+"id": "s82.passed",
+"k": 82,
+"t0": 22511,
+"t1": 22746,
+"scale": "2S",
+"set": "summit",
+"trans": "CUT",
+"vo": "passed PewDiePie to become the most-subscribed individual creator."
+},
+{
+"id": "s83",
+"k": 83,
+"t0": 22746,
+"t1": 22863,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Then, on June 1st, 2024,"
+},
+{
+"id": "s83.mrbeast",
+"k": 83,
+"t0": 22863,
+"t1": 22978,
+"scale": "WS",
+"set": "tower",
+"trans": "CUT",
+"vo": "MrBeast passed T-Series to"
+},
+{
+"id": "s83.claim",
+"k": 83,
+"t0": 22978,
+"t1": 23182,
+"scale": "MS",
+"set": "summit",
+"trans": "CUT",
+"vo": "claim the top spot on the entire platform."
+},
+{
+"id": "s84",
+"k": 84,
+"t0": 23182,
+"t1": 23437,
+"scale": "INS",
+"set": "phone",
+"trans": "CUT",
+"vo": "After six years, he posted, we have finally avenged PewDiePie."
+},
+{
+"id": "s85",
+"k": 85,
+"t0": 23437,
+"t1": 23549,
+"scale": "WS",
+"set": "summit",
+"trans": "CUT",
+"vo": "He did not slow down."
+},
+{
+"id": "s86",
+"k": 86,
+"t0": 23549,
+"t1": 23662,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "On June 12th, 2026, he"
+},
+{
+"id": "s86.became",
+"k": 86,
+"t0": 23662,
+"t1": 23939,
+"scale": "EWS",
+"set": "livestream",
+"trans": "CUT",
+"vo": "became the first creator in history to cross 500 million subscribers."
+},
+{
+"id": "s87",
+"k": 87,
+"t0": 23939,
+"t1": 24120,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "More than 600,000 people watched the milestone livestream live."
+},
+{
+"id": "s88",
+"k": 88,
+"t0": 24120,
+"t1": 24412,
+"scale": "MS",
+"set": "boardroom",
+"trans": "DISSOLVE",
+"vo": "Still, Donaldson knew a hard truth about YouTube."
+},
+{
+"id": "s89",
+"k": 89,
+"t0": 24412,
+"t1": 24650,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "Ad revenue alone could never fund his ambitions forever."
+},
+{
+"id": "s90",
+"k": 90,
+"t0": 24650,
+"t1": 24810,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "He needed real-world products."
+},
+{
+"id": "s91",
+"k": 91,
+"t0": 24810,
+"t1": 25013,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In December 2020, he partnered with Virtual Dining Concepts to launch"
+},
+{
+"id": "s91.mrbeast",
+"k": 91,
+"t0": 25013,
+"t1": 25167,
+"scale": "WS",
+"set": "ghostkitchen",
+"trans": "CUT",
+"vo": "MrBeast Burger, a delivery-only chain"
+},
+{
+"id": "s91.operating",
+"k": 91,
+"t0": 25167,
+"t1": 25375,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "operating out of 300 existing restaurant kitchens."
+},
+{
+"id": "s92",
+"k": 92,
+"t0": 25375,
+"t1": 25607,
+"scale": "MS",
+"set": "ghostkitchen",
+"trans": "CUT",
+"vo": "It exploded overnight, selling over a million burgers in four months"
+},
+{
+"id": "s92.and",
+"k": 92,
+"t0": 25607,
+"t1": 25781,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "and expanding past 1,000 virtual locations."
+},
+{
+"id": "s93",
+"k": 93,
+"t0": 25781,
+"t1": 25933,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "When he opened his first physical restaurant at the"
+},
+{
+"id": "s93.american",
+"k": 93,
+"t0": 25933,
+"t1": 26104,
+"scale": "EWS",
+"set": "mall",
+"trans": "CUT",
+"vo": "American Dream mall in New Jersey in September 2022,"
+},
+{
+"id": "s93.thousands",
+"k": 93,
+"t0": 26104,
+"t1": 26257,
+"scale": "MS",
+"set": "mall",
+"trans": "CUT",
+"vo": "thousands of fans flooded the building."
+},
+{
+"id": "s94",
+"k": 94,
+"t0": 26257,
+"t1": 26368,
+"scale": "CU",
+"set": "mall",
+"trans": "SNAP",
+"vo": "But there was a problem."
+},
+{
+"id": "s95",
+"k": 95,
+"t0": 26368,
+"t1": 26641,
+"scale": "WS",
+"set": "ghostkitchen",
+"trans": "CUT",
+"vo": "Because Donaldson did not own the ghost kitchens, he could not control the food."
+},
+{
+"id": "s96",
+"k": 96,
+"t0": 26641,
+"t1": 26833,
+"scale": "INS",
+"set": "phone",
+"trans": "CUT",
+"vo": "Customers posted photos of raw patties and soggy fries."
+},
+{
+"id": "s97",
+"k": 97,
+"t0": 26833,
+"t1": 27065,
+"scale": "MS",
+"set": "office",
+"trans": "CUT",
+"vo": "By 2023, Donaldson wanted out."
+},
+{
+"id": "s98",
+"k": 98,
+"t0": 27065,
+"t1": 27258,
+"scale": "WS",
+"set": "court",
+"trans": "CUT",
+"vo": "He sued to end the partnership, claiming the food was hurting his brand."
+},
+{
+"id": "s99",
+"k": 99,
+"t0": 27258,
+"t1": 27475,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Virtual Dining Concepts countersued for $100 million,"
+},
+{
+"id": "s99.accusing",
+"k": 99,
+"t0": 27475,
+"t1": 27659,
+"scale": "2S",
+"set": "court",
+"trans": "CUT",
+"vo": "accusing him of sabotaging the business online."
+},
+{
+"id": "s100",
+"k": 100,
+"t0": 27659,
+"t1": 27791,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "The fight taught him a harsh lesson."
+},
+{
+"id": "s101",
+"k": 101,
+"t0": 27791,
+"t1": 28001,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Never lend your name to a product you do not control."
+},
+{
+"id": "s102",
+"k": 102,
+"t0": 28001,
+"t1": 28303,
+"scale": "WS",
+"set": "factory",
+"trans": "CUT",
+"vo": "In January 2022, he launched Feastables, a chocolate and snack brand built in-house."
+},
+{
+"id": "s103",
+"k": 103,
+"t0": 28303,
+"t1": 28553,
+"scale": "MS",
+"set": "store",
+"trans": "CUT",
+"vo": "Instead of staying online only, he pushed straight into major retailers like Walmart,"
+},
+{
+"id": "s103.eventually",
+"k": 103,
+"t0": 28553,
+"t1": 28729,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "eventually reaching more than 30,000 stores."
+},
+{
+"id": "s104",
+"k": 104,
+"t0": 28729,
+"t1": 28994,
+"scale": "EWS",
+"set": "storm",
+"trans": "DISSOLVE",
+"vo": "Then came the summer of 2024, when a decade of untouchable goodwill"
+},
+{
+"id": "s104.cracked",
+"k": 104,
+"t0": 28994,
+"t1": 29122,
+"scale": "CU",
+"set": "stage",
+"trans": "SNAP",
+"vo": "cracked all at once."
+},
+{
+"id": "s105",
+"k": 105,
+"t0": 29122,
+"t1": 29366,
+"scale": "MS",
+"set": "office",
+"trans": "CUT",
+"vo": "In July 2024, longtime co-host Ava Kris Tyson"
+},
+{
+"id": "s105.stepped",
+"k": 105,
+"t0": 29366,
+"t1": 29521,
+"scale": "WS",
+"set": "office",
+"trans": "CUT",
+"vo": "stepped away from the company after allegations surfaced"
+},
+{
+"id": "s105.over",
+"k": 105,
+"t0": 29521,
+"t1": 29708,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "over past online messages sent to a minor."
+},
+{
+"id": "s106",
+"k": 106,
+"t0": 29708,
+"t1": 29958,
+"scale": "WS",
+"set": "lawoffice",
+"trans": "CUT",
+"vo": "Donaldson hired law firm Quinn Emanuel to run an outside review."
+},
+{
+"id": "s107",
+"k": 107,
+"t0": 29958,
+"t1": 30104,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In November 2024, the firm concluded that"
+},
+{
+"id": "s107.after",
+"k": 107,
+"t0": 30104,
+"t1": 30298,
+"scale": "GT",
+"set": "lawoffice",
+"trans": "CUT",
+"vo": "after reviewing over 4.5 million documents, the"
+},
+{
+"id": "s107.grooming",
+"k": 107,
+"t0": 30298,
+"t1": 30412,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "grooming claims were without basis,"
+},
+{
+"id": "s107.though",
+"k": 107,
+"t0": 30412,
+"t1": 30670,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "though it did find isolated cases of workplace misconduct."
+},
+{
+"id": "s108",
+"k": 108,
+"t0": 30670,
+"t1": 30926,
+"scale": "MS",
+"set": "phone",
+"trans": "CUT",
+"vo": "Days after Tyson's exit, a former employee named DogPack404"
+},
+{
+"id": "s108.posted",
+"k": 108,
+"t0": 30926,
+"t1": 31235,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "posted viral videos accusing Donaldson of staging contests and misleading viewers."
+},
+{
+"id": "s109",
+"k": 109,
+"t0": 31235,
+"t1": 31396,
+"scale": "2S",
+"set": "stage",
+"trans": "CUT",
+"vo": "Other creators later poked holes in several of those claims,"
+},
+{
+"id": "s109.yet",
+"k": 109,
+"t0": 31396,
+"t1": 31559,
+"scale": "INS",
+"set": "phone",
+"trans": "CUT",
+"vo": "yet the damage spread fast."
+},
+{
+"id": "s110",
+"k": 110,
+"t0": 31559,
+"t1": 31700,
+"scale": "EWS",
+"set": "storm",
+"trans": "CUT",
+"vo": "Weeks later came the biggest blow."
+},
+{
+"id": "s111",
+"k": 111,
+"t0": 31700,
+"t1": 31976,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Donaldson had signed a reported $100 million-plus deal with Amazon Prime Video to"
+},
+{
+"id": "s111.film",
+"k": 111,
+"t0": 31976,
+"t1": 32188,
+"scale": "WS",
+"set": "vegas",
+"trans": "CUT",
+"vo": "film Beast Games, a massive reality competition."
+},
+{
+"id": "s112",
+"k": 112,
+"t0": 32188,
+"t1": 32467,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "In September 2024, five contestants filed a class action lawsuit in California."
+},
+{
+"id": "s113",
+"k": 113,
+"t0": 32467,
+"t1": 32619,
+"scale": "WS",
+"set": "vegas",
+"trans": "CUT",
+"vo": "They alleged unsafe conditions,"
+},
+{
+"id": "s113.inadequate",
+"k": 113,
+"t0": 32619,
+"t1": 32725,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "inadequate food and medical care,"
+},
+{
+"id": "s113.unpaid",
+"k": 113,
+"t0": 32725,
+"t1": 32835,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "unpaid wages, and harassment"
+},
+{
+"id": "s113.during",
+"k": 113,
+"t0": 32835,
+"t1": 32963,
+"scale": "EWS",
+"set": "vegas",
+"trans": "CUT",
+"vo": "during the 2,000-person Las Vegas shoot."
+},
+{
+"id": "s114",
+"k": 114,
+"t0": 32963,
+"t1": 33145,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "Donaldson's team blamed the CrowdStrike outage,"
+},
+{
+"id": "s114.extreme",
+"k": 114,
+"t0": 33145,
+"t1": 33280,
+"scale": "WS",
+"set": "vegas",
+"trans": "CUT",
+"vo": "extreme weather, and logistical snags, and"
+},
+{
+"id": "s114.said",
+"k": 114,
+"t0": 33280,
+"t1": 33418,
+"scale": "MS",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "said they launched a formal review."
+},
+{
+"id": "s115",
+"k": 115,
+"t0": 33418,
+"t1": 33593,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "For the first time, the internet's golden boy looked vulnerable."
+},
+{
+"id": "s116",
+"k": 116,
+"t0": 33593,
+"t1": 33770,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "A YouTube crew built on speed and chaos"
+},
+{
+"id": "s116.had",
+"k": 116,
+"t0": 33770,
+"t1": 33949,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "had collided with the legal rules of a major studio."
+},
+{
+"id": "s117",
+"k": 117,
+"t0": 33949,
+"t1": 34223,
+"scale": "MS",
+"set": "boardroom",
+"trans": "DISSOLVE",
+"vo": "Just as the storm hit, Donaldson began rebuilding the company from the inside."
+},
+{
+"id": "s118",
+"k": 118,
+"t0": 34223,
+"t1": 34452,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In May 2024, he split from Night Media."
+},
+{
+"id": "s119",
+"k": 119,
+"t0": 34452,
+"t1": 34609,
+"scale": "2S",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "That same month, he brought in Jeffrey Housenbold,"
+},
+{
+"id": "s119.the",
+"k": 119,
+"t0": 34609,
+"t1": 34726,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "the former CEO of Shutterfly"
+},
+{
+"id": "s119.and",
+"k": 119,
+"t0": 34726,
+"t1": 34860,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "and a veteran SoftBank investor,"
+},
+{
+"id": "s119.naming",
+"k": 119,
+"t0": 34860,
+"t1": 35058,
+"scale": "MS",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "naming him CEO of Beast Industries in September 2024."
+},
+{
+"id": "s120",
+"k": 120,
+"t0": 35058,
+"t1": 35257,
+"scale": "CU",
+"set": "warehouse",
+"trans": "CUT",
+"vo": "Housenbold's job was to turn a creator's playground"
+},
+{
+"id": "s120.into",
+"k": 120,
+"t0": 35257,
+"t1": 35413,
+"scale": "EWS",
+"set": "studiolot",
+"trans": "MATCH",
+"vo": "into a disciplined media empire."
+},
+{
+"id": "s121",
+"k": 121,
+"t0": 35413,
+"t1": 35710,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Investor documents reported by Bloomberg in 2025 showed why that mattered."
+},
+{
+"id": "s122",
+"k": 122,
+"t0": 35710,
+"t1": 35858,
+"scale": "MS",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "In 2024, Beast Industries generated"
+},
+{
+"id": "s122.roughly",
+"k": 122,
+"t0": 35858,
+"t1": 36062,
+"scale": "CU",
+"set": "screen",
+"trans": "CUT",
+"vo": "roughly $473 million in revenue."
+},
+{
+"id": "s123",
+"k": 123,
+"t0": 36062,
+"t1": 36309,
+"scale": "INS",
+"set": "screen",
+"trans": "CUT",
+"vo": "The media division, including YouTube and television, lost nearly $80 million."
+},
+{
+"id": "s124",
+"k": 124,
+"t0": 36309,
+"t1": 36447,
+"scale": "MS",
+"set": "factory",
+"trans": "CUT",
+"vo": "Feastables, on the other hand,"
+},
+{
+"id": "s124.pulled",
+"k": 124,
+"t0": 36447,
+"t1": 36643,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "pulled in about $250 million in sales"
+},
+{
+"id": "s124.and",
+"k": 124,
+"t0": 36643,
+"t1": 36793,
+"scale": "CU",
+"set": "counter",
+"trans": "CUT",
+"vo": "and more than $20 million in profit."
+},
+{
+"id": "s125",
+"k": 125,
+"t0": 36793,
+"t1": 36961,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "The chocolate was funding the spectacle."
+},
+{
+"id": "s126",
+"k": 126,
+"t0": 36961,
+"t1": 37214,
+"scale": "MS",
+"set": "living",
+"trans": "CUT",
+"vo": "Despite the backlash, Beast Games debuted on Prime Video in December 2024"
+},
+{
+"id": "s126.and",
+"k": 126,
+"t0": 37214,
+"t1": 37394,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "and drew 50 million viewers in 25 days,"
+},
+{
+"id": "s126.becoming",
+"k": 126,
+"t0": 37394,
+"t1": 37567,
+"scale": "EWS",
+"set": "stage",
+"trans": "CUT",
+"vo": "becoming Amazon's most-watched unscripted show."
+},
+{
+"id": "s127",
+"k": 127,
+"t0": 37567,
+"t1": 37684,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Amazon renewed it, carrying the series"
+},
+{
+"id": "s127.into",
+"k": 127,
+"t0": 37684,
+"t1": 37901,
+"scale": "WS",
+"set": "studiolot",
+"trans": "CUT",
+"vo": "into a second and third season by December 2026."
+},
+{
+"id": "s128",
+"k": 128,
+"t0": 37901,
+"t1": 38175,
+"scale": "MS",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "Investors poured in, valuing Beast Industries at roughly $5 billion,"
+},
+{
+"id": "s128.including",
+"k": 128,
+"t0": 38175,
+"t1": 38453,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "including a $200 million investment from BitMine in January 2026."
+},
+{
+"id": "s129",
+"k": 129,
+"t0": 38453,
+"t1": 38647,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "In February 2026, the company bought Step, a"
+},
+{
+"id": "s129.teen",
+"k": 129,
+"t0": 38647,
+"t1": 38843,
+"scale": "CU",
+"set": "phone",
+"trans": "CUT",
+"vo": "teen banking app with more than 7 million users."
+},
+{
+"id": "s130",
+"k": 130,
+"t0": 38843,
+"t1": 39058,
+"scale": "EWS",
+"set": "studiolot",
+"trans": "CUT",
+"vo": "And in December 2026, it launched WatchTime Studios to"
+},
+{
+"id": "s130.build",
+"k": 130,
+"t0": 39058,
+"t1": 39194,
+"scale": "MS",
+"set": "studiolot",
+"trans": "CUT",
+"vo": "build new creator channels beyond Jimmy himself."
+},
+{
+"id": "s131",
+"k": 131,
+"t0": 39194,
+"t1": 39368,
+"scale": "CU",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "Housenbold openly compared the strategy to"
+},
+{
+"id": "s131.walt",
+"k": 131,
+"t0": 39368,
+"t1": 39543,
+"scale": "EWS",
+"set": "studiolot",
+"trans": "CUT",
+"vo": "Walt Disney building a studio around Mickey Mouse."
+},
+{
+"id": "s132",
+"k": 132,
+"t0": 39543,
+"t1": 39809,
+"scale": "MS",
+"set": "stage",
+"trans": "DISSOLVE",
+"vo": "But the story is not all soaring numbers and viral giveaways."
+},
+{
+"id": "s133",
+"k": 133,
+"t0": 39809,
+"t1": 39944,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "Critics argue Donaldson turned charity into clickbait and"
+},
+{
+"id": "s133.pushed",
+"k": 133,
+"t0": 39944,
+"t1": 40194,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "pushed all of YouTube toward louder, faster formulas."
+},
+{
+"id": "s134",
+"k": 134,
+"t0": 40194,
+"t1": 40381,
+"scale": "INS",
+"set": "lunch",
+"trans": "CUT",
+"vo": "In late 2024, his Lunchly snack kit,"
+},
+{
+"id": "s134.launched",
+"k": 134,
+"t0": 40381,
+"t1": 40537,
+"scale": "WS",
+"set": "lunch",
+"trans": "CUT",
+"vo": "launched with Logan Paul and KSI,"
+},
+{
+"id": "s134.drew",
+"k": 134,
+"t0": 40537,
+"t1": 40714,
+"scale": "2S",
+"set": "lunch",
+"trans": "CUT",
+"vo": "drew complaints from parents over nutrition and viral posts"
+},
+{
+"id": "s134.about",
+"k": 134,
+"t0": 40714,
+"t1": 40830,
+"scale": "INS",
+"set": "phone",
+"trans": "CUT",
+"vo": "about moldy cheese."
+},
+{
+"id": "s135",
+"k": 135,
+"t0": 40830,
+"t1": 40987,
+"scale": "WS",
+"set": "vegas",
+"trans": "CUT",
+"vo": "The Beast Games lawsuit lingered as a reminder of the"
+},
+{
+"id": "s135.human",
+"k": 135,
+"t0": 40987,
+"t1": 41140,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "human cost of extreme stunts,"
+},
+{
+"id": "s135.and",
+"k": 135,
+"t0": 41140,
+"t1": 41341,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "and skeptics questioned the independence of a company-paid investigation."
+},
+{
+"id": "s136",
+"k": 136,
+"t0": 41341,
+"t1": 41509,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Donaldson and his executives push back."
+},
+{
+"id": "s137",
+"k": 137,
+"t0": 41509,
+"t1": 41638,
+"scale": "INS",
+"set": "counter",
+"trans": "CUT",
+"vo": "They point to more than $40 million"
+},
+{
+"id": "s137.raised",
+"k": 137,
+"t0": 41638,
+"t1": 41846,
+"scale": "EWS",
+"set": "village",
+"trans": "CUT",
+"vo": "raised for clean water with Team Water in 2025."
+},
+{
+"id": "s138",
+"k": 138,
+"t0": 41846,
+"t1": 42014,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "They also highlight a $10 million village project in Ghana"
+},
+{
+"id": "s138.aimed",
+"k": 138,
+"t0": 42014,
+"t1": 42184,
+"scale": "WS",
+"set": "village",
+"trans": "CUT",
+"vo": "aimed at fighting child labor in cocoa farming,"
+},
+{
+"id": "s138.plus",
+"k": 138,
+"t0": 42184,
+"t1": 42429,
+"scale": "MS",
+"set": "boardroom",
+"trans": "CUT",
+"vo": "plus a new corporate team built to enforce higher standards."
+},
+{
+"id": "s139",
+"k": 139,
+"t0": 42429,
+"t1": 42595,
+"scale": "EWS",
+"set": "memory",
+"trans": "DISSOLVE",
+"vo": "So, think about what MrBeast really is."
+},
+{
+"id": "s140",
+"k": 140,
+"t0": 42595,
+"t1": 42864,
+"scale": "MS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "It started with a sick teenager studying thumbnails in a North Carolina bedroom."
+},
+{
+"id": "s141",
+"k": 141,
+"t0": 42864,
+"t1": 43094,
+"scale": "INS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "It broke out by counting to 100,000 for 40 hours straight."
+},
+{
+"id": "s142",
+"k": 142,
+"t0": 43094,
+"t1": 43268,
+"scale": "CU",
+"set": "memory",
+"trans": "MATCH",
+"vo": "It scaled by giving away sponsor checks instead of cashing them."
+},
+{
+"id": "s143",
+"k": 143,
+"t0": 43268,
+"t1": 43415,
+"scale": "WS",
+"set": "memory",
+"trans": "CUT",
+"vo": "It stumbled when viral speed"
+},
+{
+"id": "s143.collided",
+"k": 143,
+"t0": 43415,
+"t1": 43604,
+"scale": "INS",
+"set": "memory",
+"trans": "CUT",
+"vo": "collided with real-world quality and safety."
+},
+{
+"id": "s144",
+"k": 144,
+"t0": 43604,
+"t1": 43841,
+"scale": "EWS",
+"set": "globe",
+"trans": "MATCH",
+"vo": "And it survived by turning a personal channel into a global consumer company."
+},
+{
+"id": "s145",
+"k": 145,
+"t0": 43841,
+"t1": 44068,
+"scale": "MS",
+"set": "bedroom",
+"trans": "DISSOLVE",
+"vo": "MrBeast never really made money from YouTube videos."
+},
+{
+"id": "s146",
+"k": 146,
+"t0": 44068,
+"t1": 44342,
+"scale": "CU",
+"set": "bedroom",
+"trans": "CUT",
+"vo": "He used videos to buy attention, and sold everything else to the crowd."
+},
+{
+"id": "s147",
+"k": 147,
+"t0": 44342,
+"t1": 44596,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "And that is the entire history of MrBeast."
+}
+]
