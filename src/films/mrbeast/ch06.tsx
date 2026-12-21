@@ -355,7 +355,7 @@ export const CH06: Beats = {
           <g transform="rotate(-5) scale(1.4)">
             <Check amount="$10,000" id="ck54a" />
           </g>
-          <g transform={`rotate(3) scale(${1.7 * (1 + (1 - slam) * 0.6)})`} opacity={clamp(slam * 4)}>
+          <g transform={`rotate(3) scale(${1.7 * (1 + (1 - slam) * 0.6)})`} opacity={lf >= 2 ? 1 : 0}>
             <Check amount="$100,000" id="ck54b" paper="#E3ECF5" w={700} h={310} />
           </g>
         </g>

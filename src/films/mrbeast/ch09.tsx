@@ -969,7 +969,7 @@ export const CH09: Beats = {
     return (
       <Shot f={lf} k={k} id="st103" bg={S.bg} far={S.far} back={S.back} mid={S.mid} fg={S.fg}>
         {S.shelf}
-        <PillCharacter d={J5} f={lf} x={1240} y={S.floor + 60} scale={1.25} facing={-1} rightProp={placed ? undefined : <g transform="translate(0,-40)"><ChocBar w={60} h={100} word="feastables" color={N.blue} /></g>}
+        <PillCharacter d={J5} f={lf} x={1240} y={S.floor + 60} scale={1.25} facing={-1} rightProp={placed ? undefined : <g transform="translate(0,-40) scale(-1,1)"><ChocBar w={60} h={100} word="feastables" color={N.blue} /></g>}
           act={{ seed: 1031, expr: [[0, "happy"], [120, "proud"]], gest: [[0, "show"], [90, "point"], [130, "hips"]], look: [[0, -0.7, 0.1], [140, 0.2, -0.1]], turn: [[0, -0.3], [140, 0]] }} />
       </Shot>
     );
