@@ -309,7 +309,7 @@ export const Laptop: React.FC<{ w?: number; h?: number; glow?: number; screen?: 
         <rect x={-w / 2 + 16} y={-h + 14} width={w - 32} height={h - 26} rx={6} />
       </clipPath>
       <radialGradient id={`${id}-glow`}>
-        <stop offset="0" stopColor={P.monitor} stopOpacity={0.5 * glow} />
+        <stop offset="0" stopColor={P.monitor} stopOpacity={0.3 * Math.min(1.4, glow)} />
         <stop offset="1" stopColor={P.monitor} stopOpacity={0} />
       </radialGradient>
     </defs>

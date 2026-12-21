@@ -142,10 +142,10 @@ export const CH01: Beats = {
     const k = drift(dur, [960, 560, 1.0], [1000, 600, 1.14]);
     return (
       <Shot f={lf} k={k} id="bd2" bg={S.bg} far={S.far} back={S.back} mid={S.mid} fg={S.fg} air={<Motes2 f={lf} n={18} o={0.25} color="#BFEFFF" />}>
+        {S.laptop}
         <PillCharacter d={J2} f={lf} x={BED.chairX} y={BED.floor} scale={1.25} sit={1} facing={-1} tint={[H.cyan, 0.12]}
           act={{ seed: 21, expr: [[0, "neutral"], [120, "curious"]], gest: [[0, "type"]], look: [[0, 0.7, 0.35], [140, 0.6, 0.3]], turn: [[0, 0.25]] }} />
         {S.deskFront}
-        {S.laptop}
       </Shot>
     );
   },

@@ -672,17 +672,22 @@ export const PillCharacter: React.FC<{
   const limp = d.limp ? 3 * Math.sin(f / 40) : 0;
   const tintId = tint ? `${d.id}-tint-${Math.round(x)}` : undefined;
   return (
-    <g transform={`translate(${x},${y}) scale(${scale * facing},${scale})`} opacity={opacity}>
+    <g filter={tint ? `url(#${tintId})` : undefined} opacity={opacity}>
       {tint && (
         <defs>
-          <filter id={tintId} x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={tintId} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
             <feFlood floodColor={tint[0]} floodOpacity={tint[1]} result="c" />
-            <feComposite in="c" in2="SourceGraphic" operator="atop" />
+            <feComposite in="c" in2="SourceAlpha" operator="in" result="ct" />
+            <feMerge>
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="ct" />
+            </feMerge>
           </filter>
         </defs>
       )}
+          <g transform={`translate(${x},${y}) scale(${scale * facing},${scale})`}>
       {shadow && <ellipse cx={0} cy={0} rx={g.bodyW * 0.62} ry={12} fill={P.contact} opacity={0.32} />}
-      <g filter={tint ? `url(#${tintId})` : undefined} transform={`translate(0,${-bob - pose.bounce}) rotate(${limp})`}>
+      <g transform={`translate(0,${-bob - pose.bounce}) rotate(${limp})`}>
         {d.cane && <rect x={g.bodyW * 0.55} y={g.hipY - 70} width={8} height={70 + g.legH - 6} rx={4} fill={P.woodDark} />}
         {sit > 0 ? (
           <g>
@@ -732,6 +737,7 @@ export const PillCharacter: React.FC<{
           {!back && !armsBack && <Arm side={1} arm={pose.armR} d={d} g={g} prop={rightProp} />}
         </g>
       </g>
+    </g>
     </g>
   );
 };
