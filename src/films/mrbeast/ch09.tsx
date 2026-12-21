@@ -22,7 +22,7 @@ import { BED, bedroom, counterStage, screenInsert, tableTop } from "./sets";
 const N = CH.mistake;
 
 // ------------------------------------------------------------------ cast helpers
-const COOK = (i: number): PillDesign => ({ ...CREW(i + 3), id: `cook${i}`, outfit: "coat", cloth: "#F4F1EA", shirt: "#E9E6E0", pants: "#3B4252" });
+export const COOK = (i: number): PillDesign => ({ ...CREW(i + 3), id: `cook${i}`, outfit: "coat", cloth: "#F4F1EA", shirt: "#E9E6E0", pants: "#3B4252" });
 const LAWYER = (i: number): PillDesign => ({ ...CREW(i + 1), id: `law${i}`, outfit: "suit", cloth: ["#2B3242", "#3B3F4A", "#4A3F3A"][i % 3], shirt: "#EEF1F4", pants: ["#2B3242", "#3B3F4A", "#4A3F3A"][i % 3], shoes: P.shoe });
 const RIDER = (i: number): PillDesign => ({ ...CREW(i + 5), id: `rider${i}`, outfit: "jacket", cloth: ["#E2574C", "#2F80ED", "#3FA34D"][i % 3], pants: "#2B3242" });
 
@@ -35,7 +35,7 @@ const CookCap: React.FC<{ wx: number; wy: number; r: number }> = ({ wx, wy, r })
 );
 
 /** A light hairnet cap at a head. */
-const Hairnet: React.FC<{ wx: number; wy: number; r: number }> = ({ wx, wy, r }) => (
+export const Hairnet: React.FC<{ wx: number; wy: number; r: number }> = ({ wx, wy, r }) => (
   <path d={`M${wx - r * 0.98},${wy - r * 0.25} Q${wx},${wy - r * 1.5} ${wx + r * 0.98},${wy - r * 0.25} Q${wx},${wy - r * 0.55} ${wx - r * 0.98},${wy - r * 0.25} Z`} fill="#DDE7F0" opacity={0.92} />
 );
 
@@ -112,7 +112,7 @@ const Scooter: React.FC<{ color: string }> = ({ color }) => (
 );
 
 /** A thick document folder, centred; a plain label. */
-const Folder: React.FC<{ label?: string; w?: number; h?: number; color?: string; thick?: number }> = ({ label, w = 620, h = 440, color = "#E7C98A", thick = 6 }) => (
+export const Folder: React.FC<{ label?: string; w?: number; h?: number; color?: string; thick?: number }> = ({ label, w = 620, h = 440, color = "#E7C98A", thick = 6 }) => (
   <g>
     {Array.from({ length: thick }, (_, i) => <rect key={i} x={-w / 2 + 6} y={-h / 2 + 10 + i * 6} width={w - 12} height={h} rx={10} fill={i % 2 ? "#F4F1EA" : "#E9E6E0"} />)}
     <path d={`M${-w / 2},${-h / 2} L${-w / 2 + 180},${-h / 2} L${-w / 2 + 210},${-h / 2 - 34} L${-w / 2 + 360},${-h / 2 - 34} L${-w / 2 + 380},${-h / 2} L${w / 2},${-h / 2} L${w / 2},${h / 2} L${-w / 2},${h / 2} Z`} fill={color} />
@@ -444,7 +444,7 @@ const office = (f: number, id: string, opt: { night?: boolean } = {}): Planes & 
 };
 
 /** A chocolate factory line: tanks, pipes, a conveyor of wrapped bars. */
-const factory = (f: number, id: string): Planes & { floor: number; belt: number } => {
+export const factory = (f: number, id: string): Planes & { floor: number; belt: number } => {
   const floor = 900, belt = 720;
   return {
     bg: "#E9EEF2",

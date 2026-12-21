@@ -32,7 +32,7 @@ export const CounterOnPlinth: React.FC<{ x: number; y: number; s?: number; value
 );
 
 /** A cinema camera body facing right (lens centre returned). Origin = body centre. */
-const FilmCamera: React.FC<{ f: number }> = ({ f }) => (
+export const FilmCamera: React.FC<{ f: number }> = ({ f }) => (
   <g>
     {[-90, 70].map((x, i) => (
       <g key={i} transform={`translate(${x},-190) rotate(${f * (i ? 2.2 : 1.6)})`}>
