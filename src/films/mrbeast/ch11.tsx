@@ -19,12 +19,12 @@ import { counterStage, screenInsert, tableTop, warehouse } from "./sets";
 
 const M = CH.modern;
 
-const EXEC = (i: number): PillDesign => ({ ...CREW(i + 1), id: `mexec${i}`, outfit: "suit", cloth: ["#22304F", "#3B3F4A", "#2F4B7C", "#4A3F3A"][i % 4], shirt: "#EEF1F4", pants: ["#22304F", "#3B3F4A", "#2F4B7C", "#4A3F3A"][i % 4], shoes: P.shoe });
+export const EXEC = (i: number): PillDesign => ({ ...CREW(i + 1), id: `mexec${i}`, outfit: "suit", cloth: ["#22304F", "#3B3F4A", "#2F4B7C", "#4A3F3A"][i % 4], shirt: "#EEF1F4", pants: ["#22304F", "#3B3F4A", "#2F4B7C", "#4A3F3A"][i % 4], shoes: P.shoe });
 const YOUNG = (i: number): PillDesign => ({ ...CREW(i + 6), id: `young${i}`, outfit: "tshirt", cloth: ["#E2574C", "#3FA34D", "#F2C14E", "#7B5FC0"][i % 4], shirt: ["#E2574C", "#3FA34D", "#F2C14E", "#7B5FC0"][i % 4], pants: "#2B3242" });
 
 // ------------------------------------------------------------------ props
 /** A plain five-point star, centred. */
-const Star: React.FC<{ r?: number; color?: string }> = ({ r = 100, color = M.gold }) => {
+export const Star: React.FC<{ r?: number; color?: string }> = ({ r = 100, color = M.gold }) => {
   const pts = Array.from({ length: 10 }, (_, i) => {
     const a = -Math.PI / 2 + (i * Math.PI) / 5;
     const rr = i % 2 ? r * 0.45 : r;
@@ -121,7 +121,7 @@ const Chair: React.FC<{ c?: string }> = ({ c = "#2B3242" }) => (
 );
 
 /** The long boardroom table, top edge at -180. */
-const HQTable: React.FC<{ w?: number }> = ({ w = 1500 }) => (
+export const HQTable: React.FC<{ w?: number }> = ({ w = 1500 }) => (
   <g>
     <rect x={-w / 2} y={-180} width={w} height={30} rx={10} fill="#E9E6E0" />
     <rect x={-w / 2} y={-180} width={w} height={8} rx={4} fill="#FFFFFF" opacity={0.6} />
@@ -151,7 +151,7 @@ const Clapper: React.FC<{ n: string; snap: number; s?: number }> = ({ n, snap, s
 
 // ------------------------------------------------------------------ sets
 /** The new headquarters: a glass wall over a dusk skyline, a chart screen, a carpeted floor. */
-const hq = (f: number, id: string, opt: { screen?: React.ReactNode; dusk?: number; scr?: boolean } = {}): Planes & { floor: number } => {
+export const hq = (f: number, id: string, opt: { screen?: React.ReactNode; dusk?: number; scr?: boolean } = {}): Planes & { floor: number } => {
   const { screen, dusk = 1, scr = true } = opt;
   const floor = 905;
   return {

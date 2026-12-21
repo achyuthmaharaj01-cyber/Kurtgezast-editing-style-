@@ -69,7 +69,7 @@ const Tent: React.FC<{ f: number; dark?: number }> = ({ f, dark = 0 }) => (
 );
 
 /** A cot, origin = floor centre. */
-const Cot: React.FC<{ s?: number }> = ({ s = 1 }) => (
+export const Cot: React.FC<{ s?: number }> = ({ s = 1 }) => (
   <g transform={`scale(${s})`}>
     <rect x={-130} y={-60} width={260} height={30} rx={10} fill="#6E7A5A" />
     <rect x={-130} y={-60} width={260} height={8} rx={4} fill="#FFFFFF" opacity={0.2} />
@@ -228,7 +228,7 @@ const LongTable: React.FC<{ w?: number; f: number; seed: number }> = ({ w = 1400
 );
 
 /** The desert soundstage at night: trusses, a giant stage, a crowd of numbered bibs. */
-const desertStage = (f: number, id: string, opt: { harsh?: number } = {}): Planes & { floor: number } => {
+export const desertStage = (f: number, id: string, opt: { harsh?: number } = {}): Planes & { floor: number } => {
   const { harsh = 0.5 } = opt;
   const floor = 860;
   return {
