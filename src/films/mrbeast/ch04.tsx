@@ -74,7 +74,7 @@ const Clover: React.FC<{ s?: number }> = ({ s = 1 }) => (
 );
 
 /** A horseshoe magnet opening downward, origin = centre of the bend. */
-const Magnet: React.FC<{ s?: number; glow?: number; id: string }> = ({ s = 1, glow = 0, id }) => (
+export const Magnet: React.FC<{ s?: number; glow?: number; id: string }> = ({ s = 1, glow = 0, id }) => (
   <g transform={`scale(${s})`}>
     {glow > 0 && <Bloom id={`${id}-mg`} x={0} y={180} r={420} color={G.gold} o={0.45 * glow} />}
     <path d="M-150,200 L-150,0 A150,150 0 0 1 150,0 L150,200" stroke="#E2574C" strokeWidth={110} fill="none" />
@@ -87,7 +87,7 @@ const Magnet: React.FC<{ s?: number; glow?: number; id: string }> = ({ s = 1, gl
 );
 
 /** A glowing eye icon: the attention token. */
-const EyeIcon: React.FC<{ s?: number; o?: number }> = ({ s = 1, o = 1 }) => (
+export const EyeIcon: React.FC<{ s?: number; o?: number }> = ({ s = 1, o = 1 }) => (
   <g transform={`scale(${s})`} opacity={o}>
     <circle r={34} fill={G.gold} opacity={0.3} />
     <path d="M-26,0 Q0,-24 26,0 Q0,24 -26,0 Z" fill="#FFFFFF" />
