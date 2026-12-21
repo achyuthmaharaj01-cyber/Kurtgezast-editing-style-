@@ -235,7 +235,7 @@ export const CH05: Beats = {
   // the check's edge glints; the numbers shine
   "s42.offered": (lf, { dur, T }) => {
     const S = tableTop(lf, "tt42o", { wood: "#B8875A", light: "#FFE9C2" });
-    const k = drift(dur, [1230, 560, 1.25], [1250, 560, 1.38]);
+    const k = drift(dur, [1130, 560, 1.2], [1150, 560, 1.3]);
     const t0 = T.find(42, "10,000") - 20;
     return (
       <Shot f={lf} k={k} id="tt42o" bg={S.bg} far={S.far} back={S.back} air={<Motes2 f={lf} n={20} o={0.5} color={U.amber} />}>
