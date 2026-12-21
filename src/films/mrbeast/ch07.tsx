@@ -256,7 +256,7 @@ const arena = (f: number, id: string): Planes & { floor: number } => {
 };
 
 /** A tiny contestant with a plain numbered bib. */
-const Bib: React.FC<{ n: number; f: number; s?: number; look?: number }> = ({ n, f, s = 1, look = 0 }) => (
+export const Bib: React.FC<{ n: number; f: number; s?: number; look?: number }> = ({ n, f, s = 1, look = 0 }) => (
   <g>
     <Citizen f={f} seed={n} s={s} color={["#5F6B7A", "#6F7F95", "#7E8794", "#857C8E"][n % 4]} skin={[P.skinWarm, P.skinTan, P.skinBrown, P.skinDeep][n % 4][1]} hair={HAIRS[n % 6]} look={look} />
     <rect x={-14 * s} y={-60 * s} width={28 * s} height={20 * s} rx={3 * s} fill="#F7F9FB" />
