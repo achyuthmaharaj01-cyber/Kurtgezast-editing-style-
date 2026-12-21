@@ -1,0 +1,138 @@
+{
+  "video": "out/buffett_segs/seg_006485_019541.mp4",
+  "fps": 60.0,
+  "frames": 13057,
+  "duration_s": 217.62,
+  "hard_cuts": 0,
+  "cut_list": [],
+  "duplicate_frame_share": 0.0,
+  "judder_score": 0.099,
+  "share_frames_with_motion": 1.0,
+  "max_static_run_s": 0.0,
+  "longest_calm_s": 3.68,
+  "edge_density": 0.0115,
+  "outline_ratio": 0.003,
+  "grain_std": 1.274,
+  "soft_gradient_share": 0.3837,
+  "negative_space_ratio": 0.4175,
+  "palette_mean_dE": 6.55,
+  "palette_worst_frames": [
+    {
+      "frame": 12870,
+      "dE": 12.367059258477836,
+      "accents": 1,
+      "sat": 0.2146013601360136,
+      "worst": "#896E6F"
+    },
+    {
+      "frame": 12630,
+      "dE": 11.869595898118513,
+      "accents": 0,
+      "sat": 0.2116069,
+      "worst": "#8B6F6F"
+    },
+    {
+      "frame": 12570,
+      "dE": 11.732882427696,
+      "accents": 0,
+      "sat": 0.21217070000000005,
+      "worst": "#8B6F6F"
+    },
+    {
+      "frame": 12690,
+      "dE": 11.698798161590314,
+      "accents": 0,
+      "sat": 0.20072070000000003,
+      "worst": "#8B7070"
+    },
+    {
+      "frame": 12810,
+      "dE": 11.55696920921898,
+      "accents": 0,
+      "sat": 0.20917260000000001,
+      "worst": "#8D6F6E"
+    }
+  ],
+  "median_saturation": 0.347,
+  "max_accents_in_a_frame": 2,
+  "soft_transitions": [
+    {
+      "start": 0.18,
+      "frames": 11
+    },
+    {
+      "start": 21.1,
+      "frames": 12
+    },
+    {
+      "start": 28.97,
+      "frames": 12
+    },
+    {
+      "start": 41.1,
+      "frames": 10
+    },
+    {
+      "start": 59.85,
+      "frames": 6
+    },
+    {
+      "start": 69.95,
+      "frames": 12
+    },
+    {
+      "start": 82.05,
+      "frames": 13
+    },
+    {
+      "start": 101.43,
+      "frames": 14
+    },
+    {
+      "start": 133.68,
+      "frames": 12
+    },
+    {
+      "start": 137.58,
+      "frames": 15
+    },
+    {
+      "start": 143.83,
+      "frames": 6
+    },
+    {
+      "start": 144.98,
+      "frames": 19
+    },
+    {
+      "start": 157.95,
+      "frames": 8
+    },
+    {
+      "start": 164.97,
+      "frames": 34
+    },
+    {
+      "start": 191.48,
+      "frames": 14
+    },
+    {
+      "start": 201.67,
+      "frames": 17
+    }
+  ],
+  "transitions_shorter_than_10f": [
+    {
+      "start": 59.85,
+      "frames": 6
+    },
+    {
+      "start": 143.83,
+      "frames": 6
+    },
+    {
+      "start": 157.95,
+      "frames": 8
+    }
+  ]
+}

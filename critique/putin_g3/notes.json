@@ -1,0 +1,34 @@
+{
+ "approved": true,
+ "fails": [],
+ "notes": [
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 30714,
+   "time": "08:31.90",
+   "shot": "s114",
+   "local": 16,
+   "sentence": 114,
+   "text": "He rejected a U.S.-dominated world and called NATO's eastward expansion a direct threat.",
+   "what": "2.33 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"rejected\" (s114), \"U.S.-dominated\" (s114), \"world\" (s114)",
+   "length_s": 2.33,
+   "end_frame": 30854
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 45921,
+   "time": "12:45.35",
+   "shot": "s161.alleged",
+   "local": 16,
+   "sentence": 161,
+   "text": "In March 2023, the International Criminal Court issued an arrest warrant for him over the alleged unlawful transfer of Ukrainian children.",
+   "what": "2.48 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"transfer\" (s161), \"Ukrainian\" (s161), \"children\" (s161)",
+   "length_s": 2.48,
+   "end_frame": 46070
+  }
+ ]
+}

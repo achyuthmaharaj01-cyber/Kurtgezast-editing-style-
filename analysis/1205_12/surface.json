@@ -1,0 +1,287 @@
+{
+  "median": {
+    "edge_density": 0.0271,
+    "outline_ratio": 0.0234,
+    "grain_std": 1.522,
+    "soft_gradient_share": 0.3596,
+    "negative_space_ratio": 0.39
+  },
+  "frames": [
+    {
+      "edge_density": 0.0071,
+      "outline_ratio": 0.0732,
+      "grain_std": 1.143,
+      "soft_gradient_share": 0.4825,
+      "negative_space_ratio": 0.509,
+      "subject_center_of_mass": [
+        0.509,
+        0.391
+      ],
+      "keyframe": "shot_000_0001.23s.png"
+    },
+    {
+      "edge_density": 0.0109,
+      "outline_ratio": 0.0238,
+      "grain_std": 1.172,
+      "soft_gradient_share": 0.4326,
+      "negative_space_ratio": 0.349,
+      "subject_center_of_mass": [
+        0.601,
+        0.491
+      ],
+      "keyframe": "shot_001_0007.33s.png"
+    },
+    {
+      "edge_density": 0.011,
+      "outline_ratio": 0.0297,
+      "grain_std": 0.919,
+      "soft_gradient_share": 0.3596,
+      "negative_space_ratio": 0.465,
+      "subject_center_of_mass": [
+        0.682,
+        0.501
+      ],
+      "keyframe": "shot_002_0015.13s.png"
+    },
+    {
+      "edge_density": 0.0271,
+      "outline_ratio": 0.0061,
+      "grain_std": 1.646,
+      "soft_gradient_share": 0.3905,
+      "negative_space_ratio": 0.581,
+      "subject_center_of_mass": [
+        0.469,
+        0.376
+      ],
+      "keyframe": "shot_003_0019.67s.png"
+    },
+    {
+      "edge_density": 0.0121,
+      "outline_ratio": 0.0178,
+      "grain_std": 1.535,
+      "soft_gradient_share": 0.493,
+      "negative_space_ratio": 0.471,
+      "subject_center_of_mass": [
+        0.52,
+        0.437
+      ],
+      "keyframe": "shot_004_0027.62s.png"
+    },
+    {
+      "edge_density": 0.0072,
+      "outline_ratio": 0.0529,
+      "grain_std": 0.83,
+      "soft_gradient_share": 0.3596,
+      "negative_space_ratio": 0.481,
+      "subject_center_of_mass": [
+        0.451,
+        0.533
+      ],
+      "keyframe": "shot_005_0038.63s.png"
+    },
+    {
+      "edge_density": 0.0548,
+      "outline_ratio": 0.223,
+      "grain_std": 1.507,
+      "soft_gradient_share": 0.2362,
+      "negative_space_ratio": 0.429,
+      "subject_center_of_mass": [
+        0.499,
+        0.346
+      ],
+      "keyframe": "shot_006_0044.42s.png"
+    },
+    {
+      "edge_density": 0.0181,
+      "outline_ratio": 0.0128,
+      "grain_std": 1.314,
+      "soft_gradient_share": 0.3557,
+      "negative_space_ratio": 0.414,
+      "subject_center_of_mass": [
+        0.548,
+        0.445
+      ],
+      "keyframe": "shot_007_0047.03s.png"
+    },
+    {
+      "edge_density": 0.0378,
+      "outline_ratio": 0.0,
+      "grain_std": 1.522,
+      "soft_gradient_share": 0.2568,
+      "negative_space_ratio": 0.159,
+      "subject_center_of_mass": [
+        0.495,
+        0.513
+      ],
+      "keyframe": "shot_008_0049.72s.png"
+    },
+    {
+      "edge_density": 0.0106,
+      "outline_ratio": 0.0085,
+      "grain_std": 1.365,
+      "soft_gradient_share": 0.341,
+      "negative_space_ratio": 0.109,
+      "subject_center_of_mass": [
+        0.498,
+        0.494
+      ],
+      "keyframe": "shot_009_0052.90s.png"
+    },
+    {
+      "edge_density": 0.0426,
+      "outline_ratio": 0.0013,
+      "grain_std": 1.816,
+      "soft_gradient_share": 0.2918,
+      "negative_space_ratio": 0.273,
+      "subject_center_of_mass": [
+        0.499,
+        0.622
+      ],
+      "keyframe": "shot_010_0055.55s.png"
+    },
+    {
+      "edge_density": 0.0415,
+      "outline_ratio": 0.0119,
+      "grain_std": 2.051,
+      "soft_gradient_share": 0.2921,
+      "negative_space_ratio": 0.246,
+      "subject_center_of_mass": [
+        0.501,
+        0.401
+      ],
+      "keyframe": "shot_011_0057.08s.png"
+    },
+    {
+      "edge_density": 0.018,
+      "outline_ratio": 0.037,
+      "grain_std": 1.358,
+      "soft_gradient_share": 0.3275,
+      "negative_space_ratio": 0.572,
+      "subject_center_of_mass": [
+        0.444,
+        0.624
+      ],
+      "keyframe": "shot_012_0058.63s.png"
+    },
+    {
+      "edge_density": 0.0187,
+      "outline_ratio": 0.0349,
+      "grain_std": 1.32,
+      "soft_gradient_share": 0.3723,
+      "negative_space_ratio": 0.615,
+      "subject_center_of_mass": [
+        0.626,
+        0.443
+      ],
+      "keyframe": "shot_013_0059.72s.png"
+    },
+    {
+      "edge_density": 0.0328,
+      "outline_ratio": 0.0053,
+      "grain_std": 1.76,
+      "soft_gradient_share": 0.362,
+      "negative_space_ratio": 0.343,
+      "subject_center_of_mass": [
+        0.572,
+        0.498
+      ],
+      "keyframe": "shot_014_0060.55s.png"
+    },
+    {
+      "edge_density": 0.0286,
+      "outline_ratio": 0.0249,
+      "grain_std": 1.883,
+      "soft_gradient_share": 0.3752,
+      "negative_space_ratio": 0.334,
+      "subject_center_of_mass": [
+        0.434,
+        0.485
+      ],
+      "keyframe": "shot_015_0061.60s.png"
+    },
+    {
+      "edge_density": 0.0187,
+      "outline_ratio": 0.0592,
+      "grain_std": 1.507,
+      "soft_gradient_share": 0.3781,
+      "negative_space_ratio": 0.411,
+      "subject_center_of_mass": [
+        0.497,
+        0.492
+      ],
+      "keyframe": "shot_016_0063.08s.png"
+    },
+    {
+      "edge_density": 0.0333,
+      "outline_ratio": 0.0313,
+      "grain_std": 1.781,
+      "soft_gradient_share": 0.3718,
+      "negative_space_ratio": 0.381,
+      "subject_center_of_mass": [
+        0.419,
+        0.505
+      ],
+      "keyframe": "shot_017_0065.92s.png"
+    },
+    {
+      "edge_density": 0.0184,
+      "outline_ratio": 0.0012,
+      "grain_std": 1.266,
+      "soft_gradient_share": 0.3383,
+      "negative_space_ratio": 0.545,
+      "subject_center_of_mass": [
+        0.452,
+        0.621
+      ],
+      "keyframe": "shot_018_0068.60s.png"
+    },
+    {
+      "edge_density": 0.0368,
+      "outline_ratio": 0.005,
+      "grain_std": 2.054,
+      "soft_gradient_share": 0.3061,
+      "negative_space_ratio": 0.252,
+      "subject_center_of_mass": [
+        0.498,
+        0.397
+      ],
+      "keyframe": "shot_019_0069.95s.png"
+    },
+    {
+      "edge_density": 0.0415,
+      "outline_ratio": 0.0182,
+      "grain_std": 2.493,
+      "soft_gradient_share": 0.3479,
+      "negative_space_ratio": 0.39,
+      "subject_center_of_mass": [
+        0.499,
+        0.341
+      ],
+      "keyframe": "shot_020_0071.67s.png"
+    },
+    {
+      "edge_density": 0.0449,
+      "outline_ratio": 0.0328,
+      "grain_std": 2.068,
+      "soft_gradient_share": 0.2957,
+      "negative_space_ratio": 0.166,
+      "subject_center_of_mass": [
+        0.486,
+        0.513
+      ],
+      "keyframe": "shot_021_0073.42s.png"
+    },
+    {
+      "edge_density": 0.0308,
+      "outline_ratio": 0.0234,
+      "grain_std": 2.028,
+      "soft_gradient_share": 0.4189,
+      "negative_space_ratio": 0.214,
+      "subject_center_of_mass": [
+        0.494,
+        0.564
+      ],
+      "keyframe": "shot_022_0074.65s.png"
+    }
+  ]
+}

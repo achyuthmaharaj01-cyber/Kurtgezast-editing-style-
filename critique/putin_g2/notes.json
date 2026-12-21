@@ -1,0 +1,89 @@
+{
+ "approved": false,
+ "fails": [
+  "edge_density",
+  "soft transitions < 10 frames"
+ ],
+ "notes": [
+  {
+   "severity": "Major",
+   "kind": "short change (light)",
+   "frame": 6868,
+   "time": "01:54.47",
+   "shot": "s28",
+   "local": 70,
+   "sentence": 28,
+   "text": "Then history intervened.",
+   "what": "scene change of 8 frames (< 10)",
+   "fix": "the whole frame goes brighter (104 to 126 grey) in 8 frames: drive that light change by time and spread it over 120+ frames (inOutSine)",
+   "frames": 8
+  },
+  {
+   "severity": "Major",
+   "kind": "short change (light)",
+   "frame": 8720,
+   "time": "02:25.33",
+   "shot": "s35.that2",
+   "local": 21,
+   "sentence": 35,
+   "text": "He later wrote that they burned so many papers that the furnace burst.",
+   "what": "scene change of 8 frames (< 10)",
+   "fix": "the whole frame goes brighter (87 to 112 grey) in 8 frames: drive that light change by time and spread it over 120+ frames (inOutSine)",
+   "frames": 8
+  },
+  {
+   "severity": "Major",
+   "kind": "overlap",
+   "frame": 15390,
+   "time": "04:16.50",
+   "shot": "s62",
+   "local": 85,
+   "sentence": 62,
+   "text": "Then on August 9th, 1999, Yeltsin fired his prime minister and named Putin to the job, calling him his preferred successor.",
+   "what": "overlap audit: [\"text/text: \\\"august 1999\\\" x \\\"august 1999\\\"\"]",
+   "fix": "move the text, label or prop; re-audit the shot"
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 37548,
+   "time": "10:25.80",
+   "shot": "s136.by",
+   "local": 49,
+   "sentence": 136,
+   "text": "In July 2020, Russian voters approved sweeping constitutional amendments by roughly 78 percent in an official vote.",
+   "what": "2.30 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"official\" (s136), \"vote\" (s136)",
+   "length_s": 2.3,
+   "end_frame": 37686
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 41546,
+   "time": "11:32.43",
+   "shot": "s150",
+   "local": 16,
+   "sentence": 150,
+   "text": "Two months later, on August 23rd, 2023, Prigozhin died when his private jet crashed outside Moscow.",
+   "what": "2.28 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"August\" (s150), \"23rd\" (s150), \"2023\" (s150)",
+   "length_s": 2.28,
+   "end_frame": 41683
+  },
+  {
+   "severity": "Minor",
+   "kind": "calm",
+   "frame": 45138,
+   "time": "12:32.30",
+   "shot": "s160",
+   "local": 77,
+   "sentence": 160,
+   "text": "Critics, human rights groups, and Western governments accuse Putin of dismantling democracy, silencing dissent, and unleashing a devastating war.",
+   "what": "2.25 s without a notable visual change (watch: close to the 2.5 s limit)",
+   "fix": "add a camera beat or gesture keyed to a word inside: \"Western\" (s160), \"governments\" (s160), \"accuse\" (s160)",
+   "length_s": 2.25,
+   "end_frame": 45273
+  }
+ ]
+}

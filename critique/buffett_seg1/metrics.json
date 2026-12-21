@@ -1,0 +1,122 @@
+{
+  "video": "out/buffett_segs/seg_000000_006484.mp4",
+  "fps": 60.0,
+  "frames": 6485,
+  "duration_s": 108.08,
+  "hard_cuts": 0,
+  "cut_list": [],
+  "duplicate_frame_share": 0.0,
+  "judder_score": 0.079,
+  "share_frames_with_motion": 1.0,
+  "max_static_run_s": 0.0,
+  "longest_calm_s": 1.68,
+  "edge_density": 0.0146,
+  "outline_ratio": 0.0054,
+  "grain_std": 1.2915,
+  "soft_gradient_share": 0.3694,
+  "negative_space_ratio": 0.3175,
+  "palette_mean_dE": 6.79,
+  "palette_worst_frames": [
+    {
+      "frame": 2010,
+      "dE": 10.550726001289478,
+      "accents": 0,
+      "sat": 0.1981759175917592,
+      "worst": "#7A6B70"
+    },
+    {
+      "frame": 690,
+      "dE": 10.45974071636054,
+      "accents": 0,
+      "sat": 0.103402,
+      "worst": "#897D88"
+    },
+    {
+      "frame": 810,
+      "dE": 10.34652429415184,
+      "accents": 0,
+      "sat": 0.1458294170582942,
+      "worst": "#816A6E"
+    },
+    {
+      "frame": 750,
+      "dE": 10.147445041545804,
+      "accents": 0,
+      "sat": 0.1470311,
+      "worst": "#826A6E"
+    },
+    {
+      "frame": 1890,
+      "dE": 9.97943041091966,
+      "accents": 0,
+      "sat": 0.1904692,
+      "worst": "#7A6B70"
+    }
+  ],
+  "median_saturation": 0.333,
+  "max_accents_in_a_frame": 1,
+  "soft_transitions": [
+    {
+      "start": 0.02,
+      "frames": 23
+    },
+    {
+      "start": 6.83,
+      "frames": 19
+    },
+    {
+      "start": 8.43,
+      "frames": 8
+    },
+    {
+      "start": 11.03,
+      "frames": 20
+    },
+    {
+      "start": 11.38,
+      "frames": 15
+    },
+    {
+      "start": 15.35,
+      "frames": 18
+    },
+    {
+      "start": 20.65,
+      "frames": 13
+    },
+    {
+      "start": 30.27,
+      "frames": 24
+    },
+    {
+      "start": 33.63,
+      "frames": 36
+    },
+    {
+      "start": 43.35,
+      "frames": 14
+    },
+    {
+      "start": 62.78,
+      "frames": 14
+    },
+    {
+      "start": 80.43,
+      "frames": 8
+    },
+    {
+      "start": 93.65,
+      "frames": 14
+    }
+  ],
+  "transitions_shorter_than_10f": [
+    {
+      "start": 8.43,
+      "frames": 8
+    },
+    {
+      "start": 80.43,
+      "frames": 8
+    }
+  ]
+}

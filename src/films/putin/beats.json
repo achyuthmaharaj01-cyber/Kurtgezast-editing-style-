@@ -1,0 +1,2942 @@
+[
+{
+"id": "s0",
+"k": 0,
+"t0": 0,
+"t1": 169,
+"scale": "GLB",
+"set": "globe",
+"trans": "FADE",
+"vo": "For nearly 27 years, one man has"
+},
+{
+"id": "s0.stood",
+"k": 0,
+"t0": 169,
+"t1": 395,
+"scale": "EWS",
+"set": "kremlin_ext",
+"trans": "CUT",
+"vo": "stood at the top of the largest country on Earth."
+},
+{
+"id": "s1",
+"k": 1,
+"t0": 395,
+"t1": 543,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "Russia spans 11 time zones,"
+},
+{
+"id": "s1.and",
+"k": 1,
+"t0": 543,
+"t1": 802,
+"scale": "MS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "and he is its longest-serving leader since Joseph Stalin."
+},
+{
+"id": "s2",
+"k": 2,
+"t0": 802,
+"t1": 989,
+"scale": "WS",
+"set": "kommunalka",
+"trans": "CUT",
+"vo": "Yet he grew up in a crowded communal apartment in"
+},
+{
+"id": "s2.postwar",
+"k": 2,
+"t0": 989,
+"t1": 1092,
+"scale": "CU",
+"set": "window",
+"trans": "CUT",
+"vo": "postwar Leningrad."
+},
+{
+"id": "s3",
+"k": 3,
+"t0": 1092,
+"t1": 1364,
+"scale": "MS",
+"set": "dresden_office",
+"trans": "CUT",
+"vo": "He spent his early career as a mid-level spy in a quiet East German town."
+},
+{
+"id": "s4",
+"k": 4,
+"t0": 1364,
+"t1": 1545,
+"scale": "WS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "Twice in the 1990s, he was out of a job."
+},
+{
+"id": "s5",
+"k": 5,
+"t0": 1545,
+"t1": 1708,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "When named prime minister in 1999,"
+},
+{
+"id": "s5.just",
+"k": 5,
+"t0": 1708,
+"t1": 1918,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "just 2 percent of Russians wanted him as president."
+},
+{
+"id": "s6",
+"k": 6,
+"t0": 1918,
+"t1": 2008,
+"scale": "ECU",
+"set": "stage",
+"trans": "SNAP",
+"vo": "Just 2 percent."
+},
+{
+"id": "s7",
+"k": 7,
+"t0": 2008,
+"t1": 2252,
+"scale": "MS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "This is the entire history of Vladimir Putin."
+},
+{
+"id": "s8",
+"k": 8,
+"t0": 2252,
+"t1": 2435,
+"scale": "GLB",
+"set": "globe",
+"trans": "DISSOLVE",
+"vo": "Our story begins in Leningrad, now Saint Petersburg,"
+},
+{
+"id": "s8.with",
+"k": 8,
+"t0": 2435,
+"t1": 2629,
+"scale": "EWS",
+"set": "leningrad",
+"trans": "CUT",
+"vo": "with a boy named Vladimir Vladimirovich Putin."
+},
+{
+"id": "s9",
+"k": 9,
+"t0": 2629,
+"t1": 2787,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "He was born on October 7th, 1952,"
+},
+{
+"id": "s9.seven",
+"k": 9,
+"t0": 2787,
+"t1": 2966,
+"scale": "WS",
+"set": "flashback",
+"trans": "CUT",
+"vo": "seven years after World War II ended."
+},
+{
+"id": "s10",
+"k": 10,
+"t0": 2966,
+"t1": 3069,
+"scale": "MS",
+"set": "kommunalka",
+"trans": "CUT",
+"vo": "The war had already scarred his family."
+},
+{
+"id": "s11",
+"k": 11,
+"t0": 3069,
+"t1": 3299,
+"scale": "WS",
+"set": "factory",
+"trans": "CUT",
+"vo": "His father was a factory worker severely wounded in combat."
+},
+{
+"id": "s12",
+"k": 12,
+"t0": 3299,
+"t1": 3448,
+"scale": "MS",
+"set": "flashback",
+"trans": "CUT",
+"vo": "His mother survived the Siege of Leningrad, and"
+},
+{
+"id": "s12.two",
+"k": 12,
+"t0": 3448,
+"t1": 3530,
+"scale": "CU",
+"set": "desk",
+"trans": "DISSOLVE",
+"vo": "two older brothers died young."
+},
+{
+"id": "s13",
+"k": 13,
+"t0": 3530,
+"t1": 3733,
+"scale": "WS",
+"set": "kommunalka",
+"trans": "CUT",
+"vo": "Putin grew up in a cramped shared apartment,"
+},
+{
+"id": "s13.small",
+"k": 13,
+"t0": 3733,
+"t1": 3830,
+"scale": "MS",
+"set": "kommunalka",
+"trans": "CUT",
+"vo": "small and restless."
+},
+{
+"id": "s14",
+"k": 14,
+"t0": 3830,
+"t1": 4074,
+"scale": "WS",
+"set": "dojo",
+"trans": "CUT",
+"vo": "At age 12, he began training in sambo and judo. Martial arts gave him discipline,"
+},
+{
+"id": "s15",
+"k": 15,
+"t0": 4074,
+"t1": 4160,
+"scale": "CU",
+"set": "dojo",
+"trans": "CUT",
+"vo": "leverage,"
+},
+{
+"id": "s15.and",
+"k": 15,
+"t0": 4160,
+"t1": 4307,
+"scale": "2S",
+"set": "dojo",
+"trans": "CUT",
+"vo": "and a way to face bigger opponents."
+},
+{
+"id": "s16",
+"k": 16,
+"t0": 4307,
+"t1": 4499,
+"scale": "WS",
+"set": "cinema",
+"trans": "CUT",
+"vo": "He also had a dream shaped by Soviet spy films."
+},
+{
+"id": "s17",
+"k": 17,
+"t0": 4499,
+"t1": 4616,
+"scale": "CU",
+"set": "cinema",
+"trans": "CUT",
+"vo": "He wanted to join the KGB."
+},
+{
+"id": "s18",
+"k": 18,
+"t0": 4616,
+"t1": 4794,
+"scale": "INS",
+"set": "classroom",
+"trans": "CUT",
+"vo": "He learned fluent German in school"
+},
+{
+"id": "s18.and",
+"k": 18,
+"t0": 4794,
+"t1": 4935,
+"scale": "WS",
+"set": "university",
+"trans": "CUT",
+"vo": "and earned a law degree from Leningrad State University"
+},
+{
+"id": "s18.in2",
+"k": 18,
+"t0": 4935,
+"t1": 5044,
+"scale": "CU",
+"set": "university",
+"trans": "CUT",
+"vo": "in 1975."
+},
+{
+"id": "s19",
+"k": 19,
+"t0": 5044,
+"t1": 5246,
+"scale": "2S",
+"set": "university",
+"trans": "CUT",
+"vo": "Right after graduation, the KGB recruited him."
+},
+{
+"id": "s20",
+"k": 20,
+"t0": 5246,
+"t1": 5440,
+"scale": "WS",
+"set": "lgd_office",
+"trans": "CUT",
+"vo": "He spent the next decade in Leningrad, working in counterintelligence and"
+},
+{
+"id": "s20.monitoring",
+"k": 20,
+"t0": 5440,
+"t1": 5531,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "monitoring foreigners."
+},
+{
+"id": "s21",
+"k": 21,
+"t0": 5531,
+"t1": 5669,
+"scale": "MS",
+"set": "lgd_office",
+"trans": "CUT",
+"vo": "It was quiet, bureaucratic work."
+},
+{
+"id": "s22",
+"k": 22,
+"t0": 5669,
+"t1": 5816,
+"scale": "GT",
+"set": "lgd_office",
+"trans": "CUT",
+"vo": "Nobody saw a future president."
+},
+{
+"id": "s23",
+"k": 23,
+"t0": 5816,
+"t1": 5972,
+"scale": "INS",
+"set": "desk",
+"trans": "DISSOLVE",
+"vo": "Then came the posting that shaped his worldview."
+},
+{
+"id": "s24",
+"k": 24,
+"t0": 5972,
+"t1": 6230,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "In 1985, the KGB sent Putin to Dresden, in East Germany."
+},
+{
+"id": "s25",
+"k": 25,
+"t0": 6230,
+"t1": 6403,
+"scale": "WS",
+"set": "berlin_split",
+"trans": "CUT",
+"vo": "Compared to Berlin, Dresden was a backwater."
+},
+{
+"id": "s26",
+"k": 26,
+"t0": 6403,
+"t1": 6632,
+"scale": "2S",
+"set": "dresden_office",
+"trans": "CUT",
+"vo": "He worked in a small office coordinating with the East German secret police."
+},
+{
+"id": "s27",
+"k": 27,
+"t0": 6632,
+"t1": 6798,
+"scale": "EWS",
+"set": "monument",
+"trans": "CUT",
+"vo": "For four years, the Soviet system looked permanent."
+},
+{
+"id": "s28",
+"k": 28,
+"t0": 6798,
+"t1": 6952,
+"scale": "CU",
+"set": "dresden_office",
+"trans": "CUT",
+"vo": "Then history intervened."
+},
+{
+"id": "s29",
+"k": 29,
+"t0": 6952,
+"t1": 7127,
+"scale": "MS",
+"set": "wall",
+"trans": "CUT",
+"vo": "In November 1989, the Berlin Wall fell."
+},
+{
+"id": "s30",
+"k": 30,
+"t0": 7127,
+"t1": 7333,
+"scale": "EWS",
+"set": "dresden",
+"trans": "CUT",
+"vo": "Weeks later, demonstrators gathered outside the KGB house"
+},
+{
+"id": "s30.on",
+"k": 30,
+"t0": 7333,
+"t1": 7425,
+"scale": "CU",
+"set": "dresden",
+"trans": "CUT",
+"vo": "on Angelika Street."
+},
+{
+"id": "s31",
+"k": 31,
+"t0": 7425,
+"t1": 7568,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In his own published account, Putin recalled"
+},
+{
+"id": "s31.stepping",
+"k": 31,
+"t0": 7568,
+"t1": 7693,
+"scale": "MS",
+"set": "dresden",
+"trans": "CUT",
+"vo": "stepping outside to calm the crowd,"
+},
+{
+"id": "s31.calling",
+"k": 31,
+"t0": 7693,
+"t1": 7771,
+"scale": "CU",
+"set": "dresden",
+"trans": "CUT",
+"vo": "calling himself a translator."
+},
+{
+"id": "s32",
+"k": 32,
+"t0": 7771,
+"t1": 7950,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "He phoned nearby Soviet commanders for help."
+},
+{
+"id": "s33",
+"k": 33,
+"t0": 7950,
+"t1": 8129,
+"scale": "WS",
+"set": "garrison",
+"trans": "CUT",
+"vo": "They told him they could do nothing without orders from Moscow,"
+},
+{
+"id": "s33.and",
+"k": 33,
+"t0": 8129,
+"t1": 8272,
+"scale": "ECU",
+"set": "dresden_office",
+"trans": "CUT",
+"vo": "and Moscow was silent."
+},
+{
+"id": "s34",
+"k": 34,
+"t0": 8272,
+"t1": 8489,
+"scale": "MS",
+"set": "basement",
+"trans": "DISSOLVE",
+"vo": "Over the next days, Putin and his colleagues burned classified files"
+},
+{
+"id": "s34.day1",
+"k": 34,
+"t0": 8489,
+"t1": 8559,
+"scale": "INS",
+"set": "basement",
+"trans": "CUT",
+"vo": "day and night."
+},
+{
+"id": "s35",
+"k": 35,
+"t0": 8559,
+"t1": 8699,
+"scale": "WS",
+"set": "basement",
+"trans": "CUT",
+"vo": "He later wrote that they burned so many papers"
+},
+{
+"id": "s35.that2",
+"k": 35,
+"t0": 8699,
+"t1": 8792,
+"scale": "CU",
+"set": "basement",
+"trans": "CUT",
+"vo": "that the furnace burst."
+},
+{
+"id": "s36",
+"k": 36,
+"t0": 8792,
+"t1": 8980,
+"scale": "INS",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "He concluded the Soviet Union had a fatal disease, a"
+},
+{
+"id": "s36.paralysis",
+"k": 36,
+"t0": 8980,
+"t1": 9088,
+"scale": "EWS",
+"set": "monument",
+"trans": "DISSOLVE",
+"vo": "paralysis of power."
+},
+{
+"id": "s37",
+"k": 37,
+"t0": 9088,
+"t1": 9211,
+"scale": "MS",
+"set": "dresden",
+"trans": "CUT",
+"vo": "He hadn't just watched a border open."
+},
+{
+"id": "s38",
+"k": 38,
+"t0": 9211,
+"t1": 9400,
+"scale": "EWS",
+"set": "facade",
+"trans": "CUT",
+"vo": "He had watched a superpower collapse from within."
+},
+{
+"id": "s39",
+"k": 39,
+"t0": 9400,
+"t1": 9532,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "In 1990, Putin returned to Leningrad."
+},
+{
+"id": "s40",
+"k": 40,
+"t0": 9532,
+"t1": 9665,
+"scale": "INS",
+"set": "map_table",
+"trans": "DISSOLVE",
+"vo": "The Soviet Union was unraveling,"
+},
+{
+"id": "s40.and",
+"k": 40,
+"t0": 9665,
+"t1": 9783,
+"scale": "MS",
+"set": "station",
+"trans": "CUT",
+"vo": "and so was his career."
+},
+{
+"id": "s41",
+"k": 41,
+"t0": 9783,
+"t1": 9908,
+"scale": "EWS",
+"set": "moscow_street",
+"trans": "CUT",
+"vo": "During the failed August 1991 coup,"
+},
+{
+"id": "s41.putin",
+"k": 41,
+"t0": 9908,
+"t1": 10049,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Putin resigned from the KGB."
+},
+{
+"id": "s42",
+"k": 42,
+"t0": 10049,
+"t1": 10253,
+"scale": "WS",
+"set": "square",
+"trans": "DISSOLVE",
+"vo": "He was suddenly a former spy in a vanishing country."
+},
+{
+"id": "s43",
+"k": 43,
+"t0": 10253,
+"t1": 10514,
+"scale": "2S",
+"set": "smolny",
+"trans": "DISSOLVE",
+"vo": "He went to work for his former law professor, Anatoly Sobchak, the reformist mayor of"
+},
+{
+"id": "s43.newly",
+"k": 43,
+"t0": 10514,
+"t1": 10612,
+"scale": "CU",
+"set": "station",
+"trans": "CUT",
+"vo": "newly renamed Saint Petersburg."
+},
+{
+"id": "s44",
+"k": 44,
+"t0": 10612,
+"t1": 10749,
+"scale": "GT",
+"set": "hall",
+"trans": "CUT",
+"vo": "Putin ran external relations and"
+},
+{
+"id": "s44.became",
+"k": 44,
+"t0": 10749,
+"t1": 10891,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "became first deputy mayor by 1994."
+},
+{
+"id": "s45",
+"k": 45,
+"t0": 10891,
+"t1": 11164,
+"scale": "WS",
+"set": "smolny",
+"trans": "CUT",
+"vo": "He built a reputation as a quiet, loyal fixer who stayed out of the spotlight."
+},
+{
+"id": "s46",
+"k": 46,
+"t0": 11164,
+"t1": 11307,
+"scale": "CU",
+"set": "smolny",
+"trans": "CUT",
+"vo": "That reputation wasn't spotless."
+},
+{
+"id": "s47",
+"k": 47,
+"t0": 11307,
+"t1": 11512,
+"scale": "GT",
+"set": "hall",
+"trans": "CUT",
+"vo": "A city legislative commission accused his office of mismanagement"
+},
+{
+"id": "s47.over",
+"k": 47,
+"t0": 11512,
+"t1": 11725,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "over a $122 million export-for-food deal"
+},
+{
+"id": "s47.where",
+"k": 47,
+"t0": 11725,
+"t1": 11825,
+"scale": "WS",
+"set": "shop",
+"trans": "CUT",
+"vo": "where the food never arrived."
+},
+{
+"id": "s48",
+"k": 48,
+"t0": 11825,
+"t1": 11922,
+"scale": "MS",
+"set": "hall",
+"trans": "CUT",
+"vo": "Putin denied wrongdoing,"
+},
+{
+"id": "s48.and",
+"k": 48,
+"t0": 11922,
+"t1": 12013,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "and no charges were filed."
+},
+{
+"id": "s49",
+"k": 49,
+"t0": 12013,
+"t1": 12311,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "More importantly, he built a tight circle of colleagues from the security services and business world."
+},
+{
+"id": "s50",
+"k": 50,
+"t0": 12311,
+"t1": 12411,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "Many of those Saint Petersburg allies"
+},
+{
+"id": "s50.still",
+"k": 50,
+"t0": 12411,
+"t1": 12580,
+"scale": "WS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "still hold senior roles in Moscow today."
+},
+{
+"id": "s51",
+"k": 51,
+"t0": 12580,
+"t1": 12682,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "Then came another setback."
+},
+{
+"id": "s52",
+"k": 52,
+"t0": 12682,
+"t1": 12847,
+"scale": "WS",
+"set": "square",
+"trans": "CUT",
+"vo": "In 1996, Mayor Sobchak lost re-election."
+},
+{
+"id": "s53",
+"k": 53,
+"t0": 12847,
+"t1": 12983,
+"scale": "2S",
+"set": "smolny",
+"trans": "CUT",
+"vo": "Putin refused to work for the winner and"
+},
+{
+"id": "s53.found",
+"k": 53,
+"t0": 12983,
+"t1": 13111,
+"scale": "WS",
+"set": "kremlin_corridor",
+"trans": "MATCH",
+"vo": "found himself unemployed again."
+},
+{
+"id": "s54",
+"k": 54,
+"t0": 13111,
+"t1": 13352,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "Months later, Saint Petersburg connections brought him to Moscow."
+},
+{
+"id": "s55",
+"k": 55,
+"t0": 13352,
+"t1": 13471,
+"scale": "EWS",
+"set": "kremlin_ext",
+"trans": "CUT",
+"vo": "He took an administrative job inside"
+},
+{
+"id": "s55.president",
+"k": 55,
+"t0": 13471,
+"t1": 13629,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "President Boris Yeltsin's Kremlin."
+},
+{
+"id": "s56",
+"k": 56,
+"t0": 13629,
+"t1": 13831,
+"scale": "WS",
+"set": "moscow_street",
+"trans": "CUT",
+"vo": "Russia in the late 1990s was reeling."
+},
+{
+"id": "s57",
+"k": 57,
+"t0": 13831,
+"t1": 13922,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "The economy was shrinking,"
+},
+{
+"id": "s57.crime",
+"k": 57,
+"t0": 13922,
+"t1": 13986,
+"scale": "CU",
+"set": "moscow_street",
+"trans": "CUT",
+"vo": "crime was surging,"
+},
+{
+"id": "s57.and",
+"k": 57,
+"t0": 13986,
+"t1": 14132,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "and Yeltsin's health was failing."
+},
+{
+"id": "s58",
+"k": 58,
+"t0": 14132,
+"t1": 14303,
+"scale": "WS",
+"set": "moscow_street",
+"trans": "CUT",
+"vo": "In August 1998, a financial crisis"
+},
+{
+"id": "s58.wiped",
+"k": 58,
+"t0": 14303,
+"t1": 14467,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "wiped out savings across the country."
+},
+{
+"id": "s59",
+"k": 59,
+"t0": 14467,
+"t1": 14652,
+"scale": "EWS",
+"set": "stair",
+"trans": "CUT",
+"vo": "Amid the chaos, Putin kept climbing."
+},
+{
+"id": "s60",
+"k": 60,
+"t0": 14652,
+"t1": 14880,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In July 1998, Yeltsin made him director of the FSB,"
+},
+{
+"id": "s60.the2",
+"k": 60,
+"t0": 14880,
+"t1": 15036,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "the domestic successor to the KGB."
+},
+{
+"id": "s61",
+"k": 61,
+"t0": 15036,
+"t1": 15305,
+"scale": "WS",
+"set": "stair",
+"trans": "CUT",
+"vo": "In March 1999, he became secretary of the Security Council."
+},
+{
+"id": "s62",
+"k": 62,
+"t0": 15305,
+"t1": 15484,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "Then on August 9th, 1999, Yeltsin"
+},
+{
+"id": "s62.fired",
+"k": 62,
+"t0": 15484,
+"t1": 15583,
+"scale": "WS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "fired his prime minister and"
+},
+{
+"id": "s62.named",
+"k": 62,
+"t0": 15583,
+"t1": 15670,
+"scale": "2S",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "named Putin to the job,"
+},
+{
+"id": "s62.calling",
+"k": 62,
+"t0": 15670,
+"t1": 15847,
+"scale": "CU",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "calling him his preferred successor."
+},
+{
+"id": "s63",
+"k": 63,
+"t0": 15847,
+"t1": 15960,
+"scale": "GT",
+"set": "press",
+"trans": "CUT",
+"vo": "Almost no one took him seriously."
+},
+{
+"id": "s64",
+"k": 64,
+"t0": 15960,
+"t1": 16163,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Polls put his presidential support at 2 percent."
+},
+{
+"id": "s65",
+"k": 65,
+"t0": 16163,
+"t1": 16436,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Most observers assumed he was a placeholder who would vanish within months."
+},
+{
+"id": "s66",
+"k": 66,
+"t0": 16436,
+"t1": 16606,
+"scale": "GLB",
+"set": "globe",
+"trans": "DISSOLVE",
+"vo": "What happened next changed Russia's trajectory."
+},
+{
+"id": "s67",
+"k": 67,
+"t0": 16606,
+"t1": 16840,
+"scale": "WS",
+"set": "skyline",
+"trans": "CUT",
+"vo": "In September 1999, apartment bombings ripped through buildings in"
+},
+{
+"id": "s67.buynaksk",
+"k": 67,
+"t0": 16840,
+"t1": 16985,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "Buynaksk, Moscow, and Volgodonsk,"
+},
+{
+"id": "s67.killing",
+"k": 67,
+"t0": 16985,
+"t1": 17132,
+"scale": "CU",
+"set": "stage",
+"trans": "DISSOLVE",
+"vo": "killing more than 300 civilians."
+},
+{
+"id": "s68",
+"k": 68,
+"t0": 17132,
+"t1": 17287,
+"scale": "MS",
+"set": "press",
+"trans": "CUT",
+"vo": "Russian authorities blamed Chechen separatists and"
+},
+{
+"id": "s68.launched",
+"k": 68,
+"t0": 17287,
+"t1": 17432,
+"scale": "EWS",
+"set": "caucasus",
+"trans": "CUT",
+"vo": "launched the Second Chechen War."
+},
+{
+"id": "s69",
+"k": 69,
+"t0": 17432,
+"t1": 17633,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "Some independent journalists and critics later questioned the"
+},
+{
+"id": "s69.official",
+"k": 69,
+"t0": 17633,
+"t1": 17836,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "official inquiry and alleged security-service involvement."
+},
+{
+"id": "s70",
+"k": 70,
+"t0": 17836,
+"t1": 18031,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "The Kremlin has always fiercely denied those claims."
+},
+{
+"id": "s71",
+"k": 71,
+"t0": 18031,
+"t1": 18254,
+"scale": "GT",
+"set": "skyline",
+"trans": "CUT",
+"vo": "For the Russian public, the reaction was terror and anger."
+},
+{
+"id": "s72",
+"k": 72,
+"t0": 18254,
+"t1": 18512,
+"scale": "MS",
+"set": "press",
+"trans": "CUT",
+"vo": "Putin stepped before the cameras with blunt, forceful language,"
+},
+{
+"id": "s72.vowing",
+"k": 72,
+"t0": 18512,
+"t1": 18611,
+"scale": "CU",
+"set": "press",
+"trans": "CUT",
+"vo": "vowing to hunt down the attackers."
+},
+{
+"id": "s73",
+"k": 73,
+"t0": 18611,
+"t1": 18865,
+"scale": "2S",
+"set": "stage",
+"trans": "CUT",
+"vo": "While Yeltsin looked frail, Putin looked decisive."
+},
+{
+"id": "s74",
+"k": 74,
+"t0": 18865,
+"t1": 19141,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "His poll numbers surged from 2 percent in August to 42 percent in November"
+},
+{
+"id": "s74.and",
+"k": 74,
+"t0": 19141,
+"t1": 19285,
+"scale": "WS",
+"set": "stage",
+"trans": "CUT",
+"vo": "and 50 percent by December."
+},
+{
+"id": "s75",
+"k": 75,
+"t0": 19285,
+"t1": 19465,
+"scale": "MS",
+"set": "living",
+"trans": "CUT",
+"vo": "On December 31st, 1999, Boris Yeltsin"
+},
+{
+"id": "s75.resigned",
+"k": 75,
+"t0": 19465,
+"t1": 19533,
+"scale": "CU",
+"set": "tv",
+"trans": "CUT",
+"vo": "resigned on television."
+},
+{
+"id": "s76",
+"k": 76,
+"t0": 19533,
+"t1": 19657,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "Putin became acting president."
+},
+{
+"id": "s77",
+"k": 77,
+"t0": 19657,
+"t1": 19865,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "One of his first decrees granted Yeltsin and his family"
+},
+{
+"id": "s77.immunity",
+"k": 77,
+"t0": 19865,
+"t1": 19996,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "immunity from prosecution."
+},
+{
+"id": "s78",
+"k": 78,
+"t0": 19996,
+"t1": 20212,
+"scale": "MS",
+"set": "polling",
+"trans": "CUT",
+"vo": "In March 2000, Putin won the presidential election in the first round."
+},
+{
+"id": "s79",
+"k": 79,
+"t0": 20212,
+"t1": 20459,
+"scale": "GT",
+"set": "chess",
+"trans": "CUT",
+"vo": "Yeltsin's circle thought they had installed a loyal manager"
+},
+{
+"id": "s79.to",
+"k": 79,
+"t0": 20459,
+"t1": 20599,
+"scale": "INS",
+"set": "chess",
+"trans": "CUT",
+"vo": "to protect the 1990s order."
+},
+{
+"id": "s80",
+"k": 80,
+"t0": 20599,
+"t1": 20730,
+"scale": "CU",
+"set": "chess",
+"trans": "CUT",
+"vo": "They hadn't picked a caretaker."
+},
+{
+"id": "s81",
+"k": 81,
+"t0": 20730,
+"t1": 20869,
+"scale": "WS",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "They had picked a restorer of state power."
+},
+{
+"id": "s82",
+"k": 82,
+"t0": 20869,
+"t1": 21027,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "When Putin took office in 2000,"
+},
+{
+"id": "s82.about",
+"k": 82,
+"t0": 21027,
+"t1": 21241,
+"scale": "INS",
+"set": "stage",
+"trans": "CUT",
+"vo": "about 30 percent of Russians lived below the poverty line."
+},
+{
+"id": "s83",
+"k": 83,
+"t0": 21241,
+"t1": 21445,
+"scale": "EWS",
+"set": "skyline",
+"trans": "CUT",
+"vo": "Real power had drifted from the Kremlin to regional governors and"
+},
+{
+"id": "s83.billionaire",
+"k": 83,
+"t0": 21445,
+"t1": 21602,
+"scale": "MS",
+"set": "banquet",
+"trans": "CUT",
+"vo": "billionaire businessmen known as oligarchs."
+},
+{
+"id": "s84",
+"k": 84,
+"t0": 21602,
+"t1": 21768,
+"scale": "CU",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "Putin set out to reverse that balance,"
+},
+{
+"id": "s84.and",
+"k": 84,
+"t0": 21768,
+"t1": 21903,
+"scale": "WS",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "and global markets gave him a tailwind."
+},
+{
+"id": "s85",
+"k": 85,
+"t0": 21903,
+"t1": 22147,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Oil had dropped to around $12 a barrel in 1998."
+},
+{
+"id": "s86",
+"k": 86,
+"t0": 22147,
+"t1": 22369,
+"scale": "MS",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "Over the next decade, it surged past $100 a barrel."
+},
+{
+"id": "s87",
+"k": 87,
+"t0": 22369,
+"t1": 22609,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Putin's government taxed energy profits, reformed taxes, and"
+},
+{
+"id": "s87.paid",
+"k": 87,
+"t0": 22609,
+"t1": 22684,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "paid down debt."
+},
+{
+"id": "s88",
+"k": 88,
+"t0": 22684,
+"t1": 22879,
+"scale": "WS",
+"set": "skyline",
+"trans": "CUT",
+"vo": "From 1998 to 2007, Russia's economy"
+},
+{
+"id": "s88.grew",
+"k": 88,
+"t0": 22879,
+"t1": 23047,
+"scale": "MS",
+"set": "shop",
+"trans": "MATCH",
+"vo": "grew about 7 percent a year on average."
+},
+{
+"id": "s89",
+"k": 89,
+"t0": 23047,
+"t1": 23351,
+"scale": "INS",
+"set": "stage",
+"trans": "MATCH",
+"vo": "By 2008, poverty had fallen from 30 percent to 14 percent."
+},
+{
+"id": "s90",
+"k": 90,
+"t0": 23351,
+"t1": 23584,
+"scale": "WS",
+"set": "banquet",
+"trans": "CUT",
+"vo": "At the same time, Putin struck an informal bargain with the oligarchs."
+},
+{
+"id": "s91",
+"k": 91,
+"t0": 23584,
+"t1": 23644,
+"scale": "INS",
+"set": "banquet",
+"trans": "CUT",
+"vo": "Keep your fortunes,"
+},
+{
+"id": "s91.but",
+"k": 91,
+"t0": 23644,
+"t1": 23767,
+"scale": "MS",
+"set": "banquet",
+"trans": "CUT",
+"vo": "but stay out of politics."
+},
+{
+"id": "s92",
+"k": 92,
+"t0": 23767,
+"t1": 23859,
+"scale": "WS",
+"set": "banquet",
+"trans": "CUT",
+"vo": "One man tested that boundary."
+},
+{
+"id": "s93",
+"k": 93,
+"t0": 23859,
+"t1": 24105,
+"scale": "MS",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "Mikhail Khodorkovsky, head of the oil giant Yukos and Russia's"
+},
+{
+"id": "s93.richest",
+"k": 93,
+"t0": 24105,
+"t1": 24167,
+"scale": "EWS",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "richest man,"
+},
+{
+"id": "s93.began",
+"k": 93,
+"t0": 24167,
+"t1": 24384,
+"scale": "2S",
+"set": "stage",
+"trans": "CUT",
+"vo": "began funding opposition groups and criticizing corruption."
+},
+{
+"id": "s94",
+"k": 94,
+"t0": 24384,
+"t1": 24510,
+"scale": "EWS",
+"set": "runway",
+"trans": "CUT",
+"vo": "In October 2003, agents"
+},
+{
+"id": "s94.arrested",
+"k": 94,
+"t0": 24510,
+"t1": 24666,
+"scale": "MS",
+"set": "runway",
+"trans": "CUT",
+"vo": "arrested him on a Siberian runway."
+},
+{
+"id": "s95",
+"k": 95,
+"t0": 24666,
+"t1": 24788,
+"scale": "CU",
+"set": "hall",
+"trans": "CUT",
+"vo": "Convicted of fraud and tax evasion, he"
+},
+{
+"id": "s95.spent",
+"k": 95,
+"t0": 24788,
+"t1": 25003,
+"scale": "MS",
+"set": "cell",
+"trans": "CUT",
+"vo": "spent a decade in prison before a pardon in 2013."
+},
+{
+"id": "s96",
+"k": 96,
+"t0": 25003,
+"t1": 25159,
+"scale": "EWS",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "His company was broken up, and its prized assets"
+},
+{
+"id": "s96.moved",
+"k": 96,
+"t0": 25159,
+"t1": 25307,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "moved into state-owned Rosneft."
+},
+{
+"id": "s97",
+"k": 97,
+"t0": 25307,
+"t1": 25432,
+"scale": "GT",
+"set": "banquet",
+"trans": "CUT",
+"vo": "The message was unmistakable."
+},
+{
+"id": "s98",
+"k": 98,
+"t0": 25432,
+"t1": 25603,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "Private wealth survived at the pleasure of the state."
+},
+{
+"id": "s99",
+"k": 99,
+"t0": 25603,
+"t1": 25774,
+"scale": "WS",
+"set": "banquet",
+"trans": "MATCH",
+"vo": "That same bargain between loyalty and fortune is"
+},
+{
+"id": "s99.still",
+"k": 99,
+"t0": 25774,
+"t1": 25919,
+"scale": "CU",
+"set": "banquet",
+"trans": "CUT",
+"vo": "still how power works in Russia today."
+},
+{
+"id": "s100",
+"k": 100,
+"t0": 25919,
+"t1": 26203,
+"scale": "MS",
+"set": "tvwall",
+"trans": "DISSOLVE",
+"vo": "Early crises also reshaped how Putin controlled media and politics."
+},
+{
+"id": "s101",
+"k": 101,
+"t0": 26203,
+"t1": 26427,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "On August 12th, 2000, the nuclear submarine Kursk sank in"
+},
+{
+"id": "s101.the2",
+"k": 101,
+"t0": 26427,
+"t1": 26578,
+"scale": "EWS",
+"set": "barents",
+"trans": "CUT",
+"vo": "the Barents Sea after a torpedo explosion,"
+},
+{
+"id": "s101.killing",
+"k": 101,
+"t0": 26578,
+"t1": 26702,
+"scale": "CU",
+"set": "barents",
+"trans": "DISSOLVE",
+"vo": "killing all 118 sailors."
+},
+{
+"id": "s102",
+"k": 102,
+"t0": 26702,
+"t1": 26851,
+"scale": "WS",
+"set": "dacha",
+"trans": "CUT",
+"vo": "Putin stayed on vacation for days before"
+},
+{
+"id": "s102.meeting",
+"k": 102,
+"t0": 26851,
+"t1": 26933,
+"scale": "MS",
+"set": "hall",
+"trans": "CUT",
+"vo": "meeting the families."
+},
+{
+"id": "s103",
+"k": 103,
+"t0": 26933,
+"t1": 27165,
+"scale": "CU",
+"set": "tv",
+"trans": "CUT",
+"vo": "Independent television aired harsh coverage of the slow response."
+},
+{
+"id": "s104",
+"k": 104,
+"t0": 27165,
+"t1": 27292,
+"scale": "EWS",
+"set": "skyline",
+"trans": "CUT",
+"vo": "Within a few years, state-backed companies"
+},
+{
+"id": "s104.took",
+"k": 104,
+"t0": 27292,
+"t1": 27493,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "took control of Russia's major national TV networks."
+},
+{
+"id": "s105",
+"k": 105,
+"t0": 27493,
+"t1": 27697,
+"scale": "WS",
+"set": "tvwall",
+"trans": "CUT",
+"vo": "Critical coverage largely vanished from the main airwaves."
+},
+{
+"id": "s106",
+"k": 106,
+"t0": 27697,
+"t1": 27868,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "Terrorist attacks sped up centralization."
+},
+{
+"id": "s107",
+"k": 107,
+"t0": 27868,
+"t1": 28114,
+"scale": "EWS",
+"set": "theater",
+"trans": "CUT",
+"vo": "In October 2002, Chechen militants seized a Moscow theater,"
+},
+{
+"id": "s107.and",
+"k": 107,
+"t0": 28114,
+"t1": 28198,
+"scale": "MS",
+"set": "theater",
+"trans": "CUT",
+"vo": "and a rescue using gas"
+},
+{
+"id": "s107.left",
+"k": 107,
+"t0": 28198,
+"t1": 28383,
+"scale": "CU",
+"set": "theater",
+"trans": "DISSOLVE",
+"vo": "left at least 130 hostages dead."
+},
+{
+"id": "s108",
+"k": 108,
+"t0": 28383,
+"t1": 28623,
+"scale": "EWS",
+"set": "school",
+"trans": "CUT",
+"vo": "In September 2004, militants seized a school in Beslan,"
+},
+{
+"id": "s108.where",
+"k": 108,
+"t0": 28623,
+"t1": 28732,
+"scale": "CU",
+"set": "school",
+"trans": "CUT",
+"vo": "where more than 300 people died."
+},
+{
+"id": "s109",
+"k": 109,
+"t0": 28732,
+"t1": 28928,
+"scale": "MS",
+"set": "hall",
+"trans": "CUT",
+"vo": "Putin blamed weak regional oversight and"
+},
+{
+"id": "s109.ended",
+"k": 109,
+"t0": 28928,
+"t1": 29065,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "ended direct elections for regional governors,"
+},
+{
+"id": "s109.making",
+"k": 109,
+"t0": 29065,
+"t1": 29211,
+"scale": "GT",
+"set": "hall",
+"trans": "CUT",
+"vo": "making them Kremlin appointees."
+},
+{
+"id": "s110",
+"k": 110,
+"t0": 29211,
+"t1": 29394,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "Every shock became a reason to pull power toward the center."
+},
+{
+"id": "s111",
+"k": 111,
+"t0": 29394,
+"t1": 29614,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "DISSOLVE",
+"vo": "With the economy booming, Putin looked abroad."
+},
+{
+"id": "s112",
+"k": 112,
+"t0": 29614,
+"t1": 29897,
+"scale": "EWS",
+"set": "parliament",
+"trans": "CUT",
+"vo": "On April 25th, 2005, he told parliament the Soviet collapse was"
+},
+{
+"id": "s112.the2",
+"k": 112,
+"t0": 29897,
+"t1": 29984,
+"scale": "CU",
+"set": "parliament",
+"trans": "CUT",
+"vo": "the greatest geopolitical"
+},
+{
+"id": "s112.catastrophe",
+"k": 112,
+"t0": 29984,
+"t1": 30095,
+"scale": "INS",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "catastrophe of the century,"
+},
+{
+"id": "s112.leaving",
+"k": 112,
+"t0": 30095,
+"t1": 30332,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "leaving tens of millions of Russians outside Russia's borders."
+},
+{
+"id": "s113",
+"k": 113,
+"t0": 30332,
+"t1": 30561,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "On February 10th, 2007, at the Munich Security Conference,"
+},
+{
+"id": "s113.he",
+"k": 113,
+"t0": 30561,
+"t1": 30698,
+"scale": "WS",
+"set": "conference",
+"trans": "CUT",
+"vo": "he delivered a blunt warning to Western leaders."
+},
+{
+"id": "s114",
+"k": 114,
+"t0": 30698,
+"t1": 30868,
+"scale": "CU",
+"set": "conference",
+"trans": "CUT",
+"vo": "He rejected a U.S.-dominated world and"
+},
+{
+"id": "s114.called",
+"k": 114,
+"t0": 30868,
+"t1": 31037,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "called NATO's eastward expansion a direct threat."
+},
+{
+"id": "s115",
+"k": 115,
+"t0": 31037,
+"t1": 31208,
+"scale": "GT",
+"set": "conference",
+"trans": "CUT",
+"vo": "Many Western officials brushed it off."
+},
+{
+"id": "s116",
+"k": 116,
+"t0": 31208,
+"t1": 31513,
+"scale": "INS",
+"set": "library",
+"trans": "CUT",
+"vo": "Historians now see it as the turning point in modern Russia-West relations."
+},
+{
+"id": "s117",
+"k": 117,
+"t0": 31513,
+"t1": 31762,
+"scale": "MS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "In 2008, the constitution barred Putin from a third consecutive term."
+},
+{
+"id": "s118",
+"k": 118,
+"t0": 31762,
+"t1": 31882,
+"scale": "WS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "He moved to prime minister while his ally"
+},
+{
+"id": "s118.dmitry",
+"k": 118,
+"t0": 31882,
+"t1": 32044,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "Dmitry Medvedev won the presidency."
+},
+{
+"id": "s119",
+"k": 119,
+"t0": 32044,
+"t1": 32226,
+"scale": "WS",
+"set": "road",
+"trans": "CUT",
+"vo": "Most analysts still viewed Putin as the senior partner."
+},
+{
+"id": "s120",
+"k": 120,
+"t0": 32226,
+"t1": 32346,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "That August, a five-day war broke out"
+},
+{
+"id": "s120.between",
+"k": 120,
+"t0": 32346,
+"t1": 32586,
+"scale": "EWS",
+"set": "caucasus",
+"trans": "CUT",
+"vo": "between Russia and Georgia over South Ossetia and Abkhazia."
+},
+{
+"id": "s121",
+"k": 121,
+"t0": 32586,
+"t1": 32734,
+"scale": "MS",
+"set": "caucasus",
+"trans": "CUT",
+"vo": "Russian troops pushed into Georgia before halting,"
+},
+{
+"id": "s121.and",
+"k": 121,
+"t0": 32734,
+"t1": 32893,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "and Moscow recognized both regions as independent."
+},
+{
+"id": "s122",
+"k": 122,
+"t0": 32893,
+"t1": 33197,
+"scale": "WS",
+"set": "parliament",
+"trans": "CUT",
+"vo": "Later that year, Russia amended its constitution to extend presidential terms"
+},
+{
+"id": "s122.from",
+"k": 122,
+"t0": 33197,
+"t1": 33323,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "from four years to six."
+},
+{
+"id": "s123",
+"k": 123,
+"t0": 33323,
+"t1": 33584,
+"scale": "WS",
+"set": "library",
+"trans": "CUT",
+"vo": "If you want the full, verified stories behind the leaders and empires that shaped our world,"
+},
+{
+"id": "s123.subscribe",
+"k": 123,
+"t0": 33584,
+"t1": 33780,
+"scale": "CU",
+"set": "library",
+"trans": "CUT",
+"vo": "subscribe to CHANNEL NAME so you never miss the next episode."
+},
+{
+"id": "s124",
+"k": 124,
+"t0": 33780,
+"t1": 33899,
+"scale": "WS",
+"set": "road",
+"trans": "MATCH",
+"vo": "Because the tandem was never meant to last."
+},
+{
+"id": "s125",
+"k": 125,
+"t0": 33899,
+"t1": 34175,
+"scale": "MS",
+"set": "congress",
+"trans": "CUT",
+"vo": "In September 2011, Putin announced his return to the presidency."
+},
+{
+"id": "s126",
+"k": 126,
+"t0": 34175,
+"t1": 34337,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "After disputed parliamentary elections that December,"
+},
+{
+"id": "s126.tens",
+"k": 126,
+"t0": 34337,
+"t1": 34464,
+"scale": "EWS",
+"set": "snow_square",
+"trans": "CUT",
+"vo": "tens of thousands protested in Moscow."
+},
+{
+"id": "s127",
+"k": 127,
+"t0": 34464,
+"t1": 34754,
+"scale": "MS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "He won a third term in March 2012 anyway,"
+},
+{
+"id": "s127.and",
+"k": 127,
+"t0": 34754,
+"t1": 34858,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "and his government tightened laws on protests, media, and"
+},
+{
+"id": "s127.foreignfunded",
+"k": 127,
+"t0": 34858,
+"t1": 34966,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "foreign-funded nonprofits."
+},
+{
+"id": "s128",
+"k": 128,
+"t0": 34966,
+"t1": 35172,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "In February 2014, Russia hosted the Sochi Winter"
+},
+{
+"id": "s128.olympics",
+"k": 128,
+"t0": 35172,
+"t1": 35351,
+"scale": "EWS",
+"set": "sochi",
+"trans": "CUT",
+"vo": "Olympics, projecting wealth and revival."
+},
+{
+"id": "s129",
+"k": 129,
+"t0": 35351,
+"t1": 35452,
+"scale": "GLB",
+"set": "globe",
+"trans": "GLOBE",
+"vo": "Days after the closing ceremony,"
+},
+{
+"id": "s129.protests",
+"k": 129,
+"t0": 35452,
+"t1": 35647,
+"scale": "EWS",
+"set": "maidan",
+"trans": "CUT",
+"vo": "protests in Ukraine ousted its pro-Russian president,"
+},
+{
+"id": "s129.viktor",
+"k": 129,
+"t0": 35647,
+"t1": 35733,
+"scale": "MS",
+"set": "maidan",
+"trans": "CUT",
+"vo": "Viktor Yanukovych."
+},
+{
+"id": "s130",
+"k": 130,
+"t0": 35733,
+"t1": 35826,
+"scale": "ECU",
+"set": "chess",
+"trans": "SNAP",
+"vo": "Putin moved fast."
+},
+{
+"id": "s131",
+"k": 131,
+"t0": 35826,
+"t1": 36059,
+"scale": "MS",
+"set": "crimea",
+"trans": "CUT",
+"vo": "Unmarked Russian troops seized key sites across Crimea,"
+},
+{
+"id": "s131.home",
+"k": 131,
+"t0": 36059,
+"t1": 36175,
+"scale": "EWS",
+"set": "crimea",
+"trans": "CUT",
+"vo": "home to Russia's Black Sea Fleet."
+},
+{
+"id": "s132",
+"k": 132,
+"t0": 36175,
+"t1": 36356,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "In March 2014, after a disputed referendum"
+},
+{
+"id": "s132.rejected",
+"k": 132,
+"t0": 36356,
+"t1": 36449,
+"scale": "GT",
+"set": "conference",
+"trans": "CUT",
+"vo": "rejected by most of the world,"
+},
+{
+"id": "s132.putin",
+"k": 132,
+"t0": 36449,
+"t1": 36584,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "Putin annexed Crimea."
+},
+{
+"id": "s133",
+"k": 133,
+"t0": 36584,
+"t1": 36745,
+"scale": "EWS",
+"set": "steppe",
+"trans": "CUT",
+"vo": "Fighting soon erupted in eastern Ukraine."
+},
+{
+"id": "s134",
+"k": 134,
+"t0": 36745,
+"t1": 36812,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Western sanctions and"
+},
+{
+"id": "s134.falling",
+"k": 134,
+"t0": 36812,
+"t1": 36998,
+"scale": "CU",
+"set": "oilfield",
+"trans": "CUT",
+"vo": "falling oil prices pushed Russia into recession."
+},
+{
+"id": "s135",
+"k": 135,
+"t0": 36998,
+"t1": 37235,
+"scale": "WS",
+"set": "polling",
+"trans": "CUT",
+"vo": "At home, however, Putin's approval surged above 80 percent."
+},
+{
+"id": "s136",
+"k": 136,
+"t0": 37235,
+"t1": 37423,
+"scale": "MS",
+"set": "polling",
+"trans": "DISSOLVE",
+"vo": "In July 2020, Russian voters approved sweeping"
+},
+{
+"id": "s136.constitutional",
+"k": 136,
+"t0": 37423,
+"t1": 37499,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "constitutional amendments"
+},
+{
+"id": "s136.by",
+"k": 136,
+"t0": 37499,
+"t1": 37700,
+"scale": "WS",
+"set": "polling",
+"trans": "CUT",
+"vo": "by roughly 78 percent in an official vote."
+},
+{
+"id": "s137",
+"k": 137,
+"t0": 37700,
+"t1": 37915,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "One clause reset Putin's prior terms to zero,"
+},
+{
+"id": "s137.letting",
+"k": 137,
+"t0": 37915,
+"t1": 38105,
+"scale": "WS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "letting him stay in office until 2036."
+},
+{
+"id": "s138",
+"k": 138,
+"t0": 38105,
+"t1": 38263,
+"scale": "MS",
+"set": "kremlin_office",
+"trans": "DISSOLVE",
+"vo": "Then came the defining gamble of his life."
+},
+{
+"id": "s139",
+"k": 139,
+"t0": 38263,
+"t1": 38415,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "On February 24th, 2022, Putin"
+},
+{
+"id": "s139.ordered",
+"k": 139,
+"t0": 38415,
+"t1": 38585,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "ordered a full-scale invasion of Ukraine."
+},
+{
+"id": "s140",
+"k": 140,
+"t0": 38585,
+"t1": 38866,
+"scale": "MS",
+"set": "press",
+"trans": "CUT",
+"vo": "The Kremlin called it a special military operation to demilitarize Ukraine and"
+},
+{
+"id": "s140.block",
+"k": 140,
+"t0": 38866,
+"t1": 38966,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "block NATO expansion."
+},
+{
+"id": "s141",
+"k": 141,
+"t0": 38966,
+"t1": 39226,
+"scale": "GT",
+"set": "conference",
+"trans": "CUT",
+"vo": "Ukraine and Western nations condemned it as an unprovoked war of aggression."
+},
+{
+"id": "s142",
+"k": 142,
+"t0": 39226,
+"t1": 39339,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Expected by many to end quickly,"
+},
+{
+"id": "s142.the",
+"k": 142,
+"t0": 39339,
+"t1": 39539,
+"scale": "EWS",
+"set": "trenches",
+"trans": "CUT",
+"vo": "the campaign stalled under fierce Ukrainian resistance and"
+},
+{
+"id": "s142.western",
+"k": 142,
+"t0": 39539,
+"t1": 39607,
+"scale": "MS",
+"set": "trenches",
+"trans": "CUT",
+"vo": "Western aid."
+},
+{
+"id": "s143",
+"k": 143,
+"t0": 39607,
+"t1": 39776,
+"scale": "WS",
+"set": "trenches",
+"trans": "CUT",
+"vo": "Europe's largest land war since World War II became a"
+},
+{
+"id": "s143.grinding",
+"k": 143,
+"t0": 39776,
+"t1": 39889,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "grinding war of attrition."
+},
+{
+"id": "s144",
+"k": 144,
+"t0": 39889,
+"t1": 40050,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Western governments imposed sweeping sanctions, and"
+},
+{
+"id": "s144.nato",
+"k": 144,
+"t0": 40050,
+"t1": 40220,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "NATO expanded to add Finland and Sweden."
+},
+{
+"id": "s145",
+"k": 145,
+"t0": 40220,
+"t1": 40467,
+"scale": "CU",
+"set": "kremlin_office",
+"trans": "CUT",
+"vo": "Then, on June 23rd, 2023, the war came home."
+},
+{
+"id": "s146",
+"k": 146,
+"t0": 40467,
+"t1": 40637,
+"scale": "MS",
+"set": "rostov",
+"trans": "CUT",
+"vo": "Yevgeny Prigozhin, head of the Wagner mercenary group,"
+},
+{
+"id": "s146.accused",
+"k": 146,
+"t0": 40637,
+"t1": 40784,
+"scale": "CU",
+"set": "rostov",
+"trans": "CUT",
+"vo": "accused military chiefs of incompetence and"
+},
+{
+"id": "s146.launched",
+"k": 146,
+"t0": 40784,
+"t1": 40895,
+"scale": "MS",
+"set": "road",
+"trans": "CUT",
+"vo": "launched an armed mutiny."
+},
+{
+"id": "s147",
+"k": 147,
+"t0": 40895,
+"t1": 41131,
+"scale": "EWS",
+"set": "rostov",
+"trans": "CUT",
+"vo": "His fighters seized headquarters in Rostov-on-Don and marched toward Moscow."
+},
+{
+"id": "s148",
+"k": 148,
+"t0": 41131,
+"t1": 41336,
+"scale": "MS",
+"set": "tv",
+"trans": "CUT",
+"vo": "Putin went on television and called it treason."
+},
+{
+"id": "s149",
+"k": 149,
+"t0": 41336,
+"t1": 41530,
+"scale": "CU",
+"set": "kremlin_office",
+"trans": "MATCH",
+"vo": "Within 24 hours, a brokered deal halted the march."
+},
+{
+"id": "s150",
+"k": 150,
+"t0": 41530,
+"t1": 41697,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Two months later, on August 23rd, 2023,"
+},
+{
+"id": "s150.prigozhin",
+"k": 150,
+"t0": 41697,
+"t1": 41929,
+"scale": "EWS",
+"set": "field",
+"trans": "CUT",
+"vo": "Prigozhin died when his private jet crashed outside Moscow."
+},
+{
+"id": "s151",
+"k": 151,
+"t0": 41929,
+"t1": 42109,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "U.S. intelligence and analysts suspected assassination,"
+},
+{
+"id": "s151.while",
+"k": 151,
+"t0": 42109,
+"t1": 42249,
+"scale": "CU",
+"set": "desk",
+"trans": "MATCH",
+"vo": "while the Kremlin denied involvement."
+},
+{
+"id": "s152",
+"k": 152,
+"t0": 42249,
+"t1": 42433,
+"scale": "WS",
+"set": "kremlin_ext",
+"trans": "CUT",
+"vo": "The revolt exposed rare cracks inside Russia's power structure,"
+},
+{
+"id": "s152.yet",
+"k": 152,
+"t0": 42433,
+"t1": 42616,
+"scale": "CU",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "yet Putin tightened his grip even further."
+},
+{
+"id": "s153",
+"k": 153,
+"t0": 42616,
+"t1": 42814,
+"scale": "WS",
+"set": "polling",
+"trans": "DISSOLVE",
+"vo": "In March 2024, Putin won a fifth term with an"
+},
+{
+"id": "s153.official",
+"k": 153,
+"t0": 42814,
+"t1": 42965,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "official 87 percent of the vote,"
+},
+{
+"id": "s153.the2",
+"k": 153,
+"t0": 42965,
+"t1": 43129,
+"scale": "MS",
+"set": "snow_square",
+"trans": "CUT",
+"vo": "the highest in post-Soviet Russian history."
+},
+{
+"id": "s154",
+"k": 154,
+"t0": 43129,
+"t1": 43414,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "Independent monitors and Western governments rejected the vote as neither free nor fair."
+},
+{
+"id": "s155",
+"k": 155,
+"t0": 43414,
+"t1": 43573,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Anti-war candidates were barred, and"
+},
+{
+"id": "s155.opposition",
+"k": 155,
+"t0": 43573,
+"t1": 43694,
+"scale": "MS",
+"set": "stage",
+"trans": "CUT",
+"vo": "opposition leader Alexei Navalny"
+},
+{
+"id": "s155.died",
+"k": 155,
+"t0": 43694,
+"t1": 43821,
+"scale": "EWS",
+"set": "colony",
+"trans": "DISSOLVE",
+"vo": "died in a Siberian prison colony"
+},
+{
+"id": "s155.weeks",
+"k": 155,
+"t0": 43821,
+"t1": 44005,
+"scale": "CU",
+"set": "colony",
+"trans": "CUT",
+"vo": "weeks earlier in February 2024."
+},
+{
+"id": "s156",
+"k": 156,
+"t0": 44005,
+"t1": 44194,
+"scale": "MS",
+"set": "window",
+"trans": "MATCH",
+"vo": "As of late 2026, Putin is 74 years old."
+},
+{
+"id": "s157",
+"k": 157,
+"t0": 44194,
+"t1": 44423,
+"scale": "WS",
+"set": "factory",
+"trans": "MATCH",
+"vo": "Heavy defense spending has turned Russia into a wartime economy."
+},
+{
+"id": "s158",
+"k": 158,
+"t0": 44423,
+"t1": 44604,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "The war in Ukraine now stretches nearly five years,"
+},
+{
+"id": "s158.straining",
+"k": 158,
+"t0": 44604,
+"t1": 44686,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "straining budgets as"
+},
+{
+"id": "s158.moscow",
+"k": 158,
+"t0": 44686,
+"t1": 44894,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "Moscow deepens ties with China and other partners."
+},
+{
+"id": "s159",
+"k": 159,
+"t0": 44894,
+"t1": 45061,
+"scale": "CU",
+"set": "kremlin_ext",
+"trans": "CUT",
+"vo": "But the story isn't all stability and revival."
+},
+{
+"id": "s160",
+"k": 160,
+"t0": 45061,
+"t1": 45287,
+"scale": "GT",
+"set": "stage",
+"trans": "CUT",
+"vo": "Critics, human rights groups, and Western governments accuse Putin of"
+},
+{
+"id": "s160.dismantling",
+"k": 160,
+"t0": 45287,
+"t1": 45385,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "dismantling democracy,"
+},
+{
+"id": "s160.silencing",
+"k": 160,
+"t0": 45385,
+"t1": 45470,
+"scale": "CU",
+"set": "desk",
+"trans": "CUT",
+"vo": "silencing dissent, and"
+},
+{
+"id": "s160.unleashing",
+"k": 160,
+"t0": 45470,
+"t1": 45602,
+"scale": "EWS",
+"set": "steppe",
+"trans": "CUT",
+"vo": "unleashing a devastating war."
+},
+{
+"id": "s161",
+"k": 161,
+"t0": 45602,
+"t1": 45785,
+"scale": "MS",
+"set": "hague",
+"trans": "CUT",
+"vo": "In March 2023, the International Criminal Court"
+},
+{
+"id": "s161.issued",
+"k": 161,
+"t0": 45785,
+"t1": 45905,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "issued an arrest warrant for him over the"
+},
+{
+"id": "s161.alleged",
+"k": 161,
+"t0": 45905,
+"t1": 46084,
+"scale": "MS",
+"set": "platform",
+"trans": "CUT",
+"vo": "alleged unlawful transfer of Ukrainian children."
+},
+{
+"id": "s162",
+"k": 162,
+"t0": 46084,
+"t1": 46253,
+"scale": "WS",
+"set": "stage",
+"trans": "MATCH",
+"vo": "Supporters and the Kremlin tell a very different story."
+},
+{
+"id": "s163",
+"k": 163,
+"t0": 46253,
+"t1": 46433,
+"scale": "INS",
+"set": "map_table",
+"trans": "CUT",
+"vo": "They argue he rescued Russia from the collapse of the 1990s,"
+},
+{
+"id": "s163.restored",
+"k": 163,
+"t0": 46433,
+"t1": 46615,
+"scale": "MS",
+"set": "shop",
+"trans": "MATCH",
+"vo": "restored living standards and pride, and"
+},
+{
+"id": "s163.defended",
+"k": 163,
+"t0": 46615,
+"t1": 46787,
+"scale": "CU",
+"set": "stage",
+"trans": "CUT",
+"vo": "defended sovereignty against Western pressure."
+},
+{
+"id": "s164",
+"k": 164,
+"t0": 46787,
+"t1": 47079,
+"scale": "INS",
+"set": "desk",
+"trans": "CUT",
+"vo": "Russian officials reject the court's warrant as legally void and politically motivated."
+},
+{
+"id": "s165",
+"k": 165,
+"t0": 47079,
+"t1": 47269,
+"scale": "EWS",
+"set": "memory",
+"trans": "DISSOLVE",
+"vo": "So, think about what Vladimir Putin's story really is."
+},
+{
+"id": "s166",
+"k": 166,
+"t0": 47269,
+"t1": 47492,
+"scale": "CU",
+"set": "memory",
+"trans": "MATCH",
+"vo": "It started in a postwar Leningrad apartment with a boy drawn to"
+},
+{
+"id": "s166.judo",
+"k": 166,
+"t0": 47492,
+"t1": 47573,
+"scale": "MS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "judo and the KGB."
+},
+{
+"id": "s167",
+"k": 167,
+"t0": 47573,
+"t1": 47749,
+"scale": "INS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "A silent Kremlin in Dresden convinced him a"
+},
+{
+"id": "s167.weak",
+"k": 167,
+"t0": 47749,
+"t1": 47876,
+"scale": "WS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "weak state is a doomed state."
+},
+{
+"id": "s168",
+"k": 168,
+"t0": 47876,
+"t1": 48064,
+"scale": "INS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "Crises and an oil boom turned a 2 percent prime minister"
+},
+{
+"id": "s168.into",
+"k": 168,
+"t0": 48064,
+"t1": 48167,
+"scale": "CU",
+"set": "memory",
+"trans": "MATCH",
+"vo": "into an unchallenged president."
+},
+{
+"id": "s169",
+"k": 169,
+"t0": 48167,
+"t1": 48359,
+"scale": "MS",
+"set": "memory",
+"trans": "MATCH",
+"vo": "A bargain with the oligarchs and control of television"
+},
+{
+"id": "s169.built",
+"k": 169,
+"t0": 48359,
+"t1": 48482,
+"scale": "EWS",
+"set": "memory",
+"trans": "CUT",
+"vo": "built a vertical system of power."
+},
+{
+"id": "s170",
+"k": 170,
+"t0": 48482,
+"t1": 48670,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "And a war in Ukraine locked that system into its"
+},
+{
+"id": "s170.deepest",
+"k": 170,
+"t0": 48670,
+"t1": 48816,
+"scale": "CU",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "deepest rift with the West since the Cold War."
+},
+{
+"id": "s171",
+"k": 171,
+"t0": 48816,
+"t1": 49078,
+"scale": "MS",
+"set": "kremlin_corridor",
+"trans": "CUT",
+"vo": "Vladimir Putin never built his career around a single ideology."
+},
+{
+"id": "s172",
+"k": 172,
+"t0": 49078,
+"t1": 49203,
+"scale": "CU",
+"set": "map_wall",
+"trans": "CUT",
+"vo": "He built it around one obsession,"
+},
+{
+"id": "s172.a",
+"k": 172,
+"t0": 49203,
+"t1": 49443,
+"scale": "WS",
+"set": "window",
+"trans": "MATCH",
+"vo": "a centralized Russian state that never breaks apart again."
+},
+{
+"id": "s173",
+"k": 173,
+"t0": 49443,
+"t1": 49723,
+"scale": "GLB",
+"set": "globe",
+"trans": "CUT",
+"vo": "And that is the entire history of Vladimir Putin."
+}
+]
