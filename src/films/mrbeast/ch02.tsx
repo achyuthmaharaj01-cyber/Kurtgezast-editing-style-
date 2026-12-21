@@ -32,7 +32,7 @@ const Oak: React.FC<{ x: number; y: number; s?: number; f: number; c?: string }>
   </g>
 );
 
-const greenville = (f: number, id: string): Planes & { step: { x: number; y: number }; street: number } => {
+export const greenville = (f: number, id: string): Planes & { step: { x: number; y: number }; street: number } => {
   const floor = 860;
   return {
     bg: "#F6E7C8",

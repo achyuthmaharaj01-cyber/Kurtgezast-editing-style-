@@ -4,5 +4,6 @@ import { CH01 } from "./ch01";
 import { CH02 } from "./ch02";
 import { CH03 } from "./ch03";
 import { CH04 } from "./ch04";
+import { CH05 } from "./ch05";
 
-export const CHAPTER_BEATS: Beats = { ...CH01, ...CH02, ...CH03, ...CH04 };
+export const CHAPTER_BEATS: Beats = { ...CH01, ...CH02, ...CH03, ...CH04, ...CH05 };

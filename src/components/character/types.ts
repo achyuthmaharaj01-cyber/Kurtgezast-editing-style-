@@ -135,7 +135,9 @@ export type GestName =
   | "sides"
   | "stampUp"
   | "stampDn"
-  | "behind";
+  | "behind"
+  | "headHands"
+  | "mouth";
 
 export type Act = {
   seed: number;

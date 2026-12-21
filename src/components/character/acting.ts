@@ -73,6 +73,10 @@ export const GEST: Record<GestName, [ArmPose, ArmPose]> = {
   stampDn: [R(14, -60, "relaxed", 10), R(22, -64, "fist", 0)],
   // hands low behind the back (the rig draws arms behind the torso)
   behind: [R(-8, -14, "fist"), R(-8, -14, "fist")],
+  // both hands on top of the head (disbelief, "I can't believe it")
+  headHands: [R(150, -122, "open", 0), R(150, -122, "open", 0)],
+  // both hands up to the mouth (moved, overwhelmed)
+  mouth: [R(-14, -148, "open", 0), R(-10, -152, "open", 0)],
 };
 
 const blendFace = (a: Face, b: Face, t: number): Face => {
