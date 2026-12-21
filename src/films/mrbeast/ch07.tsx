@@ -22,7 +22,7 @@ import { counterStage, screenInsert, tableTop, warehouse } from "./sets";
 const M = CH.moat;
 
 // ------------------------------------------------------------------ helpers
-const calendarInsert = (lf: number, dur: number, id: string, lines: string[], wood = "#8A6A4E") => {
+export const calendarInsert = (lf: number, dur: number, id: string, lines: string[], wood = "#8A6A4E") => {
   const S = tableTop(lf, id, { wood, light: "#FFE9C2" });
   const k = drift(dur, [960, 540, 1.02], [960, 540, 1.1]);
   const land = E.outBack(clamp((lf - 4) / 20));
