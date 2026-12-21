@@ -11,6 +11,9 @@ import { ElonFilm, ELON_FRAMES } from "./films/elon/ElonFilm";
 import { AltmanCastSheet } from "./films/altman/CastSheet";
 import { PutinCastSheet } from "./films/putin/CastSheet";
 import { PutinFilm, PUTIN_FRAMES } from "./films/putin/PutinFilm";
+import { MrBeastFilm, MRBEAST_FRAMES } from "./films/mrbeast/MrBeastFilm";
+import { MrBeastCastSheet } from "./films/mrbeast/CastSheet";
+import { MrBeastProps } from "./films/mrbeast/PropSheet";
 import { AltmanFilm, ALTMAN_FRAMES } from "./films/altman/AltmanFilm";
 import { CharacterSheet } from "./films/CharacterSheet";
 import { AuditSelfTest } from "./films/AuditSelfTest";
@@ -29,6 +32,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AltmanFilm" component={AltmanFilm} durationInFrames={ALTMAN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="PutinFilm" component={PutinFilm} durationInFrames={PUTIN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="PutinCast" component={PutinCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="MrBeastFilm" component={MrBeastFilm} durationInFrames={MRBEAST_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="MrBeastCast" component={MrBeastCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="MrBeastProps" component={MrBeastProps} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="AltmanCast" component={AltmanCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="ElonCast" component={ElonCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />
     <Composition id="JensenCast" component={JensenCastSheet} durationInFrames={120} fps={FPS} width={W} height={H} />

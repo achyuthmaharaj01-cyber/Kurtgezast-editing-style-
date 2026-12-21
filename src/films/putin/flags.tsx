@@ -3,7 +3,7 @@
 import React from "react";
 import { P } from "./palette";
 
-export type FlagId = "ru" | "su" | "gdr" | "de" | "ua" | "fi" | "se" | "cn" | "ge";
+export type FlagId = "ru" | "su" | "gdr" | "de" | "ua" | "fi" | "se" | "cn" | "ge" | "us" | "in" | "gh";
 
 const Star: React.FC<{ x: number; y: number; r: number; fill: string; rot?: number }> = ({ x, y, r, fill, rot = 0 }) => {
   const pts: string[] = [];
@@ -41,6 +41,32 @@ export const FlagCloth: React.FC<{ id: FlagId; w?: number; h?: number; wave?: nu
   switch (id) {
     case "ru":
       body = tri(w, h, P.flagWhite, P.flagBlue, P.flagRed);
+      break;
+    case "us":
+      body = (
+        <>
+          {Array.from({ length: 7 }, (_, i) => <rect key={i} y={(i * 2 * h) / 13} width={w} height={h / 13 + 0.4} fill={P.flagRed} />)}
+          {Array.from({ length: 6 }, (_, i) => <rect key={`w${i}`} y={((i * 2 + 1) * h) / 13} width={w} height={h / 13 + 0.4} fill={P.flagWhite} />)}
+          <rect width={w * 0.42} height={(h * 7) / 13} fill="#2B3A6E" />
+          {Array.from({ length: 12 }, (_, i) => <circle key={`s${i}`} cx={w * 0.05 + (i % 4) * w * 0.1} cy={h * 0.07 + Math.floor(i / 4) * h * 0.16} r={Math.max(0.6, h * 0.025)} fill={P.flagWhite} />)}
+        </>
+      );
+      break;
+    case "in":
+      body = (
+        <>
+          {tri(w, h, "#F2993A", P.flagWhite, "#2E8B47")}
+          <circle cx={w / 2} cy={h / 2} r={h * 0.13} fill="none" stroke="#1F3C88" strokeWidth={Math.max(0.6, h * 0.035)} />
+        </>
+      );
+      break;
+    case "gh":
+      body = (
+        <>
+          {tri(w, h, "#CE2B37", "#F2C230", "#2E7D4F")}
+          <Star x={w / 2} y={h / 2} r={h * 0.15} fill={P.flagBlack} />
+        </>
+      );
       break;
     case "de":
       body = tri(w, h, P.flagBlack, P.flagRed, P.flagGold);

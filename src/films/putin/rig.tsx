@@ -8,6 +8,7 @@ import { Act, ArmPose, CharacterDesign, Pose } from "../../components/character/
 import { clamp, deg, lerp, noise1 } from "../../lib/anim";
 import { shade } from "../../lib/anim";
 import { P } from "./palette";
+import { FONT } from "../../style/tokens";
 
 export type Hair =
   | "cowlick" // boy: short with a tuft
@@ -25,9 +26,13 @@ export type Hair =
   | "ushanka" // fur hat
   | "cap" // flat cap
   | "helmet" // soldier helmet, no face detail under rim
-  | "balaclava"; // masked, eyes only
+  | "balaclava" // masked, eyes only
+  | "messy" // teen: short with uneven tufts
+  | "long" // past the shoulders
+  | "bob" // shoulder length
+  | "ballcap"; // baseball cap with a forward brim
 
-export type Outfit = "suit" | "coat" | "gi" | "school" | "worker" | "uniform" | "tunic" | "polo" | "vest" | "tshirt" | "dress" | "prison";
+export type Outfit = "suit" | "coat" | "gi" | "school" | "worker" | "uniform" | "tunic" | "polo" | "vest" | "tshirt" | "dress" | "prison" | "hoodie" | "jersey" | "cardigan" | "jacket";
 
 export type PillDesign = {
   id: string;
@@ -62,6 +67,14 @@ export type PillDesign = {
   ears?: number; // ear size multiplier
   cane?: boolean;
   limp?: boolean;
+  /** full beard colour (drawn under the mouth line) */
+  beard?: string;
+  /** over-ear headset: on the head or resting round the neck */
+  headset?: "on" | "neck";
+  /** hoop earrings colour */
+  earrings?: string;
+  /** jersey number or chest mark (plain digits only) */
+  number?: string;
   personality: CharacterDesign["personality"];
 };
 
@@ -264,6 +277,52 @@ const Hairdo: React.FC<{ d: PillDesign; W: number; H: number; front: boolean; tu
           <rect x={-hw - 14} y={t + 34} width={W + 28} height={12} rx={6} fill={cs} />
         </g>
       );
+    case "messy": {
+      if (!front) return <path d={`M${-hw - 4},${t + 52} Q${-hw - 8},${t - 12} 0,${t - 12} Q${hw + 8},${t - 12} ${hw + 4},${t + 52} Z`} fill={cs} />;
+      const tufts = [-0.8, -0.45, -0.1, 0.25, 0.6, 0.9];
+      return (
+        <g>
+          <path d={`M${-hw - 3},${t + 46} Q${-hw - 6},${t - 8} ${tx},${t - 12} Q${hw + 6},${t - 8} ${hw + 3},${t + 46} Q${hw - 4},${t + 20} ${hw * 0.45 + tx},${t + 22} L${hw * 0.2 + tx},${t + 12} L${tx - 2},${t + 26} L${-hw * 0.3 + tx},${t + 14} L${-hw * 0.6 + tx},${t + 26} Q${-hw + 4},${t + 24} ${-hw - 3},${t + 46} Z`} fill={c} />
+          {tufts.map((u, i) => (
+            <path key={i} d={`M${u * hw + tx - 12},${t - 4} Q${u * hw + tx + (i % 2 ? 6 : -4) + swing * 0.6},${t - 24 - (i % 3) * 5} ${u * hw + tx + 14},${t - 2} Z`} fill={c} />
+          ))}
+          <path d={`M${-hw * 0.4 + tx},${t - 2} Q${tx + 6},${t + 6} ${hw * 0.5 + tx},${t}`} stroke={cs} strokeWidth={3} fill="none" opacity={0.6} strokeLinecap="round" />
+        </g>
+      );
+    }
+    case "long":
+    case "bob": {
+      const end = d.hair === "long" ? H / 2 + 74 : H / 2 + 18;
+      if (!front)
+        return (
+          <g fill={cs}>
+            <path d={`M${-hw - 14},${H / 2} Q${-hw - 22},${t - 14} 0,${t - 14} Q${hw + 22},${t - 14} ${hw + 14},${H / 2} Z`} />
+            {[-1, 1].map((s) => <rect key={s} x={s > 0 ? hw - 14 : -hw - 16} y={0} width={30} height={end} rx={15} />)}
+          </g>
+        );
+      return (
+        <g>
+          <path d={`M${-hw - 12},${end - 6} Q${-hw - 16},${t - 12} ${tx},${t - 12} Q${hw + 16},${t - 12} ${hw + 12},${end - 6} L${hw - 2},${end - 18} Q${hw + 2},${t + 34} ${hw * 0.2 + tx},${t + 14} Q${-hw * 0.4 + tx},${t + 30} ${-hw + 6},${t + 44} Q${-hw + 2},${end - 30} ${-hw + 2},${end - 18} Z`} fill={c} />
+          <path d={`M${-hw * 0.5 + tx},${t} Q${tx + hw * 0.2},${t - 8} ${hw * 0.7 + tx},${t + 8}`} stroke={cs} strokeWidth={3} fill="none" opacity={0.5} strokeLinecap="round" />
+          <path d={`M${hw + 4},${t + 40} Q${hw + 10},${end - 40} ${hw + 2},${end - 14}`} stroke={cs} strokeWidth={3} fill="none" opacity={0.45} strokeLinecap="round" />
+        </g>
+      );
+    }
+    case "ballcap": {
+      if (!front) return <path d={`M${-hw - 4},${t + 40} Q${-hw - 6},${t - 12} 0,${t - 14} Q${hw + 6},${t - 12} ${hw + 4},${t + 40} Z`} fill={cs} />;
+      const cap = d.hairShade ?? "#3C6FB4";
+      return (
+        <g>
+          {/* a little hair at the temples */}
+          <path d={`M${-hw - 2},${t + 46} Q${-hw - 4},${t + 20} ${-hw + 14},${t + 22} L${-hw + 8},${t + 48} Z`} fill={c} />
+          <path d={`M${hw + 2},${t + 46} Q${hw + 4},${t + 20} ${hw - 14},${t + 22} L${hw - 8},${t + 48} Z`} fill={c} />
+          <path d={`M${-hw - 4},${t + 26} Q${-hw - 2},${t - 18} ${tx},${t - 18} Q${hw + 2},${t - 18} ${hw + 4},${t + 26} Z`} fill={cap} />
+          <path d={`M${-hw * 0.2 + tx},${t - 16} Q${tx},${t + 6} ${hw * 0.2 + tx},${t - 16}`} stroke={shade(cap, -0.2)} strokeWidth={2.4} fill="none" opacity={0.6} />
+          <circle cx={tx} cy={t - 18} r={5} fill={shade(cap, -0.15)} />
+          <path d={`M${-hw - 6 + tx * 1.4},${t + 26} Q${tx * 1.4},${t + 44} ${hw + 6 + tx * 1.4},${t + 26} Q${tx * 1.4},${t + 32} ${-hw - 6 + tx * 1.4},${t + 26} Z`} fill={shade(cap, -0.22)} />
+        </g>
+      );
+    }
     case "balaclava": {
       // knitted mask with an eye slot (the face draws underneath; only the eyes show)
       const outer = `M${-hw - 4},${H / 2 + 6} L${-hw - 4},${t + 20} Q${-hw - 4},${t - 6} 0,${t - 6} Q${hw + 4},${t - 6} ${hw + 4},${t + 20} L${hw + 4},${H / 2 + 6} Z`;
@@ -280,6 +339,25 @@ const Hairdo: React.FC<{ d: PillDesign; W: number; H: number; front: boolean; tu
     }
   }
   return null;
+};
+
+const Headset: React.FC<{ W: number; H: number; turn: number }> = ({ W, H, turn }) => {
+  const t = -H / 2;
+  const tx = turn * 6;
+  return (
+    <g>
+      <path d={`M${-W / 2 - 8},${4} Q${-W / 2 - 10},${t - 26} ${tx},${t - 26} Q${W / 2 + 10},${t - 26} ${W / 2 + 8},${4}`} stroke="#2A2B33" strokeWidth={11} fill="none" strokeLinecap="round" />
+      <path d={`M${-W / 2 + 4},${t - 6} Q${tx},${t - 30} ${W / 2 - 4},${t - 6}`} stroke="#4A4C58" strokeWidth={3} fill="none" opacity={0.6} strokeLinecap="round" />
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <rect x={s * (W / 2 + 4) - 15 - turn * 4} y={-10} width={30} height={46} rx={13} fill="#2A2B33" />
+          <rect x={s * (W / 2 + 4) - 9 - turn * 4} y={-3} width={18} height={32} rx={8} fill="#3E404A" />
+        </g>
+      ))}
+      <path d={`M${-W / 2 - 4 - turn * 4},${30} Q${-W / 2 + 6},${H / 2 - 6} ${-W * 0.12 + tx},${H / 2 - 20}`} stroke="#2A2B33" strokeWidth={4} fill="none" strokeLinecap="round" />
+      <circle cx={-W * 0.12 + tx} cy={H / 2 - 20} r={5} fill="#2A2B33" />
+    </g>
+  );
 };
 
 const Face: React.FC<{ d: PillDesign; pose: Pose; W: number; H: number }> = ({ d, pose, W, H }) => {
@@ -356,6 +434,7 @@ const Face: React.FC<{ d: PillDesign; pose: Pose; W: number; H: number }> = ({ d
         <g key={s}>
           <ellipse cx={s * (W / 2 + 2) - turn * 4} cy={ey + 8} rx={9 * (d.ears ?? 1)} ry={15 * (d.ears ?? 1)} fill={d.skin[2]} />
           <ellipse cx={s * (W / 2 + 1) - turn * 4} cy={ey + 8} rx={6.5 * (d.ears ?? 1)} ry={11 * (d.ears ?? 1)} fill={d.skin[1]} />
+          {d.earrings && <circle cx={s * (W / 2 + 3) - turn * 4} cy={ey + 30} r={9} fill="none" stroke={d.earrings} strokeWidth={3} />}
         </g>
       ))}
       {eyes}
@@ -365,11 +444,18 @@ const Face: React.FC<{ d: PillDesign; pose: Pose; W: number; H: number }> = ({ d
           <ellipse cx={tx * 1.3} cy={ey + eh / 2 + 6} rx={7} ry={5} fill={d.skin[2]} opacity={0.55} />
           {d.moustache && <path d={`M${tx - 20},${my - 4} Q${tx},${my - 16} ${tx + 20},${my - 4} Q${tx},${my - 8} ${tx - 20},${my - 4} Z`} fill={d.moustache} />}
           {d.stubble && <ellipse cx={tx} cy={my + 10} rx={W * 0.36} ry={18} fill={d.hairShade ?? "#5a5046"} opacity={0.16} />}
+          {d.beard && (
+            <g>
+              <path d={`M${-W / 2 + 1},${ey + 16} Q${-W / 2 + 2},${H / 2 + 8} ${tx},${H / 2 + 12} Q${W / 2 - 2},${H / 2 + 8} ${W / 2 - 1},${ey + 16} Q${W / 2 - 8},${my - 8} ${W * 0.22 + tx},${my - 10} Q${tx},${my - 18} ${-W * 0.22 + tx},${my - 10} Q${-W / 2 + 8},${my - 8} ${-W / 2 + 1},${ey + 16} Z`} fill={d.beard} />
+              <path d={`M${tx - 18},${my - 7} Q${tx},${my - 15} ${tx + 18},${my - 7}`} stroke={shade(d.beard, -0.15)} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <path d={`M${-W * 0.3 + tx},${H / 2 - 4} Q${tx},${H / 2 + 6} ${W * 0.3 + tx},${H / 2 - 4}`} stroke={shade(d.beard, 0.12)} strokeWidth={2.4} fill="none" opacity={0.5} strokeLinecap="round" />
+            </g>
+          )}
           {(d.jowls ?? 0) > 0 && [-1, 1].map((s) => <path key={s} d={`M${s * W * 0.33 + tx},${my - 6} Q${s * W * 0.36 + tx},${my + 12} ${s * W * 0.22 + tx},${my + 18}`} stroke={d.skin[2]} strokeWidth={3} fill="none" opacity={0.45 * (d.jowls ?? 0)} strokeLinecap="round" />)}
           {open ? (
             <ellipse cx={tx} cy={my + 2} rx={mw * 0.42} ry={8 * fc.mouthOpen + 3} fill={P.mouth} />
           ) : (
-            <path d={`M${tx - mw},${my - asym} Q${tx},${my + curve} ${tx + mw},${my + asym}`} stroke={P.mouth} strokeWidth={4.2} fill="none" strokeLinecap="round" />
+            <path d={`M${tx - mw},${my - asym} Q${tx},${my + curve} ${tx + mw},${my + asym}`} stroke={d.beard ? "#E7B3A0" : P.mouth} strokeWidth={4.2} fill="none" strokeLinecap="round" />
           )}
         </>
       )}
@@ -469,6 +555,56 @@ const Torso: React.FC<{ d: PillDesign; g: Geo; back: boolean }> = ({ d, g, back 
             return <path d={`M${-W / 2 + 2},${g.hipY - 10} L${-W / 2 - 10},${g.hipY + 24} L${W / 2 + 10},${g.hipY + 24} L${W / 2 - 2},${g.hipY - 10} Z`} fill={d.cloth} />;
           case "prison":
             return [0, 1, 2].map((i) => <rect key={i} x={-W / 2 + 6} y={top + 28 + i * 34} width={W - 12} height={6} rx={3} fill={cs} opacity={0.6} />);
+          case "hoodie":
+            return (
+              <g>
+                {/* the hood rolled behind the neck, drawstrings, kangaroo pocket, ribbed hem */}
+                <path d={`M${-W * 0.34},${top + 4} Q0,${top + 46} ${W * 0.34},${top + 4} Q${W * 0.3},${top - 10} 0,${top - 8} Q${-W * 0.3},${top - 10} ${-W * 0.34},${top + 4} Z`} fill={cs} />
+                <path d={`M${-W * 0.24},${top + 6} Q0,${top + 30} ${W * 0.24},${top + 6}`} stroke={shade(d.cloth, 0.08)} strokeWidth={4} fill="none" opacity={0.7} />
+                {[-1, 1].map((s) => <path key={s} d={`M${s * 12},${top + 22} Q${s * 15},${top + 52} ${s * 11},${top + 74}`} stroke={d.shirt ?? "#F1EEE8"} strokeWidth={4} fill="none" strokeLinecap="round" />)}
+                {[-1, 1].map((s) => <circle key={s} cx={s * 11} cy={top + 76} r={3.6} fill={d.shirt ?? "#F1EEE8"} />)}
+                <path d={`M${-W * 0.3},${g.hipY - 20} L${-W * 0.22},${g.hipY - 62} L${W * 0.22},${g.hipY - 62} L${W * 0.3},${g.hipY - 20} Z`} fill={cs} opacity={0.75} />
+                <path d={`M${-W * 0.22},${g.hipY - 62} L${W * 0.22},${g.hipY - 62}`} stroke={shade(d.cloth, 0.1)} strokeWidth={3} opacity={0.6} />
+                <rect x={-W / 2 + 6} y={g.hipY - 14} width={W - 12} height={14} rx={6} fill={cs} />
+              </g>
+            );
+          case "jersey":
+            return (
+              <g>
+                <path d={`M${-W * 0.16},${top + 2} L0,${top + 30} L${W * 0.16},${top + 2}`} stroke={d.shirt ?? "#F1EEE8"} strokeWidth={7} fill="none" strokeLinejoin="round" />
+                <rect x={-4} y={top + 30} width={8} height={g.bodyH * 0.6} rx={3} fill={cs} opacity={0.6} />
+                {[0, 1, 2].map((i) => <circle key={i} cx={0} cy={top + 46 + i * 24} r={3.2} fill={d.shirt ?? "#F1EEE8"} />)}
+                {d.number && (
+                  <text x={W * 0.22} y={top + 78} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={34} fill={d.shirt ?? "#F1EEE8"}>
+                    {d.number}
+                  </text>
+                )}
+                <rect x={-W / 2 + 4} y={g.hipY - 18} width={W - 8} height={8} rx={4} fill={d.belt ?? cs} />
+              </g>
+            );
+          case "cardigan": {
+            const v = g.bodyH * 0.46;
+            return (
+              <g>
+                <path d={`M${-W * 0.2},${top + 2} L0,${top + v} L${W * 0.2},${top + 2} Z`} fill={shirt} />
+                <path d={`M${-W * 0.2},${top + 2} L0,${top + v} L0,${g.hipY}`} stroke={cs} strokeWidth={5} fill="none" />
+                {[0, 1, 2].map((i) => <circle key={i} cx={-7} cy={top + v + 16 + i * 22} r={3.4} fill={shade(d.cloth, 0.2)} />)}
+                {[-1, 1].map((s) => <rect key={s} x={s * W * 0.24 - 16} y={g.hipY - 56} width={32} height={26} rx={6} fill={cs} opacity={0.7} />)}
+              </g>
+            );
+          }
+          case "jacket":
+            return (
+              <g>
+                {/* open jacket over a round-neck tee */}
+                <rect x={-W * 0.17} y={top + 2} width={W * 0.34} height={g.bodyH + 4} fill={shirt} />
+                <path d={`M${-W * 0.14},${top + 4} Q0,${top + 20} ${W * 0.14},${top + 4}`} stroke={shade(shirt, -0.2)} strokeWidth={4} fill="none" />
+                <path d={`M${-W * 0.2},${top + 2} L${-W * 0.12},${top + g.bodyH * 0.38} L${-W * 0.3},${top + g.bodyH * 0.26} Z`} fill={cs} />
+                <path d={`M${W * 0.2},${top + 2} L${W * 0.12},${top + g.bodyH * 0.38} L${W * 0.3},${top + g.bodyH * 0.26} Z`} fill={shade(d.cloth, 0.06)} />
+                <path d={`M${-W * 0.17},${top + 4} L${-W * 0.17},${g.hipY}`} stroke={cs} strokeWidth={4} />
+                <path d={`M${W * 0.17},${top + 4} L${W * 0.17},${g.hipY}`} stroke={cs} strokeWidth={4} />
+              </g>
+            );
           default:
             return null;
         }
@@ -575,6 +711,13 @@ export const PillCharacter: React.FC<{
           <Torso d={d} g={g} back={back} />
           {/* neck */}
           <rect x={-15} y={g.neckY - 12} width={30} height={22} rx={8} fill={d.skin[2]} />
+          {d.headset === "neck" && !back && (
+            <g>
+              <path d={`M-40,${g.neckY + 4} Q0,${g.neckY + 34} 40,${g.neckY + 4}`} stroke="#2A2B33" strokeWidth={7} fill="none" strokeLinecap="round" />
+              {[-1, 1].map((s) => <ellipse key={s} cx={s * 40} cy={g.neckY + 6} rx={16} ry={20} fill="#2A2B33" />)}
+              {[-1, 1].map((s) => <ellipse key={s} cx={s * 40} cy={g.neckY + 6} rx={9} ry={13} fill="#3E404A" />)}
+            </g>
+          )}
           <g data-head="1" transform={`translate(${pose.headX},${g.headCY + pose.headY}) rotate(${pose.headTilt},0,${H / 2})`}>
             <Hairdo d={d} W={W} H={H} front={false} turn={pose.turn} swing={pose.hairSwing} />
             <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={W * 0.44} fill={back ? d.skin[2] : d.skin[1]} />
@@ -582,6 +725,7 @@ export const PillCharacter: React.FC<{
             {!back && (d.jowls ?? 0) > 0 && <rect x={-W / 2 - 2} y={0} width={W + 4} height={H / 2 + 2} rx={W * 0.4} fill={d.skin[1]} />}
             {!back && <Face d={d} pose={pose} W={W} H={H} />}
             <Hairdo d={d} W={W} H={H} front={!back} turn={pose.turn} swing={pose.hairSwing} />
+            {d.headset === "on" && <Headset W={W} H={H} turn={pose.turn} />}
             {back && <rect x={-W / 2 + 6} y={-H / 2 + 10} width={W - 12} height={H * 0.6} rx={W * 0.36} fill={d.hairShade ?? d.hairColor} opacity={d.hair === "bald" ? 0 : 0.85} />}
           </g>
           {!back && !armsBack && <Arm side={-1} arm={pose.armL} d={d} g={g} />}
